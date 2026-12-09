@@ -71,7 +71,7 @@ async def main():
 
     async with connect(args.url, max_size=None) as ws:
         # Preload both languages, like the UI does when lanes are selected.
-        await ws.send(json.dumps({"type": "prepare", "langs": [args.src, args.dst], "tts": not args.no_tts}))
+        await ws.send(json.dumps({"type": "prepare", "src": args.src, "dst": args.dst, "tts": not args.no_tts}))
         while json.loads(await ws.recv()).get("type") != "prepared":
             pass
         t0 = time.monotonic()

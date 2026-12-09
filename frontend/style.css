@@ -159,6 +159,33 @@ body {
   background: var(--bg-black);
 }
 
+/* FROM → TO arrow between the lanes, sitting on the divider */
+.languages-container {
+  position: relative;
+}
+.lane-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  display: flex;
+  padding: 3px 4px;
+  background: var(--bg-black);
+  color: var(--red-bright);
+}
+
+.arrow-icon {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.drawer-route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 /* Language Lanes */
 .language-lane {
   position: relative;
@@ -182,6 +209,10 @@ body {
 /* Recording state: full color reversal */
 .language-lane.recording {
   background: var(--red-bright);
+}
+.language-lane.recording .key-hint {
+  background: var(--bg-black);
+  color: var(--red-bright);
 }
 .language-lane.recording .lane-label,
 .language-lane.recording .language-name {
@@ -254,6 +285,7 @@ body {
   position: absolute;
   top: 6px;
   left: 10px;
+  right: 10px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -266,7 +298,7 @@ body {
 }
 
 .key-hint {
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
   color: var(--bg-black);
   background: var(--red-bright);
@@ -403,26 +435,30 @@ body {
   overflow: hidden;
 }
 
-.app-title {
-  font-family: var(--font-mono) !important;
-  text-align: left;
-  width: 100%;
-  font-size: 12px;
+/* Slim header: route (EN → ES) on the left, status on the right. Right
+   padding leaves room for the settings gear (top-right, absolute). */
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 24px;
+  padding: 0 40px 0 10px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--red-bright);
-  padding: 8px 12px;
-  border-bottom: 2px solid var(--border-color);
-  background: var(--bg-black);
   flex-shrink: 0;
-  visibility: hidden;
+  white-space: nowrap;
 }
 
 .chat-panel {
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding: 6px 8px 4px;
-  gap: 4px;
+  gap: 6px;
   min-height: 0;
   overflow: hidden;
 }
@@ -439,78 +475,78 @@ body {
   text-transform: uppercase;
 }
 
-/* Each row is a flex row that aligns the bubble */
-.chat-row {
-  display: flex;
-  flex: 1 1 0;
-  min-height: 0;
-}
-
-.chat-row-left {
-  justify-content: flex-start;
-  align-items: flex-start;
-}
-.chat-row-right {
-  justify-content: flex-end;
-  align-items: flex-end;
-}
-
-/* Bubbles */
-.chat-bubble {
-  max-width: 82%;
+/* Two stacked, full-width panels with fixed shares of the height (source
+   2 : translation 3). Each clips and scrolls its own text, so a long
+   sentence can never overflow into the other panel. */
+.text-panel {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  min-height: 0;
   border: 1px solid var(--border-color);
   border-radius: 6px;
-  padding: 6px 10px;
+  padding: 3px 9px 5px;
+  overflow: hidden;
   background: var(--bg-black);
-  position: relative;
 }
 
-/* Left bubble: sharp bottom-left corner (tail) */
-.bubble-left {
-  border-bottom-left-radius: 1px;
-  box-shadow: -2px 2px 0 var(--red-muted);
+.panel-source {
+  flex: 2 1 0;
 }
 
-/* Right bubble: sharp bottom-right corner (tail) */
-.bubble-right {
-  border-bottom-right-radius: 1px;
+.panel-target {
+  flex: 3 1 0;
   box-shadow: 2px 2px 0 var(--red-muted);
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    color 0.15s,
-    border-color 0.15s;
 }
 
-.bubble-right:hover {
-  background: var(--red-muted);
-}
-
-.bubble-right:active {
-  background: var(--red-bright);
-}
-.bubble-right:active .bubble-text,
-.bubble-right:active .bubble-label {
-  color: var(--bg-black);
-}
-
-.bubble-label {
+.panel-label {
+  flex-shrink: 0;
   font-size: 10px;
   font-weight: 700;
-  color: var(--red-dim);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  color: var(--red-dim);
 }
 
-.bubble-text {
-  font-size: 18px;
-  line-height: 1.35;
+.panel-text {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none; /* kiosk: no scrollbar; newest text is pinned */
   color: var(--red-bright);
+  line-height: 1.3;
   word-break: break-word;
+  overflow-wrap: anywhere;
   user-select: text;
+}
+.panel-text::-webkit-scrollbar {
+  display: none;
+}
+
+.panel-source .panel-text {
+  font-size: 14px;
+}
+
+.panel-target .panel-text {
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* Older text scrolled out of view: fade the top edge. */
+.panel-text.overflowing {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px);
+}
+
+/* Right-to-left targets (Arabic): a proportional font, because monospaced
+   Arabic glyphs (e.g. Courier New's) don't join and read as separate letters. */
+.panel-text[dir="rtl"] {
+  font-family: "Noto Sans Arabic", "Noto Naskh Arabic", "DejaVu Sans", "Segoe UI",
+    sans-serif !important;
+}
+
+/* Not-yet-final (partial) transcript text */
+.text-partial {
+  opacity: 0.55;
 }
 
 .chat-meta {

@@ -92,21 +92,26 @@ line to the translation being spoken), with `backend/tools/rt_latency_test.py`:
 | Direction | Text ready (avg / p90) | Speech ready (avg / p90) |
 |---|---|---|
 | English → Spanish | 1.9 s / 2.4 s | 1.9 s / 2.0 s |
-| Spanish → English | 2.6 s / 3.2 s | 2.6 s / 3.0 s |
 | English → Japanese | 2.0 s / 2.3 s | 11.7 s / 15.3 s (see below) |
+| *Spanish → English (input now disabled)* | *2.6 s / 3.2 s* | *2.6 s / 3.0 s* |
 
 Notes and limits:
-- **English input is fastest** because Moonshine ships a true streaming model for
-  English. Other languages use non-streaming models that re-decode the whole line
-  on each update (~1.3 s for a 3 s Spanish line). For those, updates are triggered
-  by a pause detector instead of a fixed interval (see `PauseDetector`).
+- **Speech input is English only** (`STT_INPUT_LANGS=en`, enforced by both
+  `/api/stt` and the WebSocket). English is the only language with a streaming
+  Moonshine model. The others use non-streaming models that re-decode the whole
+  line on each update (~1.3 s for a 3 s Spanish line). The code path for them
+  (pause-triggered updates, `PauseDetector`) is kept: set
+  `STT_INPUT_LANGS=en,es` and extend `SOURCE_LANGUAGE` in `TranslatorApp.jsx` to
+  re-enable.
 - **Japanese output has no Piper voice.** Kokoro synthesizes at ~0.8× real time,
   so spoken Japanese falls behind continuous speech (text stays real-time).
 - **Raspberry Pi 5 is untested.** Everything above shares one CPU, so expect
   higher numbers there.
 - Tuning (environment variables): `RT_STT_UPDATE_INTERVAL` (streaming STT,
   default 0.3 s), `RT_STT_PARTIAL_INTERVAL` (non-streaming partial text, default
-  3 s), `RT_CONTEXT_LINES` (previous lines given to the LLM as context, default 0:
+  3 s), `STT_INPUT_LANGS` (accepted input languages, default `en`), `STT_EN_MODEL`
+  (`tiny` / `small` / `medium` Moonshine English streaming model, default `medium`;
+  `small` finalizes faster on a Pi 5), `RT_CONTEXT_LINES` (previous lines given to the LLM as context, default 0:
   gemma4-e2b tends to re-translate the context), `RT_DEBUG=1` (log STT updates).
 - Measure on your own hardware while the app is running:
   `python backend/tools/rt_latency_test.py [speech.wav] --src en --dst es`
@@ -122,7 +127,7 @@ This automated script installs Debian audio/venv packages, sets up the Python en
 ## Project Structure
 
 - `frontend/` - React (Vite) web frontend (`index.html`, `src/`, styles, and Vite configuration).
-- `backend/` - Python API server (`server.py` and `requirements.txt`) for Moonshine STT, moonshine-voice TTS, and model proxying; `realtime.py` is the streaming WebSocket pipeline and `tools/rt_latency_test.py` measures its latency.
+- `backend/` - Python API server (`server.py` and `requirements.txt`) for Moonshine STT, moonshine-voice TTS, and model proxying; `realtime.py` is the streaming WebSocket pipeline, `tools/rt_latency_test.py` measures its latency, and `tools/bench_stt.py` compares English streaming STT engines.
 - `deploy/` - Parameterizable systemd service unit template (`gemma-translator.service`).
 - `stl/` - STL files for 3D printing the hardware case.
 - `setup.sh` - Automates Python virtual environment creation and dependency installation.
@@ -132,56 +137,22 @@ This automated script installs Debian audio/venv packages, sets up the Python en
 
 ## Keyboard Shortcuts
 
-The Gemma Translator supports **two keyboard modes**. Switch between them anytime from the **Settings panel → "Keyboard Mode"** dropdown. The choice is remembered across restarts (stored in the browser's `localStorage` under the key `keyboardMode`).
+The translator works in one direction: **English speech → one target language**
+(Arabic, Spanish, Japanese, Chinese or Korean). The bottom row shows
+**FROM English → TO *target***; the result area shows what was said and its
+translation in two stacked panels, each pinned to the newest text.
 
-The app has two lanes (two people facing each other on the kiosk):
-- **Lane 1 / Person 1** — the left/top lane.
-- **Lane 2 / Person 2** — the right/bottom lane.
-
-Each lane has a rotating language "revolver" and records speech, which is transcribed (Moonshine STT), translated (Gemma), and spoken back in the other lane's language (moonshine-voice TTS).
-
-### Landscape Mode (default) — "active person"
-One lane is the **active person** at a time. The active lane is framed with **corner brackets on all four corners**. You drive everything from a single set of keys and switch focus with Space.
-
-| Key | Action | Description |
-| :--- | :--- | :--- |
-| **Spacebar** | Switch active person | Toggles the active lane (Person 1 ⇄ Person 2). Disabled while recording. |
-| **Z** | Record (push-to-talk) | Hold to record the **active** person; release to transcribe & translate. |
-| **← Left Arrow** | Previous language | Rotates the **active** person's language backward. |
-| **→ Right Arrow** | Next language | Rotates the **active** person's language forward. |
-
-Notes:
-- The active lane shows four-corner brackets; while it is recording, the brackets invert to black along with the lane's color reversal.
-- Best for one-handed / single-operator use.
-
-### Vertical Mode — "two-hand" (original mapping)
-Each lane has its **own dedicated keys** — there is no active-person concept and **no bracket highlight**. Both people can be controlled independently.
-
-| Key | Action | Description |
-| :--- | :--- | :--- |
-| **Z** | Record — Person 1 (push-to-talk) | Hold to record Lane 1; release to transcribe & translate. |
-| **X** | Record — Person 2 (push-to-talk) | Hold to record Lane 2; release to transcribe & translate. |
-| **← Left Arrow** | Previous language — Person 1 | Rotates Lane 1's language backward. |
-| **→ Right Arrow** | Next language — Person 1 | Rotates Lane 1's language forward. |
-| **− Minus** (`_`) | Previous language — Person 2 | Rotates Lane 2's language backward. |
-| **+ Plus** (`=`) | Next language — Person 2 | Rotates Lane 2's language forward. |
-
-Notes:
-- No corner-bracket selection highlight in this mode.
-- Best for two operators, each handling their own side.
-
-### Common behavior (both modes)
-- **Input focus guard:** all shortcuts are ignored while focus is on a configuration field (`<input>`, `<textarea>`, or `<select>`) — e.g. when editing the API endpoint or settings.
-- **Recording lock:** language rotation is blocked while a recording is in progress.
-- **Keyboard-driven:** recording and language rotation are keyboard-only in the current build; on-screen touch controls are not enabled.
-
-### Switching modes
-Open **Settings (⚙)** → **Keyboard Mode** → choose **Landscape** or **Vertical**. The change takes effect immediately and persists on the device.
-
-| Setting value | Mode |
+| Key | Action |
 | :--- | :--- |
-| `landscape` | Active-person scheme (Space / Z / ← →) — default |
-| `vertical` | Two-hand scheme (Z / X / ← → / − +) |
+| **Z** (or **X**, or **Space**) | Hold to talk; release to finish. In realtime mode, translation is shown and spoken while you are still talking. |
+| **← / →** (or **− / +**) | Previous / next target language. The choice is remembered (`localStorage` key `targetLang`). |
+
+Notes:
+- **Input focus guard:** shortcuts are ignored while a settings field (`<input>`, `<textarea>`, `<select>`) has focus.
+- **Recording lock:** the target language can't change while recording.
+- **Why English only:** it is the only language with a streaming Moonshine STT model. The others use
+  non-streaming models that are too slow for realtime. The backend enforces this
+  (`STT_INPUT_LANGS`, default `en`); see [Realtime Mode](#realtime-mode-websocket-streaming).
 
 ## Credits
 Made by a small team at [Google Creative Lab](https://github.com/googlecreativelab):

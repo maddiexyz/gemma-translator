@@ -17,7 +17,7 @@
 import React from "react"
 
 // Fullscreen developer settings: theme color, LLM endpoint/model/key,
-// keyboard mode, TTS and realtime toggles, visualizer density, and system volume
+// TTS and realtime toggles, visualizer density, and system volume
 // (proxied to amixer on the Pi via the backend's /api/volume).
 export default function SettingsOverlay({
   isActive,
@@ -168,20 +168,6 @@ export default function SettingsOverlay({
           />
         </div>
 
-        <div className="form-group">
-          <label>Keyboard Mode</label>
-          <select
-            value={config.keyboardMode}
-            onChange={(e) => handleChange("keyboardMode", e.target.value)}
-          >
-            <option value="landscape">
-              Landscape — active person (Space / Z / ← →)
-            </option>
-            <option value="vertical">
-              Vertical — two-hand (Z / X / ← → / − +)
-            </option>
-          </select>
-        </div>
 
         <div className="form-row-checkboxes">
           <label className="checkbox-container">

@@ -44,6 +44,9 @@ export function useAudioRecorder() {
   const streamRef = useRef(null)
   const recordedSamplesRef = useRef([])
   const streamingRef = useRef(false)
+  // Mirrors isRecording for callbacks that may hold a stale closure (e.g. a
+  // key released while startRecording was still awaiting the mic).
+  const isRecordingRef = useRef(false)
 
   useEffect(() => {
     return () => {
@@ -108,6 +111,7 @@ export function useAudioRecorder() {
       source.connect(scriptProcessor)
       scriptProcessor.connect(audioContextRef.current.destination)
 
+      isRecordingRef.current = true
       setIsRecording(true)
       return true
     } catch (err) {
@@ -119,8 +123,9 @@ export function useAudioRecorder() {
   }, [])
 
   const stopRecording = useCallback(async () => {
-    if (!isRecording) return
+    if (!isRecordingRef.current) return null
 
+    isRecordingRef.current = false
     setIsRecording(false)
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((track) => track.stop())
@@ -173,7 +178,7 @@ export function useAudioRecorder() {
       console.error("Base64 encoding failed:", err)
       return null
     }
-  }, [isRecording])
+  }, [])
 
   return {
     isRecording,

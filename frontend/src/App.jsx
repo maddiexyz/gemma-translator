@@ -19,7 +19,7 @@ import TranslatorApp from "./TranslatorApp"
 import SettingsOverlay from "./components/SettingsOverlay"
 import { testConnectionAPI } from "./utils/api"
 
-// App shell: owns the global config (keyboardMode, realtime and themeColor persist in
+// App shell: owns the global config (realtime and themeColor persist in
 // localStorage), the settings overlay, and applies the theme by overriding
 // the --bg-black CSS variable.
 function App() {
@@ -28,7 +28,6 @@ function App() {
     endpointUrl: "http://localhost:9379/v1",
     modelName: "gemma4-e2b",
     apiKey: "",
-    keyboardMode: localStorage.getItem("keyboardMode") || "landscape",
     useProxy: true,
     enableTts: true,
     // Stream audio over WebSocket and translate while the user talks
@@ -56,10 +55,6 @@ function App() {
   useEffect(() => {
     testConnection()
   }, [])
-
-  useEffect(() => {
-    localStorage.setItem("keyboardMode", config.keyboardMode)
-  }, [config.keyboardMode])
 
   useEffect(() => {
     localStorage.setItem("realtime", String(config.realtime))

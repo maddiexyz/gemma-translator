@@ -24,10 +24,10 @@ Pipeline per push-to-talk session, all stages overlapping:
 Protocol (JSON text frames unless noted):
 
   client -> server
-    {"type": "prepare", "langs": ["en", "es"], "tts": true, "model": "gemma4-e2b"}
-                preload STT + TTS for both lanes (send on connect and whenever
-                a lane's language changes) so the first utterance isn't stuck
-                behind a multi-second model load; answered with "prepared"
+    {"type": "prepare", "src": "en", "dst": "es", "tts": true, "model": "gemma4-e2b"}
+                preload STT for src and the TTS voice for dst, and warm the LLM
+                (send on connect and whenever the target changes) so the first
+                utterance isn't stuck behind a model load; answered with "prepared"
     {"type": "start", "session": "<id>", "src": "en", "dst": "es",
      "srcName": "English", "dstName": "Spanish", "tts": true,
      "model": "gemma4-e2b"}
@@ -45,7 +45,7 @@ Protocol (JSON text frames unless noted):
   A "segment" is one or more completed lines translated together: if the LLM
   falls behind, every line waiting in the queue is merged into one request so
   latency recovers instead of snowballing.
-    error        {message}
+    error        {message}      (e.g. "start" with a src not in STT_INPUT_LANGS)
     done                        every queued line translated and spoken
 """
 
@@ -497,9 +497,9 @@ class Session:
 _llm_warm = threading.Event()
 
 
-def _prepare(deps, langs, tts, model="gemma4-e2b"):
-    """Load STT recognizers and TTS voices for the given languages, and warm
-    up the LLM once per process (its first request is ~3 s slower) (blocking)."""
+def _prepare(deps, src, dst, tts, model="gemma4-e2b"):
+    """Load the STT recognizer for src and the TTS voice for dst, and warm up
+    the LLM once per process (its first request is ~3 s slower) (blocking)."""
     if not _llm_warm.is_set():
         try:
             for _ in llm_stream([{"role": "user", "content": "Say OK."}], model):
@@ -507,22 +507,22 @@ def _prepare(deps, langs, tts, model="gemma4-e2b"):
             _llm_warm.set()
         except Exception as e:
             print(f"[RT] LLM warmup failed: {e}", flush=True)
-    for lang in langs:
+    if src in deps["input_langs"]:
         try:
-            deps["get_stt_recognizer"](lang)
+            deps["get_stt_recognizer"](src)
         except Exception:
             traceback.print_exc()
-        if not tts:
-            continue
-        voice = REALTIME_TTS_VOICES.get(lang)
-        try:
-            deps["synthesize_wav"]("ok", lang, voice)
-        except Exception:
-            if voice:  # fall back to the default voice, as Session does
-                try:
-                    deps["synthesize_wav"]("ok", lang)
-                except Exception:
-                    traceback.print_exc()
+    if not tts or not dst:
+        return
+    voice = REALTIME_TTS_VOICES.get(dst)
+    try:
+        deps["synthesize_wav"]("ok", dst, voice)
+    except Exception:
+        if voice:  # fall back to the default voice, as Session does
+            try:
+                deps["synthesize_wav"]("ok", dst)
+            except Exception:
+                traceback.print_exc()
 
 
 async def _handler(ws, deps):
@@ -544,6 +544,15 @@ async def _handler(ws, deps):
             if kind == "start":
                 if session is not None:  # start without stop: drop the old one
                     session.abort()
+                    session = None
+                src = m.get("src", "en")
+                if src not in deps["input_langs"]:
+                    await ws.send(json.dumps({
+                        "type": "error", "session": str(m.get("session", "")),
+                        "message": f"Speech input in '{src}' is disabled "
+                                   f"(STT_INPUT_LANGS={','.join(sorted(deps['input_langs']))})",
+                    }))
+                    continue
                 session = Session(ws, loop, deps, m)
                 print(f"[RT] start {session.id}: {session.src} -> {session.dst}", flush=True)
                 session.start()
@@ -555,17 +564,17 @@ async def _handler(ws, deps):
                 task.add_done_callback(finishing.discard)
                 session = None
             elif kind == "prepare":
-                langs = [str(l) for l in (m.get("langs") or [])][:2]
+                src, dst = str(m.get("src", "en")), str(m.get("dst", ""))
                 tts = bool(m.get("tts", True))
                 model = m.get("model") or "gemma4-e2b"
 
-                async def prepare(langs=langs, tts=tts, model=model):
+                async def prepare(src=src, dst=dst, tts=tts, model=model):
                     t0 = time.monotonic()
-                    await loop.run_in_executor(None, _prepare, deps, langs, tts, model)
+                    await loop.run_in_executor(None, _prepare, deps, src, dst, tts, model)
                     ms = int((time.monotonic() - t0) * 1000)
-                    print(f"[RT] prepared {langs} in {ms}ms", flush=True)
+                    print(f"[RT] prepared {src} -> {dst} in {ms}ms", flush=True)
                     try:
-                        await ws.send(json.dumps({"type": "prepared", "langs": langs, "ms": ms}))
+                        await ws.send(json.dumps({"type": "prepared", "src": src, "dst": dst, "ms": ms}))
                     except Exception:
                         pass
 

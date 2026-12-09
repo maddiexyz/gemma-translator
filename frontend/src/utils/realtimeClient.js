@@ -109,9 +109,9 @@ export class RealtimeClient {
     this.send(JSON.stringify(obj))
   }
 
-  // Preload STT + TTS models for both lanes' languages (and warm the LLM).
-  prepare(langs, tts, model) {
-    this.lastPrepare = { type: "prepare", langs, tts, model }
+  // Preload STT for src and the TTS voice for dst (and warm the LLM).
+  prepare(src, dst, tts, model) {
+    this.lastPrepare = { type: "prepare", src, dst, tts, model }
     if (this.isOpen) this.ws.send(JSON.stringify(this.lastPrepare))
   }
 

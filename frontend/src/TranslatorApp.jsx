@@ -16,7 +16,7 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react"
 import LanguageLane from "./components/LanguageLane"
-import ResponseDrawer from "./components/ResponseDrawer"
+import ResponseDrawer, { ArrowIcon } from "./components/ResponseDrawer"
 import Visualizer from "./components/Visualizer"
 import { useAudioRecorder } from "./hooks/useAudioRecorder"
 import {
@@ -27,71 +27,81 @@ import {
 import { playBlip } from "./utils/audio-blip"
 import { RealtimeClient } from "./utils/realtimeClient"
 
-// Core orchestrator for the two-person kiosk translator.
-// Batch flow: hold a key → record mic (useAudioRecorder) → POST /api/stt
-// (Moonshine) → LLM translation via /proxy (Gemma, strict-JSON prompt) →
-// /api/tts playback.
-// Realtime flow (config.realtime): while the key is held, mic audio streams
-// over a WebSocket (utils/realtimeClient.js → backend/realtime.py); each line
-// is transcribed, translated and spoken as soon as the speaker pauses, so
-// translation starts while they are still talking. Falls back to the batch
-// flow if the WebSocket is not connected.
+// Core orchestrator for the English → N-language kiosk translator.
+//
+// Input is always English: it is the only language with a streaming Moonshine
+// STT model (the backend enforces this via STT_INPUT_LANGS). The user picks
+// one target language.
+//
+// Realtime flow (config.realtime, default): while the talk key is held, mic
+// audio streams over a WebSocket (utils/realtimeClient.js →
+// backend/realtime.py); each line is transcribed, translated and spoken as
+// soon as the speaker pauses, while they keep talking.
+// Batch flow (realtime off, or WebSocket down): record → POST /api/stt →
+// LLM translation via /proxy (strict-JSON prompt) → /api/tts playback.
 
-// Languages offered on each lane's revolver; ttsLang selects the backend voice.
-const AVAILABLE_LANGUAGES = [
-  { code: "ar", name: "Arabic", voice: "tts", ttsLang: "ar" },
-  { code: "en", name: "English", voice: "tts", ttsLang: "en" },
-  { code: "es", name: "Spanish", voice: "tts", ttsLang: "es" },
-  { code: "ja", name: "Japanese", voice: "tts", ttsLang: "ja" },
-  { code: "zh", name: "Chinese", voice: "tts", ttsLang: "zh" },
-  { code: "ko", name: "Korean", voice: "tts", ttsLang: "ko" },
+const SOURCE_LANGUAGE = { code: "en", name: "English", short: "EN" }
+
+// Translation targets; code doubles as the backend TTS language.
+const TARGET_LANGUAGES = [
+  { code: "ar", name: "Arabic", short: "AR", dir: "rtl" },
+  { code: "es", name: "Spanish", short: "ES" },
+  { code: "ja", name: "Japanese", short: "JA" },
+  { code: "zh", name: "Chinese", short: "ZH" },
+  { code: "ko", name: "Korean", short: "KO" },
 ]
 
-function TranslatorApp({ config }) {
-  // UI State
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false)
-  const [activePerson, setActivePerson] = useState(1)
+function initialTargetIndex() {
+  const saved = localStorage.getItem("targetLang")
+  const i = TARGET_LANGUAGES.findIndex((l) => l.code === saved)
+  return i >= 0 ? i : 1 // Spanish
+}
 
-  // Translation State
-  const [transcriptionData, setTranscriptionData] = useState({
-    source: "",
-    text: "— listening —",
-  })
-  const [translationData, setTranslationData] = useState({
-    target: "",
-    text: "— waiting —",
-  })
+// Hold any of these to talk (Z / X are the kiosk's physical buttons).
+const TALK_KEYS = new Set(["z", "x", " "])
+
+function TranslatorApp({ config }) {
+  const [targetIndex, setTargetIndex] = useState(initialTargetIndex)
+  const target = TARGET_LANGUAGES[targetIndex]
+
+  // Displayed result
+  const [hasData, setHasData] = useState(false)
+  const [sourceText, setSourceText] = useState("")
+  const [sourcePartial, setSourcePartial] = useState("")
+  const [targetText, setTargetText] = useState("")
+  const [phase, setPhase] = useState("idle") // idle | listening | working | error
+  const [lastLatency, setLastLatency] = useState(null) // seconds, pause → voice/text
   const [metaText, setMetaText] = useState("")
 
-  // Currently-playing TTS audio element (chunked playback chain)
+  // Playback: the current audio element and (realtime) queued WAV clips
   const onlineAudioPlayerRef = useRef(null)
+  const ttsQueueRef = useRef([])
 
-  // Realtime (WebSocket) state
+  // Realtime (WebSocket)
   const rtRef = useRef(null)
   const [rtConnected, setRtConnected] = useState(false)
-  const rtSessionRef = useRef(null) // { id, lines, lineOrder, partial, segs, segOrder }
+  const rtSessionRef = useRef(null) // { id, tts, lines, lineOrder, partial, segs, segOrder }
   const recordingModeRef = useRef(null) // "rt" | "batch" for the active recording
-  const ttsQueueRef = useRef([]) // base64 WAVs waiting to play (realtime)
-
-  // Language Lanes State
-  const [lang1Index, setLang1Index] = useState(0)
-  const [lang2Index, setLang2Index] = useState(1)
-  const [activeLaneRecording, setActiveLaneRecording] = useState(null) // 1 or 2
+  const holdKeyRef = useRef(null) // key currently held for push-to-talk
 
   const { isRecording, startRecording, stopRecording, analyser, micError } =
     useAudioRecorder()
 
   useEffect(() => {
+    localStorage.setItem("targetLang", target.code)
+  }, [target.code])
+
+  useEffect(() => {
     if (micError) {
-      setIsDrawerOpen(true)
-      setTranscriptionData({ source: "Microphone", text: "Access Failed" })
-      setTranslationData({
-        target: "Error",
-        text: `${micError} (HTTPS is required when accessing from remote devices)`,
-      })
+      setHasData(true)
+      setPhase("error")
+      setSourceText("Microphone access failed")
+      setSourcePartial("")
+      setTargetText(`${micError} (HTTPS is required when accessing from remote devices)`)
     }
   }, [micError])
 
+  // ---- Playback ---------------------------------------------------------
   const stopSpeaking = useCallback(() => {
     ttsQueueRef.current = []
     if (onlineAudioPlayerRef.current) {
@@ -100,50 +110,41 @@ function TranslatorApp({ config }) {
     }
   }, [])
 
-  // Speak text via /api/tts, splitting into ~180-char chunks and chaining
-  // playback so long translations don't overflow a single TTS request.
+  // Batch mode: speak text via /api/tts in ~180-char chunks, chained.
   const playTTS = useCallback(
-    (text, targetLang) => {
+    (text, lang) => {
       if (!text) return
       stopSpeaking()
-
       const chunks = splitTextIntoSpeechChunks(text)
-      if (chunks.length === 0) return
-
       let chunkIndex = 0
-
       const playNextChunk = () => {
         if (chunkIndex >= chunks.length) {
           stopSpeaking()
           return
         }
-        const ttsUrl = `/api/tts?text=${encodeURIComponent(chunks[chunkIndex])}&lang=${encodeURIComponent(targetLang)}`
-        const player = new Audio(ttsUrl)
-        player.volume = 1.0
+        const player = new Audio(
+          `/api/tts?text=${encodeURIComponent(chunks[chunkIndex])}&lang=${encodeURIComponent(lang)}`,
+        )
         onlineAudioPlayerRef.current = player
-
         player.onended = () => {
           chunkIndex++
           playNextChunk()
         }
         player.onerror = () => {
           stopSpeaking()
-          alert("TTS playback failed. Backend server may be offline.")
+          setMetaText("TTS playback failed. Backend server may be offline.")
         }
         player.play().catch((e) => {
           console.error("Audio play error:", e)
           stopSpeaking()
         })
       }
-
       playNextChunk()
     },
     [stopSpeaking],
   )
 
-  // ---- Realtime (WebSocket) ----------------------------------------------
-
-  // Play realtime TTS sentences back to back, in arrival order.
+  // Realtime: play queued sentence clips back to back, in arrival order.
   const playNextQueued = useCallback(() => {
     if (onlineAudioPlayerRef.current) return // already playing; onended continues
     const b64 = ttsQueueRef.current.shift()
@@ -162,17 +163,13 @@ function TranslatorApp({ config }) {
     })
   }, [])
 
+  // ---- Realtime (WebSocket) -----------------------------------------------
   const renderRealtime = useCallback(() => {
     const s = rtSessionRef.current
     if (!s) return
-    const finals = s.lineOrder.map((id) => s.lines[id]).join(" ")
-    const source = [finals, s.partial?.text].filter(Boolean).join(" ")
-    const translated = s.segOrder.map((id) => s.segs[id]).join(" ").trim()
-    setTranscriptionData((prev) => ({ ...prev, text: source || "— listening —" }))
-    setTranslationData((prev) => ({
-      ...prev,
-      text: translated || (s.lineOrder.length ? "Translating..." : "— waiting —"),
-    }))
+    setSourceText(s.lineOrder.map((id) => s.lines[id]).join(" "))
+    setSourcePartial(s.partial?.text || "")
+    setTargetText(s.segOrder.map((id) => s.segs[id]).join(" ").trim())
   }, [])
 
   // One persistent socket while realtime mode is on.
@@ -183,7 +180,7 @@ function TranslatorApp({ config }) {
     const offStatus = client.onStatus(setRtConnected)
     const offMsg = client.onMessage((msg) => {
       const s = rtSessionRef.current
-      if (!s || msg.session !== s.id) return // stale session or prepared/pong
+      if (!s || msg.session !== s.id) return // stale session, or prepared/pong
       switch (msg.type) {
         case "partial":
           if (!(msg.line in s.lines)) s.partial = { line: msg.line, text: msg.text }
@@ -203,31 +200,27 @@ function TranslatorApp({ config }) {
         case "translation":
           if (!(msg.seg in s.segs)) s.segOrder.push(msg.seg)
           s.segs[msg.seg] = msg.text
-          s.lastMtMs = msg.mtMs
+          if (!s.tts) setLastLatency(msg.mtMs / 1000)
           break
         case "tts":
           if (s.tts) {
             ttsQueueRef.current.push(msg.audio)
             playNextQueued()
+            setLastLatency(msg.ttsMs / 1000)
           }
-          s.lastTtsMs = msg.ttsMs
           break
         case "error":
           console.error("[realtime]", msg.message)
-          s.error = msg.message
-          break
+          setMetaText(`Error: ${msg.message}`)
+          setPhase("error")
+          return
         case "done":
-          s.done = true
-          break
+          if (recordingModeRef.current !== "rt") setPhase("idle")
+          return
         default:
           return
       }
       renderRealtime()
-      const parts = ["Realtime"]
-      if (s.lastMtMs != null) parts.push(`pause→text ${(s.lastMtMs / 1000).toFixed(1)}s`)
-      if (s.lastTtsMs != null) parts.push(`pause→voice ${(s.lastTtsMs / 1000).toFixed(1)}s`)
-      if (s.error) parts.push(`Error: ${s.error}`)
-      setMetaText(parts.join(" | "))
     })
     return () => {
       offStatus()
@@ -238,29 +231,79 @@ function TranslatorApp({ config }) {
     }
   }, [config.realtime, playNextQueued, renderRealtime])
 
-  // Preload STT/TTS for both lanes so the first utterance doesn't wait on a
-  // model load (re-sent whenever a lane's language changes).
+  // Preload English STT + the target's TTS voice (and warm the LLM) so the
+  // first utterance doesn't wait on a model load. Re-sent on target change.
   useEffect(() => {
     if (!config.realtime || !rtConnected || !rtRef.current) return
-    rtRef.current.prepare(
-      [AVAILABLE_LANGUAGES[lang1Index].code, AVAILABLE_LANGUAGES[lang2Index].code],
-      !!config.enableTts,
-      config.modelName,
-    )
-  }, [config.realtime, config.enableTts, config.modelName, rtConnected, lang1Index, lang2Index])
+    rtRef.current.prepare(SOURCE_LANGUAGE.code, target.code, !!config.enableTts, config.modelName)
+  }, [config.realtime, config.enableTts, config.modelName, rtConnected, target.code])
 
-  const laneLanguages = useCallback(
-    (lane) => {
-      const a = AVAILABLE_LANGUAGES[lang1Index]
-      const b = AVAILABLE_LANGUAGES[lang2Index]
-      return lane === 1 ? { src: a, dst: b } : { src: b, dst: a }
+  const resetDisplay = useCallback(() => {
+    setHasData(true)
+    setSourceText("")
+    setSourcePartial("")
+    setTargetText("")
+    setMetaText("")
+  }, [])
+
+  // ---- Batch pipeline -------------------------------------------------------
+  const processTranslation = useCallback(
+    async (base64Data) => {
+      setPhase("working")
+      const dst = target
+      try {
+        const transcribedText = await transcribeAudio(base64Data, SOURCE_LANGUAGE.code)
+        setSourceText(transcribedText || "(No speech detected)")
+        if (!transcribedText.trim()) {
+          setPhase("idle")
+          return
+        }
+        const result = await translateText(transcribedText, {
+          ...config,
+          systemPrompt: `You are a high-performance translator. Your task is to translate text from English into ${dst.name}.\nYou MUST format your response as a valid JSON object matching this structure:\n{\n  "translation": "High-quality, natural translation into ${dst.name}"\n}\nDo NOT return anything else except this JSON object. No Markdown block wraps (no \`\`\`json), no introductory text, no conversational text. Start directly with "{" and end directly with "}".`,
+        })
+        setTargetText(result.translation)
+        setLastLatency(parseFloat(result.duration))
+        setMetaText(`Duration: ${result.duration}s | Tokens: ${result.tokens}`)
+        if (config.enableTts) playTTS(result.translation, dst.code)
+        setPhase("idle")
+      } catch (err) {
+        console.error(err)
+        setTargetText(`Error: ${err.message}`)
+        setPhase("error")
+      }
     },
-    [lang1Index, lang2Index],
+    [config, target, playTTS],
   )
 
-  const startRealtimeSession = useCallback(
-    (lane) => {
-      const { src, dst } = laneLanguages(lane)
+  // ---- Recording ------------------------------------------------------------
+  const stopActiveRecording = useCallback(async () => {
+    const mode = recordingModeRef.current
+    if (!mode) return
+    recordingModeRef.current = null
+    const audioData = await stopRecording()
+    if (mode === "rt") {
+      // The server flushes the last line, then translates/speaks what's queued.
+      setPhase("working")
+      if (rtSessionRef.current) rtRef.current?.stop(rtSessionRef.current.id)
+    } else if (audioData) {
+      processTranslation(audioData.base64Data)
+    } else {
+      setPhase("idle")
+    }
+  }, [stopRecording, processTranslation])
+
+  const startActiveRecording = useCallback(async () => {
+    if (recordingModeRef.current) return
+    stopSpeaking()
+    playBlip("ping")
+    resetDisplay()
+    setPhase("listening")
+
+    const rt = rtRef.current
+    let ok
+    if (config.realtime && rt?.isOpen) {
+      recordingModeRef.current = "rt"
       const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
       rtSessionRef.current = {
         id,
@@ -271,221 +314,68 @@ function TranslatorApp({ config }) {
         segs: {},
         segOrder: [],
       }
-      setIsDrawerOpen(true)
-      setTranscriptionData({ source: `${src.name} (Source)`, text: "— listening —" })
-      setTranslationData({ target: `${dst.name} (Translation)`, text: "— waiting —" })
-      setMetaText("Realtime")
-      rtRef.current.start({
+      rt.start({
         session: id,
-        src: src.code,
-        dst: dst.ttsLang,
-        srcName: src.name,
-        dstName: dst.name,
+        src: SOURCE_LANGUAGE.code,
+        dst: target.code,
+        srcName: SOURCE_LANGUAGE.name,
+        dstName: target.name,
         tts: !!config.enableTts,
         model: config.modelName,
       })
-      return id
-    },
-    [laneLanguages, config.enableTts, config.modelName],
-  )
-
-  // Rotate a lane's language, skipping the slot held by the other lane
-  // (the two lanes may never show the same language).
-  const handleRotateLanguage = useCallback(
-    (lane, direction) => {
-      if (isRecording) return
-      const N = AVAILABLE_LANGUAGES.length
-
-      playBlip("language")
-
-      if (lane === 1) {
-        let ni = (lang1Index + direction + N) % N
-        if (ni === lang2Index) ni = (ni + direction + N) % N
-        setLang1Index(ni)
-      } else {
-        let ni = (lang2Index + direction + N) % N
-        if (ni === lang1Index) ni = (ni + direction + N) % N
-        setLang2Index(ni)
-      }
-    },
-    [lang1Index, lang2Index, isRecording],
-  )
-
-  // Recording triggers
-  const handleRecordStart = useCallback(
-    async (lane) => {
-      if (isRecording) return
-      stopSpeaking()
-
-      setActivePerson((prev) => {
-        if (prev !== lane) playBlip("speaker")
-        return lane
-      })
-      setActiveLaneRecording(lane)
-      playBlip("ping")
-
-      // Realtime when enabled and connected; otherwise the batch pipeline.
-      const rt = rtRef.current
-      if (config.realtime && rt?.isOpen) {
-        recordingModeRef.current = "rt"
-        const id = startRealtimeSession(lane)
-        const ok = await startRecording({ onChunk: (chunk) => rt.sendAudio(chunk) })
-        if (!ok) {
-          rt.stop(id)
-          recordingModeRef.current = null
-          setActiveLaneRecording(null)
-        }
-        return
-      }
-
+      ok = await startRecording({ onChunk: (chunk) => rt.sendAudio(chunk) })
+      if (!ok) rt.stop(id)
+    } else {
       recordingModeRef.current = "batch"
-      const ok = await startRecording()
-      if (!ok) {
-        recordingModeRef.current = null
-        setActiveLaneRecording(null)
-      }
-    },
-    [isRecording, stopSpeaking, startRecording, config.realtime, startRealtimeSession],
-  )
+      ok = await startRecording()
+    }
 
-  const handleRecordStop = useCallback(async () => {
-    if (!isRecording) return
-
-    const recordedLane = activeLaneRecording
-    setActiveLaneRecording(null)
-    const mode = recordingModeRef.current
-    recordingModeRef.current = null
-    const audioData = await stopRecording()
-
-    if (mode === "rt") {
-      // Server flushes the last line, then translates/speaks what's queued.
-      if (rtSessionRef.current) rtRef.current?.stop(rtSessionRef.current.id)
+    if (!ok) {
+      recordingModeRef.current = null
+      setPhase("error")
       return
     }
-    if (audioData) {
-      processTranslation(recordedLane, audioData.base64Data)
-    }
-  }, [isRecording, activeLaneRecording, stopRecording])
+    // Key already released while the mic was opening: stop right away.
+    if (!holdKeyRef.current) stopActiveRecording()
+  }, [config, target, stopSpeaking, resetDisplay, startRecording, stopActiveRecording])
 
-  // Translation Pipeline
-  const processTranslation = async (lane, base64Data) => {
-    setIsDrawerOpen(true)
+  const rotateTarget = useCallback(
+    (direction) => {
+      if (recordingModeRef.current) return
+      playBlip("language")
+      const N = TARGET_LANGUAGES.length
+      setTargetIndex((i) => (i + direction + N) % N)
+    },
+    [],
+  )
 
-    const src =
-      lane === 1
-        ? AVAILABLE_LANGUAGES[lang1Index]
-        : AVAILABLE_LANGUAGES[lang2Index]
-    const dst =
-      lane === 1
-        ? AVAILABLE_LANGUAGES[lang2Index]
-        : AVAILABLE_LANGUAGES[lang1Index]
-
-    setTranscriptionData({
-      source: `${src.name} (Source)`,
-      text: "Analyzing voice input...",
-    })
-    setTranslationData({
-      target: `${dst.name} (Translation)`,
-      text: "Translating...",
-    })
-    setMetaText("")
-
-    try {
-      // 1. Transcription
-      setTranscriptionData((prev) => ({ ...prev, text: "Listening..." }))
-      const transcribedText = await transcribeAudio(base64Data, src.code)
-      setTranscriptionData((prev) => ({ ...prev, text: transcribedText }))
-
-      if (!transcribedText.trim()) {
-        setTranslationData((prev) => ({
-          ...prev,
-          text: "(No speech detected)",
-        }))
-        return
-      }
-
-      // 2. Translation
-      const result = await translateText(transcribedText, {
-        ...config,
-        modelName: config.modelName,
-        systemPrompt: `You are a high-performance translator. Your task is to translate text from ${src.name.split(" ")[0]} into ${dst.name.split(" ")[0]}.\nYou MUST format your response as a valid JSON object matching this structure:\n{\n  "translation": "High-quality, natural translation into ${dst.name.split(" ")[0]}"\n}\nDo NOT return anything else except this JSON object. No Markdown block wraps (no \`\`\`json), no introductory text, no conversational text. Start directly with "{" and end directly with "}".`,
-      })
-
-      setTranslationData((prev) => ({ ...prev, text: result.translation }))
-      setMetaText(`Duration: ${result.duration}s | Tokens: ${result.tokens}`)
-
-      if (config.enableTts) {
-        playTTS(result.translation, dst.ttsLang)
-      }
-    } catch (err) {
-      console.error(err)
-      setTranscriptionData((prev) => ({
-        ...prev,
-        text: prev.text === "Listening..." ? "(Transcription failed)" : prev.text,
-      }))
-      setTranslationData((prev) => ({ ...prev, text: `Error: ${err.message}` }))
-    }
-  }
-
-  // Push-to-talk keyboard control (two modes, see README):
-  // landscape = one "active person" driven by Space/Z/arrows;
-  // vertical   = independent per-lane keys (Z/X for record, arrows and -/+).
-  // keydown starts recording, keyup stops — e.repeat guards auto-repeat.
+  // ---- Keyboard: hold Z / X / Space to talk; ← → (or − +) pick the target ----
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return
-      const key = e.key.toLowerCase()
+    const isField = (e) => ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)
 
-      if (config.keyboardMode === "landscape") {
-        if (key === " " || e.key === "Spacebar") {
-          e.preventDefault()
-          if (!isRecording) {
-            playBlip("speaker")
-            setActivePerson((p) => (p === 1 ? 2 : 1))
-          }
-        } else if (key === "z") {
-          e.preventDefault()
-          if (!e.repeat && !isRecording) handleRecordStart(activePerson)
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault()
-          handleRotateLanguage(activePerson, -1)
-        } else if (e.key === "ArrowRight") {
-          e.preventDefault()
-          handleRotateLanguage(activePerson, 1)
-        }
-      } else {
-        if (key === "z") {
-          e.preventDefault()
-          if (!e.repeat && !isRecording) handleRecordStart(1)
-        } else if (key === "x") {
-          e.preventDefault()
-          if (!e.repeat && !isRecording) handleRecordStart(2)
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault()
-          handleRotateLanguage(1, -1)
-        } else if (e.key === "ArrowRight") {
-          e.preventDefault()
-          handleRotateLanguage(1, 1)
-        } else if (key === "-" || key === "_") {
-          e.preventDefault()
-          handleRotateLanguage(2, -1)
-        } else if (key === "+" || key === "=") {
-          e.preventDefault()
-          handleRotateLanguage(2, 1)
-        }
+    const handleKeyDown = (e) => {
+      if (isField(e)) return
+      const key = e.key.toLowerCase()
+      if (TALK_KEYS.has(key)) {
+        e.preventDefault()
+        if (e.repeat || holdKeyRef.current) return
+        holdKeyRef.current = key
+        startActiveRecording()
+      } else if (e.key === "ArrowLeft" || key === "-" || key === "_") {
+        e.preventDefault()
+        rotateTarget(-1)
+      } else if (e.key === "ArrowRight" || key === "+" || key === "=") {
+        e.preventDefault()
+        rotateTarget(1)
       }
     }
 
     const handleKeyUp = (e) => {
-      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return
+      if (isField(e)) return
       const key = e.key.toLowerCase()
-
-      if (config.keyboardMode === "landscape") {
-        if (key === "z" && isRecording) handleRecordStop()
-      } else {
-        if (key === "z" && activeLaneRecording === 1) handleRecordStop()
-        if (key === "x" && activeLaneRecording === 2) handleRecordStop()
-      }
+      if (key !== holdKeyRef.current) return
+      holdKeyRef.current = null
+      stopActiveRecording()
     }
 
     window.addEventListener("keydown", handleKeyDown)
@@ -494,25 +384,32 @@ function TranslatorApp({ config }) {
       window.removeEventListener("keydown", handleKeyDown)
       window.removeEventListener("keyup", handleKeyUp)
     }
-  }, [
-    config.keyboardMode,
-    isRecording,
-    activePerson,
-    activeLaneRecording,
-    handleRecordStart,
-    handleRecordStop,
-    handleRotateLanguage,
-  ])
+  }, [startActiveRecording, stopActiveRecording, rotateTarget])
+
+  // ---- Render ---------------------------------------------------------------
+  const live = config.realtime && rtConnected
+  const status = (() => {
+    if (phase === "listening") return "● LISTENING"
+    if (phase === "working") return "TRANSLATING…"
+    if (phase === "error") return "ERROR"
+    const mode = live ? "LIVE" : "BATCH"
+    return lastLatency != null ? `${mode} · ${lastLatency.toFixed(1)}s` : mode
+  })()
 
   return (
     <div className="translator-envelope">
       <ResponseDrawer
-        isActive={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-        transcriptionSource={transcriptionData.source}
-        transcriptionText={transcriptionData.text}
-        translationTarget={translationData.target}
-        translationText={translationData.text}
+        routeFrom={SOURCE_LANGUAGE.short}
+        routeTo={target.short}
+        status={status}
+        hasData={hasData}
+        placeholderText="Hold Z and speak English"
+        sourceLabel={SOURCE_LANGUAGE.name}
+        sourceText={sourceText || (phase === "listening" && !sourcePartial ? "— listening —" : "")}
+        sourcePartial={sourcePartial}
+        targetLabel={target.name}
+        targetDir={target.dir || "ltr"}
+        targetText={targetText || (phase === "working" || sourceText ? "…" : "")}
         metaText={metaText}
       />
 
@@ -520,30 +417,31 @@ function TranslatorApp({ config }) {
         <div className="languages-container">
           <LanguageLane
             laneId={1}
-            laneLabel="1"
-            languages={AVAILABLE_LANGUAGES}
-            currentIndex={lang1Index}
-            isRecording={activeLaneRecording === 1}
-            isActivePerson={
-              config.keyboardMode === "landscape" && activePerson === 1
-            }
-            onRotate={(dir) => handleRotateLanguage(1, dir)}
+            laneLabel="FROM"
+            keyHint="HOLD Z"
+            languages={[SOURCE_LANGUAGE]}
+            currentIndex={0}
+            isRecording={isRecording}
+            isActivePerson={false}
+            onRotate={() => {}}
           />
+          <div className="lane-arrow" aria-hidden="true">
+            <ArrowIcon size={18} />
+          </div>
           <LanguageLane
             laneId={2}
-            laneLabel="2"
-            languages={AVAILABLE_LANGUAGES}
-            currentIndex={lang2Index}
-            isRecording={activeLaneRecording === 2}
-            isActivePerson={
-              config.keyboardMode === "landscape" && activePerson === 2
-            }
-            onRotate={(dir) => handleRotateLanguage(2, dir)}
+            laneLabel="TO"
+            keyHint="← →"
+            languages={TARGET_LANGUAGES}
+            currentIndex={targetIndex}
+            isRecording={false}
+            isActivePerson={false}
+            onRotate={rotateTarget}
           />
         </div>
 
         <Visualizer
-          activePerson={activePerson}
+          activePerson={1}
           isRecording={isRecording}
           analyser={analyser}
           barsCount={parseInt(config.visualizerBars, 10)}

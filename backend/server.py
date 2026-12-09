@@ -35,6 +35,15 @@ from collections import OrderedDict
 # recognizer per language actually used.
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SUPPORTED_STT_LANGS = {"en", "ar", "es", "ja", "zh", "ko"}
+# Languages accepted as *spoken input* (batch /api/stt and realtime). English
+# only by default: it is the one language with a streaming Moonshine model.
+# The others use non-streaming models that re-decode the whole line on every
+# update (~1.3 s per 3 s line), too slow for realtime translation. All six
+# languages remain available as translation *targets*. To re-enable more
+# inputs: STT_INPUT_LANGS=en,es (the frontend's source list must match).
+INPUT_LANGS = {
+    l.strip() for l in os.environ.get("STT_INPUT_LANGS", "en").split(",")
+} & SUPPORTED_STT_LANGS or {"en"}
 MAX_MODELS = 2
 _stt_recognizers = OrderedDict()  # language -> recognizer
 # RLock (reentrant): handle_stt holds the lock across get_stt_recognizer() + inference,
@@ -89,6 +98,21 @@ def get_tts_engine(language="en", voice=None):
         _tts_engines[key] = engine
         return engine
 
+# English streaming model size, swappable in place (same Moonshine streaming
+# API). Moonshine's published end-of-phrase -> final-text latency on a Pi 5:
+# medium 802 ms (6.65% WER), small 527 ms (7.84%), tiny 237 ms (12.0%).
+# Medium is the default; use small on a Pi if finalization lags.
+STT_EN_MODELS = {
+    "tiny": "TINY_STREAMING",
+    "small": "SMALL_STREAMING",
+    "medium": "MEDIUM_STREAMING",
+}
+STT_EN_MODEL = os.environ.get("STT_EN_MODEL", "medium").strip().lower()
+if STT_EN_MODEL not in STT_EN_MODELS:
+    print(f"[STT] Unknown STT_EN_MODEL={STT_EN_MODEL!r}; using medium")
+    STT_EN_MODEL = "medium"
+
+
 def get_stt_recognizer(language="en"):
     if language not in SUPPORTED_STT_LANGS:
         language = "en"
@@ -96,13 +120,18 @@ def get_stt_recognizer(language="en"):
         if language in _stt_recognizers:
             _stt_recognizers.move_to_end(language)
             return _stt_recognizers[language]
-        from moonshine_voice import get_model_for_language, Transcriber
-        print(f"[STT] Loading Moonshine STT (lang={language})...")
+        from moonshine_voice import ModelArch, get_model_for_language, Transcriber
+        print(f"[STT] Loading Moonshine STT (lang={language}"
+              f"{', ' + STT_EN_MODEL + ' streaming' if language == 'en' else ''})...")
         if len(_stt_recognizers) >= MAX_MODELS:
             oldest_lang, oldest_recognizer = _stt_recognizers.popitem(last=False)
             print(f"[STT] Evicting model for {oldest_lang}")
             del oldest_recognizer
-        model_path, model_arch = get_model_for_language(language)
+        if language == "en":
+            model_path, model_arch = get_model_for_language(
+                language, wanted_model_arch=getattr(ModelArch, STT_EN_MODELS[STT_EN_MODEL]))
+        else:
+            model_path, model_arch = get_model_for_language(language)
         _stt_recognizers[language] = Transcriber(model_path=model_path, model_arch=model_arch)
         return _stt_recognizers[language]
 
@@ -251,6 +280,13 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
                 raise ValueError("Missing audio_base64 parameter")
 
             language = data.get('language', 'en')
+            if language not in INPUT_LANGS:
+                self.send_response(400)
+                self.end_headers()
+                self.wfile.write(
+                    f"Speech input in '{language}' is disabled "
+                    f"(STT_INPUT_LANGS={','.join(sorted(INPUT_LANGS))})".encode('utf-8'))
+                return
             raw_data = base64.b64decode(audio_b64)
             
             # The browser sends a raw Float32Array buffer
@@ -505,6 +541,7 @@ if __name__ == '__main__':
         {
             "get_stt_recognizer": get_stt_recognizer,
             "stt_lock": _stt_lock,
+            "input_langs": INPUT_LANGS,
             "synthesize_wav": synthesize_wav,
         },
         ssl_context=_make_ssl_context() if use_ssl else None,
@@ -524,9 +561,10 @@ if __name__ == '__main__':
         print(f"===========================================================")
         def _prewarm_models():
             try:
-                print("[Prewarm] Loading default English STT & TTS models into memory...", flush=True)
+                # English is the input language; target TTS voices are loaded
+                # when the UI picks a target (realtime "prepare").
+                print("[Prewarm] Loading English STT model into memory...", flush=True)
                 get_stt_recognizer("en")
-                get_tts_engine("en")
                 print("[Prewarm] Models pre-warmed successfully.", flush=True)
             except Exception as e:
                 print(f"[Prewarm Error] {e}", flush=True)

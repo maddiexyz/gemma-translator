@@ -16,12 +16,14 @@
 
 import React, { useEffect, useRef } from "react"
 
-// One person's lane: the vertical "revolver" language selector plus the
-// recording highlight state. The kiosk is keyboard-first — the ◀▶ arrows stay
-// in the DOM for layout but are hidden via CSS (.rotator-arrow).
+// A language lane: the vertical "revolver" language selector plus the
+// recording highlight state. Used for the fixed source (English) and the
+// selectable target. The kiosk is keyboard-first — the ◀▶ arrows stay in the
+// DOM for layout but are hidden via CSS (.rotator-arrow).
 export default function LanguageLane({
   laneId,
   laneLabel,
+  keyHint,
   languages,
   currentIndex,
   isRecording,
@@ -55,6 +57,7 @@ export default function LanguageLane({
     >
       <div className="lane-header">
         <span className="lane-label">{laneLabel}</span>
+        {keyHint ? <span className="key-hint">{keyHint}</span> : null}
       </div>
       <div className="revolver-stage">
         <button
