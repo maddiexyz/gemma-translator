@@ -15,7 +15,12 @@
  */
 
 import { useState, useRef, useCallback, useEffect } from "react"
-import { getMergedSamples, resample, blobToBase64 } from "../utils/audioHelpers"
+import {
+  getMergedSamples,
+  resample,
+  blobToBase64,
+  StreamingResampler,
+} from "../utils/audioHelpers"
 
 // Mic capture hook: records raw Float32 PCM via Web Audio, resamples to
 // 16 kHz mono, and returns it base64-encoded — the exact payload format
@@ -23,6 +28,11 @@ import { getMergedSamples, resample, blobToBase64 } from "../utils/audioHelpers"
 // ScriptProcessorNode is deprecated but used deliberately: it needs no
 // separately-served AudioWorklet module and is fine for short push-to-talk
 // clips on the kiosk's Chromium.
+//
+// Streaming mode (realtime translation): pass { onChunk } to startRecording
+// and every mic callback is resampled to 16 kHz on the fly and handed to
+// onChunk(Float32Array) instead of being buffered; stopRecording then
+// returns null.
 export function useAudioRecorder() {
   const [isRecording, setIsRecording] = useState(false)
   const [micError, setMicError] = useState(null)
@@ -33,6 +43,7 @@ export function useAudioRecorder() {
   const scriptProcessorRef = useRef(null)
   const streamRef = useRef(null)
   const recordedSamplesRef = useRef([])
+  const streamingRef = useRef(false)
 
   useEffect(() => {
     return () => {
@@ -42,11 +53,13 @@ export function useAudioRecorder() {
     }
   }, [])
 
-  const startRecording = useCallback(async () => {
+  const startRecording = useCallback(async ({ onChunk } = {}) => {
     setMicError(null)
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        audio: true,
+        // Echo cancellation matters in streaming mode: translated speech can
+        // play through the speaker while this person is still talking.
+        audio: { echoCancellation: true, noiseSuppression: true },
       })
 
       streamRef.current = stream
@@ -64,13 +77,32 @@ export function useAudioRecorder() {
       analyserRef.current.fftSize = 256
       source.connect(analyserRef.current)
 
-      const scriptProcessor = audioContextRef.current.createScriptProcessor(4096, 1, 1)
-      scriptProcessorRef.current = scriptProcessor
       recordedSamplesRef.current = []
+      streamingRef.current = !!onChunk
 
-      scriptProcessor.onaudioprocess = (e) => {
-        const inputData = e.inputBuffer.getChannelData(0)
-        recordedSamplesRef.current.push(new Float32Array(inputData))
+      // Streaming uses a smaller buffer (~43 ms at 48 kHz) so audio reaches the
+      // server sooner; push-to-talk batch mode keeps the original 4096.
+      const scriptProcessor = audioContextRef.current.createScriptProcessor(
+        onChunk ? 2048 : 4096,
+        1,
+        1,
+      )
+      scriptProcessorRef.current = scriptProcessor
+
+      if (onChunk) {
+        const resampler = new StreamingResampler(
+          audioContextRef.current.sampleRate,
+          16000, // Moonshine STT expects 16 kHz mono
+        )
+        scriptProcessor.onaudioprocess = (e) => {
+          const chunk = resampler.process(e.inputBuffer.getChannelData(0))
+          if (chunk.length) onChunk(chunk)
+        }
+      } else {
+        scriptProcessor.onaudioprocess = (e) => {
+          const inputData = e.inputBuffer.getChannelData(0)
+          recordedSamplesRef.current.push(new Float32Array(inputData))
+        }
       }
 
       source.connect(scriptProcessor)
@@ -110,6 +142,11 @@ export function useAudioRecorder() {
     const actualSampleRate = audioContextRef.current?.sampleRate || 16000
     if (audioContextRef.current && audioContextRef.current.state !== "closed") {
       await audioContextRef.current.close()
+    }
+
+    if (streamingRef.current) {
+      streamingRef.current = false
+      return null // audio was already delivered via onChunk
     }
 
     if (recordedSamplesRef.current.length === 0) {

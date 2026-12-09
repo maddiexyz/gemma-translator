@@ -25,10 +25,17 @@ import {
   splitTextIntoSpeechChunks,
 } from "./utils/api"
 import { playBlip } from "./utils/audio-blip"
+import { RealtimeClient } from "./utils/realtimeClient"
 
 // Core orchestrator for the two-person kiosk translator.
-// Flow: hold a key → record mic (useAudioRecorder) → POST /api/stt (Moonshine)
-// → LLM translation via /proxy (Gemma, strict-JSON prompt) → /api/tts playback.
+// Batch flow: hold a key → record mic (useAudioRecorder) → POST /api/stt
+// (Moonshine) → LLM translation via /proxy (Gemma, strict-JSON prompt) →
+// /api/tts playback.
+// Realtime flow (config.realtime): while the key is held, mic audio streams
+// over a WebSocket (utils/realtimeClient.js → backend/realtime.py); each line
+// is transcribed, translated and spoken as soon as the speaker pauses, so
+// translation starts while they are still talking. Falls back to the batch
+// flow if the WebSocket is not connected.
 
 // Languages offered on each lane's revolver; ttsLang selects the backend voice.
 const AVAILABLE_LANGUAGES = [
@@ -59,6 +66,13 @@ function TranslatorApp({ config }) {
   // Currently-playing TTS audio element (chunked playback chain)
   const onlineAudioPlayerRef = useRef(null)
 
+  // Realtime (WebSocket) state
+  const rtRef = useRef(null)
+  const [rtConnected, setRtConnected] = useState(false)
+  const rtSessionRef = useRef(null) // { id, lines, lineOrder, partial, segs, segOrder }
+  const recordingModeRef = useRef(null) // "rt" | "batch" for the active recording
+  const ttsQueueRef = useRef([]) // base64 WAVs waiting to play (realtime)
+
   // Language Lanes State
   const [lang1Index, setLang1Index] = useState(0)
   const [lang2Index, setLang2Index] = useState(1)
@@ -79,6 +93,7 @@ function TranslatorApp({ config }) {
   }, [micError])
 
   const stopSpeaking = useCallback(() => {
+    ttsQueueRef.current = []
     if (onlineAudioPlayerRef.current) {
       onlineAudioPlayerRef.current.pause()
       onlineAudioPlayerRef.current = null
@@ -126,6 +141,154 @@ function TranslatorApp({ config }) {
     [stopSpeaking],
   )
 
+  // ---- Realtime (WebSocket) ----------------------------------------------
+
+  // Play realtime TTS sentences back to back, in arrival order.
+  const playNextQueued = useCallback(() => {
+    if (onlineAudioPlayerRef.current) return // already playing; onended continues
+    const b64 = ttsQueueRef.current.shift()
+    if (!b64) return
+    const player = new Audio(`data:audio/wav;base64,${b64}`)
+    onlineAudioPlayerRef.current = player
+    const next = () => {
+      if (onlineAudioPlayerRef.current === player) onlineAudioPlayerRef.current = null
+      playNextQueued()
+    }
+    player.onended = next
+    player.onerror = next
+    player.play().catch((e) => {
+      console.error("Audio play error:", e)
+      next()
+    })
+  }, [])
+
+  const renderRealtime = useCallback(() => {
+    const s = rtSessionRef.current
+    if (!s) return
+    const finals = s.lineOrder.map((id) => s.lines[id]).join(" ")
+    const source = [finals, s.partial?.text].filter(Boolean).join(" ")
+    const translated = s.segOrder.map((id) => s.segs[id]).join(" ").trim()
+    setTranscriptionData((prev) => ({ ...prev, text: source || "— listening —" }))
+    setTranslationData((prev) => ({
+      ...prev,
+      text: translated || (s.lineOrder.length ? "Translating..." : "— waiting —"),
+    }))
+  }, [])
+
+  // One persistent socket while realtime mode is on.
+  useEffect(() => {
+    if (!config.realtime) return
+    const client = new RealtimeClient()
+    rtRef.current = client
+    const offStatus = client.onStatus(setRtConnected)
+    const offMsg = client.onMessage((msg) => {
+      const s = rtSessionRef.current
+      if (!s || msg.session !== s.id) return // stale session or prepared/pong
+      switch (msg.type) {
+        case "partial":
+          if (!(msg.line in s.lines)) s.partial = { line: msg.line, text: msg.text }
+          break
+        case "final":
+          if (!(msg.line in s.lines)) s.lineOrder.push(msg.line)
+          s.lines[msg.line] = msg.text
+          if (s.partial?.line === msg.line) s.partial = null
+          break
+        case "mt_delta":
+          if (!(msg.seg in s.segs)) {
+            s.segOrder.push(msg.seg)
+            s.segs[msg.seg] = ""
+          }
+          s.segs[msg.seg] += msg.text
+          break
+        case "translation":
+          if (!(msg.seg in s.segs)) s.segOrder.push(msg.seg)
+          s.segs[msg.seg] = msg.text
+          s.lastMtMs = msg.mtMs
+          break
+        case "tts":
+          if (s.tts) {
+            ttsQueueRef.current.push(msg.audio)
+            playNextQueued()
+          }
+          s.lastTtsMs = msg.ttsMs
+          break
+        case "error":
+          console.error("[realtime]", msg.message)
+          s.error = msg.message
+          break
+        case "done":
+          s.done = true
+          break
+        default:
+          return
+      }
+      renderRealtime()
+      const parts = ["Realtime"]
+      if (s.lastMtMs != null) parts.push(`pause→text ${(s.lastMtMs / 1000).toFixed(1)}s`)
+      if (s.lastTtsMs != null) parts.push(`pause→voice ${(s.lastTtsMs / 1000).toFixed(1)}s`)
+      if (s.error) parts.push(`Error: ${s.error}`)
+      setMetaText(parts.join(" | "))
+    })
+    return () => {
+      offStatus()
+      offMsg()
+      client.close()
+      rtRef.current = null
+      setRtConnected(false)
+    }
+  }, [config.realtime, playNextQueued, renderRealtime])
+
+  // Preload STT/TTS for both lanes so the first utterance doesn't wait on a
+  // model load (re-sent whenever a lane's language changes).
+  useEffect(() => {
+    if (!config.realtime || !rtConnected || !rtRef.current) return
+    rtRef.current.prepare(
+      [AVAILABLE_LANGUAGES[lang1Index].code, AVAILABLE_LANGUAGES[lang2Index].code],
+      !!config.enableTts,
+      config.modelName,
+    )
+  }, [config.realtime, config.enableTts, config.modelName, rtConnected, lang1Index, lang2Index])
+
+  const laneLanguages = useCallback(
+    (lane) => {
+      const a = AVAILABLE_LANGUAGES[lang1Index]
+      const b = AVAILABLE_LANGUAGES[lang2Index]
+      return lane === 1 ? { src: a, dst: b } : { src: b, dst: a }
+    },
+    [lang1Index, lang2Index],
+  )
+
+  const startRealtimeSession = useCallback(
+    (lane) => {
+      const { src, dst } = laneLanguages(lane)
+      const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`
+      rtSessionRef.current = {
+        id,
+        tts: !!config.enableTts,
+        lines: {},
+        lineOrder: [],
+        partial: null,
+        segs: {},
+        segOrder: [],
+      }
+      setIsDrawerOpen(true)
+      setTranscriptionData({ source: `${src.name} (Source)`, text: "— listening —" })
+      setTranslationData({ target: `${dst.name} (Translation)`, text: "— waiting —" })
+      setMetaText("Realtime")
+      rtRef.current.start({
+        session: id,
+        src: src.code,
+        dst: dst.ttsLang,
+        srcName: src.name,
+        dstName: dst.name,
+        tts: !!config.enableTts,
+        model: config.modelName,
+      })
+      return id
+    },
+    [laneLanguages, config.enableTts, config.modelName],
+  )
+
   // Rotate a lane's language, skipping the slot held by the other lane
   // (the two lanes may never show the same language).
   const handleRotateLanguage = useCallback(
@@ -161,12 +324,28 @@ function TranslatorApp({ config }) {
       setActiveLaneRecording(lane)
       playBlip("ping")
 
+      // Realtime when enabled and connected; otherwise the batch pipeline.
+      const rt = rtRef.current
+      if (config.realtime && rt?.isOpen) {
+        recordingModeRef.current = "rt"
+        const id = startRealtimeSession(lane)
+        const ok = await startRecording({ onChunk: (chunk) => rt.sendAudio(chunk) })
+        if (!ok) {
+          rt.stop(id)
+          recordingModeRef.current = null
+          setActiveLaneRecording(null)
+        }
+        return
+      }
+
+      recordingModeRef.current = "batch"
       const ok = await startRecording()
       if (!ok) {
+        recordingModeRef.current = null
         setActiveLaneRecording(null)
       }
     },
-    [isRecording, stopSpeaking, startRecording],
+    [isRecording, stopSpeaking, startRecording, config.realtime, startRealtimeSession],
   )
 
   const handleRecordStop = useCallback(async () => {
@@ -174,8 +353,15 @@ function TranslatorApp({ config }) {
 
     const recordedLane = activeLaneRecording
     setActiveLaneRecording(null)
+    const mode = recordingModeRef.current
+    recordingModeRef.current = null
     const audioData = await stopRecording()
 
+    if (mode === "rt") {
+      // Server flushes the last line, then translates/speaks what's queued.
+      if (rtSessionRef.current) rtRef.current?.stop(rtSessionRef.current.id)
+      return
+    }
     if (audioData) {
       processTranslation(recordedLane, audioData.base64Data)
     }

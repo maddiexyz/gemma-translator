@@ -57,31 +57,37 @@ TTS_LANG_MAP = {
 TTS_VOICE_MAP = {
     "zh": "kokoro_zf_xiaoxiao",  # 晓晓 — soft, gentle female Mandarin
 }
-_tts_engines = OrderedDict()  # our-lang-code -> TextToSpeech
+_tts_engines = OrderedDict()  # (lang-code, voice) -> TextToSpeech
 # RLock (reentrant): handle_tts holds the lock across get_tts_engine() + synthesis,
 # and get_tts_engine() re-acquires it on the same thread. A plain Lock() self-deadlocks.
 _tts_lock = threading.RLock()
 
-def get_tts_engine(language="en"):
+def get_tts_engine(language="en", voice=None):
+    """Cached TextToSpeech engine. ``voice`` overrides TTS_VOICE_MAP (used by
+    realtime mode to pick fast Piper voices); engines are cached per (lang, voice)."""
     if language not in TTS_LANG_MAP:
         language = "en"
+    explicit = voice is not None
+    voice = voice or TTS_VOICE_MAP.get(language)
+    key = (language, voice)
     with _tts_lock:
-        if language in _tts_engines:
-            _tts_engines.move_to_end(language)
-            return _tts_engines[language]
+        if key in _tts_engines:
+            _tts_engines.move_to_end(key)
+            return _tts_engines[key]
         from moonshine_voice import TextToSpeech
         moon_lang = TTS_LANG_MAP[language]
-        voice = TTS_VOICE_MAP.get(language)
         print(f"[TTS] Loading moonshine-voice (lang={language} -> {moon_lang}, voice={voice or 'default'})...")
         if len(_tts_engines) >= MAX_MODELS:
-            oldest_lang, oldest_engine = _tts_engines.popitem(last=False)
-            print(f"[TTS] Evicting model for {oldest_lang}")
+            oldest_key, oldest_engine = _tts_engines.popitem(last=False)
+            print(f"[TTS] Evicting model for {oldest_key}")
             del oldest_engine
         if voice:
-            _tts_engines[language] = TextToSpeech(moon_lang, voice=voice)
+            # download=True fetches a catalogued voice on first use (cached in ~/.cache).
+            engine = TextToSpeech(moon_lang, voice=voice, download=explicit)
         else:
-            _tts_engines[language] = TextToSpeech(moon_lang)
-        return _tts_engines[language]
+            engine = TextToSpeech(moon_lang)
+        _tts_engines[key] = engine
+        return engine
 
 def get_stt_recognizer(language="en"):
     if language not in SUPPORTED_STT_LANGS:
@@ -101,7 +107,29 @@ def get_stt_recognizer(language="en"):
         return _stt_recognizers[language]
 
 
+def synthesize_wav(text, language="en", voice=None):
+    """Synthesize text with moonshine-voice and return 16-bit PCM WAV bytes."""
+    with _tts_lock:
+        engine = get_tts_engine(language, voice)
+        audio, sample_rate = engine.synthesize(text)
+
+    # moonshine-voice returns mono float samples in [-1, 1]; encode to 16-bit PCM WAV.
+    samples = np.asarray(audio, dtype=np.float32)
+    samples = np.clip(samples, -1.0, 1.0)
+    pcm16 = (samples * 32767.0).astype('<i2')
+
+    with io.BytesIO() as buf:
+        with wave.open(buf, 'wb') as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(int(sample_rate))
+            wf.writeframes(pcm16.tobytes())
+        return buf.getvalue()
+
+
 PORT = 3000
+# WebSocket port for realtime streaming translation (backend/realtime.py).
+REALTIME_PORT = int(os.environ.get("REALTIME_PORT", "3001"))
 
 class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
     def end_headers(self):
@@ -195,22 +223,7 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
         print(f"[TTS] Synthesizing with moonshine-voice: {text[:50]}... (lang: {lang})")
 
         try:
-            with _tts_lock:
-                engine = get_tts_engine(lang)
-                audio, sample_rate = engine.synthesize(text)
-
-            # moonshine-voice returns mono float samples in [-1, 1]; encode to 16-bit PCM WAV.
-            samples = np.asarray(audio, dtype=np.float32)
-            samples = np.clip(samples, -1.0, 1.0)
-            pcm16 = (samples * 32767.0).astype('<i2')
-
-            with io.BytesIO() as buf:
-                with wave.open(buf, 'wb') as wf:
-                    wf.setnchannels(1)
-                    wf.setsampwidth(2)
-                    wf.setframerate(int(sample_rate))
-                    wf.writeframes(pcm16.tobytes())
-                wav_bytes = buf.getvalue()
+            wav_bytes = synthesize_wav(text, lang)
 
             self.send_response(200)
             self.send_header('Content-Type', 'audio/wav')
@@ -479,11 +492,27 @@ if __name__ == '__main__':
 
     use_ssl = os.path.exists('cert.pem') and os.path.exists('key.pem')
 
+    def _make_ssl_context():
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(certfile='cert.pem', keyfile='key.pem')
+        return context
+
+    # Realtime WebSocket server (own thread + asyncio loop), sharing the
+    # cached STT/TTS models and their locks with the HTTP handlers.
+    from realtime import start_realtime_server
+    start_realtime_server(
+        REALTIME_PORT,
+        {
+            "get_stt_recognizer": get_stt_recognizer,
+            "stt_lock": _stt_lock,
+            "synthesize_wav": synthesize_wav,
+        },
+        ssl_context=_make_ssl_context() if use_ssl else None,
+    )
+
     with socketserver.ThreadingTCPServer(("", PORT), ProxyHTTPRequestHandler) as httpd:
         if use_ssl:
-            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-            context.load_cert_chain(certfile='cert.pem', keyfile='key.pem')
-            httpd.socket = context.wrap_socket(httpd.socket, server_side=True)
+            httpd.socket = _make_ssl_context().wrap_socket(httpd.socket, server_side=True)
 
         protocol = "https" if use_ssl else "http"
         print(f"===========================================================")
@@ -491,6 +520,7 @@ if __name__ == '__main__':
         print(f"👉 {protocol}://localhost:{PORT}")
         if local_ip != "localhost":
             print(f"👉 {protocol}://{local_ip}:{PORT} (Local Network)")
+        print(f"Realtime WebSocket: {'wss' if use_ssl else 'ws'}://localhost:{REALTIME_PORT}")
         print(f"===========================================================")
         def _prewarm_models():
             try:

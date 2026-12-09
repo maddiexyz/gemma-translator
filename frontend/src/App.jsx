@@ -19,7 +19,7 @@ import TranslatorApp from "./TranslatorApp"
 import SettingsOverlay from "./components/SettingsOverlay"
 import { testConnectionAPI } from "./utils/api"
 
-// App shell: owns the global config (keyboardMode and themeColor persist in
+// App shell: owns the global config (keyboardMode, realtime and themeColor persist in
 // localStorage), the settings overlay, and applies the theme by overriding
 // the --bg-black CSS variable.
 function App() {
@@ -31,6 +31,9 @@ function App() {
     keyboardMode: localStorage.getItem("keyboardMode") || "landscape",
     useProxy: true,
     enableTts: true,
+    // Stream audio over WebSocket and translate while the user talks
+    // (backend/realtime.py). Persisted; defaults to on.
+    realtime: localStorage.getItem("realtime") !== "false",
     visualizerBars: 16,
     systemPrompt: "Translator mode",
     themeColor: localStorage.getItem("themeColor") || "#ffa500",
@@ -57,6 +60,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("keyboardMode", config.keyboardMode)
   }, [config.keyboardMode])
+
+  useEffect(() => {
+    localStorage.setItem("realtime", String(config.realtime))
+  }, [config.realtime])
 
   useEffect(() => {
     if (config.themeColor) {

@@ -26,6 +26,21 @@ else
     exit 1
 fi
 
+# Realtime mode (backend/realtime.py) speaks through fast Piper voices that
+# moonshine-voice downloads on first use; fetch them now so the kiosk also
+# works offline. Failure is non-fatal: realtime falls back to default voices.
+echo "Fetching realtime TTS voices..."
+python3 - <<'EOF' || echo "Warning: could not fetch realtime TTS voices."
+import sys
+sys.path.insert(0, "backend")
+from realtime import REALTIME_TTS_VOICES
+from server import TTS_LANG_MAP
+from moonshine_voice import TextToSpeech
+for lang, voice in REALTIME_TTS_VOICES.items():
+    print(f"  {lang}: {voice}")
+    TextToSpeech(TTS_LANG_MAP[lang], voice=voice, download=True)
+EOF
+
 MODEL_NAME="gemma4-e2b"
 
 # Official LiteRT-LM build of Gemma 4 E2B-it published by Google AI Edge

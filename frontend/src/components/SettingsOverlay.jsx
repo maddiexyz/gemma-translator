@@ -17,7 +17,7 @@
 import React from "react"
 
 // Fullscreen developer settings: theme color, LLM endpoint/model/key,
-// keyboard mode, TTS toggle, visualizer density, and system volume
+// keyboard mode, TTS and realtime toggles, visualizer density, and system volume
 // (proxied to amixer on the Pi via the backend's /api/volume).
 export default function SettingsOverlay({
   isActive,
@@ -191,6 +191,14 @@ export default function SettingsOverlay({
               onChange={(e) => handleChange("enableTts", e.target.checked)}
             />
             <span className="checkbox-label">Enable Speech Output</span>
+          </label>
+          <label className="checkbox-container">
+            <input
+              type="checkbox"
+              checked={config.realtime}
+              onChange={(e) => handleChange("realtime", e.target.checked)}
+            />
+            <span className="checkbox-label">Realtime Streaming (WebSocket)</span>
           </label>
         </div>
 

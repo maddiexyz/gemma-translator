@@ -64,6 +64,52 @@ The application will be accessible at:
 - **Web UI (Dev)**: `http://localhost:5173`
 - **Web UI (Prod) / API server**: `http://localhost:3000`
 - **LiteRT-LM**: `http://localhost:9379`
+- **Realtime WebSocket**: `ws://localhost:3001` (started by `backend/server.py`; override with `REALTIME_PORT`)
+
+Docker: `docker run -p 3000:3000 -p 3001:3001 -v gemma-data:/data gemma-translator`
+
+## Realtime Mode (WebSocket streaming)
+
+With **Settings → Realtime Streaming (WebSocket)** enabled (the default), the
+translator works while you talk instead of after you release the key:
+
+1. While the push-to-talk key is held, mic audio is resampled to 16 kHz in the
+   browser and streamed in ~40 ms frames over a WebSocket to `backend/realtime.py`.
+2. Moonshine transcribes it as a stream and finalizes a *line* each time the
+   speaker pauses; live partial text is shown before that.
+3. Each finished line goes to Gemma with `stream: true`, and the translated tokens
+   show up in the UI as they are generated.
+4. Each finished clause of the translation goes to a fast Piper TTS voice, and
+   the audio plays back to back while the speaker keeps talking.
+
+If the WebSocket is not connected, the app falls back to the original
+record → STT → translate → TTS flow. The message protocol is documented at the
+top of `backend/realtime.py`.
+
+**Measured latency** (desktop CPU in Docker, from the moment the speaker stops a
+line to the translation being spoken), with `backend/tools/rt_latency_test.py`:
+
+| Direction | Text ready (avg / p90) | Speech ready (avg / p90) |
+|---|---|---|
+| English → Spanish | 1.9 s / 2.4 s | 1.9 s / 2.0 s |
+| Spanish → English | 2.6 s / 3.2 s | 2.6 s / 3.0 s |
+| English → Japanese | 2.0 s / 2.3 s | 11.7 s / 15.3 s (see below) |
+
+Notes and limits:
+- **English input is fastest** because Moonshine ships a true streaming model for
+  English. Other languages use non-streaming models that re-decode the whole line
+  on each update (~1.3 s for a 3 s Spanish line). For those, updates are triggered
+  by a pause detector instead of a fixed interval (see `PauseDetector`).
+- **Japanese output has no Piper voice.** Kokoro synthesizes at ~0.8× real time,
+  so spoken Japanese falls behind continuous speech (text stays real-time).
+- **Raspberry Pi 5 is untested.** Everything above shares one CPU, so expect
+  higher numbers there.
+- Tuning (environment variables): `RT_STT_UPDATE_INTERVAL` (streaming STT,
+  default 0.3 s), `RT_STT_PARTIAL_INTERVAL` (non-streaming partial text, default
+  3 s), `RT_CONTEXT_LINES` (previous lines given to the LLM as context, default 0:
+  gemma4-e2b tends to re-translate the context), `RT_DEBUG=1` (log STT updates).
+- Measure on your own hardware while the app is running:
+  `python backend/tools/rt_latency_test.py [speech.wav] --src en --dst es`
 
 ## Raspberry Pi Appliance Deployment
 
@@ -76,11 +122,11 @@ This automated script installs Debian audio/venv packages, sets up the Python en
 ## Project Structure
 
 - `frontend/` - React (Vite) web frontend (`index.html`, `src/`, styles, and Vite configuration).
-- `backend/` - Python API server (`server.py` and `requirements.txt`) for Moonshine STT, moonshine-voice TTS, and model proxying.
+- `backend/` - Python API server (`server.py` and `requirements.txt`) for Moonshine STT, moonshine-voice TTS, and model proxying; `realtime.py` is the streaming WebSocket pipeline and `tools/rt_latency_test.py` measures its latency.
 - `deploy/` - Parameterizable systemd service unit template (`gemma-translator.service`).
 - `stl/` - STL files for 3D printing the hardware case.
 - `setup.sh` - Automates Python virtual environment creation and dependency installation.
-- `download_model.sh` - Fetches the required LiteRT model.
+- `download_model.sh` - Fetches the required LiteRT model (and the Piper voices used by realtime mode).
 - `start.sh` - Multi-process launcher supporting `--prod` and development modes.
 - `deploy-pi.sh` - One-command Raspberry Pi automated deployment script.
 

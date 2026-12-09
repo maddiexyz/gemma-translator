@@ -26,7 +26,7 @@ RUN apt-get update \
 COPY backend/requirements.txt backend/
 RUN pip install -r backend/requirements.txt
 
-COPY backend/server.py backend/
+COPY backend/server.py backend/realtime.py backend/
 COPY --from=frontend /app/frontend/dist frontend/dist
 
 COPY <<'EOF' /usr/local/bin/entrypoint.sh
@@ -88,6 +88,6 @@ EOF
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 VOLUME ["/data"]
-EXPOSE 3000
+EXPOSE 3000 3001
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
