@@ -113,6 +113,34 @@ if STT_EN_MODEL not in STT_EN_MODELS:
     STT_EN_MODEL = "medium"
 
 
+# Speech-to-text engine. "moonshine" (default): Moonshine v2 streaming models
+# via moonshine-voice. "whistle" (proof of concept): Cactus Whistle via
+# cactus-compute, a 16.9 MB model transcribing each pause-delimited utterance
+# in one batch call (see realtime.py SpeechSegmenter). On 4 cores Whistle had
+# ~medium accuracy at ~1/15 of the CPU (backend/tools/bench_stt.py).
+STT_ENGINE = os.environ.get("STT_ENGINE", "moonshine").strip().lower()
+if STT_ENGINE not in ("moonshine", "whistle"):
+    print(f"[STT] Unknown STT_ENGINE={STT_ENGINE!r}; using moonshine")
+    STT_ENGINE = "moonshine"
+_whistle = None
+
+
+def get_whistle():
+    """Cached Cactus Whistle model (downloads engine + weights on first use)."""
+    global _whistle
+    with _stt_lock:
+        if _whistle is None:
+            # cactus-compute sends anonymous usage counts unless disabled; this
+            # is an offline appliance, so default it off.
+            os.environ.setdefault("CACTUS_TELEMETRY", "0")
+            import cactus
+            threads = int(os.environ.get("WHISTLE_THREADS", min(4, os.cpu_count() or 4)))
+            cactus.set_threads(threads)
+            print(f"[STT] Loading Cactus Whistle ({threads} threads)...", flush=True)
+            _whistle = cactus.Whistle()
+        return _whistle
+
+
 def get_stt_recognizer(language="en"):
     if language not in SUPPORTED_STT_LANGS:
         language = "en"
@@ -293,9 +321,12 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             audio_np = np.frombuffer(raw_data, dtype=np.float32)
 
             with _stt_lock:
-                recognizer = get_stt_recognizer(language)
-                transcript = recognizer.transcribe_without_streaming(audio_np, 16000)
-            text = " ".join([line.text for line in transcript.lines])
+                if STT_ENGINE == "whistle":
+                    text = get_whistle().transcribe(audio_np, language=language)["text"].strip()
+                else:
+                    recognizer = get_stt_recognizer(language)
+                    transcript = recognizer.transcribe_without_streaming(audio_np, 16000)
+                    text = " ".join([line.text for line in transcript.lines])
             print(f"[STT] Transcribed: {text}")
 
             self.send_response(200)
@@ -436,7 +467,8 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             "realtime_ws_port": REALTIME_PORT,
             "input_langs": sorted(INPUT_LANGS),
             "tts_langs": sorted(TTS_LANG_MAP),
-            "stt_en_model": STT_EN_MODEL,
+            "stt_engine": STT_ENGINE,
+            "stt_en_model": STT_EN_MODEL if STT_ENGINE == "moonshine" else None,
         }).encode('utf-8')
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
@@ -565,6 +597,8 @@ if __name__ == '__main__':
         {
             "get_stt_recognizer": get_stt_recognizer,
             "stt_lock": _stt_lock,
+            "stt_engine": STT_ENGINE,
+            "get_whistle": get_whistle,
             "input_langs": INPUT_LANGS,
             "synthesize_wav": synthesize_wav,
         },
@@ -587,8 +621,11 @@ if __name__ == '__main__':
             try:
                 # English is the input language; target TTS voices are loaded
                 # when the UI picks a target (realtime "prepare").
-                print("[Prewarm] Loading English STT model into memory...", flush=True)
-                get_stt_recognizer("en")
+                print(f"[Prewarm] Loading English STT ({STT_ENGINE}) into memory...", flush=True)
+                if STT_ENGINE == "whistle":
+                    get_whistle()
+                else:
+                    get_stt_recognizer("en")
                 print("[Prewarm] Models pre-warmed successfully.", flush=True)
             except Exception as e:
                 print(f"[Prewarm Error] {e}", flush=True)

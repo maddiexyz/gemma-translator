@@ -139,6 +139,28 @@ Notes and limits:
 
   Memory is never the limit; CPU is. STT and Gemma compete for the same cores.
   A Raspberry Pi 5 has slower cores than this test machine, so expect worse.
+- **Cactus Whistle (proof of concept, `STT_ENGINE=whistle`)** fixes that. It's a
+  16.9 MB STT model ([Cactus-Compute/whistle](https://huggingface.co/Cactus-Compute/whistle),
+  Apache-2.0) via `cactus-compute`. Its own stream API slows as the stream grows,
+  so the backend cuts utterances at pauses (`SpeechSegmenter`) and transcribes
+  each in one batch call (~0.1x realtime), with occasional partial passes.
+  Same 4-core / 8 GB limits:
+
+  | Target | Text ready (avg) | Speech ready (avg) |
+  |---|---|---|
+  | Spanish | 1.7 s | 1.9 s |
+  | Chinese | 1.4 s | 1.8 s |
+  | Arabic | 1.6 s | 2.1 s |
+  | Korean | 1.8 s | 2.1 s |
+  | Japanese | 4.8 s | 8.2 s (Kokoro TTS) |
+
+  Lines finalize ~0.5 s after the pause; peak memory was 3.2 GB. Accuracy is
+  about Moonshine medium's (10.0% vs 9.5% WER, `tools/bench_stt.py`). Known
+  issues: Whisper-style hallucinations on cut-off fragments or near-silence
+  (e.g. "Thank you."). It also needs the network on first run to download its
+  engine and weights. Tuning: `WHISTLE_THREADS` (default 4),
+  `RT_WHISTLE_PAUSE` (0.45 s), `RT_WHISTLE_MAX_SEGMENT` (8 s),
+  `RT_WHISTLE_PARTIAL` (1 s). Telemetry is disabled (`CACTUS_TELEMETRY=0`).
 - Tuning (environment variables): `RT_STT_UPDATE_INTERVAL` (streaming STT,
   default 0.3 s), `RT_STT_PARTIAL_INTERVAL` (non-streaming partial text, default
   3 s), `STT_INPUT_LANGS` (accepted input languages, default `en`), `STT_EN_MODEL`

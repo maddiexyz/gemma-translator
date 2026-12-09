@@ -13,7 +13,7 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     MODEL_NAME=gemma4-e2b \
     HF_REPO=litert-community/gemma-4-E2B-it-litert-lm \
-    MODEL_FILE=gemma-4-E2B-it.litertlm
+    MODEL_FILE=gemma-4-E2B-it.litertlm     CACTUS_TELEMETRY=0
 
 # libvulkan1 is dynamically linked by litert-lm's liblitert-lm.so
 RUN apt-get update \

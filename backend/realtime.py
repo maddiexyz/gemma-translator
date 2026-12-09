@@ -78,6 +78,14 @@ STREAMING_UPDATE_INTERVAL = float(os.environ.get("RT_STT_UPDATE_INTERVAL", "0.3"
 PARTIAL_UPDATE_INTERVAL = float(os.environ.get("RT_STT_PARTIAL_INTERVAL", "3.0"))
 PAUSE_TRIGGERS = (0.5, 1.0)  # seconds of trailing silence that trigger an update
 DEBUG = os.environ.get("RT_DEBUG") == "1"
+
+# Cactus Whistle (STT_ENGINE=whistle, proof of concept). Its own stream API
+# gets slower as the stream grows (~1-1.7 s per 1 s chunk on 4 cores), but
+# batch transcription is ~0.1x realtime. So utterances are cut at pauses
+# (SpeechSegmenter) and each one is transcribed in a single batch call.
+WHISTLE_PAUSE_S = float(os.environ.get("RT_WHISTLE_PAUSE", "0.45"))       # silence that ends a line
+WHISTLE_MAX_SEGMENT_S = float(os.environ.get("RT_WHISTLE_MAX_SEGMENT", "8"))  # force a cut in long speech
+WHISTLE_PARTIAL_S = float(os.environ.get("RT_WHISTLE_PARTIAL", "1.0"))    # live partial text cadence
 # Optionally give the LLM the previous N source lines as context. Off by
 # default: with gemma4-e2b it measurably leaks context into the output (it
 # re-translates the previous line), and standalone fragments translate fine.
@@ -157,6 +165,91 @@ class PauseDetector:
             k = 0.05 if rms < self.noise else 0.0005
             self.noise += k * (rms - self.noise)
         return crossed
+
+
+class SpeechSegmenter:
+    """Cuts a 16 kHz stream into utterances for batch STT (Whistle).
+
+    Same energy heuristic as PauseDetector (20 ms frames, adaptive noise
+    floor), but it keeps the audio and reports where each utterance ends: a
+    pause of WHISTLE_PAUSE_S after speech, or a forced cut at the quietest
+    recent frame once a segment reaches WHISTLE_MAX_SEGMENT_S.
+    """
+
+    FRAME = 320
+    PAD = 8        # frames (160 ms) kept after the last voiced frame
+    LEAD = 15      # frames (300 ms) of leading silence kept before speech
+    MIN_VOICED = 10  # frames (200 ms) of speech before a segment counts
+
+    def __init__(self):
+        self.buf = np.zeros(0, dtype=np.float32)  # audio since the last cut
+        self.offset = 0          # absolute sample index of buf[0]
+        self.voiced = []         # per framed frame in buf: (rms, is_voiced)
+        self.tail = np.zeros(0, dtype=np.float32)  # < 1 frame, not yet framed
+        self.noise = 0.005
+        self.silence = 0     # frames since the last voiced frame
+        self.n_voiced = 0    # voiced frames in buf
+        self.last_voiced = 0  # frame index just after the last voiced frame
+
+    def _cut(self, k):
+        """Emit buf[:k frames]; keep the rest."""
+        end = min(k, self.last_voiced + self.PAD)
+        seg = self.buf[: end * self.FRAME]
+        audio_end = (self.offset + self.last_voiced * self.FRAME) / SAMPLE_RATE
+        self.buf = self.buf[k * self.FRAME:]
+        self.voiced = self.voiced[k:]
+        self.offset += k * self.FRAME
+        self.n_voiced = sum(v for _, v in self.voiced)
+        self.last_voiced = max((i + 1 for i, (_, v) in enumerate(self.voiced) if v), default=0)
+        return seg, audio_end
+
+    def feed(self, audio):
+        """Add audio; return a list of finished (segment, audio_end_seconds)."""
+        out = []
+        data = np.concatenate([self.tail, audio])
+        n = len(data) // self.FRAME
+        self.tail = data[n * self.FRAME:]
+        frames = data[: n * self.FRAME]
+        self.buf = np.concatenate([self.buf, frames])
+        for r in np.sqrt(np.mean(frames.reshape(n, self.FRAME) ** 2, axis=1)) if n else []:
+            v = bool(r > max(0.01, self.noise * 3.0))
+            self.noise += (0.05 if r < self.noise else 0.0005) * (r - self.noise)
+            self.voiced.append((float(r), v))
+            j = len(self.voiced)  # frames framed so far in buf
+            if v:
+                self.silence = 0
+                self.n_voiced += 1
+                self.last_voiced = j
+            else:
+                self.silence += 1
+            if self.n_voiced >= self.MIN_VOICED and self.silence * 0.02 >= WHISTLE_PAUSE_S:
+                out.append(self._cut(j))
+                self.silence = 0
+            elif self.n_voiced >= self.MIN_VOICED and j * 0.02 >= WHISTLE_MAX_SEGMENT_S:
+                # cut at the quietest frame of the last second
+                lo = max(1, j - 50)
+                k = lo + int(np.argmin([rv for rv, _ in self.voiced[lo:j]]))
+                self.last_voiced = min(self.last_voiced, k)
+                out.append(self._cut(k))
+            elif self.n_voiced == 0 and j > self.LEAD:
+                drop = j - self.LEAD  # no speech yet: keep only a short lead-in
+                self.buf = self.buf[drop * self.FRAME:]
+                self.voiced = self.voiced[drop:]
+                self.offset += drop * self.FRAME
+                self.last_voiced = 0
+        return out
+
+    def current(self):
+        """The utterance in progress (for partial text), or None."""
+        if self.n_voiced < self.MIN_VOICED:
+            return None
+        return self.buf[: (self.last_voiced + self.PAD) * self.FRAME]
+
+    def flush(self):
+        """End of stream: the unfinished utterance, if it has speech."""
+        if self.n_voiced < self.MIN_VOICED:
+            return None
+        return self._cut(len(self.voiced))
 
 
 def build_messages(src_name, dst_name, text, context):
@@ -246,7 +339,8 @@ class Session:
 
     # ---- lifecycle ------------------------------------------------------
     def start(self):
-        threading.Thread(target=self._stt_worker, daemon=True).start()
+        worker = self._whistle_worker if self.deps.get("stt_engine") == "whistle" else self._stt_worker
+        threading.Thread(target=worker, daemon=True).start()
         if self.tts_enabled:
             # Load the TTS voice now, while the user is still talking, so the
             # first sentence doesn't pay the model-load cost.
@@ -354,6 +448,76 @@ class Session:
             if stream is not None:
                 with stt_lock:
                     stream.close()
+            self.loop.call_soon_threadsafe(self.stt_done.set)
+
+    def _whistle_worker(self):
+        """STT with Cactus Whistle: segment at pauses, batch-transcribe each."""
+        stt_lock = self.deps["stt_lock"]
+        try:
+            whistle = self.deps["get_whistle"]()
+            self.send_threadsafe("ready")
+            print(f"[RT {self.id}] STT whistle (pause-segmented batch)", flush=True)
+            seg = SpeechSegmenter()
+            line_no = 0
+            audio_t = last_partial = partial_cost = 0.0
+
+            def run(audio):
+                with stt_lock:
+                    return whistle.transcribe(audio, language=self.src)["text"].strip()
+
+            def final(audio, audio_end):
+                nonlocal line_no
+                t0 = time.monotonic()
+                text = run(audio)
+                line_id = f"w{line_no}"
+                line_no += 1
+                if DEBUG:
+                    print(f"[RT {self.id}] whistle final {len(audio)/SAMPLE_RATE:.1f}s audio "
+                          f"in {time.monotonic()-t0:.2f}s: {text}", flush=True)
+                if text:
+                    print(f"[RT {self.id}] final: {text}", flush=True)
+                    self.send_threadsafe("final", line=line_id, text=text, audioEnd=round(audio_end, 3))
+                    self.loop.call_soon_threadsafe(
+                        self.mt_q.put_nowait, (line_id, text, time.monotonic()))
+
+            while True:
+                chunk = self.audio_q.get()
+                if chunk is None:
+                    break
+                parts, stop = [chunk], False
+                while True:  # coalesce backlog
+                    try:
+                        nxt = self.audio_q.get_nowait()
+                    except queue.Empty:
+                        break
+                    if nxt is None:
+                        stop = True
+                        break
+                    parts.append(nxt)
+                audio = np.concatenate(parts) if len(parts) > 1 else chunk
+                audio_t += len(audio) / SAMPLE_RATE
+                for seg_audio, audio_end in seg.feed(audio):
+                    final(seg_audio, audio_end)
+                    last_partial = audio_t
+                if stop:
+                    break
+                # Live partial text for the utterance in progress, self-paced
+                # so it never takes more than ~1/4 of the CPU time.
+                cur = seg.current()
+                if cur is not None and audio_t - last_partial >= max(WHISTLE_PARTIAL_S, 4 * partial_cost):
+                    t0 = time.monotonic()
+                    text = run(cur)
+                    partial_cost = time.monotonic() - t0
+                    last_partial = audio_t
+                    if text:
+                        self.send_threadsafe("partial", line=f"w{line_no}", text=text)
+            tail = seg.flush()
+            if tail is not None:
+                final(*tail)
+        except Exception as e:
+            traceback.print_exc()
+            self.send_threadsafe("error", message=f"STT: {e}")
+        finally:
             self.loop.call_soon_threadsafe(self.stt_done.set)
 
     def _on_stt_event(self, event):
@@ -509,7 +673,10 @@ def _prepare(deps, src, dst, tts, model="gemma4-e2b"):
             print(f"[RT] LLM warmup failed: {e}", flush=True)
     if src in deps["input_langs"]:
         try:
-            deps["get_stt_recognizer"](src)
+            if deps.get("stt_engine") == "whistle":
+                deps["get_whistle"]()
+            else:
+                deps["get_stt_recognizer"](src)
         except Exception:
             traceback.print_exc()
     if not tts or not dst:

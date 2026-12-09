@@ -1,6 +1,8 @@
 absl-py==2.4.0
 annotated-doc==0.0.4
+annotated-types==0.8.0
 anyio==4.14.1
+cactus-compute==4.3.1
 certifi==2026.6.17
 cffi==2.1.0
 charset-normalizer==3.4.9
@@ -23,10 +25,13 @@ mdurl==0.1.2
 moonshine-voice==0.1.6
 numpy==2.5.1
 packaging==26.2
+pillow==13.0.0
 platformdirs==4.10.0
 prompt_toolkit==3.0.52
 protobuf==7.35.1
 pycparser==3.0
+pydantic==2.14.4
+pydantic_core==2.50.5
 Pygments==2.20.0
 PyYAML==6.0.3
 requests==2.34.2
@@ -37,7 +42,8 @@ soundfile==0.14.0
 tomli==2.4.1
 tqdm==4.68.3
 typer==0.25.1
-typing_extensions==4.15.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
 urllib3==2.7.0
 wcwidth==0.8.1
 websockets==17.4

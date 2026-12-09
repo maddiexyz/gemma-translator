@@ -118,6 +118,23 @@ def make_moonshine(arch_name):
     return run
 
 
+def make_whistle():
+    """Cactus Whistle used per segment (batch), the way realtime.py drives it."""
+    import cactus
+
+    cactus.set_threads(int(os.environ.get("WHISTLE_THREADS", "4")))
+    w = cactus.Whistle()
+
+    def run(audio):
+        # Whole utterance at once; "tail" = the full transcription time, since
+        # nothing is computed before the pause in this mode.
+        t = time.perf_counter()
+        text = w.transcribe(audio, language="en")["text"]
+        return text, time.perf_counter() - t
+
+    return run
+
+
 def fetch_sherpa(dirname):
     root = os.path.join(CACHE, "sherpa")
     os.makedirs(root, exist_ok=True)
@@ -171,6 +188,8 @@ def worker(engine):
     t0 = time.perf_counter()
     if engine.startswith("moonshine-"):
         run = make_moonshine(engine.split("-", 1)[1])
+    elif engine == "cactus-whistle":
+        run = make_whistle()
     else:
         run = make_sherpa(SHERPA_MODELS[engine])
     load_s = time.perf_counter() - t0
