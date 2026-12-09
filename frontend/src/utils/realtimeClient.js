@@ -23,7 +23,11 @@
 
 export const REALTIME_PORT = 3001
 
+// The backend (e.g. the headless Docker container) may run on another host:
+// set VITE_REALTIME_URL=ws://<host>:3001 when starting/building the frontend.
+// Default: same host as the page, port 3001.
 export function realtimeUrl() {
+  if (import.meta.env.VITE_REALTIME_URL) return import.meta.env.VITE_REALTIME_URL
   const proto = window.location.protocol === "https:" ? "wss:" : "ws:"
   return `${proto}//${window.location.hostname}:${REALTIME_PORT}/`
 }

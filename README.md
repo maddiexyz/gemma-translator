@@ -66,7 +66,30 @@ The application will be accessible at:
 - **LiteRT-LM**: `http://localhost:9379`
 - **Realtime WebSocket**: `ws://localhost:3001` (started by `backend/server.py`; override with `REALTIME_PORT`)
 
-Docker: `docker run -p 3000:3000 -p 3001:3001 -v gemma-data:/data gemma-translator`
+### Headless backend in Docker + frontend on your desktop
+
+The Docker image is **backend only**: it accepts streamed audio, transcribes,
+translates and synthesizes speech. It contains no UI and no Node/npm. Run the
+React frontend separately, e.g. on your desktop:
+
+```bash
+# 1. Backend (Gemma via LiteRT-LM, Moonshine STT, TTS): HTTP :3000, WebSocket :3001
+docker build -t gemma-translator .
+docker run -p 3000:3000 -p 3001:3001 -v gemma-data:/data gemma-translator
+curl http://localhost:3000/health          # {"status": "ok", ...}
+
+# 2. Frontend on the desktop (Node 18+)
+cd frontend && npm install && npm run dev  # open http://localhost:5173
+```
+
+If the backend runs on another machine (e.g. the Pi), point the frontend at it:
+
+```bash
+BACKEND_URL=http://<backend-host>:3000 VITE_REALTIME_URL=ws://<backend-host>:3001 npm run dev
+```
+
+Open the UI at `http://localhost` on the desktop: browsers only allow the
+microphone on `localhost` or HTTPS pages.
 
 ## Realtime Mode (WebSocket streaming)
 

@@ -429,6 +429,21 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(str(e).encode('utf-8'))
 
+    def send_status_json(self):
+        body = json.dumps({
+            "service": "gemma-translator backend",
+            "status": "ok",
+            "realtime_ws_port": REALTIME_PORT,
+            "input_langs": sorted(INPUT_LANGS),
+            "tts_langs": sorted(TTS_LANG_MAP),
+            "stt_en_model": STT_EN_MODEL,
+        }).encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):
         if self.path.startswith('/proxy'):
             self.handle_proxy()
@@ -456,6 +471,10 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             self.handle_volume()
             return
 
+        if self.path.split('?', 1)[0] == '/health':
+            self.send_status_json()
+            return
+
         # Clean path to serve static files (strip any ?query cache-buster)
         url_path = self.path.split('?', 1)[0]
         if url_path == '/':
@@ -465,9 +484,14 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
         if not os.path.exists(dist_dir):
             dist_dir = os.path.realpath(os.path.join(BASE_DIR, 'dist'))
         if not os.path.exists(dist_dir):
-            self.send_response(404)
-            self.end_headers()
-            self.wfile.write(b'dist/ directory not found')
+            # Headless (e.g. the Docker image): no UI here. The frontend runs
+            # elsewhere and talks to the API/WebSocket; answer / with status.
+            if url_path == '/index.html':
+                self.send_status_json()
+            else:
+                self.send_response(404)
+                self.end_headers()
+                self.wfile.write(b'No UI is served by this backend (headless)')
             return
 
         filename = url_path.lstrip('/')
@@ -553,7 +577,7 @@ if __name__ == '__main__':
 
         protocol = "https" if use_ssl else "http"
         print(f"===========================================================")
-        print(f"LiteRT-LM Audio Testbed client running at:")
+        print(f"Gemma translator backend running at:")
         print(f"👉 {protocol}://localhost:{PORT}")
         if local_ip != "localhost":
             print(f"👉 {protocol}://{local_ip}:{PORT} (Local Network)")

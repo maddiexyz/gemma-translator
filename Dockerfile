@@ -1,12 +1,10 @@
-# Stage 1: Build static frontend assets (discarded after build)
-FROM node:20-slim AS frontend
-WORKDIR /app/frontend
-COPY frontend/package*.json ./
-RUN npm ci
-COPY frontend/ ./
-RUN npm run build
-
-# Stage 2: Minimal Pi-equivalent runtime (Debian 12 Bookworm + Python 3.12)
+# Headless backend: accepts streamed audio, transcribes, translates and
+# synthesizes speech. No UI is built or served here; the React frontend runs
+# separately (e.g. `npm run dev` in frontend/ on the desktop) and connects to
+#   ws://<host>:3001  realtime streaming (backend/realtime.py)
+#   http://<host>:3000  /api/stt, /api/tts, /proxy (batch fallback), /health
+#
+# Minimal Pi-equivalent runtime (Debian 12 Bookworm + Python 3.12)
 FROM python:3.12-slim-bookworm
 WORKDIR /app
 
@@ -27,7 +25,6 @@ COPY backend/requirements.txt backend/
 RUN pip install -r backend/requirements.txt
 
 COPY backend/server.py backend/realtime.py backend/
-COPY --from=frontend /app/frontend/dist frontend/dist
 
 COPY <<'EOF' /usr/local/bin/entrypoint.sh
 #!/bin/sh
