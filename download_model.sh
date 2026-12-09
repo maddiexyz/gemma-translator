@@ -38,7 +38,7 @@ from server import TTS_LANG_MAP
 from moonshine_voice import TextToSpeech
 for lang, voice in REALTIME_TTS_VOICES.items():
     print(f"  {lang}: {voice}")
-    TextToSpeech(TTS_LANG_MAP[lang], voice=voice, download=True)
+    TextToSpeech().language(TTS_LANG_MAP[lang]).voice(voice).load()
 EOF
 
 MODEL_NAME="gemma4-e2b"

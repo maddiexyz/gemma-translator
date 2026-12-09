@@ -128,8 +128,17 @@ Notes and limits:
   re-enable.
 - **Japanese output has no Piper voice.** Kokoro synthesizes at ~0.8× real time,
   so spoken Japanese falls behind continuous speech (text stays real-time).
-- **Raspberry Pi 5 is untested.** Everything above shares one CPU, so expect
-  higher numbers there.
+- **4 cores is not enough for medium.** With Docker limited to 4 cores and 8 GB
+  (`--cpuset-cpus 0-3 --memory 8g`, desktop CPU), continuous English → Spanish:
+
+  | `STT_EN_MODEL` | Text ready (avg) | Speech ready (avg) | Peak memory |
+  |---|---|---|---|
+  | medium | 10.7 s (STT falls behind) | 9.8 s | 5.1 GB |
+  | small | 10.0 s (Gemma starved) | 7.5 s | 2.0 GB |
+  | tiny | 4.4 s | 4.7 s | 1.7 GB |
+
+  Memory is never the limit; CPU is. STT and Gemma compete for the same cores.
+  A Raspberry Pi 5 has slower cores than this test machine, so expect worse.
 - Tuning (environment variables): `RT_STT_UPDATE_INTERVAL` (streaming STT,
   default 0.3 s), `RT_STT_PARTIAL_INTERVAL` (non-streaming partial text, default
   3 s), `STT_INPUT_LANGS` (accepted input languages, default `en`), `STT_EN_MODEL`

@@ -76,7 +76,6 @@ def get_tts_engine(language="en", voice=None):
     realtime mode to pick fast Piper voices); engines are cached per (lang, voice)."""
     if language not in TTS_LANG_MAP:
         language = "en"
-    explicit = voice is not None
     voice = voice or TTS_VOICE_MAP.get(language)
     key = (language, voice)
     with _tts_lock:
@@ -90,11 +89,12 @@ def get_tts_engine(language="en", voice=None):
             oldest_key, oldest_engine = _tts_engines.popitem(last=False)
             print(f"[TTS] Evicting model for {oldest_key}")
             del oldest_engine
+        # moonshine-voice >= 0.1 builder API; load() downloads the voice's
+        # assets on first use (cached under ~/.cache/moonshine_voice).
+        engine = TextToSpeech().language(moon_lang)
         if voice:
-            # download=True fetches a catalogued voice on first use (cached in ~/.cache).
-            engine = TextToSpeech(moon_lang, voice=voice, download=explicit)
-        else:
-            engine = TextToSpeech(moon_lang)
+            engine = engine.voice(voice)
+        engine.load()
         _tts_engines[key] = engine
         return engine
 
