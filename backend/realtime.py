@@ -40,7 +40,8 @@ Protocol (JSON text frames unless noted):
   server -> client (every message carries "session")
     ready                       STT stream is live
     partial      {line, text}   in-progress transcript of the current line
-    final        {line, text, audioEnd}       line completed (speaker paused / stop)
+    final        {line, text, audioStart, audioEnd}   line completed (speaker paused /
+                                stop); times in seconds of the session's audio
     mt_delta     {seg, lines, text}           next translated token(s)
     translation  {seg, lines, text, mtMs}     full translation of a segment
     tts          {seg, audio, ttsMs, seq}     base64 WAV for one sentence
@@ -203,12 +204,14 @@ class SpeechSegmenter:
         end = min(k, self.last_voiced + self.PAD)
         seg = self.buf[: end * self.FRAME]
         audio_end = (self.offset + self.last_voiced * self.FRAME) / SAMPLE_RATE
+        first = next((i for i, (_, v) in enumerate(self.voiced[:k]) if v), 0)
+        audio_start = (self.offset + first * self.FRAME) / SAMPLE_RATE
         self.buf = self.buf[k * self.FRAME:]
         self.voiced = self.voiced[k:]
         self.offset += k * self.FRAME
         self.n_voiced = sum(v for _, v in self.voiced)
         self.last_voiced = max((i + 1 for i, (_, v) in enumerate(self.voiced) if v), default=0)
-        return seg, audio_end
+        return seg, audio_end, audio_start
 
     def feed(self, audio):
         """Add audio; return a list of finished (segment, audio_end_seconds)."""
@@ -482,7 +485,7 @@ class Session:
                 with stt_lock:
                     return transcribe(audio, self.src, self.dictionary)
 
-            def final(audio, audio_end):
+            def final(audio, audio_end, audio_start):
                 nonlocal line_no
                 t0 = time.monotonic()
                 text = run(audio)
@@ -493,7 +496,8 @@ class Session:
                           f"in {time.monotonic()-t0:.2f}s: {text}", flush=True)
                 if text:
                     print(f"[RT {self.id}] final: {text}", flush=True)
-                    self.send_threadsafe("final", line=line_id, text=text, audioEnd=round(audio_end, 3))
+                    self.send_threadsafe("final", line=line_id, text=text,
+                                         audioStart=round(audio_start, 3), audioEnd=round(audio_end, 3))
                     self.loop.call_soon_threadsafe(
                         self.mt_q.put_nowait, (line_id, text, time.monotonic()))
 
@@ -513,8 +517,8 @@ class Session:
                     parts.append(nxt)
                 audio = np.concatenate(parts) if len(parts) > 1 else chunk
                 audio_t += len(audio) / SAMPLE_RATE
-                for seg_audio, audio_end in seg.feed(audio):
-                    final(seg_audio, audio_end)
+                for seg_audio, audio_end, audio_start in seg.feed(audio):
+                    final(seg_audio, audio_end, audio_start)
                     last_partial = audio_t
                 if stop:
                     break
@@ -557,6 +561,7 @@ class Session:
                 # timeline (seconds), so clients can measure true latency.
                 self.send_threadsafe(
                     "final", line=line_id, text=text,
+                    audioStart=round(line.start_time, 3),
                     audioEnd=round(line.start_time + line.duration, 3),
                 )
                 self.loop.call_soon_threadsafe(
