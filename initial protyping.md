@@ -393,8 +393,14 @@ Browser → localhost:5173                  :3001 WebSocket: audio in → text +
 - **Moonshine updates:** `RT_STT_UPDATE_INTERVAL`, `RT_STT_PARTIAL_INTERVAL`
 - **Other:** `RT_CONTEXT_LINES` (0), `RT_DEBUG`, `REALTIME_PORT` (3001)
 
+### Translation engines (chosen per session in the UI; see §13)
+| Engine | Targets | Notes |
+|---|---|---|
+| Gemma 4 E2B (default) | ar, de, es, fr, ja, zh, ko | LLM via LiteRT-LM, streamed |
+| Mozilla (Firefox Translations) | de, es, fr | Bergamot; ~10 ms per sentence; ~230 MB per loaded pair |
+
 ### Running right now
-- `gemma-backend` (image `gemma-translator:headless-qwen3`) with
+- `gemma-backend` (image `gemma-translator:mozilla-mt`) with
   `STT_ENGINE=whisper`, `WHISPER_MODEL=small.en`, no CPU limits.
 - Vite frontend on :5173.
 
@@ -421,7 +427,10 @@ Browser → localhost:5173                  :3001 WebSocket: audio in → text +
 
 1. **Measure on a real Raspberry Pi 5.** All "4-core" numbers come from faster desktop cores.
 2. **Hit "translated speech playing within 2 s of sentence end":**
-   - Attack playback queueing first: faster Piper speaking rate and concise
+   - The Mozilla engine (§13) got de/es/fr to 2.8 s average (41% within
+     2 s) on desktop and 3.2 s at 4 cores. Remaining delay: Whisper small.en
+     (~1.5 s to text) plus queueing.
+   - Attack playback queueing next: faster Piper speaking rate and concise
      translations. It costs 1.5–2 s today, regardless of engine.
    - Then faster STT: Whisper base.en, Moonshine, speculative early
      transcription, or a smaller Whisper encoder window (whisper.cpp
@@ -448,6 +457,82 @@ Browser → localhost:5173                  :3001 WebSocket: audio in → text +
 
 ---
 
+## 13. Mozilla translation engine (Firefox Translations models)
+
+**Question:** can a dedicated translation model replace the LLM for some
+languages, freeing memory and CPU for speech recognition and TTS?
+
+**Survey (no build).** Options considered:
+- OPUS-MT / MarianMT (en→ja has only a Bible-trained model);
+- Firefox Translations (Bergamot);
+- TranslateGemma 4B;
+- Tencent Hy-MT 1.5 / Hy-MT2 1.8B;
+- Liquid LFM2-350M-ENJP-MT;
+- Seed-X 7B;
+- NLLB (CC-BY-NC);
+- M2M100;
+- Seamless / Hibiki / Canary for direct speech translation.
+
+The user chose to try Mozilla's Firefox Translations models for **en→de,
+en→es and en→fr**, selectable in the UI next to Gemma.
+
+**What was built**
+- **`backend/mozilla_mt.py`:**
+  - Fetches the newest release-channel files for a pair from Firefox's
+    public Remote Settings collection `translations-models`, verifies each
+    file's SHA-256, and caches them under `~/.cache/mozilla-mt`.
+  - Versions used: en-de 2.1, en-es 2.1, en-fr 2.0 (~32 MB int8 model, 4 MB
+    shortlist, 0.8 MB vocab).
+  - Runs them with Firefox's decoding settings (greedy, int8 shortlist).
+- **Engine build:** browsermt/bergamot-translator, compiled in a Dockerfile
+  stage. PyPI wheels stop at Python 3.10. Fixes needed:
+  - Remove Marian's `-Werror`: GCC 12 flags intgemm's AVX-512 intrinsics.
+  - Replace the bundled pybind11 with v2.13.6 (the old one fails on 3.12).
+  - Disable the build's submodule refresh, which silently reverted pybind11.
+  - Install `libopenblas-dev`: without BLAS, Marian aborts at the first
+    translation.
+- **Memory fix:** a Bergamot `Service` keeps every model it has run alive
+  (+185 MB per language switch). The translator now replaces the Service on
+  each switch, so memory stays at ~270–320 MB for the process.
+- **Realtime:** `"mt": "mozilla"` per session. One call per finished line
+  (~10 ms; ~0.2 s to switch pairs from cache). The whole translation goes to
+  TTS at once.
+- **Batch:** `POST /api/translate`.
+- **Speech output:** German and French added
+  (`piper_de_DE-thorsten-medium`, `piper_fr_FR-siwis-medium`).
+- **UI:**
+  - A GEMMA / MOZILLA button in the result header, the M key, and
+    Settings → Translation Engine.
+  - The target list follows the engine.
+  - German and French added to the Gemma list too.
+
+**Results.** Same 133 s Indian-English recording and playback-lag metric as
+§9; Whisper small.en; target Spanish.
+
+| Setup | Engine | Text after sentence end (avg) | Speech starts playing after sentence end (avg / p90) | Playing within 2 s | Within 3 s |
+|---|---|---|---|---|---|
+| Desktop | Gemma | 2.54 s | 4.12 s / 6.48 s | 0% | 38% |
+| Desktop | **Mozilla** | **1.60 s** | **2.78 s / 4.44 s** | **41%** | **69%** |
+| 4 cores / 8 GB | Gemma (§9) | – | 9.66 s | 0% | 4% |
+| 4 cores / 8 GB | **Mozilla** | **1.74 s** | **3.19 s / 4.18 s** | 3% | 59% |
+
+- **Remaining delay:** text now arrives ~1.6 s after each sentence ends,
+  which is almost all Whisper small.en; translation itself is ~10 ms.
+- **4 cores / 8 GB:**
+  - The 9.7 s snowball is gone, because the translation no longer competes
+    with Whisper for the 4 cores.
+  - Container memory peaked at 1.25 GB.
+  - litert-lm stayed at 100 MB: Gemma is only loaded when a Gemma request
+    arrives.
+- **German / French spot check** (first 50 s): text +1.3–1.7 s. French
+  playback averaged 2.3 s after sentence end, with 69% within 2 s.
+- **Quality, by inspection:** fluent and literal, and names pass through
+  (Rajesh, Koramangala). Like Gemma, it translates Whisper's fragments
+  literally ("Empezando con"). There is no prompt, so there is no vocabulary
+  control or "be concise" instruction.
+
+---
+
 ## Sources
 - Svarah: Evaluating English ASR Systems on Indian Accents: https://arxiv.org/pdf/2305.15760
 - Open ASR Leaderboard adds Indian English (Monsoon): https://huggingface.co/blog/open-asr-leaderboard-global-south
@@ -460,3 +545,8 @@ Browser → localhost:5173                  :3001 WebSocket: audio in → text +
 - Cactus Whistle: https://huggingface.co/Cactus-Compute/whistle
 - Srota (Hinglish Qwen3-ASR fine-tune): https://huggingface.co/Surajgameramp/srota
 - TurboBias (NeMo context biasing): https://arxiv.org/pdf/2508.07014
+- Firefox Translations models (MPL-2.0): https://github.com/mozilla/firefox-translations-models; registry: https://mozilla.github.io/translations/firefox-models/
+- Bergamot translator: https://github.com/browsermt/bergamot-translator
+- TranslateGemma: https://arxiv.org/abs/2601.09012
+- Tencent Hy-MT2: https://github.com/Tencent-Hunyuan/Hy-MT2
+- Liquid LFM2-350M-ENJP-MT: https://huggingface.co/LiquidAI/LFM2-350M-ENJP-MT

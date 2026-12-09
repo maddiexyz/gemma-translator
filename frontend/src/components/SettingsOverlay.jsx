@@ -131,6 +131,25 @@ export default function SettingsOverlay({
         </div>
 
         <div className="form-group">
+          <label>Translation Engine</label>
+          <div className="engine-choice">
+            {[
+              { id: "gemma", label: "Gemma (LLM)", hint: "all languages" },
+              { id: "mozilla", label: "Mozilla", hint: "German, Spanish, French" },
+            ].map((e) => (
+              <button
+                key={e.id}
+                className={`overlay-btn ${config.mtEngine === e.id ? "selected" : ""}`}
+                onClick={() => handleChange("mtEngine", e.id)}
+                title={e.hint}
+              >
+                {e.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="form-group">
           <label>API Endpoint</label>
           <div className="input-inline">
             <input

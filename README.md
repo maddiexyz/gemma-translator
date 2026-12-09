@@ -109,6 +109,29 @@ If the WebSocket is not connected, the app falls back to the original
 record → STT → translate → TTS flow. The message protocol is documented at the
 top of `backend/realtime.py`.
 
+### Translation engines: Gemma or Mozilla
+
+Pick the engine with the **GEMMA / MOZILLA** button in the result header, the
+**M** key, or **Settings → Translation Engine**. The choice is remembered
+(`localStorage` key `mtEngine`) and sent to the backend with every session, so
+both engines are available from the same backend.
+
+| Engine | Targets | How it runs |
+| :--- | :--- | :--- |
+| **Gemma** (default) | Arabic, German, Spanish, French, Japanese, Chinese, Korean | Gemma 4 E2B via LiteRT-LM, streamed clause by clause |
+| **Mozilla** | German, Spanish, French | The models Firefox uses for offline page translation ([Firefox Translations](https://github.com/mozilla/firefox-translations-models), MPL-2.0), run with the [Bergamot translator](https://github.com/browsermt/bergamot-translator); ~10 ms per sentence |
+
+- **Models:** `backend/mozilla_mt.py` downloads each English → X pair from
+  Firefox's public model registry on first use. That is ~37 MB: the model,
+  a shortlist and the vocabulary. Each file is checked against its SHA-256 and
+  cached in `~/.cache/mozilla-mt` (`/data` in Docker).
+- **Memory:** only the chosen pair is loaded (~230 MB of RAM). Gemma's ~1.4 GB
+  is not loaded until a Gemma request arrives.
+- **Engine binary:** the Bergamot engine is compiled into the Docker image.
+  Outside Docker, the Mozilla engine needs that `bergamot` module installed.
+- **Batch mode:** uses `POST /api/translate` with `{text, dst}`.
+- **Health:** `/health` lists `mt_engines` and `mozilla_mt_langs`.
+
 **Measured latency** (desktop CPU in Docker, from the moment the speaker stops a
 line to the translation being spoken), with `backend/tools/rt_latency_test.py`:
 
@@ -257,7 +280,8 @@ This automated script installs Debian audio/venv packages, sets up the Python en
 ## Keyboard Shortcuts
 
 The translator works in one direction: **English speech → one target language**
-(Arabic, Spanish, Japanese, Chinese or Korean). The bottom row shows
+(Arabic, German, Spanish, French, Japanese, Chinese or Korean with Gemma;
+German, Spanish or French with the Mozilla engine). The bottom row shows
 **FROM English → TO *target***; the result area shows what was said and its
 translation in two stacked panels, each pinned to the newest text.
 
@@ -265,6 +289,7 @@ translation in two stacked panels, each pinned to the newest text.
 | :--- | :--- |
 | **Z** (or **X**, or **Space**) | Hold to talk; release to finish. In realtime mode, translation is shown and spoken while you are still talking. |
 | **← / →** (or **− / +**) | Previous / next target language. The choice is remembered (`localStorage` key `targetLang`). |
+| **M** | Switch the translation engine (Gemma ↔ Mozilla). A target the Mozilla engine doesn't offer falls back to Spanish until you switch back. |
 
 Notes:
 - **Input focus guard:** shortcuts are ignored while a settings field (`<input>`, `<textarea>`, `<select>`) has focus.

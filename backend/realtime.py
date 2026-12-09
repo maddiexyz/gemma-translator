@@ -18,19 +18,23 @@ Pipeline per push-to-talk session, all stages overlapping:
 
     mic frames (binary, Float32 16 kHz mono)
       -> Moonshine streaming STT  (partial text + "line completed" on pauses)
-      -> Gemma via litert-lm, stream=true  (token deltas per completed line)
+      -> translation: Gemma via litert-lm, stream=true (token deltas per
+         completed line), or Mozilla's Firefox Translations models ("mt":
+         "mozilla"; en -> de/es/fr, one ~10 ms call per line)
       -> moonshine-voice TTS  (one WAV per translated sentence)
 
 Protocol (JSON text frames unless noted):
 
   client -> server
-    {"type": "prepare", "src": "en", "dst": "es", "tts": true, "model": "gemma4-e2b"}
-                preload STT for src and the TTS voice for dst, and warm the LLM
+    {"type": "prepare", "src": "en", "dst": "es", "tts": true, "model": "gemma4-e2b",
+     "mt": "gemma"}
+                preload STT for src and the TTS voice for dst, and warm the
+                translation engine ("mt": "gemma" | "mozilla"; default gemma)
                 (send on connect and whenever the target changes) so the first
                 utterance isn't stuck behind a model load; answered with "prepared"
     {"type": "start", "session": "<id>", "src": "en", "dst": "es",
      "srcName": "English", "dstName": "Spanish", "tts": true,
-     "model": "gemma4-e2b", "dictionary": ["Rajesh", "Kanpur"]}
+     "model": "gemma4-e2b", "mt": "gemma", "dictionary": ["Rajesh", "Kanpur"]}
                 "dictionary" (optional): expected terms for segment engines
                 (qwen3 system prompt / whistle keywords); default: the
                 backend's STT_DICTIONARY
@@ -108,8 +112,14 @@ CONTEXT_LINES = int(os.environ.get("RT_CONTEXT_LINES", "0"))
 REALTIME_TTS_VOICES = {
     "en": "piper_en_US-amy-medium",
     "es": "piper_es_MX-ald-medium",
+    "de": "piper_de_DE-thorsten-medium",
+    "fr": "piper_fr_FR-siwis-medium",
     "zh": "piper_zh_CN-huayan-medium",
 }
+# Translation engines a client may pick per session ("mt" in start/prepare).
+# gemma: the LLM, streamed clause by clause. mozilla: Firefox Translations
+# models (mozilla_mt.py; en -> de/es/fr), one ~10 ms call per line.
+MT_ENGINES = ("gemma", "mozilla")
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?。！？])\s*")
 # Clause boundaries at which a partially generated translation is handed to
@@ -320,6 +330,7 @@ class Session:
         self.dst_name = msg.get("dstName", self.dst)
         self.tts_enabled = bool(msg.get("tts", True))
         self.model = msg.get("model") or "gemma4-e2b"
+        self.mt = msg.get("mt") if msg.get("mt") in MT_ENGINES else "gemma"
         # Expected terms for segment engines: the client's list, else the
         # backend default (STT_DICTIONARY / STT_DICTIONARY_FILE).
         d = msg.get("dictionary")
@@ -600,6 +611,22 @@ class Session:
                     self.mt_q.task_done()
 
     async def _translate(self, seg, line_ids, text, t_final):
+        if self.mt == "mozilla":
+            return await self._translate_mozilla(seg, line_ids, text, t_final)
+        return await self._translate_llm(seg, line_ids, text, t_final)
+
+    async def _translate_mozilla(self, seg, line_ids, text, t_final):
+        """One blocking Bergamot call (~10 ms per line); no streaming needed."""
+        out = await self.loop.run_in_executor(
+            None, self.deps["mozilla_translate"], text, self.dst, self.src
+        )
+        await self.send("mt_delta", seg=seg, lines=line_ids, text=out)
+        if out and self.tts_enabled:
+            for sent in split_sentences(out):
+                self.tts_q.put_nowait((seg, sent, t_final))
+        return out
+
+    async def _translate_llm(self, seg, line_ids, text, t_final):
         """Stream the LLM translation to the client, and hand each completed
         clause to TTS as soon as it is generated."""
         bridge = asyncio.Queue()
@@ -684,10 +711,16 @@ class Session:
 _llm_warm = threading.Event()
 
 
-def _prepare(deps, src, dst, tts, model="gemma4-e2b"):
+def _prepare(deps, src, dst, tts, model="gemma4-e2b", mt="gemma"):
     """Load the STT recognizer for src and the TTS voice for dst, and warm up
-    the LLM once per process (its first request is ~3 s slower) (blocking)."""
-    if not _llm_warm.is_set():
+    the translation engine: the LLM once per process (its first request is
+    ~3 s slower), or the Mozilla model for src->dst (blocking)."""
+    if mt == "mozilla":
+        try:
+            deps["mozilla_load"](dst, src)
+        except Exception:
+            traceback.print_exc()
+    elif not _llm_warm.is_set():
         try:
             for _ in llm_stream([{"role": "user", "content": "Say OK."}], model):
                 pass
@@ -744,7 +777,7 @@ async def _handler(ws, deps):
                     }))
                     continue
                 session = Session(ws, loop, deps, m)
-                print(f"[RT] start {session.id}: {session.src} -> {session.dst}", flush=True)
+                print(f"[RT] start {session.id}: {session.src} -> {session.dst} ({session.mt})", flush=True)
                 session.start()
             elif kind == "stop" and session is not None:
                 # Finish in the background so the next "start" isn't blocked
@@ -757,12 +790,13 @@ async def _handler(ws, deps):
                 src, dst = str(m.get("src", "en")), str(m.get("dst", ""))
                 tts = bool(m.get("tts", True))
                 model = m.get("model") or "gemma4-e2b"
+                mt = m.get("mt") if m.get("mt") in MT_ENGINES else "gemma"
 
-                async def prepare(src=src, dst=dst, tts=tts, model=model):
+                async def prepare(src=src, dst=dst, tts=tts, model=model, mt=mt):
                     t0 = time.monotonic()
-                    await loop.run_in_executor(None, _prepare, deps, src, dst, tts, model)
+                    await loop.run_in_executor(None, _prepare, deps, src, dst, tts, model, mt)
                     ms = int((time.monotonic() - t0) * 1000)
-                    print(f"[RT] prepared {src} -> {dst} in {ms}ms", flush=True)
+                    print(f"[RT] prepared {src} -> {dst} ({mt}) in {ms}ms", flush=True)
                     try:
                         await ws.send(json.dumps({"type": "prepared", "src": src, "dst": dst, "ms": ms}))
                     except Exception:

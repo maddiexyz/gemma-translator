@@ -160,6 +160,26 @@ export async function translateText(transcribedText, config) {
   }
 }
 
+// Mozilla engine (Firefox Translations models on the backend): POST
+// /api/translate. Same result shape as translateText.
+export async function translateMozilla(text, dst, src = "en") {
+  const started = Date.now()
+  const response = await fetch("/api/translate", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text, src, dst }),
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) {
+    throw new Error(`Translate ${response.status}: ${data.error || response.statusText}`)
+  }
+  return {
+    translation: data.translation || "",
+    duration: ((Date.now() - started) / 1000).toFixed(2),
+    tokens: 0,
+  }
+}
+
 // Word-safe chunking so each /api/tts request stays under ~`limit` chars.
 export function splitTextIntoSpeechChunks(text, limit = 180) {
   const words = text.split(/\s+/)

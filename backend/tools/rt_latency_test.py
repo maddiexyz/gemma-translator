@@ -34,7 +34,7 @@ import wave
 import numpy as np
 from websockets.asyncio.client import connect
 
-LANG_NAMES = {"en": "English", "es": "Spanish", "ar": "Arabic", "ja": "Japanese", "zh": "Chinese", "ko": "Korean"}
+LANG_NAMES = {"en": "English", "es": "Spanish", "de": "German", "fr": "French", "ar": "Arabic", "ja": "Japanese", "zh": "Chinese", "ko": "Korean"}
 
 
 def load_wav_16k(path):
@@ -60,6 +60,7 @@ async def main():
     ap.add_argument("--chunk-ms", type=int, default=100)
     ap.add_argument("--seconds", type=float, default=0, help="only stream the first N seconds")
     ap.add_argument("--no-tts", action="store_true")
+    ap.add_argument("--mt", default="gemma", choices=["gemma", "mozilla"], help="translation engine")
     args = ap.parse_args()
 
     path = args.wav
@@ -73,7 +74,7 @@ async def main():
 
     async with connect(args.url, max_size=None) as ws:
         # Preload both languages, like the UI does when lanes are selected.
-        await ws.send(json.dumps({"type": "prepare", "src": args.src, "dst": args.dst, "tts": not args.no_tts}))
+        await ws.send(json.dumps({"type": "prepare", "src": args.src, "dst": args.dst, "tts": not args.no_tts, "mt": args.mt}))
         while json.loads(await ws.recv()).get("type") != "prepared":
             pass
         t0 = time.monotonic()
@@ -81,7 +82,7 @@ async def main():
         await ws.send(json.dumps({
             "type": "start", "session": "test", "src": args.src, "dst": args.dst,
             "srcName": LANG_NAMES[args.src], "dstName": LANG_NAMES[args.dst],
-            "tts": not args.no_tts,
+            "tts": not args.no_tts, "mt": args.mt,
         }))
 
         send_start = {}

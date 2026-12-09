@@ -37,6 +37,9 @@ function App() {
     // per line. Sent to the backend's segment engines (Qwen3-ASR prompt,
     // Whistle keywords) with every utterance. Persisted.
     vocabulary: localStorage.getItem("vocabulary") || "",
+    // Translation engine: "gemma" (the LLM) or "mozilla" (Firefox
+    // Translations models on the backend; en -> de/es/fr only). Persisted.
+    mtEngine: localStorage.getItem("mtEngine") === "mozilla" ? "mozilla" : "gemma",
     visualizerBars: 16,
     systemPrompt: "Translator mode",
     themeColor: localStorage.getItem("themeColor") || "#ffa500",
@@ -69,6 +72,10 @@ function App() {
   }, [config.vocabulary])
 
   useEffect(() => {
+    localStorage.setItem("mtEngine", config.mtEngine)
+  }, [config.mtEngine])
+
+  useEffect(() => {
     if (config.themeColor) {
       document.documentElement.style.setProperty('--bg-black', config.themeColor)
       localStorage.setItem("themeColor", config.themeColor)
@@ -88,7 +95,7 @@ function App() {
       </div>
 
       <div style={{ height: '100%' }}>
-        <TranslatorApp config={config} />
+        <TranslatorApp config={config} setConfig={setConfig} />
       </div>
 
       <SettingsOverlay

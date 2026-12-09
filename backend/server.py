@@ -26,6 +26,7 @@ import wave
 import traceback
 import socket
 import ssl
+import time
 
 import threading
 from collections import OrderedDict
@@ -56,7 +57,9 @@ _stt_lock = threading.RLock()
 TTS_LANG_MAP = {
     "ar": "ar-msa",
     "en": "en-us",
+    "de": "de-de",
     "es": "es-es",
+    "fr": "fr-fr",
     "ja": "ja-jp",
     "zh": "zh-hans",
     "ko": "ko-kr",
@@ -65,6 +68,8 @@ TTS_LANG_MAP = {
 # listed here use moonshine's default voice for that language.
 TTS_VOICE_MAP = {
     "zh": "kokoro_zf_xiaoxiao",  # 晓晓 — soft, gentle female Mandarin
+    "de": "piper_de_DE-thorsten-medium",
+    "fr": "piper_fr_FR-siwis-medium",
 }
 _tts_engines = OrderedDict()  # (lang-code, voice) -> TextToSpeech
 # RLock (reentrant): handle_tts holds the lock across get_tts_engine() + synthesis,
@@ -130,6 +135,39 @@ if STT_ENGINE not in ("moonshine", "whistle", "qwen3", "whisper"):
 _whistle = None
 _qwen3 = None
 _whisper = None
+
+# Translation engines. "gemma" (default): the LLM behind litert-lm (the
+# frontend calls it via /proxy; realtime.py streams it). "mozilla": Firefox
+# Translations models (mozilla_mt.py), en -> de/es/fr only, chosen per
+# request by the UI; ~37 MB per language pair, one pair loaded at a time.
+_mozilla_mt = None
+_mozilla_mt_lock = threading.Lock()
+
+
+def get_mozilla_mt():
+    global _mozilla_mt
+    with _mozilla_mt_lock:
+        if _mozilla_mt is None:
+            from mozilla_mt import MozillaTranslator
+            _mozilla_mt = MozillaTranslator()
+        return _mozilla_mt
+
+
+def mozilla_translate(text, dst, src="en"):
+    return get_mozilla_mt().translate(text, dst, src)
+
+
+def mozilla_load(dst, src="en"):
+    get_mozilla_mt().load(dst, src)
+
+
+def mozilla_langs():
+    try:
+        from mozilla_mt import LANGS
+        import bergamot  # noqa: F401  (engine present in this build?)
+        return list(LANGS)
+    except Exception:
+        return []
 
 
 def get_whisper():
@@ -538,6 +576,32 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(str(e).encode('utf-8'))
 
+    def handle_translate(self):
+        """POST {text, dst, src?} -> {translation, ms} (Mozilla engine; Gemma
+        translations go through /proxy to the LLM)."""
+        try:
+            n = int(self.headers.get('Content-Length', 0))
+            req = json.loads(self.rfile.read(n) or b'{}')
+            text, dst = req.get('text', ''), req.get('dst', '')
+            src = req.get('src', 'en')
+            t0 = time.monotonic()
+            out = mozilla_translate(text, dst, src)
+            body = json.dumps({
+                "translation": out, "ms": int((time.monotonic() - t0) * 1000),
+            }, ensure_ascii=False).encode('utf-8')
+            self.send_response(200)
+        except ValueError as e:
+            body = json.dumps({"error": str(e)}).encode('utf-8')
+            self.send_response(400)
+        except Exception as e:
+            traceback.print_exc()
+            body = json.dumps({"error": str(e)}).encode('utf-8')
+            self.send_response(500)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def send_status_json(self):
         body = json.dumps({
             "service": "gemma-translator backend",
@@ -548,6 +612,8 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             "stt_engine": STT_ENGINE,
             "stt_en_model": STT_EN_MODEL if STT_ENGINE == "moonshine" else None,
             "stt_dictionary_terms": len(STT_DICTIONARY),
+            "mt_engines": ["gemma"] + (["mozilla"] if mozilla_langs() else []),
+            "mozilla_mt_langs": mozilla_langs(),
         }).encode('utf-8')
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
@@ -565,7 +631,10 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
         if self.path.startswith('/api/volume'):
             self.handle_volume()
             return
-        
+        if self.path.startswith('/api/translate'):
+            self.handle_translate()
+            return
+
         self.send_response(404)
         self.end_headers()
 
@@ -682,6 +751,8 @@ if __name__ == '__main__':
             "stt_dictionary": STT_DICTIONARY,
             "input_langs": INPUT_LANGS,
             "synthesize_wav": synthesize_wav,
+            "mozilla_translate": mozilla_translate,
+            "mozilla_load": mozilla_load,
         },
         ssl_context=_make_ssl_context() if use_ssl else None,
     )

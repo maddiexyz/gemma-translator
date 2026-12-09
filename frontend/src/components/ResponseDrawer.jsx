@@ -83,6 +83,8 @@ export default function ResponseDrawer({
   targetText,
   targetDir,
   metaText,
+  engineLabel,
+  onToggleEngine,
 }) {
   return (
     <div className="response-drawer active" id="response-drawer">
@@ -90,6 +92,16 @@ export default function ResponseDrawer({
         <span className="drawer-route">
           {routeFrom} <ArrowIcon size={12} /> {routeTo}
         </span>
+        {engineLabel && (
+          <button
+            type="button"
+            className="engine-toggle"
+            onClick={onToggleEngine}
+            title="Translation engine (M to switch)"
+          >
+            {engineLabel}
+          </button>
+        )}
         <span className="drawer-status">{status}</span>
       </header>
       <div className="chat-panel">

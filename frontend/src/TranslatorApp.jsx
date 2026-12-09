@@ -22,6 +22,7 @@ import { useAudioRecorder } from "./hooks/useAudioRecorder"
 import {
   transcribeAudio,
   translateText,
+  translateMozilla,
   splitTextIntoSpeechChunks,
   parseVocabulary,
 } from "./utils/api"
@@ -38,32 +39,49 @@ import { RealtimeClient } from "./utils/realtimeClient"
 // audio streams over a WebSocket (utils/realtimeClient.js →
 // backend/realtime.py); each line is transcribed, translated and spoken as
 // soon as the speaker pauses, while they keep talking.
+// Translation engine (config.mtEngine; header button or M key): Gemma (LLM,
+// all targets) or Mozilla (Firefox Translations models; German, Spanish,
+// French), sent to the backend per session ("mt") or via /api/translate.
 // Batch flow (realtime off, or WebSocket down): record → POST /api/stt →
 // LLM translation via /proxy (strict-JSON prompt) → /api/tts playback.
 
 const SOURCE_LANGUAGE = { code: "en", name: "English", short: "EN" }
 
 // Translation targets; code doubles as the backend TTS language.
+// mozilla: also offered by the Mozilla engine (Firefox Translations models).
 const TARGET_LANGUAGES = [
   { code: "ar", name: "Arabic", short: "AR", dir: "rtl" },
-  { code: "es", name: "Spanish", short: "ES" },
+  { code: "de", name: "German", short: "DE", mozilla: true },
+  { code: "es", name: "Spanish", short: "ES", mozilla: true },
+  { code: "fr", name: "French", short: "FR", mozilla: true },
   { code: "ja", name: "Japanese", short: "JA" },
   { code: "zh", name: "Chinese", short: "ZH" },
   { code: "ko", name: "Korean", short: "KO" },
 ]
+const DEFAULT_TARGET = "es"
 
-function initialTargetIndex() {
-  const saved = localStorage.getItem("targetLang")
-  const i = TARGET_LANGUAGES.findIndex((l) => l.code === saved)
-  return i >= 0 ? i : 1 // Spanish
+// Translation engines (config.mtEngine).
+const MT_ENGINES = {
+  gemma: { label: "GEMMA", targets: TARGET_LANGUAGES },
+  mozilla: { label: "MOZILLA", targets: TARGET_LANGUAGES.filter((l) => l.mozilla) },
 }
 
 // Hold any of these to talk (Z / X are the kiosk's physical buttons).
 const TALK_KEYS = new Set(["z", "x", " "])
 
-function TranslatorApp({ config }) {
-  const [targetIndex, setTargetIndex] = useState(initialTargetIndex)
-  const target = TARGET_LANGUAGES[targetIndex]
+function TranslatorApp({ config, setConfig }) {
+  const engine = MT_ENGINES[config.mtEngine] ? config.mtEngine : "gemma"
+  const targets = MT_ENGINES[engine].targets
+  const [targetCode, setTargetCode] = useState(
+    () => localStorage.getItem("targetLang") || DEFAULT_TARGET,
+  )
+  // A target the current engine lacks (e.g. Japanese on Mozilla) falls back
+  // to Spanish; the saved choice comes back when switching to Gemma.
+  const targetIndex = Math.max(
+    0,
+    targets.findIndex((l) => l.code === (targets.some((t) => t.code === targetCode) ? targetCode : DEFAULT_TARGET)),
+  )
+  const target = targets[targetIndex]
 
   // Displayed result
   const [hasData, setHasData] = useState(false)
@@ -87,10 +105,6 @@ function TranslatorApp({ config }) {
 
   const { isRecording, startRecording, stopRecording, analyser, micError } =
     useAudioRecorder()
-
-  useEffect(() => {
-    localStorage.setItem("targetLang", target.code)
-  }, [target.code])
 
   useEffect(() => {
     if (micError) {
@@ -236,8 +250,8 @@ function TranslatorApp({ config }) {
   // first utterance doesn't wait on a model load. Re-sent on target change.
   useEffect(() => {
     if (!config.realtime || !rtConnected || !rtRef.current) return
-    rtRef.current.prepare(SOURCE_LANGUAGE.code, target.code, !!config.enableTts, config.modelName)
-  }, [config.realtime, config.enableTts, config.modelName, rtConnected, target.code])
+    rtRef.current.prepare(SOURCE_LANGUAGE.code, target.code, !!config.enableTts, config.modelName, engine)
+  }, [config.realtime, config.enableTts, config.modelName, rtConnected, target.code, engine])
 
   const resetDisplay = useCallback(() => {
     setHasData(true)
@@ -263,13 +277,19 @@ function TranslatorApp({ config }) {
           setPhase("idle")
           return
         }
-        const result = await translateText(transcribedText, {
+        const result = engine === "mozilla"
+          ? await translateMozilla(transcribedText, dst.code, SOURCE_LANGUAGE.code)
+          : await translateText(transcribedText, {
           ...config,
           systemPrompt: `You are a high-performance translator. Your task is to translate text from English into ${dst.name}.\nYou MUST format your response as a valid JSON object matching this structure:\n{\n  "translation": "High-quality, natural translation into ${dst.name}"\n}\nDo NOT return anything else except this JSON object. No Markdown block wraps (no \`\`\`json), no introductory text, no conversational text. Start directly with "{" and end directly with "}".`,
         })
         setTargetText(result.translation)
         setLastLatency(parseFloat(result.duration))
-        setMetaText(`Duration: ${result.duration}s | Tokens: ${result.tokens}`)
+        setMetaText(
+          engine === "mozilla"
+            ? `Duration: ${result.duration}s | Mozilla`
+            : `Duration: ${result.duration}s | Tokens: ${result.tokens}`,
+        )
         if (config.enableTts) playTTS(result.translation, dst.code)
         setPhase("idle")
       } catch (err) {
@@ -278,7 +298,7 @@ function TranslatorApp({ config }) {
         setPhase("error")
       }
     },
-    [config, target, playTTS],
+    [config, target, engine, playTTS],
   )
 
   // ---- Recording ------------------------------------------------------------
@@ -327,6 +347,7 @@ function TranslatorApp({ config }) {
         dstName: target.name,
         tts: !!config.enableTts,
         model: config.modelName,
+        mt: engine,
         dictionary: parseVocabulary(config.vocabulary),
       })
       ok = await startRecording({ onChunk: (chunk) => rt.sendAudio(chunk) })
@@ -343,17 +364,25 @@ function TranslatorApp({ config }) {
     }
     // Key already released while the mic was opening: stop right away.
     if (!holdKeyRef.current) stopActiveRecording()
-  }, [config, target, stopSpeaking, resetDisplay, startRecording, stopActiveRecording])
+  }, [config, target, engine, stopSpeaking, resetDisplay, startRecording, stopActiveRecording])
 
   const rotateTarget = useCallback(
     (direction) => {
       if (recordingModeRef.current) return
       playBlip("language")
-      const N = TARGET_LANGUAGES.length
-      setTargetIndex((i) => (i + direction + N) % N)
+      const N = targets.length
+      const code = targets[(targetIndex + direction + N) % N].code
+      setTargetCode(code)
+      localStorage.setItem("targetLang", code)
     },
-    [],
+    [targets, targetIndex],
   )
+
+  const toggleEngine = useCallback(() => {
+    if (recordingModeRef.current) return
+    playBlip("language")
+    setConfig((c) => ({ ...c, mtEngine: c.mtEngine === "mozilla" ? "gemma" : "mozilla" }))
+  }, [setConfig])
 
   // ---- Keyboard: hold Z / X / Space to talk; ← → (or − +) pick the target ----
   useEffect(() => {
@@ -373,6 +402,9 @@ function TranslatorApp({ config }) {
       } else if (e.key === "ArrowRight" || key === "+" || key === "=") {
         e.preventDefault()
         rotateTarget(1)
+      } else if (key === "m" && !e.repeat) {
+        e.preventDefault()
+        toggleEngine()
       }
     }
 
@@ -390,7 +422,7 @@ function TranslatorApp({ config }) {
       window.removeEventListener("keydown", handleKeyDown)
       window.removeEventListener("keyup", handleKeyUp)
     }
-  }, [startActiveRecording, stopActiveRecording, rotateTarget])
+  }, [startActiveRecording, stopActiveRecording, rotateTarget, toggleEngine])
 
   // ---- Render ---------------------------------------------------------------
   const live = config.realtime && rtConnected
@@ -417,6 +449,8 @@ function TranslatorApp({ config }) {
         targetDir={target.dir || "ltr"}
         targetText={targetText || (phase === "working" || sourceText ? "…" : "")}
         metaText={metaText}
+        engineLabel={MT_ENGINES[engine].label}
+        onToggleEngine={toggleEngine}
       />
 
       <main className="translator-workspace">
@@ -438,7 +472,7 @@ function TranslatorApp({ config }) {
             laneId={2}
             laneLabel="TO"
             keyHint="← →"
-            languages={TARGET_LANGUAGES}
+            languages={targets}
             currentIndex={targetIndex}
             isRecording={false}
             isActivePerson={false}

@@ -41,6 +41,12 @@ for lang, voice in REALTIME_TTS_VOICES.items():
     TextToSpeech().language(TTS_LANG_MAP[lang]).voice(voice).load()
 EOF
 
+# The "mozilla" translation engine (backend/mozilla_mt.py) downloads Firefox
+# Translations models (en -> de/es/fr, ~37 MB each) on first use; fetch them
+# now too. Running them needs the `bergamot` module (built in the Dockerfile).
+echo "Fetching Mozilla translation models..."
+(cd backend && python3 mozilla_mt.py) || echo "Warning: could not fetch Mozilla translation models."
+
 MODEL_NAME="gemma4-e2b"
 
 # Official LiteRT-LM build of Gemma 4 E2B-it published by Google AI Edge
