@@ -300,6 +300,37 @@ Latency budget after the speaker stops:
 
 Proposed, not yet tested.
 
+### Target: translated speech *playing* within 2 s of each sentence ending
+For example, a 5 s sentence starting at 0 s should be playing by 7 s.
+`rt_latency_test.py` now simulates the browser's back-to-back playback queue,
+because arrival time isn't when the listener hears it. Whisper small.en +
+vocab, the same 133 s Indian-English recording, English → Spanish:
+
+| Config | Arrives (avg) | Starts playing (avg / p90) | Within 2 s | Within 3 s |
+|---|---|---|---|---|
+| Desktop, 4 threads | 2.7 s | 4.1 s / 5.8 s | – | – |
+| Desktop, 8 threads | 2.7 s | 4.2 s / 5.6 s | 0% | 25% |
+| Desktop, 8 threads, 0.3 s pause, no partials | 2.5 s | 4.8 s / 7.2 s | 0% | 22% |
+| 4 cores / 8 GB, 0.3 s pause, no partials | 8.7 s | 9.7 s / 14.2 s | 0% | 4% |
+
+**Not achievable with small.en.** Two delays stack:
+1. **Processing:** ~2.5–2.7 s before any audio exists (pause wait,
+   transcription ~1.2–1.7 s, Gemma, TTS). More threads barely help.
+2. **Playback queueing:** +1.5–2 s, because the translated (Spanish) speech is
+   longer than the source and these speakers barely pause. The last clip
+   finished ~6.7 s after the speaker stopped. This affects every STT engine.
+
+A shorter pause (0.3 s) made it worse: more segments meant more LLM calls, and
+on 4 cores the delay snowballed.
+
+**Levers toward ~2 s:**
+- faster TTS speaking rate (~1.2×) plus a "translate concisely" prompt, to
+  attack the queueing;
+- a faster STT (Moonshine medium on desktop, Whisper base.en on 4 cores);
+- speculative early transcription.
+
+2.5–3 s to playback is the realistic goal on 4 cores.
+
 ### Dictionary ("Vocabulary") feature
 - **In the app:** Settings → *Vocabulary* (one term per line, saved in the
   browser), sent with every realtime session and every `/api/stt` request.
@@ -389,8 +420,14 @@ Browser → localhost:5173                  :3001 WebSocket: audio in → text +
 ## 12. Open issues and next steps
 
 1. **Measure on a real Raspberry Pi 5.** All "4-core" numbers come from faster desktop cores.
-2. **Try for ~2 s with small.en on 4 cores:** speculative early transcription
-   plus a smaller Whisper encoder window (whisper.cpp `audio_ctx` or distil-small.en).
+2. **Hit "translated speech playing within 2 s of sentence end":**
+   - Attack playback queueing first: faster Piper speaking rate and concise
+     translations. It costs 1.5–2 s today, regardless of engine.
+   - Then faster STT: Whisper base.en, Moonshine, speculative early
+     transcription, or a smaller Whisper encoder window (whisper.cpp
+     `audio_ctx` or distil-small.en).
+
+   small.en measured 0% within 2 s (§9).
 3. **Japanese speech output is slow** (Kokoro only, ~0.8× real time). It needs
    a faster Japanese voice.
 4. **Pause detection is energy-based and crude.** Test with a real microphone
