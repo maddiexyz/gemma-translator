@@ -50,14 +50,24 @@ export async function testConnectionAPI(endpointUrl, useProxy, apiKey) {
   return true
 }
 
-// POST base64 Float32 PCM (16 kHz mono) to the local Moonshine STT.
-export async function transcribeAudio(base64Data, sourceLangCode) {
+// Settings "Vocabulary" text (one term per line) -> list of terms.
+export function parseVocabulary(text) {
+  return (text || "")
+    .split(/[\n,]/)
+    .map((t) => t.trim())
+    .filter(Boolean)
+}
+
+// POST base64 Float32 PCM (16 kHz mono) to the backend STT (/api/stt).
+// dictionary: optional expected terms (used by the qwen3 / whistle engines).
+export async function transcribeAudio(base64Data, sourceLangCode, dictionary) {
   const response = await fetch("/api/stt", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       audio_base64: base64Data,
       language: sourceLangCode,
+      dictionary: dictionary && dictionary.length ? dictionary : undefined,
     }),
   })
 

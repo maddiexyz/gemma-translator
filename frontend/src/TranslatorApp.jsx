@@ -23,6 +23,7 @@ import {
   transcribeAudio,
   translateText,
   splitTextIntoSpeechChunks,
+  parseVocabulary,
 } from "./utils/api"
 import { playBlip } from "./utils/audio-blip"
 import { RealtimeClient } from "./utils/realtimeClient"
@@ -252,7 +253,11 @@ function TranslatorApp({ config }) {
       setPhase("working")
       const dst = target
       try {
-        const transcribedText = await transcribeAudio(base64Data, SOURCE_LANGUAGE.code)
+        const transcribedText = await transcribeAudio(
+          base64Data,
+          SOURCE_LANGUAGE.code,
+          parseVocabulary(config.vocabulary),
+        )
         setSourceText(transcribedText || "(No speech detected)")
         if (!transcribedText.trim()) {
           setPhase("idle")
@@ -322,6 +327,7 @@ function TranslatorApp({ config }) {
         dstName: target.name,
         tts: !!config.enableTts,
         model: config.modelName,
+        dictionary: parseVocabulary(config.vocabulary),
       })
       ok = await startRecording({ onChunk: (chunk) => rt.sendAudio(chunk) })
       if (!ok) rt.stop(id)

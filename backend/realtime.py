@@ -30,7 +30,10 @@ Protocol (JSON text frames unless noted):
                 utterance isn't stuck behind a model load; answered with "prepared"
     {"type": "start", "session": "<id>", "src": "en", "dst": "es",
      "srcName": "English", "dstName": "Spanish", "tts": true,
-     "model": "gemma4-e2b"}
+     "model": "gemma4-e2b", "dictionary": ["Rajesh", "Kanpur"]}
+                "dictionary" (optional): expected terms for segment engines
+                (qwen3 system prompt / whistle keywords); default: the
+                backend's STT_DICTIONARY
     <binary>  raw little-endian Float32 PCM, 16 kHz mono, any length
     {"type": "stop", "session": "<id>"}
 
@@ -79,13 +82,17 @@ PARTIAL_UPDATE_INTERVAL = float(os.environ.get("RT_STT_PARTIAL_INTERVAL", "3.0")
 PAUSE_TRIGGERS = (0.5, 1.0)  # seconds of trailing silence that trigger an update
 DEBUG = os.environ.get("RT_DEBUG") == "1"
 
-# Cactus Whistle (STT_ENGINE=whistle, proof of concept). Its own stream API
-# gets slower as the stream grows (~1-1.7 s per 1 s chunk on 4 cores), but
-# batch transcription is ~0.1x realtime. So utterances are cut at pauses
-# (SpeechSegmenter) and each one is transcribed in a single batch call.
-WHISTLE_PAUSE_S = float(os.environ.get("RT_WHISTLE_PAUSE", "0.45"))       # silence that ends a line
-WHISTLE_MAX_SEGMENT_S = float(os.environ.get("RT_WHISTLE_MAX_SEGMENT", "8"))  # force a cut in long speech
-WHISTLE_PARTIAL_S = float(os.environ.get("RT_WHISTLE_PARTIAL", "1.0"))    # live partial text cadence
+# Segment-based engines (STT_ENGINE=qwen3 or whistle): neither streams
+# cheaply (Whistle's stream API slows as the stream grows; Qwen3-ASR is an
+# encoder + LLM decoder), but both transcribe a short utterance in one fast
+# batch call. So utterances are cut at pauses (SpeechSegmenter) and each one
+# is transcribed once, with occasional self-paced partial passes.
+def _env(name, old, default):  # RT_SEGMENT_* (RT_WHISTLE_* kept as aliases)
+    return float(os.environ.get(name, os.environ.get(old, default)))
+WHISTLE_PAUSE_S = _env("RT_SEGMENT_PAUSE", "RT_WHISTLE_PAUSE", "0.45")              # silence that ends a line
+WHISTLE_MAX_SEGMENT_S = _env("RT_SEGMENT_MAX", "RT_WHISTLE_MAX_SEGMENT", "8")       # force a cut in long speech
+WHISTLE_PARTIAL_S = _env("RT_SEGMENT_PARTIAL", "RT_WHISTLE_PARTIAL", "1.0")         # partial text cadence (0 = off)
+SEGMENT_ENGINES = ("whistle", "qwen3", "whisper")
 # Optionally give the LLM the previous N source lines as context. Off by
 # default: with gemma4-e2b it measurably leaks context into the output (it
 # re-translates the previous line), and standalone fragments translate fine.
@@ -310,6 +317,13 @@ class Session:
         self.dst_name = msg.get("dstName", self.dst)
         self.tts_enabled = bool(msg.get("tts", True))
         self.model = msg.get("model") or "gemma4-e2b"
+        # Expected terms for segment engines: the client's list, else the
+        # backend default (STT_DICTIONARY / STT_DICTIONARY_FILE).
+        d = msg.get("dictionary")
+        if isinstance(d, str):
+            d = [t for t in d.replace("\n", ",").split(",")]
+        d = [str(t).strip() for t in (d or []) if str(t).strip()][:200]
+        self.dictionary = d or list(deps.get("stt_dictionary") or [])
 
         self.audio_q = queue.Queue()
         self.mt_q = asyncio.Queue()
@@ -339,7 +353,7 @@ class Session:
 
     # ---- lifecycle ------------------------------------------------------
     def start(self):
-        worker = self._whistle_worker if self.deps.get("stt_engine") == "whistle" else self._stt_worker
+        worker = self._segment_worker if self.deps.get("stt_engine") in SEGMENT_ENGINES else self._stt_worker
         threading.Thread(target=worker, daemon=True).start()
         if self.tts_enabled:
             # Load the TTS voice now, while the user is still talking, so the
@@ -450,20 +464,23 @@ class Session:
                     stream.close()
             self.loop.call_soon_threadsafe(self.stt_done.set)
 
-    def _whistle_worker(self):
-        """STT with Cactus Whistle: segment at pauses, batch-transcribe each."""
+    def _segment_worker(self):
+        """STT with a batch engine (Qwen3-ASR / Whistle): segment at pauses,
+        transcribe each utterance once, with the session's dictionary."""
         stt_lock = self.deps["stt_lock"]
         try:
-            whistle = self.deps["get_whistle"]()
+            transcribe = self.deps["get_segment_transcriber"]()
+            engine = self.deps.get("stt_engine")
             self.send_threadsafe("ready")
-            print(f"[RT {self.id}] STT whistle (pause-segmented batch)", flush=True)
+            print(f"[RT {self.id}] STT {engine} (pause-segmented batch, "
+                  f"{len(self.dictionary)} dictionary terms)", flush=True)
             seg = SpeechSegmenter()
             line_no = 0
             audio_t = last_partial = partial_cost = 0.0
 
             def run(audio):
                 with stt_lock:
-                    return whistle.transcribe(audio, language=self.src)["text"].strip()
+                    return transcribe(audio, self.src, self.dictionary)
 
             def final(audio, audio_end):
                 nonlocal line_no
@@ -472,7 +489,7 @@ class Session:
                 line_id = f"w{line_no}"
                 line_no += 1
                 if DEBUG:
-                    print(f"[RT {self.id}] whistle final {len(audio)/SAMPLE_RATE:.1f}s audio "
+                    print(f"[RT {self.id}] {engine} final {len(audio)/SAMPLE_RATE:.1f}s audio "
                           f"in {time.monotonic()-t0:.2f}s: {text}", flush=True)
                 if text:
                     print(f"[RT {self.id}] final: {text}", flush=True)
@@ -504,7 +521,8 @@ class Session:
                 # Live partial text for the utterance in progress, self-paced
                 # so it never takes more than ~1/4 of the CPU time.
                 cur = seg.current()
-                if cur is not None and audio_t - last_partial >= max(WHISTLE_PARTIAL_S, 4 * partial_cost):
+                if (WHISTLE_PARTIAL_S > 0 and cur is not None
+                        and audio_t - last_partial >= max(WHISTLE_PARTIAL_S, 4 * partial_cost)):
                     t0 = time.monotonic()
                     text = run(cur)
                     partial_cost = time.monotonic() - t0
@@ -673,8 +691,8 @@ def _prepare(deps, src, dst, tts, model="gemma4-e2b"):
             print(f"[RT] LLM warmup failed: {e}", flush=True)
     if src in deps["input_langs"]:
         try:
-            if deps.get("stt_engine") == "whistle":
-                deps["get_whistle"]()
+            if deps.get("stt_engine") in SEGMENT_ENGINES:
+                deps["get_segment_transcriber"]()
             else:
                 deps["get_stt_recognizer"](src)
         except Exception:

@@ -114,15 +114,92 @@ if STT_EN_MODEL not in STT_EN_MODELS:
 
 
 # Speech-to-text engine. "moonshine" (default): Moonshine v2 streaming models
-# via moonshine-voice. "whistle" (proof of concept): Cactus Whistle via
+# via moonshine-voice. "qwen3": Qwen3-ASR-0.6B via antirez/qwen-asr (C),
+# best measured on Indian-accented English, supports a dictionary prompt
+# (see qwen3_asr.py), but ~2 s of CPU per sentence: too slow for realtime on
+# CPU. "whisper": Whisper small.en via faster-whisper (CTranslate2 int8), the
+# realtime-capable pick for Indian English, with the dictionary as hotwords.
+# "whistle" (proof of concept): Cactus Whistle via
 # cactus-compute, a 16.9 MB model transcribing each pause-delimited utterance
 # in one batch call (see realtime.py SpeechSegmenter). On 4 cores Whistle had
 # ~medium accuracy at ~1/15 of the CPU (backend/tools/bench_stt.py).
 STT_ENGINE = os.environ.get("STT_ENGINE", "moonshine").strip().lower()
-if STT_ENGINE not in ("moonshine", "whistle"):
+if STT_ENGINE not in ("moonshine", "whistle", "qwen3", "whisper"):
     print(f"[STT] Unknown STT_ENGINE={STT_ENGINE!r}; using moonshine")
     STT_ENGINE = "moonshine"
 _whistle = None
+_qwen3 = None
+_whisper = None
+
+
+def get_whisper():
+    """Cached faster-whisper model (WHISPER_MODEL, default small.en: Systran
+    CTranslate2 conversion, downloaded to the HF cache on first use)."""
+    global _whisper
+    with _stt_lock:
+        if _whisper is None:
+            from faster_whisper import WhisperModel
+            name = os.environ.get("WHISPER_MODEL", "small.en")
+            threads = int(os.environ.get("WHISPER_THREADS", min(4, os.cpu_count() or 4)))
+            print(f"[STT] Loading Whisper {name} (faster-whisper int8, {threads} threads)...", flush=True)
+            _whisper = WhisperModel(name, device="cpu", compute_type="int8", cpu_threads=threads)
+        return _whisper
+
+
+def _load_dictionary():
+    """Default STT dictionary: expected names/places/jargon that the engine
+    should prefer (Qwen3 system prompt, Whistle keywords). From
+    STT_DICTIONARY (comma-separated) and/or STT_DICTIONARY_FILE (one term per
+    line, # comments). A client can also send its own list per session."""
+    terms = [t.strip() for t in os.environ.get("STT_DICTIONARY", "").split(",")]
+    path = os.environ.get("STT_DICTIONARY_FILE")
+    if path and os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            terms += [l.split("#", 1)[0].strip() for l in f]
+    seen, out = set(), []
+    for t in terms:
+        if t and t.lower() not in seen:
+            seen.add(t.lower())
+            out.append(t)
+    return out
+
+
+STT_DICTIONARY = _load_dictionary()
+
+
+def get_qwen3():
+    """Cached Qwen3-ASR-0.6B (C engine); downloads weights on first use."""
+    global _qwen3
+    with _stt_lock:
+        if _qwen3 is None:
+            from qwen3_asr import Qwen3ASR
+            threads = int(os.environ.get("QWEN3_THREADS", min(4, os.cpu_count() or 4)))
+            print(f"[STT] Loading Qwen3-ASR-0.6B (C engine, {threads} threads)...", flush=True)
+            _qwen3 = Qwen3ASR(threads=threads)
+        return _qwen3
+
+
+def get_segment_transcriber():
+    """For segment-based engines: fn(audio, language, dictionary) -> text."""
+    if STT_ENGINE == "qwen3":
+        q = get_qwen3()
+        return lambda audio, language, dictionary: q.transcribe(audio, language, dictionary)
+    if STT_ENGINE == "whisper":
+        m = get_whisper()
+
+        def run(audio, language, dictionary):
+            # Greedy, one window, no timestamps: one segment = one sentence.
+            # The dictionary goes in as hotwords (prompt tokens); in the
+            # Indian English benchmark this halved errors on those words.
+            segs, _ = m.transcribe(
+                np.asarray(audio, dtype=np.float32), language=language, beam_size=1,
+                without_timestamps=True, condition_on_previous_text=False, vad_filter=False,
+                hotwords=", ".join(dictionary) if dictionary else None)
+            return " ".join(s.text.strip() for s in segs).strip()
+        return run
+    w = get_whistle()
+    return lambda audio, language, dictionary: w.transcribe(
+        audio, language=language, keywords=dictionary or None)["text"].strip()
 
 
 def get_whistle():
@@ -321,8 +398,9 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             audio_np = np.frombuffer(raw_data, dtype=np.float32)
 
             with _stt_lock:
-                if STT_ENGINE == "whistle":
-                    text = get_whistle().transcribe(audio_np, language=language)["text"].strip()
+                if STT_ENGINE in ("whistle", "qwen3", "whisper"):
+                    dictionary = data.get('dictionary') or STT_DICTIONARY
+                    text = get_segment_transcriber()(audio_np, language, dictionary)
                 else:
                     recognizer = get_stt_recognizer(language)
                     transcript = recognizer.transcribe_without_streaming(audio_np, 16000)
@@ -469,6 +547,7 @@ class ProxyHTTPRequestHandler(http.server.BaseHTTPRequestHandler):
             "tts_langs": sorted(TTS_LANG_MAP),
             "stt_engine": STT_ENGINE,
             "stt_en_model": STT_EN_MODEL if STT_ENGINE == "moonshine" else None,
+            "stt_dictionary_terms": len(STT_DICTIONARY),
         }).encode('utf-8')
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
@@ -599,6 +678,8 @@ if __name__ == '__main__':
             "stt_lock": _stt_lock,
             "stt_engine": STT_ENGINE,
             "get_whistle": get_whistle,
+            "get_segment_transcriber": get_segment_transcriber,
+            "stt_dictionary": STT_DICTIONARY,
             "input_langs": INPUT_LANGS,
             "synthesize_wav": synthesize_wav,
         },
@@ -622,8 +703,8 @@ if __name__ == '__main__':
                 # English is the input language; target TTS voices are loaded
                 # when the UI picks a target (realtime "prepare").
                 print(f"[Prewarm] Loading English STT ({STT_ENGINE}) into memory...", flush=True)
-                if STT_ENGINE == "whistle":
-                    get_whistle()
+                if STT_ENGINE in ("whistle", "qwen3", "whisper"):
+                    get_segment_transcriber()
                 else:
                     get_stt_recognizer("en")
                 print("[Prewarm] Models pre-warmed successfully.", flush=True)

@@ -169,6 +169,17 @@ export default function SettingsOverlay({
         </div>
 
 
+        <div className="form-group">
+          <label>Vocabulary (one per line: names, places, terms)</label>
+          <textarea
+            className="vocab-input"
+            rows={4}
+            placeholder={"Rajesh Kumar\nKoramangala\nAadhaar"}
+            value={config.vocabulary}
+            onChange={(e) => handleChange("vocabulary", e.target.value)}
+          />
+        </div>
+
         <div className="form-row-checkboxes">
           <label className="checkbox-container">
             <input

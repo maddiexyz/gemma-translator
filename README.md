@@ -170,6 +170,71 @@ Notes and limits:
 - Measure on your own hardware while the app is running:
   `python backend/tools/rt_latency_test.py [speech.wav] --src en --dst es`
 
+## Indian-Accented English and the STT Dictionary
+
+For Indian-accented English, use `STT_ENGINE=whisper`: Whisper via
+[faster-whisper](https://github.com/SYSTRAN/faster-whisper) (CTranslate2 int8).
+Pick `WHISPER_MODEL=small.en` (default, desktop) or `base.en` (4 cores / Pi).
+Like Whistle, it transcribes each pause-delimited utterance in one batch call.
+
+**Dictionary of expected words.** Names, places and jargon that the
+recognizer should prefer can be given:
+- **in the app:** Settings → *Vocabulary*, one term per line, saved in the
+  browser and sent with every utterance;
+- **on the backend:** as defaults via `STT_DICTIONARY="Rajesh Kumar,Koramangala,Aadhaar"`
+  and/or `STT_DICTIONARY_FILE=/data/vocab.txt` (one term per line, `#` comments).
+
+Whisper receives it as `hotwords`, Qwen3-ASR as its system prompt, and Whistle
+as `keywords`. Moonshine has no biasing support.
+
+**Accuracy** on 100 clips (2,311 words) of the
+[Voice Arena Monsoon en-IN](https://huggingface.co/datasets/VoiceArena/MonsoonASR-Open-ASR-leaderboard-en-IN)
+public test (conversational Indian English, CC-BY-4.0, speakers from many
+states), measured on 4 cores, one batch call per clip. The dictionary per clip
+is its rare words plus 30 distractors. B-WER = error rate on the dictionary
+words. Reproduce with `backend/tools/bench_indic.py`.
+
+| Engine | WER | B-WER | Time per 3–8 s utterance (4 cores) |
+|---|---|---|---|
+| Qwen3-ASR-0.6B + dictionary (`STT_ENGINE=qwen3`) | **5.4%** | 30.5% | 2.3 s |
+| Whisper small.en + dictionary | 7.2% | **18.6%** | 1.3 s |
+| Whisper small.en | 7.6% | 33.9% | 1.3 s |
+| Whisper base.en + dictionary | 9.2% | 28.8% | 0.54 s |
+| Moonshine medium (default engine) | 12.0% | 33.1% | 1.8 s* |
+| Whistle + dictionary | 12.2% | 28.0% | 0.11 s |
+
+\*Moonshine batch-mode time; in the app it streams, so lines finalize faster.
+
+**Realtime latency.** English → Spanish from the end of each line, streaming
+133 s of Indian-accented speech (12 speakers, 12 states):
+
+| Setup | Text ready (avg / p90) | Speech ready (avg) |
+|---|---|---|
+| Moonshine medium, desktop (16 cores) | 1.6 s / 2.2 s | 1.6 s |
+| **Whisper small.en + dictionary, desktop** | **2.8 s / 3.5 s** | 2.8 s |
+| Whisper small.en + dictionary, 4 cores / 8 GB | 3.7 s / 5.1 s | 4.1 s |
+| **Whisper base.en + dictionary, 4 cores / 8 GB** | **2.2 s / 2.9 s** | 2.3 s (peak 1.2 GB) |
+| Qwen3-ASR + dictionary, desktop | 4.5 s / 6.4 s | 4.5 s |
+
+**Choosing an engine:**
+- **desktop:** Whisper small.en, about 40% fewer errors than Moonshine and the
+  dictionary works;
+- **4 cores / Pi-class:** Whisper base.en;
+- **most accurate:** Qwen3-ASR (`STT_ENGINE=qwen3`), but on CPU it adds 2–4 s
+  per line. It suits push-to-talk batch mode, or the engine's GPU builds.
+
+**Hinglish:** Qwen3-ASR also handles Hindi; a Hinglish fine-tune exists
+([Srota](https://huggingface.co/Surajgameramp/srota), author-reported 15.9% WER
+on conversational Hinglish), not yet tested here.
+
+Settings:
+- Whisper: `WHISPER_MODEL`, `WHISPER_THREADS` (default 4).
+- Qwen3-ASR: `QWEN3_THREADS`. It's built from
+  [antirez/qwen-asr](https://github.com/antirez/qwen-asr) (MIT) in the Docker
+  image; weights download from `Qwen/Qwen3-ASR-0.6B` on first use.
+- Segmenting: `RT_SEGMENT_PAUSE` (0.45 s), `RT_SEGMENT_MAX` (8 s),
+  `RT_SEGMENT_PARTIAL` (1 s; 0 turns partial text off).
+
 ## Raspberry Pi Appliance Deployment
 
 To deploy as a permanent systemd kiosk service on a Raspberry Pi 5 (8GB):
@@ -181,7 +246,7 @@ This automated script installs Debian audio/venv packages, sets up the Python en
 ## Project Structure
 
 - `frontend/` - React (Vite) web frontend (`index.html`, `src/`, styles, and Vite configuration).
-- `backend/` - Python API server (`server.py` and `requirements.txt`) for Moonshine STT, moonshine-voice TTS, and model proxying; `realtime.py` is the streaming WebSocket pipeline, `tools/rt_latency_test.py` measures its latency, and `tools/bench_stt.py` compares English streaming STT engines.
+- `backend/` - Python API server (`server.py` and `requirements.txt`) for STT (Moonshine, Whisper, Qwen3-ASR via `qwen3_asr.py`, Whistle), moonshine-voice TTS, and model proxying; `realtime.py` is the streaming WebSocket pipeline, `tools/rt_latency_test.py` measures its latency, `tools/bench_stt.py` compares English STT engines, and `tools/bench_indic.py` benchmarks Indian-accented English with dictionary biasing.
 - `deploy/` - Parameterizable systemd service unit template (`gemma-translator.service`).
 - `stl/` - STL files for 3D printing the hardware case.
 - `setup.sh` - Automates Python virtual environment creation and dependency installation.

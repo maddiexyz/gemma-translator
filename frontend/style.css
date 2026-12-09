@@ -649,6 +649,19 @@ body {
   width: 100%;
 }
 
+.overlay-body .vocab-input {
+  background-color: var(--bg-black);
+  border: 1px solid var(--border-color);
+  border-radius: 2px;
+  color: var(--red-bright);
+  padding: 4px 6px;
+  font-size: 13px;
+  width: 100%;
+  resize: vertical;
+  user-select: text;
+}
+
+.overlay-body .vocab-input:focus,
 .overlay-body input[type="text"]:focus,
 .overlay-body input[type="password"]:focus,
 .overlay-body select:focus {

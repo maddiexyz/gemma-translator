@@ -119,8 +119,9 @@ export class RealtimeClient {
     if (this.isOpen) this.ws.send(JSON.stringify(this.lastPrepare))
   }
 
-  start({ session, src, dst, srcName, dstName, tts, model }) {
-    this.sendJSON({ type: "start", session, src, dst, srcName, dstName, tts, model })
+  // dictionary: optional list of expected terms for the backend's STT engine.
+  start({ session, src, dst, srcName, dstName, tts, model, dictionary }) {
+    this.sendJSON({ type: "start", session, src, dst, srcName, dstName, tts, model, dictionary })
   }
 
   // Float32Array of 16 kHz mono samples.

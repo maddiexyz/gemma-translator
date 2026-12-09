@@ -33,6 +33,10 @@ function App() {
     // Stream audio over WebSocket and translate while the user talks
     // (backend/realtime.py). Persisted; defaults to on.
     realtime: localStorage.getItem("realtime") !== "false",
+    // Speech-recognition dictionary: expected names, places and jargon, one
+    // per line. Sent to the backend's segment engines (Qwen3-ASR prompt,
+    // Whistle keywords) with every utterance. Persisted.
+    vocabulary: localStorage.getItem("vocabulary") || "",
     visualizerBars: 16,
     systemPrompt: "Translator mode",
     themeColor: localStorage.getItem("themeColor") || "#ffa500",
@@ -59,6 +63,10 @@ function App() {
   useEffect(() => {
     localStorage.setItem("realtime", String(config.realtime))
   }, [config.realtime])
+
+  useEffect(() => {
+    localStorage.setItem("vocabulary", config.vocabulary)
+  }, [config.vocabulary])
 
   useEffect(() => {
     if (config.themeColor) {

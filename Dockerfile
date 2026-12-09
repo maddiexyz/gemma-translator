@@ -4,7 +4,29 @@
 #   ws://<host>:3001  realtime streaming (backend/realtime.py)
 #   http://<host>:3000  /api/stt, /api/tts, /proxy (batch fallback), /health
 #
-# Minimal Pi-equivalent runtime (Debian 12 Bookworm + Python 3.12)
+# Stage 1: build antirez/qwen-asr (pure C Qwen3-ASR engine, MIT) as a shared
+# library for STT_ENGINE=qwen3. Pinned commit; built for a portable CPU
+# baseline (not -march=native): x86-64-v3 (AVX2) or the Pi 5's Cortex-A76.
+FROM python:3.12-slim-bookworm AS qwen-asr
+ARG QWEN_ASR_COMMIT=924694251d9e
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends gcc libc6-dev libopenblas-dev git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+RUN git clone https://github.com/antirez/qwen-asr /src \
+    && cd /src && git checkout "$QWEN_ASR_COMMIT" \
+    && case "$(uname -m)" in \
+         x86_64) ARCH_FLAGS="-march=x86-64-v3" ;; \
+         aarch64) ARCH_FLAGS="-mcpu=cortex-a76" ;; \
+         *) ARCH_FLAGS="" ;; \
+       esac \
+    && gcc -O3 $ARCH_FLAGS -ffast-math -DUSE_BLAS -DUSE_OPENBLAS -I/usr/include/openblas -fPIC -shared \
+         qwen_asr.c qwen_asr_kernels.c qwen_asr_kernels_generic.c qwen_asr_kernels_neon.c \
+         qwen_asr_kernels_avx.c qwen_asr_audio.c qwen_asr_encoder.c qwen_asr_decoder.c \
+         qwen_asr_tokenizer.c qwen_asr_safetensors.c \
+         -o /libqwen_asr.so -lopenblas -lm -lpthread \
+    && cp LICENSE /libqwen_asr.LICENSE
+
+# Stage 2: minimal Pi-equivalent runtime (Debian 12 Bookworm + Python 3.12)
 FROM python:3.12-slim-bookworm
 WORKDIR /app
 
@@ -13,18 +35,22 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     MODEL_NAME=gemma4-e2b \
     HF_REPO=litert-community/gemma-4-E2B-it-litert-lm \
-    MODEL_FILE=gemma-4-E2B-it.litertlm     CACTUS_TELEMETRY=0
+    MODEL_FILE=gemma-4-E2B-it.litertlm \
+    CACTUS_TELEMETRY=0 \
+    HF_HUB_DISABLE_TELEMETRY=1
 
-# libvulkan1 is dynamically linked by litert-lm's liblitert-lm.so
+# libvulkan1 is dynamically linked by litert-lm's liblitert-lm.so;
+# libopenblas0 by the qwen-asr library (STT_ENGINE=qwen3)
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libvulkan1 \
+    && apt-get install -y --no-install-recommends libvulkan1 libopenblas0 \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /data
 
 COPY backend/requirements.txt backend/
 RUN pip install -r backend/requirements.txt
 
-COPY backend/server.py backend/realtime.py backend/
+COPY --from=qwen-asr /libqwen_asr.so /libqwen_asr.LICENSE /opt/qwen-asr/
+COPY backend/server.py backend/realtime.py backend/qwen3_asr.py backend/
 
 COPY <<'EOF' /usr/local/bin/entrypoint.sh
 #!/bin/sh
