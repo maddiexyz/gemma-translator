@@ -16,16 +16,9 @@
 
 import React from "react"
 
-// Fullscreen developer settings: theme color, LLM endpoint/model/key,
-// TTS and realtime toggles, visualizer density, and system volume
-// (proxied to amixer on the Pi via the backend's /api/volume).
-export default function SettingsOverlay({
-  isActive,
-  onClose,
-  config,
-  setConfig,
-  onTestConnection,
-}) {
+// Fullscreen settings: theme color, vocabulary (Whisper hotwords), speech
+// output and visualizer density.
+export default function SettingsOverlay({ isActive, onClose, config, setConfig }) {
   const THEME_COLORS = [
     { name: "RED", value: "#ff4444" },
     { name: "WHITE", value: "#ffffff" },
@@ -35,41 +28,10 @@ export default function SettingsOverlay({
     { name: "ORANGE", value: "#ffa500" },
   ];
 
-  const [systemVolume, setSystemVolume] = React.useState(null);
-
-  React.useEffect(() => {
-    if (isActive) {
-      fetch('/api/volume')
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.volume !== undefined && data.volume !== null) {
-            setSystemVolume(data.volume);
-          }
-        })
-        .catch((e) => console.error("Failed to fetch volume", e));
-    }
-  }, [isActive]);
-
   if (!isActive) return null
 
   const handleChange = (key, value) => {
     setConfig((prev) => ({ ...prev, [key]: value }))
-  }
-
-  const handleVolumeChange = async (action) => {
-    try {
-      const res = await fetch('/api/volume', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action })
-      });
-      const data = await res.json();
-      if (data.volume !== undefined && data.volume !== null) {
-        setSystemVolume(data.volume);
-      }
-    } catch (e) {
-      console.error('Failed to change volume:', e);
-    }
   }
 
   return (
@@ -78,35 +40,12 @@ export default function SettingsOverlay({
       style={{ display: isActive ? "flex" : "none" }}
     >
       <header className="overlay-header">
-        <h2>Developer Settings</h2>
+        <h2>Settings</h2>
         <button className="overlay-close-btn" onClick={onClose}>
           ✕
         </button>
       </header>
       <div className="overlay-body">
-        <div className="form-group" style={{ marginBottom: "10px" }}>
-          <label>System Volume</label>
-          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-            <button
-              className="overlay-btn"
-              style={{ flex: 1 }}
-              onClick={() => handleVolumeChange('down')}
-            >
-              -
-            </button>
-            <span style={{ minWidth: "40px", textAlign: "center", fontWeight: "bold" }}>
-              {systemVolume !== null ? `${systemVolume}%` : "--"}
-            </span>
-            <button
-              className="overlay-btn"
-              style={{ flex: 1 }}
-              onClick={() => handleVolumeChange('up')}
-            >
-              +
-            </button>
-          </div>
-        </div>
-
         <div className="form-group">
           <label>Theme Color</label>
           <div style={{ display: 'flex', gap: '10px', marginTop: '5px' }}>
@@ -131,64 +70,6 @@ export default function SettingsOverlay({
         </div>
 
         <div className="form-group">
-          <label>Translation Engine</label>
-          <div className="engine-choice">
-            {[
-              { id: "gemma", label: "Gemma (LLM)", hint: "all languages" },
-              { id: "mozilla", label: "Mozilla", hint: "German, Spanish, French" },
-            ].map((e) => (
-              <button
-                key={e.id}
-                className={`overlay-btn ${config.mtEngine === e.id ? "selected" : ""}`}
-                onClick={() => handleChange("mtEngine", e.id)}
-                title={e.hint}
-              >
-                {e.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="form-group">
-          <label>API Endpoint</label>
-          <div className="input-inline">
-            <input
-              type="text"
-              value={config.endpointUrl}
-              onChange={(e) => handleChange("endpointUrl", e.target.value)}
-            />
-            <button className="overlay-btn btn-sm" onClick={onTestConnection}>
-              Test
-            </button>
-          </div>
-        </div>
-
-        <div className="form-group">
-          <label>Model Name</label>
-          <input
-            type="text"
-            value={config.modelName}
-            onChange={(e) => handleChange("modelName", e.target.value)}
-            list="model-suggestions"
-          />
-          <datalist id="model-suggestions">
-            <option value="gemma4-e2b"></option>
-            <option value="gemma-4-2b"></option>
-          </datalist>
-        </div>
-
-        <div className="form-group">
-          <label>API Key</label>
-          <input
-            type="password"
-            placeholder="Optional api key"
-            value={config.apiKey}
-            onChange={(e) => handleChange("apiKey", e.target.value)}
-          />
-        </div>
-
-
-        <div className="form-group">
           <label>Vocabulary (one per line: names, places, terms)</label>
           <textarea
             className="vocab-input"
@@ -207,14 +88,6 @@ export default function SettingsOverlay({
               onChange={(e) => handleChange("enableTts", e.target.checked)}
             />
             <span className="checkbox-label">Enable Speech Output</span>
-          </label>
-          <label className="checkbox-container">
-            <input
-              type="checkbox"
-              checked={config.realtime}
-              onChange={(e) => handleChange("realtime", e.target.checked)}
-            />
-            <span className="checkbox-label">Realtime Streaming (WebSocket)</span>
           </label>
         </div>
 

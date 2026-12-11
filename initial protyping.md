@@ -533,6 +533,38 @@ en→es and en→fr**, selectable in the UI next to Gemma.
 
 ---
 
+## 14. Consolidation into the base prototype (2026-12-11)
+
+Everything except **Whisper small.en + vocabulary → Mozilla translation →
+Piper** was removed from the working tree. It remains in git history up to
+`9b799e0`.
+
+- **Removed:**
+  - Gemma / LiteRT-LM and `/proxy`
+  - Moonshine, Qwen3-ASR and Whistle speech recognition
+  - Batch mode: `/api/stt`, `/api/tts`, `/api/translate` and the realtime toggle
+  - The GEMMA / MOZILLA engine switch
+  - Arabic, Japanese, Chinese and Korean targets
+  - Kokoro voices
+  - The Raspberry Pi kiosk scripts and service, and `/api/volume`
+  - The enclosure STL files
+  - `bench_stt.py` and `bench_indic.py`
+- **Smaller install:** 14 Python packages were dropped from
+  `requirements.txt`; the remaining pins are unchanged. The Docker image no
+  longer builds qwen-asr or starts litert-lm.
+- **Check after the purge** (same 133 s Indian-English recording, Spanish,
+  desktop), run in the same session as the pre-purge image for comparison:
+
+| Image | Text after sentence end (avg / p90) | Speech playing after sentence end (avg / p90) | Within 2 s | Within 3 s |
+|---|---|---|---|---|
+| Before purge (`mozilla-mt`) | 1.71 s / 1.97 s | 2.86 s / 4.12 s | 31% | 66% |
+| After purge, run 1 | 1.86 s / 2.36 s | 3.20 s / 4.96 s | 25% | 53% |
+| After purge, run 2 | 1.81 s / 2.13 s | 3.03 s / 4.76 s | 25% | 62% |
+
+  The speech-recognition, segmenting and translation code paths are unchanged.
+  The 0.1–0.15 s gap is within run-to-run noise but was not confirmed with
+  more runs. Container memory was 1.1 GB.
+
 ## Sources
 - Svarah: Evaluating English ASR Systems on Indian Accents: https://arxiv.org/pdf/2305.15760
 - Open ASR Leaderboard adds Indian English (Monsoon): https://huggingface.co/blog/open-asr-leaderboard-global-south

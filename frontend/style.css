@@ -740,32 +740,3 @@ body {
   height: 320px;
 }
 
-
-/* Translation engine: header toggle (also the M key) and settings choice */
-.engine-toggle {
-  margin-left: auto;
-  padding: 1px 7px;
-  border: 1px solid var(--border-color);
-  border-radius: 9px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  cursor: pointer;
-  opacity: 0.85;
-}
-.engine-toggle:hover {
-  opacity: 1;
-}
-.engine-choice {
-  display: flex;
-  gap: 8px;
-}
-.engine-choice .overlay-btn {
-  flex: 1;
-}
-.engine-choice .overlay-btn.selected {
-  outline: 2px solid currentColor;
-  font-weight: 700;
-}

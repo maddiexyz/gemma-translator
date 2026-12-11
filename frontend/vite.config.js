@@ -17,27 +17,15 @@
 import { defineConfig } from "vite"
 import react from "@vitejs/plugin-react"
 
-// Vite serves the UI on :5173 and proxies API routes to the Python backend
-// (the headless Docker container, or start.sh). Point at a backend on another
-// machine with BACKEND_URL=http://<host>:3000 (and VITE_REALTIME_URL for the
-// WebSocket, see src/utils/realtimeClient.js). On the Pi kiosk
-// (start.sh --prod) the backend serves frontend/dist itself instead.
-const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:3000"
+// Vite serves the UI on :5173. The app talks to the backend only over the
+// realtime WebSocket (same host, port 3001 by default); point it at a backend
+// on another machine with VITE_REALTIME_URL=ws://<host>:3001 (see
+// src/utils/realtimeClient.js).
 
 export default defineConfig({
   plugins: [react()],
   server: {
     host: "0.0.0.0",
     port: 5173,
-    proxy: {
-      "/api": {
-        target: BACKEND_URL,
-        changeOrigin: true,
-      },
-      "/proxy": {
-        target: BACKEND_URL,
-        changeOrigin: true,
-      },
-    },
   },
 })

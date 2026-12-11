@@ -15,11 +15,12 @@
 """Stream a WAV file to the realtime WebSocket at real-time pace and report latency.
 
 Usage:
-    python backend/tools/rt_latency_test.py [wav] [--src en --dst es] [--url ws://localhost:3001]
+    python backend/tools/rt_latency_test.py <english.wav> [--dst es] [--url ws://localhost:3001]
 
-With no wav, uses Moonshine's bundled two_cities.wav (English). For each line it
-prints the delay from the moment the speaker finished that line to the
-translation being ready and to the first TTS audio for it being ready.
+For each line it prints the delay from the moment the speaker finished that
+line to the translation being ready and to the first TTS audio for it being
+ready, then simulates the browser's back-to-back playback queue to report when
+translated speech actually starts playing.
 """
 
 import argparse
@@ -27,15 +28,11 @@ import base64
 import io
 import asyncio
 import json
-import os
 import time
 import wave
 
 import numpy as np
 from websockets.asyncio.client import connect
-
-LANG_NAMES = {"en": "English", "es": "Spanish", "de": "German", "fr": "French", "ar": "Arabic", "ja": "Japanese", "zh": "Chinese", "ko": "Korean"}
-
 
 def load_wav_16k(path):
     with wave.open(path, "rb") as wf:
@@ -53,36 +50,28 @@ def load_wav_16k(path):
 
 async def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("wav", nargs="?")
-    ap.add_argument("--src", default="en")
-    ap.add_argument("--dst", default="es")
+    ap.add_argument("wav", help="English speech, 16-bit PCM WAV")
+    ap.add_argument("--dst", default="es", choices=["de", "es", "fr"])
     ap.add_argument("--url", default="ws://localhost:3001")
     ap.add_argument("--chunk-ms", type=int, default=100)
     ap.add_argument("--seconds", type=float, default=0, help="only stream the first N seconds")
     ap.add_argument("--no-tts", action="store_true")
-    ap.add_argument("--mt", default="gemma", choices=["gemma", "mozilla"], help="translation engine")
     args = ap.parse_args()
 
-    path = args.wav
-    if not path:
-        from moonshine_voice import get_assets_path
-        path = os.path.join(get_assets_path(), "two_cities.wav")
-    audio = load_wav_16k(path)
+    audio = load_wav_16k(args.wav)
     if args.seconds:
         audio = audio[: int(args.seconds * 16000)]
     step = 16000 * args.chunk_ms // 1000
 
     async with connect(args.url, max_size=None) as ws:
-        # Preload both languages, like the UI does when lanes are selected.
-        await ws.send(json.dumps({"type": "prepare", "src": args.src, "dst": args.dst, "tts": not args.no_tts, "mt": args.mt}))
+        # Preload models, like the UI does when a target is picked.
+        await ws.send(json.dumps({"type": "prepare", "dst": args.dst, "tts": not args.no_tts}))
         while json.loads(await ws.recv()).get("type") != "prepared":
             pass
         t0 = time.monotonic()
         rel = lambda: time.monotonic() - t0
         await ws.send(json.dumps({
-            "type": "start", "session": "test", "src": args.src, "dst": args.dst,
-            "srcName": LANG_NAMES[args.src], "dstName": LANG_NAMES[args.dst],
-            "tts": not args.no_tts, "mt": args.mt,
+            "type": "start", "session": "test", "dst": args.dst, "tts": not args.no_tts,
         }))
 
         send_start = {}
@@ -118,11 +107,10 @@ async def main():
                 if "audioStart" in m:
                     speech_start[m["line"]] = send_start["t"] - t0 + m["audioStart"]
                 print(f"{t:6.2f}s  FINAL  (+{t - speech_end[m['line']]:.2f}s) {m['text']}")
-            elif kind == "mt_delta":
+            elif kind == "translation":
                 seg_lines.setdefault(m["seg"], m["lines"])
                 if m["seg"] not in seg_end and m["seg"] not in done_tts:
                     seg_end[m["seg"]] = max(speech_end.get(l, t) for l in m["lines"])
-            elif kind == "translation":
                 d = t - max(speech_end.get(l, t) for l in m["lines"])
                 text_lat.append(d)
                 n = len(m["lines"])

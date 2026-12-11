@@ -17,63 +17,27 @@
 import React, { useState, useEffect } from "react"
 import TranslatorApp from "./TranslatorApp"
 import SettingsOverlay from "./components/SettingsOverlay"
-import { testConnectionAPI } from "./utils/api"
 
-// App shell: owns the global config (realtime and themeColor persist in
+// App shell: owns the global config (vocabulary and themeColor persist in
 // localStorage), the settings overlay, and applies the theme by overriding
 // the --bg-black CSS variable.
 function App() {
   // Global configuration
   const [config, setConfig] = useState({
-    endpointUrl: "http://localhost:9379/v1",
-    modelName: "gemma4-e2b",
-    apiKey: "",
-    useProxy: true,
     enableTts: true,
-    // Stream audio over WebSocket and translate while the user talks
-    // (backend/realtime.py). Persisted; defaults to on.
-    realtime: localStorage.getItem("realtime") !== "false",
-    // Speech-recognition dictionary: expected names, places and jargon, one
-    // per line. Sent to the backend's segment engines (Qwen3-ASR prompt,
-    // Whistle keywords) with every utterance. Persisted.
+    // Speech-recognition vocabulary: expected names, places and jargon, one
+    // per line. Sent with every session and passed to Whisper as hotwords.
+    // Persisted.
     vocabulary: localStorage.getItem("vocabulary") || "",
-    // Translation engine: "gemma" (the LLM) or "mozilla" (Firefox
-    // Translations models on the backend; en -> de/es/fr only). Persisted.
-    mtEngine: localStorage.getItem("mtEngine") === "mozilla" ? "mozilla" : "gemma",
     visualizerBars: 16,
-    systemPrompt: "Translator mode",
     themeColor: localStorage.getItem("themeColor") || "#ffa500",
   })
 
   const [isSettingsOpen, setIsSettingsOpen] = useState(false)
 
-  const testConnection = async () => {
-    try {
-      await testConnectionAPI(
-        config.endpointUrl,
-        config.useProxy,
-        config.apiKey,
-      )
-    } catch (err) {
-      // Ignored: API test failure
-    }
-  }
-
-  useEffect(() => {
-    testConnection()
-  }, [])
-
-  useEffect(() => {
-    localStorage.setItem("realtime", String(config.realtime))
-  }, [config.realtime])
-
   useEffect(() => {
     localStorage.setItem("vocabulary", config.vocabulary)
   }, [config.vocabulary])
-
-  useEffect(() => {
-    localStorage.setItem("mtEngine", config.mtEngine)
-  }, [config.mtEngine])
 
   useEffect(() => {
     if (config.themeColor) {
@@ -95,7 +59,7 @@ function App() {
       </div>
 
       <div style={{ height: '100%' }}>
-        <TranslatorApp config={config} setConfig={setConfig} />
+        <TranslatorApp config={config} />
       </div>
 
       <SettingsOverlay
@@ -103,7 +67,6 @@ function App() {
         onClose={() => setIsSettingsOpen(false)}
         config={config}
         setConfig={setConfig}
-        onTestConnection={testConnection}
       />
     </div>
   )

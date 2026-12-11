@@ -113,16 +113,15 @@ export class RealtimeClient {
     this.send(JSON.stringify(obj))
   }
 
-  // Preload STT for src and the TTS voice for dst, and warm the translation
-  // engine (mt: "gemma" | "mozilla").
-  prepare(src, dst, tts, model, mt) {
-    this.lastPrepare = { type: "prepare", src, dst, tts, model, mt }
+  // Preload Whisper, the en -> dst translation model and the dst voice.
+  prepare(dst, tts) {
+    this.lastPrepare = { type: "prepare", dst, tts }
     if (this.isOpen) this.ws.send(JSON.stringify(this.lastPrepare))
   }
 
-  // dictionary: optional list of expected terms for the backend's STT engine.
-  start({ session, src, dst, srcName, dstName, tts, model, mt, dictionary }) {
-    this.sendJSON({ type: "start", session, src, dst, srcName, dstName, tts, model, mt, dictionary })
+  // dictionary: optional list of expected terms (Whisper hotwords).
+  start({ session, dst, tts, dictionary }) {
+    this.sendJSON({ type: "start", session, dst, tts, dictionary })
   }
 
   // Float32Array of 16 kHz mono samples.
