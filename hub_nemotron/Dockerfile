@@ -23,15 +23,21 @@ ENV PIP_NO_CACHE_DIR=1 PYTHONUNBUFFERED=1 \
     GATE_MODE=energy SILERO_THRESHOLD=0.5 \
     SEG_PUNCT=1 SEG_MIN_WORDS_SHORT_PAUSE=6 SEG_LONG_PAUSE_S=1.2 SEG_MAX_WORDS=12 SEG_MAX_AGE_S=4 \
     SEG_HARD_WORDS=20 SEG_HARD_AGE_S=8 SEG_STRIP_FILLERS=1 \
-    MT_BEAM=4 TTS_MAX_BACKLOG_S=5 HUB_LEAD_S=0.1
+    MT_BEAM=4 TTS_MAX_BACKLOG_S=5 HUB_LEAD_S=0.1 \
+    WEB_HTTP_PORT=8080 WEB_HTTPS_PORT=8443 WEB_CERT_DIR=/certs WEB_STATIC=/app/web
 COPY requirements.txt /tmp/requirements.txt
-RUN pip install -r /tmp/requirements.txt && mkdir -p /run/hub /logs /models
+# openssl: the web app creates a self-signed HTTPS certificate on first start
+RUN apt-get update && apt-get install -y --no-install-recommends openssl \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install -r /tmp/requirements.txt && mkdir -p /run/hub /logs /models /certs
 COPY hub /app/hub
+COPY web /app/web
 COPY supervisord.conf /etc/hub/supervisord.conf
 WORKDIR /app
-VOLUME ["/models", "/logs"]
-EXPOSE 9001 9002 9003
-# Healthy = all three ports accept connections; each opens only after its
+VOLUME ["/models", "/logs", "/certs"]
+# 8080/8443: web app (browsers). 9001-9003: raw TCP for send_audio.py / listen.py.
+EXPOSE 8080 8443 9001 9002 9003
+# Healthy = all ports (hub + web app) accept connections; each opens only after its
 # models are loaded and a warm-up inference has run.
 HEALTHCHECK --interval=5s --start-period=180s --start-interval=1s --timeout=2s --retries=3 \
   CMD ["python", "-m", "hub.healthcheck"]

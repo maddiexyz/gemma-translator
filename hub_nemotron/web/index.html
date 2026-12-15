@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live translation</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <h1>Live translation</h1>
+  <p class="sub">English speech, translated and spoken live. Pick your role.</p>
+  <div class="choices">
+    <a class="choice" href="/listen">
+      <strong>Listen</strong>
+      <span>Choose a language channel and hear the translation, with captions.</span>
+    </a>
+    <a class="choice" id="speakLink" href="/speak">
+      <strong>Speak</strong>
+      <span>Use this device's microphone. Needs the speaker code.</span>
+    </a>
+  </div>
+  <p class="note" id="status"></p>
+</main>
+<script>
+  // The microphone only works on HTTPS: send speakers to the HTTPS port.
+  fetch('/api/info').then(r => r.json()).then(info => {
+    if (!window.isSecureContext) {
+      document.getElementById('speakLink').href =
+        `https://${location.hostname}:${info.https_port}/speak`;
+    }
+    document.getElementById('status').textContent =
+      info.speaker_live ? 'A speaker is live now.' : 'No one is speaking yet.';
+  }).catch(() => {});
+</script>
+</body>
+</html>

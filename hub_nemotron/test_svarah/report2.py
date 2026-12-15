@@ -1,7 +1,7 @@
 """Before/after report for the segmentation fixes (runs/v1 vs runs/v2).
 
   python report2.py --manifest /t/set30/manifest.json --runs /t/runs --out /t/runs/compare
-Runs in hub-proto:models (transformers for Whisper's EnglishTextNormalizer).
+Needs transformers (for Whisper's EnglishTextNormalizer).
 
 chrF here is our own implementation (character 1-6-grams, beta 2, spaces
 removed), computed at document level (all clips joined). There are no human
@@ -19,7 +19,7 @@ import re
 import statistics as st
 import sys
 
-sys.path.insert(0, "/harness")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wer import edit_counts  # noqa: E402
 
 FILLER_OUT = re.compile(r"(?<![\w'])(uh|um|euh|äh|ähm|er|hmm|uhm|erm|mm)(?![\w'])", re.I)

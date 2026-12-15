@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Speak · Live translation</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <p><a href="/">← Back</a></p>
+  <h1>Speak</h1>
+  <p class="sub">Speak English into this device's microphone. Listeners hear the translation on their channel.</p>
+
+  <div class="card hidden" id="insecure">
+    <p class="error">The microphone only works over HTTPS.</p>
+    <p><a class="btn primary" id="httpsLink" href="#">Open the secure speaker page</a></p>
+    <p class="note">Your browser will warn about the hub's self-signed certificate. Choose
+      "Advanced" and continue (once per device).</p>
+  </div>
+
+  <div class="card" id="panel">
+    <div class="row">
+      <label for="code">Speaker code</label>
+      <input type="password" id="code" inputmode="numeric" autocomplete="off" class="grow">
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label for="mic">Microphone</label>
+      <select id="mic" class="grow"><option value="">Default microphone</option></select>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary big" id="startBtn">Start speaking</button>
+      <button class="danger big hidden" id="stopBtn">Stop</button>
+    </div>
+    <p class="status" style="margin-top:12px"><span class="dot" id="dot"></span><span id="status">Not live.</span></p>
+    <div class="meter" title="Microphone level"><div id="level"></div></div>
+    <p class="note">Tips: keep the microphone 10–30 cm from your mouth, pause briefly between
+      sentences, and keep this page in the foreground while speaking.</p>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <h2 class="grow">What listeners get</h2>
+      <select id="monitor"></select>
+    </div>
+    <p class="note">Recognised English and the translation, as sent to listeners (text only here).</p>
+    <div class="captions" id="captions"><p class="note">Nothing yet.</p></div>
+  </div>
+</main>
+<script src="/static/speaker.js"></script>
+</body>
+</html>

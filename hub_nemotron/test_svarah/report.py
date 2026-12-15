@@ -4,7 +4,7 @@
 
 WER uses Whisper's EnglishTextNormalizer (openai/whisper-small.en
 normalizer.json, transformers implementation), the scorer that reproduced the
-earlier 9.41% Svarah figure. Needs transformers (run in hub-proto:models).
+earlier 9.41% Svarah figure. Needs transformers.
 """
 
 import argparse
@@ -14,8 +14,8 @@ import os
 import statistics as st
 import sys
 
-sys.path.insert(0, "/harness")
-from wer import edit_counts  # noqa: E402  (hub_proto/harness/wer.py)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from wer import edit_counts  # noqa: E402  (test_svarah/wer.py)
 
 SR_OUT = 22050
 

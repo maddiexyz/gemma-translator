@@ -53,6 +53,58 @@ docker buildx build --platform linux/arm64 -t hub-nemotron:arm64 hub_nemotron
 
 All the Python packages used have aarch64 wheels on PyPI. Whether the INT4 Nemotron export runs on ARM is not verified: its README says "Any modern x86-64 CPU with AVX2".
 
+## Web app on the local network (speaker + listeners in the browser)
+
+Container process `hub/web.py` (pages in `web/`) serves two pages and bridges browser
+WebSockets to the hub's TCP ports; the ASR, translation and speech stages are unchanged.
+It has not been tested end to end yet.
+
+- **Speaker** (`/speak`): enter the speaker code, press Start, and talk. The browser's
+  microphone is resampled to 16 kHz in an AudioWorklet and streamed to the ASR. Press
+  Stop (or close the page) to end the session; the last sentence is still translated.
+  One speaker at a time. The page also shows what listeners on a chosen channel receive.
+- **Listener** (`/listen`): pick a channel (French or German), press Start. Translated
+  speech plays with a 0.35 s jitter buffer; captions show the translation (and,
+  optionally, the English). It reconnects by itself, keeps the screen awake where the
+  browser allows, and can run captions-only.
+
+**Start it on the LAN** (Git Bash, from the repository root, after building the image):
+
+```bash
+docker build -t hub-nemotron:latest hub_nemotron
+bash hub_nemotron/run_lan.sh            # or: bash hub_nemotron/run_lan.sh 192.168.1.20
+docker logs -f hub-nemotron             # wait for "READY: web app ..." (it shows the speaker code)
+```
+
+Then, on any device on the same network:
+
+| Who | Open | Notes |
+|---|---|---|
+| Listeners | `http://<hub-ip>:8080/listen` | No certificate warning; audio needs one tap on Start |
+| Speaker | `https://<hub-ip>:8443/speak` | Browsers allow the microphone only over HTTPS. The certificate is self-signed: choose "Advanced" and continue, once per device |
+
+**Windows host:** allow the two ports through Windows Firewall (PowerShell as administrator), once:
+
+```powershell
+New-NetFirewallRule -DisplayName "Translation hub web" -Direction Inbound -Protocol TCP -LocalPort 8080,8443 -Action Allow -Profile Private
+```
+
+The network must be set to *Private* in Windows, and Docker Desktop publishes `-p` ports
+on all host interfaces. On a Linux board, no extra step is usually needed (open the ports
+if a firewall such as ufw is active).
+
+**Settings** (`hub.env`): `WEB_SPEAKER_CODE` (empty = random 6-digit code printed at
+start), `WEB_LISTENER_CODE` (empty = open to anyone on the network), `WEB_CERT_HOSTS`
+(the hub's IPs/hostnames for the certificate; `run_lan.sh` fills it), `WEB_HTTP_PORT` /
+`WEB_HTTPS_PORT` (0 = off), `WEB_CHANNEL_LABELS`, `HUB_WEB_CPUS`. The certificate is kept
+in `hub_nemotron/certs/`; delete it to make a new one (for example after the hub's IP changes).
+
+**Limits:** audio travels as uncompressed 16-bit PCM over WebSockets (about 256 kbit/s up
+from the speaker and 353 kbit/s down per listener), which suits a few dozen listeners on a
+good Wi-Fi network, not large crowds. Codes are the only access control and traffic on
+:8080 is unencrypted. Phones may pause audio when the screen locks; keep the page open.
+Captions' "seconds after the speaker" compare the phone's clock with the hub's.
+
 ## What happens inside
 
 ```

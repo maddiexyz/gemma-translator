@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listen · Live translation</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main>
+  <p><a href="/">← Back</a></p>
+  <h1>Listen</h1>
+  <p class="sub">Choose a channel, then press Start. Keep this page open.</p>
+
+  <div class="card">
+    <h2>Channel</h2>
+    <div class="channels" id="channels"></div>
+    <div class="row" id="codeRow" style="margin-top:12px">
+      <label for="code">Listener code</label>
+      <input type="password" id="code" inputmode="numeric" autocomplete="off" class="grow">
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="primary big" id="startBtn" disabled>Start listening</button>
+      <button id="stopBtn" class="hidden">Stop</button>
+      <span class="grow"></span>
+      <label for="vol">Volume</label>
+      <input type="range" id="vol" min="0" max="1.5" step="0.05" value="1">
+    </div>
+    <p class="status" style="margin-top:12px"><span class="dot" id="dot"></span><span id="status">Not connected.</span></p>
+    <p class="status"><span class="dot" id="spkDot"></span><span id="spkStatus">Checking for a speaker…</span></p>
+    <div class="row">
+      <label><input type="checkbox" id="showSrc"> Show the English original</label>
+      <label><input type="checkbox" id="mute"> Captions only (no sound)</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Captions</h2>
+    <div class="captions" id="captions"><p class="note">Translations appear here as they are spoken.</p></div>
+  </div>
+</main>
+<script src="/static/listener.js"></script>
+</body>
+</html>
