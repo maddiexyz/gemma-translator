@@ -1,0 +1,387 @@
+[
+ {
+  "id": "test-00001-of-00003_00733",
+  "reference": "During the 4th to 8th centuries, Tamil Nadu saw the rise of the Pallava dynasty under Mahendravarman the first and his son Mamalla Narasimhavarman the first.",
+  "asr": "During the fourth to eighth centuries, Tamil Nadu saw the rise of the Pallava dynasty under Ma Mahendra Varman I and his son Mamalla Nurse Mhmavarman the first",
+  "raw_asr": "During the fourth to eighth centuries, Tamil Nadu saw the rise of the Pallava dynasty under Ma Mahendra Varman I and his son Mamalla Nurse Mhmavarman the first",
+  "segments": [
+   "s2-1",
+   "s2-2"
+  ],
+  "mt_ref_fr": "Du 4ème au 8ème siècle, le Tamil Nadu a vu la montée de la dynastie Pallava sous Mahendravarman le premier et son fils Mamalla Narasimhavarman le premier.",
+  "mt_asr_fr": "Au cours des quatrième à huitième siècles, Tamil Nadu a vu la montée de la dynastie Pallava sous Ma Mahendra Varman I et son fils Mamalla Infirmière Mhmavarman la première",
+  "mt_ref_de": "Während des 4. bis 8. Jahrhunderts, Tamil Nadu sah den Aufstieg der Pallava-Dynastie unter Mahendravarman der erste und sein Sohn Mamalla Narasimhavarman der erste.",
+  "mt_asr_de": "Während des vierten bis achten Jahrhunderts sah Tamil Nadu den Aufstieg der Pallava-Dynastie unter Ma Mahendra Varman I. und seinem Sohn Mamalla Krankenschwester Mhmavarman die erste"
+ },
+ {
+  "id": "test-00002-of-00003_00118",
+  "reference": "has been introduced as the first language in most of the schools, and our regional languages are just the second language, primarily, in most schools.",
+  "asr": "has been introduced as the as the first language in most of the schools and our regional language is are just the second language primarily in most schools",
+  "raw_asr": "has been introduced as the as the first language in most of the schools and our regional language is are just the second language primarily in most schools",
+  "segments": [
+   "s2-3",
+   "s2-4"
+  ],
+  "mt_ref_fr": "a été introduit comme première langue dans la plupart des écoles, et nos langues régionales ne sont que la seconde langue, principalement, dans la plupart des écoles.",
+  "mt_asr_fr": "a été introduit comme la première langue dans la plupart des écoles et notre langue régionale est juste la seconde langue principalement dans la plupart des écoles",
+  "mt_ref_de": "In den meisten Schulen wurde die erste Sprache eingeführt, und unsere Regionalsprachen sind nur die zweite Sprache, vor allem in den meisten Schulen.",
+  "mt_asr_de": "wird eingeführt, da die erste Sprache in den meisten Schulen und unsere regionale Sprache ist nur die zweite Sprache vor allem in den meisten Schulen"
+ },
+ {
+  "id": "test-00002-of-00003_01169",
+  "reference": "Find the top mutual fund schemes rated by credible agencies such as HDB Finance Services",
+  "asr": "Find the top mutual fund schemes rated by credible agencies such as HDB Finance Services",
+  "raw_asr": "Find the top mutual fund schemes rated by credible agencies such as HDB Finance Services",
+  "segments": [
+   "s2-5"
+  ],
+  "mt_ref_fr": "Trouver les meilleurs systèmes de fonds communs de placement notés par des agences crédibles comme HDB Finance Services",
+  "mt_asr_fr": "Trouver les meilleurs systèmes de fonds communs de placement notés par des agences crédibles comme HDB Finance Services",
+  "mt_ref_de": "Finden Sie die besten Fondssysteme, die von glaubwürdigen Agenturen wie HDB Finance Services bewertet werden",
+  "mt_asr_de": "Finden Sie die besten Fondssysteme, die von glaubwürdigen Agenturen wie HDB Finance Services bewertet werden"
+ },
+ {
+  "id": "test-00002-of-00003_00753",
+  "reference": "Alice, who is a royal, finds out that the world outside nobility is much more beautiful and better.",
+  "asr": "Alice who is a Royal finds out that the world outside nobility is much more beautiful",
+  "raw_asr": "Alice who is a Royal finds out that the world outside nobility is much more beautiful",
+  "segments": [
+   "s2-6"
+  ],
+  "mt_ref_fr": "Alice, qui est royale, découvre que le monde extérieur à la noblesse est beaucoup plus beau et meilleur.",
+  "mt_asr_fr": "Alice qui est une Royale découvre que le monde en dehors de la noblesse est beaucoup plus beau",
+  "mt_ref_de": "Alice, die königlich ist, findet heraus, dass die Welt außerhalb des Adels viel schöner und besser ist.",
+  "mt_asr_de": "Alice, ein König, findet heraus, dass die Welt außerhalb Adel ist viel schöner"
+ },
+ {
+  "id": "test-00001-of-00003_01403",
+  "reference": "with whatever ingredients available in the house, like rice boiled with pulses and jaggery.",
+  "asr": "and better with whatever ingredients available in the house like rice boil with pulses and joggery",
+  "raw_asr": "and better with whatever ingredients available in the house like rice boil with pulses and joggery",
+  "segments": [
+   "s2-7",
+   "s2-8"
+  ],
+  "mt_ref_fr": "avec tous les ingrédients disponibles dans la maison, comme le riz bouilli avec des légumineuses et jaggery.",
+  "mt_asr_fr": "et mieux avec tous les ingrédients disponibles dans la maison comme la bouillie de riz avec des légumineuses et jogging",
+  "mt_ref_de": "mit allen Zutaten im Haus, wie Reis mit Hülsenfrüchten und Jaggery gekocht.",
+  "mt_asr_de": "und besser mit allen Zutaten im Haus wie Reis kochen mit Hülsenfrüchten und Joggery"
+ },
+ {
+  "id": "test-00002-of-00003_00767",
+  "reference": "I recently came back from a long vacation to Vietnam. It was one of the most relaxing vacation I have ever been to.",
+  "asr": "I recently came back from a long vacation to Vietnam It was one of the most relaxing vacation I have ever been to",
+  "raw_asr": "I recently came back from a long vacation to Vietnam It was one of the most relaxing vacation I have ever been to",
+  "segments": [
+   "s2-9",
+   "s2-10"
+  ],
+  "mt_ref_fr": "Je suis récemment revenu d'une longue vacances au Vietnam. C'était l'une des vacances les plus relaxantes que j'ai jamais été.",
+  "mt_asr_fr": "Je suis revenu récemment d'une longue vacances au Vietnam C'était l'une des vacances les plus relaxantes que j'ai jamais été à",
+  "mt_ref_de": "Ich kam vor kurzem von einem langen Urlaub nach Vietnam zurück. Es war einer der entspannendsten Urlaub, den ich je hatte.",
+  "mt_asr_de": "Ich kam vor kurzem von einem langen Urlaub nach Vietnam zurück Es war einer der entspannendsten Urlaub, den ich je war"
+ },
+ {
+  "id": "test-00001-of-00003_01692",
+  "reference": "Search for ESIC Centres located in area with pincode 119234 and centre type Employees",
+  "asr": "search for ESIC centers located in area with pen code one one nine two three four",
+  "raw_asr": "search for ESIC centers located in area with pen code one one nine two three four",
+  "segments": [
+   "s2-11"
+  ],
+  "mt_ref_fr": "Recherche de centres ESIC situés dans la zone avec pincode 119234 et type centre Employés",
+  "mt_asr_fr": "recherche de centres ESIC situés dans la zone avec code de stylo un un neuf deux trois quatre",
+  "mt_ref_de": "Suche nach ESIC-Zentren im Bereich mit Pincode 119234 und Zentraltyp Mitarbeiter",
+  "mt_asr_de": "Suche nach ESIC-Zentren im Bereich mit Stift-Code eins eins neun zwei drei vier"
+ },
+ {
+  "id": "test-00002-of-00003_02135",
+  "reference": "And these people land on the earth and the whole show is about how these people survive",
+  "asr": "and center type employees these people land on the Earth and they are they and the whole show is about how these people survive",
+  "raw_asr": "and center type employees these people land on the Earth and they are uh they and the whole uh show is about how these people survive",
+  "segments": [
+   "s2-12",
+   "s2-13"
+  ],
+  "mt_ref_fr": "Et ces gens atterrissent sur la terre et tout le spectacle est sur la façon dont ces gens survivent",
+  "mt_asr_fr": "et les employés de type centre ces gens atterrissent sur la terre et ils sont eux et tout le spectacle est sur la façon dont ces gens survivent",
+  "mt_ref_de": "Und diese Menschen landen auf der Erde und die ganze Show geht darum, wie diese Menschen überleben",
+  "mt_asr_de": "und Center Typ Mitarbeiter diese Menschen landen auf der Erde und sie sind sie und die ganze Show ist darüber, wie diese Menschen überleben"
+ },
+ {
+  "id": "test-00000-of-00003_01274",
+  "reference": "And the reason behind coming back to it again and again, apart from the fact that it is the holy book of Allah,",
+  "asr": "the reason behind coming back to it again and again apart from the fact that it is the holy book of Allah",
+  "raw_asr": "the reason behind coming back to it again and again apart from the fact that it is the holy book of Allah",
+  "segments": [
+   "s2-14",
+   "s2-15"
+  ],
+  "mt_ref_fr": "Et la raison derrière revenir à elle encore et encore, en dehors du fait que c'est le livre saint d'Allah,",
+  "mt_asr_fr": "la raison derrière revenir à elle encore et encore, en dehors du fait que c'est le livre saint d'Allah",
+  "mt_ref_de": "Und der Grund, warum er immer wieder zu ihm zurückkam, abgesehen davon, dass es das heilige Buch Allahs ist,",
+  "mt_asr_de": "der Grund für die Rückkehr zu ihm immer wieder abgesehen von der Tatsache, dass es das heilige Buch Allahs ist"
+ },
+ {
+  "id": "test-00001-of-00003_00128",
+  "reference": "Have you ever taken a trip specifically to attend a music festival or other large event? If so, where and what was it like?",
+  "asr": "have you ever taken a trip specifically to attend a music festival or other large event? If so, where and what was it like",
+  "raw_asr": "have you ever taken a trip specifically to attend a music festival or other large event? If so, where and what was it like",
+  "segments": [
+   "s2-16",
+   "s2-17",
+   "s2-18"
+  ],
+  "mt_ref_fr": "Avez-vous déjà pris un voyage spécifique pour assister à un festival de musique ou à un autre grand événement? Si oui, où et comment était-ce?",
+  "mt_asr_fr": "Avez-vous déjà pris un voyage spécifique pour assister à un festival de musique ou à un autre grand événement? Si oui, où et comment était-ce",
+  "mt_ref_de": "Haben Sie schon einmal eine Reise speziell für ein Musikfestival oder eine andere große Veranstaltung? Wenn ja, wo und wie war es?",
+  "mt_asr_de": "haben Sie jemals eine Reise speziell für ein Musikfestival oder andere große Veranstaltung? Wenn ja, wo und wie war es wie"
+ },
+ {
+  "id": "test-00002-of-00003_01503",
+  "reference": "Like that, before the publish, we have to check the writing again and again if doubtfulness",
+  "asr": "that before the publish we have to check the writing again",
+  "raw_asr": "that uh before the publish uh we have to check the writing again",
+  "segments": [
+   "s2-19"
+  ],
+  "mt_ref_fr": "Comme cela, avant la publication, nous devons vérifier l'écriture encore et encore si douteux",
+  "mt_asr_fr": "qu'avant la publication nous devons vérifier à nouveau l'écriture",
+  "mt_ref_de": "So, vor der Veröffentlichung, müssen wir das Schreiben immer wieder überprüfen, wenn Zweifel",
+  "mt_asr_de": "dass wir vor der Veröffentlichung das Schreiben erneut überprüfen müssen"
+ },
+ {
+  "id": "test-00001-of-00003_00687",
+  "reference": "Whenever I read this book, I feel like this full one book contains the entire",
+  "asr": "and again if doubtfulness whenever I know read this book I feel like this full one book contains the entire",
+  "raw_asr": "and again if uh doubtfulness whenever I uh know read this book I feel uh like this full uh one book contains the entire uh",
+  "segments": [
+   "s2-20",
+   "s2-21"
+  ],
+  "mt_ref_fr": "Chaque fois que je lis ce livre, j'ai l'impression que ce livre complet contient l'intégralité",
+  "mt_asr_fr": "et encore si la doute quand je sais lire ce livre, j'ai l'impression que ce livre complet contient l'intégralité",
+  "mt_ref_de": "Jedes Mal, wenn ich dieses Buch lese, fühle ich mich wie dieses vollständige Buch enthält die gesamte",
+  "mt_asr_de": "und wieder wenn Zweifel, wann immer ich weiß, dieses Buch zu lesen, fühle ich mich wie dieses volle ein Buch enthält die gesamte"
+ },
+ {
+  "id": "test-00001-of-00003_01068",
+  "reference": "And we also have many famous temples such as the Sabarimala Temple and the Arambola",
+  "asr": "then we also have many famous temples such as the Shaburimala Temple and the Aramal",
+  "raw_asr": "then we also have many famous temples such as the Shaburimala Temple and the Aramal",
+  "segments": [
+   "s2-22",
+   "s2-23"
+  ],
+  "mt_ref_fr": "Et nous avons aussi de nombreux temples célèbres tels que le Temple de Sabarimala et l'Arambola",
+  "mt_asr_fr": "puis nous avons aussi beaucoup de temples célèbres tels que le Temple de Shaburimala et l'Aramal",
+  "mt_ref_de": "Und wir haben auch viele berühmte Tempel wie den Sabarimala Tempel und den Arambola",
+  "mt_asr_de": "dann haben wir auch viele berühmte Tempel wie den Shaburimala Tempel und den Aramal"
+ },
+ {
+  "id": "test-00000-of-00003_02042",
+  "reference": "in this world is perfect, nothing in this lifetime is forever, that everybody who starts",
+  "asr": "in this world is perfect nothing in this lifetime is forever that everybody who starts",
+  "raw_asr": "in this world is perfect nothing in this lifetime is forever that everybody who starts",
+  "segments": [
+   "s2-24",
+   "s2-25"
+  ],
+  "mt_ref_fr": "dans ce monde est parfait, rien dans cette vie n'est pour toujours, que tous ceux qui commencent",
+  "mt_asr_fr": "dans ce monde n'est parfait rien dans cette vie est pour toujours que tous ceux qui commencent",
+  "mt_ref_de": "in dieser Welt ist perfekt, nichts in diesem Leben ist für immer, dass jeder, der beginnt",
+  "mt_asr_de": "in dieser Welt ist perfekt nichts in diesem Leben ist für immer, dass jeder, der beginnt"
+ },
+ {
+  "id": "test-00001-of-00003_01379",
+  "reference": "It has started a number of programs to give training to the young people through various government agencies.",
+  "asr": "it has started a number of programs to give training to the young people through various government agencies",
+  "raw_asr": "uh it has started a number of programs uh to give training to the young people through various government agencies",
+  "segments": [
+   "s2-26",
+   "s2-27",
+   "s2-28"
+  ],
+  "mt_ref_fr": "Elle a lancé un certain nombre de programmes de formation des jeunes par l'intermédiaire de divers organismes gouvernementaux.",
+  "mt_asr_fr": "il a lancé un certain nombre de programmes de formation des jeunes par l'intermédiaire de divers organismes gouvernementaux;",
+  "mt_ref_de": "Es hat eine Reihe von Programmen gestartet, um die jungen Menschen durch verschiedene Regierungsbehörden zu schulen.",
+  "mt_asr_de": "Es hat eine Reihe von Programmen gestartet, um den Jugendlichen durch verschiedene Regierungsbehörden Ausbildung zu geben"
+ },
+ {
+  "id": "test-00000-of-00003_01529",
+  "reference": "Further school bus drivers, pay-ons etc also get an opportunity to make some money through these schools",
+  "asr": "further school bus drivers peons etcetera also get an opportunity to make some money through these schools",
+  "raw_asr": "further school bus drivers peons etcetera also get uh an opportunity to make some money through these schools",
+  "segments": [
+   "s2-29"
+  ],
+  "mt_ref_fr": "D'autres conducteurs d'autobus scolaires, des chauffeurs payants, etc., ont également l'occasion de gagner de l'argent grâce à ces écoles.",
+  "mt_asr_fr": "d'autres conducteurs d'autobus scolaires pions etcetera ont également l'occasion de gagner de l'argent par l'intermédiaire de ces écoles",
+  "mt_ref_de": "Weitere Schulbusfahrer, Pay-ons etc. erhalten auch die Möglichkeit, etwas Geld durch diese Schulen zu verdienen",
+  "mt_asr_de": "weitere Schulbusfahrer peons etcetera erhalten auch die Möglichkeit, etwas Geld durch diese Schulen zu verdienen"
+ },
+ {
+  "id": "test-00001-of-00003_00278",
+  "reference": "A single alphabet in the English language can be pronounced in as many as five to six different ways",
+  "asr": "a single alphabet in the English language can be pronounced in as many as five to six different ways",
+  "raw_asr": "a single alphabet in the English language can be pronounced in as many as five to six different ways",
+  "segments": [
+   "s2-30"
+  ],
+  "mt_ref_fr": "Un seul alphabet en langue anglaise peut être prononcé de cinq à six façons différentes.",
+  "mt_asr_fr": "un seul alphabet en langue anglaise peut être prononcé de cinq à six façons différentes",
+  "mt_ref_de": "Ein einzelnes Alphabet in der englischen Sprache kann auf fünf bis sechs verschiedene Arten ausgesprochen werden",
+  "mt_asr_de": "ein einzelnes Alphabet in der englischen Sprache kann auf fünf bis sechs verschiedene Arten ausgesprochen werden"
+ },
+ {
+  "id": "test-00002-of-00003_00229",
+  "reference": "So if we were to prevent or to put a stop to that opportunity, to that gateway, then",
+  "asr": "to put a stop to that opportunity to that gateway",
+  "raw_asr": "to put a stop to that opportunity to that um gateway",
+  "segments": [
+   "s2-31",
+   "s2-32"
+  ],
+  "mt_ref_fr": "Donc, si nous devions empêcher ou mettre un terme à cette opportunité, à cette passerelle, alors",
+  "mt_asr_fr": "de mettre un terme à cette opportunité de cette passerelle",
+  "mt_ref_de": "Wenn wir also diese Gelegenheit verhindern oder ein Ende setzen sollten, an dieses Tor, dann",
+  "mt_asr_de": "zu dieser Gelegenheit zu diesem Gateway einen Halt zu setzen"
+ },
+ {
+  "id": "test-00001-of-00003_01504",
+  "reference": "and it helps us communicate a lot better and far more easily.",
+  "asr": "then and it helps us communicate a lot better",
+  "raw_asr": "then and it um helps us communicate a lot better",
+  "segments": [
+   "s2-33"
+  ],
+  "mt_ref_fr": "et il nous aide à communiquer beaucoup mieux et beaucoup plus facilement.",
+  "mt_asr_fr": "alors et ça nous aide à mieux communiquer",
+  "mt_ref_de": "und es hilft uns, viel besser und viel einfacher zu kommunizieren.",
+  "mt_asr_de": "dann und es hilft uns viel besser zu kommunizieren"
+ },
+ {
+  "id": "test-00000-of-00003_02137",
+  "reference": "I guess the best way for different communities to coexist",
+  "asr": "and far more easily I guess the best way for different communities to coexist",
+  "raw_asr": "and uh far more easily um I guess the best way for different communities to coexist um",
+  "segments": [
+   "s2-34",
+   "s2-35"
+  ],
+  "mt_ref_fr": "Je suppose que le meilleur moyen pour les différentes communautés de coexister",
+  "mt_asr_fr": "Et bien plus facilement, je suppose que la meilleure façon pour les différentes communautés de coexister",
+  "mt_ref_de": "Ich denke, der beste Weg für verschiedene Gemeinschaften zu koexistieren",
+  "mt_asr_de": "und viel leichter denke ich, der beste Weg für verschiedene Gemeinschaften zu koexistieren"
+ },
+ {
+  "id": "test-00001-of-00003_01054",
+  "reference": "I got to know so much about the South culture there and it was a very memorable and good trip for me.",
+  "asr": "I got to know so much about the south culture there and it was a very memorable and good rep for me",
+  "raw_asr": "I got to know so much about the south culture there and it was a very memorable and good rep for me",
+  "segments": [
+   "s2-36",
+   "s2-37"
+  ],
+  "mt_ref_fr": "J'ai beaucoup appris sur la culture du Sud et c'était un très bon voyage pour moi.",
+  "mt_asr_fr": "J'ai beaucoup appris sur la culture sud là-bas et c'était un très mémorable et bon représentant pour moi",
+  "mt_ref_de": "Ich habe so viel über die Kultur des Südens dort erfahren und es war eine sehr unvergessliche und gute Reise für mich.",
+  "mt_asr_de": "Ich habe so viel über die Kultur des Südens dort erfahren und es war ein sehr unvergesslicher und guter Vertreter für mich"
+ },
+ {
+  "id": "test-00001-of-00003_00011",
+  "reference": "trying out traditional remedies until it's too late and it results in a kind of medical negligence",
+  "asr": "trying out traditional remedies until it's too late and it results in a kind of medical neg negligence",
+  "raw_asr": "uh trying out traditional remedies um until it's too late and it results in a kind of medical neg negligence",
+  "segments": [
+   "s2-38",
+   "s2-39"
+  ],
+  "mt_ref_fr": "en essayant les remèdes traditionnels jusqu'à ce qu'il soit trop tard et cela entraîne une sorte de négligence médicale",
+  "mt_asr_fr": "essayer les remèdes traditionnels jusqu'à ce qu'il soit trop tard et cela entraîne une sorte de négligence médicale.",
+  "mt_ref_de": "traditionelle Heilmittel auszuprobieren, bis es zu spät ist und es zu einer Art medizinischer Fahrlässigkeit führt",
+  "mt_asr_de": "Ausprobieren traditionelle Heilmittel, bis es zu spät ist und es führt zu einer Art medizinischer Neg Fahrlässigkeit"
+ },
+ {
+  "id": "test-00001-of-00003_00904",
+  "reference": "Why did I get zero discount when the Karma Kettle Dawn Black Tea mentioned 40 % on order",
+  "asr": "why did I get zero discount when the karma kettle don black tea mentioned forty",
+  "raw_asr": "why did I get zero discount when the karma kettle don black tea mentioned forty",
+  "segments": [
+   "s2-40"
+  ],
+  "mt_ref_fr": "Pourquoi ai-je obtenu zéro réduction lorsque le thé noir Karma Kettle Dawn a mentionné 40 % sur commande",
+  "mt_asr_fr": "pourquoi ai-je obtenu zéro rabais quand la bouilloire karma don thé noir mentionné quarante",
+  "mt_ref_de": "Warum habe ich keinen Rabatt bekommen, als der Karma Kettle Dawn Black Tea 40 % auf Bestellung erwähnt hat?",
+  "mt_asr_de": "Warum habe ich Null Rabatt, wenn das Karma Wasserkocher Don schwarzen Tee erwähnt vierzig"
+ },
+ {
+  "id": "test-00002-of-00003_00847",
+  "reference": "all the major religions of India in Darbhanga, including Hinduism, Islam, Sikhism",
+  "asr": "percent on order all the major religions of India and Darbanga including Hinduism Islam Sikhism",
+  "raw_asr": "percent on order all the major religions of India and Darbanga including uh Hinduism Islam Sikhism",
+  "segments": [
+   "s2-41",
+   "s2-42"
+  ],
+  "mt_ref_fr": "toutes les principales religions de l'Inde à Darbhanga, y compris l'hindouisme, l'islam, le sikhisme",
+  "mt_asr_fr": "pour cent sur ordre toutes les principales religions de l'Inde et Darbanga y compris l'hindouisme Islam Sikhisme",
+  "mt_ref_de": "alle großen Religionen Indiens in Darbhanga, einschließlich Hinduismus, Islam, Sikhismus",
+  "mt_asr_de": "Prozent auf Bestellung alle wichtigen Religionen von Indien und Darbanga einschließlich Hinduismus Islam Sikhism"
+ },
+ {
+  "id": "test-00000-of-00003_00538",
+  "reference": "My favorite English TV show is GPS by Farih Zagharia on CNN International. I like his presentation",
+  "asr": "my favorite English TV show is GPS by Farizagaria on CNN International I like his presentation",
+  "raw_asr": "my favorite English TV show is uh GPS by Farizagaria on CNN International I like his uh presentation",
+  "segments": [
+   "s2-43",
+   "s2-44"
+  ],
+  "mt_ref_fr": "Ma série préférée est le GPS de Farih Zagharia sur CNN International. J'aime sa présentation",
+  "mt_asr_fr": "mon émission de télévision anglaise préférée est GPS de Farizagaria sur CNN International J'aime sa présentation",
+  "mt_ref_de": "Meine Lieblings-Englisch-TV-Show ist GPS von Farih Zagharia auf CNN International. Ich mag seine Präsentation",
+  "mt_asr_de": "meine Lieblings-Englisch-TV-Show ist GPS von Farizagaria auf CNN International Ich mag seine Präsentation"
+ },
+ {
+  "id": "test-00000-of-00003_01632",
+  "reference": "because initially it was a bit too abstract for me",
+  "asr": "because initially it was bit too abstract for me",
+  "raw_asr": "because um initially um it was bit uh too abstract for me",
+  "segments": [
+   "s2-45"
+  ],
+  "mt_ref_fr": "parce que d'abord c'était un peu trop abstrait pour moi",
+  "mt_asr_fr": "parce qu'au départ c'était un peu trop abstrait pour moi",
+  "mt_ref_de": "denn anfangs war es ein bisschen zu abstrakt für mich",
+  "mt_asr_de": "weil es anfangs zu abstrakt für mich war"
+ },
+ {
+  "id": "test-00001-of-00003_01090",
+  "reference": "Please enter your MPIN to finish your vaccine registration for mobile number 92688170695",
+  "asr": "please enter your MPIN to finish your vaccine registration for mobile number nine two six double eight one seven zero",
+  "raw_asr": "please enter your MPIN to finish your vaccine registration for mobile number nine two six double eight one seven zero",
+  "segments": [
+   "s2-46",
+   "s2-47"
+  ],
+  "mt_ref_fr": "Veuillez entrer votre NASM pour terminer l'enregistrement de votre vaccin pour le numéro mobile 92688170695",
+  "mt_asr_fr": "S'il vous plaît entrer votre NIPM pour terminer l'enregistrement de votre vaccin pour le numéro mobile neuf deux six double huit un sept zéro",
+  "mt_ref_de": "Bitte geben Sie Ihr MPIN ein, um Ihre Impfstoff-Registrierung für die Handynummer 92688170695 abzuschließen.",
+  "mt_asr_de": "Bitte geben Sie Ihre MPIN, um Ihre Impfstoff-Registrierung für mobile Nummer neun zwei sechs doppelt acht ein sieben Null zu beenden"
+ },
+ {
+  "id": "test-00000-of-00003_01825",
+  "reference": "is because we celebrate the differences instead of you know fine-combing",
+  "asr": "six nine five as we celebrate the differences instead of you know fine combing",
+  "raw_asr": "six nine five as we celebrate the differences instead of um you know fine combing",
+  "segments": [
+   "s2-48",
+   "s2-49"
+  ],
+  "mt_ref_fr": "c'est parce que nous célébrons les différences au lieu de vous savez bien se rassembler",
+  "mt_asr_fr": "six neuf cinq alors que nous célébrons les différences au lieu de vous savez bien peigner",
+  "mt_ref_de": "ist, weil wir feiern die Unterschiede statt Sie wissen, fein-kombing",
+  "mt_asr_de": "sechs neun fünf feiern wir die Unterschiede statt Sie wissen feines Kämmen"
+ }
+]

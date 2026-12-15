@@ -1,0 +1,49 @@
+clip,channel,segment,reason,skipped,audio_end_s,asr_release_s,mt_s,tts_first_s,lag_first_audio_s,started_while_sending,enc_ms_avg,en,text
+test-00000-of-00003_00595,fr,s3-1,pause,False,2.08,0.862,0.063,0.168,1.095,True,234.1,And they'll show the,Et ils montreront les
+test-00000-of-00003_00595,fr,s3-2,pause,False,4.8,0.447,0.074,0.203,0.728,True,234.2,uh mangana puja,Mangana puja
+test-00000-of-00003_00595,fr,s3-3,pause,False,8.418,0.687,0.083,0.226,0.998,True,234.5,and they recite Mal Sri also,et ils récitent Mal Sri aussi
+test-00000-of-00003_00595,de,s3-1,pause,False,2.08,0.862,0.062,0.174,1.099,True,234.1,And they'll show the,Und sie zeigen die
+test-00000-of-00003_00595,de,s3-2,pause,False,4.8,0.447,0.092,0.203,0.745,True,234.2,uh mangana puja,uh mangana puja
+test-00000-of-00003_00595,de,s3-3,pause,False,8.418,0.687,0.099,0.255,1.043,True,234.5,and they recite Mal Sri also,Und sie rezitieren auch Mal Sri
+test-00002-of-00003_00743,fr,s8-4,age,False,3.52,1.281,0.121,0.313,1.717,True,237.9,I wanna get and roll myself in an institute offering,Je veux me lancer dans une offre d'institut
+test-00002-of-00003_00743,fr,s8-5,pause,False,6.3,0.624,0.092,0.439,1.16,True,247.9,programs in hotel management and catering,programmes de gestion hôtelière et de restauration
+test-00002-of-00003_00743,fr,s8-6,punct,False,6.718,0.489,0.059,0.111,3.738,True,250.2,.,C'est vrai.
+test-00002-of-00003_00743,fr,s8-7,words,False,10.157,0.868,0.167,0.449,1.487,True,247.6,Can I get a list of such institutes in the academic year,Puis-je obtenir une liste de ces instituts dans l'année académique
+test-00002-of-00003_00743,fr,s8-8,end,False,11.678,0.478,0.094,0.18,3.013,False,248.7,twenty nineteen to twenty twenty,Vingt-neuf à vingt-deux
+test-00002-of-00003_00743,de,s8-4,age,False,3.52,1.281,0.115,0.368,1.766,True,237.9,I wanna get and roll myself in an institute offering,Ich will mich in einem Institut anbieten lassen.
+test-00002-of-00003_00743,de,s8-5,pause,False,6.3,0.624,0.084,0.353,1.454,True,247.9,programs in hotel management and catering,Programme im Hotelmanagement und Catering
+test-00002-of-00003_00743,de,s8-6,punct,True,6.718,0.489,0.061,,,False,250.2,.,. .
+test-00002-of-00003_00743,de,s8-7,words,False,10.157,0.868,0.123,0.563,1.559,False,247.6,Can I get a list of such institutes in the academic year,Kann ich eine Liste solcher Institute im akademischen Jahr bekommen?
+test-00002-of-00003_00743,de,s8-8,end,False,11.678,0.478,0.074,0.301,3.688,False,248.7,twenty nineteen to twenty twenty,zwanzig neunzehn bis zwanzig zwanzig
+test-00002-of-00003_00935,fr,s14-9,pause,False,1.86,1.1,0.042,0.131,1.277,True,232.6,Uh artist,Artiste
+test-00002-of-00003_00935,fr,s14-10,age,False,5.717,1.523,0.12,0.28,1.927,True,238.4,and artisans from all over state come,et les artisans de tout l'état viennent
+test-00002-of-00003_00935,fr,s14-11,pause,False,8.277,0.858,0.094,0.261,1.323,True,243.1,to exhibit their handmade products,pour exposer leurs produits faits à la main
+test-00002-of-00003_00935,fr,s14-12,pause,False,10.26,0.67,0.057,0.159,1.278,True,244.1,like um,comme um
+test-00002-of-00003_00935,fr,s14-13,pause,False,12.018,0.653,0.053,0.244,0.952,True,245.4,traditional handicrafts,artisanat traditionnel
+test-00002-of-00003_00935,fr,s14-14,pause,False,14.618,0.603,0.062,0.313,0.98,True,244.7,garments and locally made,vêtements et vêtements fabriqués localement
+test-00002-of-00003_00935,fr,s14-15,pause,False,16.117,0.992,0.074,0.244,1.878,False,243.8,can and bamboo products,canette et produits en bambou
+test-00002-of-00003_00935,de,s14-9,pause,False,1.86,1.1,0.041,0.144,1.286,True,232.6,Uh artist,Künstler
+test-00002-of-00003_00935,de,s14-10,age,False,5.717,1.523,0.096,0.317,1.939,True,238.4,and artisans from all over state come,und Handwerker aus dem ganzen Staat kommen
+test-00002-of-00003_00935,de,s14-11,pause,False,8.277,0.858,0.083,0.312,1.604,True,243.1,to exhibit their handmade products,ihre handgemachten Produkte auszustellen
+test-00002-of-00003_00935,de,s14-12,pause,False,10.26,0.67,0.041,0.113,1.987,True,244.1,like um,Wie um
+test-00002-of-00003_00935,de,s14-13,pause,False,12.018,0.653,0.042,0.26,1.099,True,245.4,traditional handicrafts,traditionelles Kunsthandwerk
+test-00002-of-00003_00935,de,s14-14,pause,False,14.618,0.603,0.061,0.237,0.906,True,244.7,garments and locally made,Kleidung und lokal hergestellt
+test-00002-of-00003_00935,de,s14-15,pause,False,16.117,0.992,0.065,0.257,1.317,False,243.8,can and bamboo products,Dosen und Bambusprodukte
+test-00002-of-00003_02156,fr,s20-16,pause,False,3.34,1.243,0.103,0.212,1.56,True,234.1,Previously it used to be the,"Auparavant, c'était le"
+test-00002-of-00003_02156,fr,s20-17,pause,False,5.798,0.802,0.052,0.134,0.99,True,234.5,uh richer,uh plus riche
+test-00002-of-00003_02156,fr,s20-18,pause,False,7.537,0.959,0.042,0.197,1.201,True,233.5,peoples,des peuples autochtones
+test-00002-of-00003_02156,fr,s20-19,pause,False,9.138,1.154,0.044,0.124,1.323,True,234.6,uh language,uh langue
+test-00002-of-00003_02156,fr,s20-20,pause,False,11.58,0.612,0.045,0.113,0.773,True,233.9,or uh,ou euh
+test-00002-of-00003_02156,fr,s20-21,pause,False,16.218,1.16,0.093,0.229,1.484,True,233.6,only few people can talk,Seulement peu de gens peuvent parler
+test-00002-of-00003_02156,fr,s20-22,end,False,18.76,0.463,0.048,0.122,0.636,False,233.6,in English,en anglais
+test-00002-of-00003_02156,de,s20-16,pause,False,3.34,1.243,0.078,0.144,1.468,True,234.1,Previously it used to be the,Früher war es die
+test-00002-of-00003_02156,de,s20-17,pause,False,5.798,0.802,0.052,0.111,0.968,True,234.5,uh richer,reicher
+test-00002-of-00003_02156,de,s20-18,pause,False,7.537,0.959,0.032,0.114,1.108,True,233.5,peoples,Menschen
+test-00002-of-00003_02156,de,s20-19,pause,False,9.138,1.154,0.043,0.093,1.292,True,234.6,uh language,Sprache
+test-00002-of-00003_02156,de,s20-20,pause,False,11.58,0.612,0.041,0.139,0.795,True,233.9,or uh,oder uh
+test-00002-of-00003_02156,de,s20-21,pause,False,16.218,1.16,0.062,0.223,1.448,True,233.6,only few people can talk,Nur wenige Leute können reden
+test-00002-of-00003_02156,de,s20-22,end,False,18.76,0.463,0.038,0.114,0.618,False,233.6,in English,Englisch
+test-00001-of-00003_01374,fr,s27-23,age,False,4.56,0.821,0.145,0.482,1.451,True,237.8,Goa is traditionally known as a tourist paradise for its natural,Goa est traditionnellement connu comme un paradis touristique pour son naturel
+test-00001-of-00003_01374,fr,s27-24,end,False,8.0,1.166,0.083,0.449,1.701,False,241.4,"scenery, beautiful beaches and cultural diversity","paysages, belles plages et diversité culturelle"
+test-00001-of-00003_01374,de,s27-23,age,False,4.56,0.821,0.128,0.453,1.405,True,237.8,Goa is traditionally known as a tourist paradise for its natural,Goa ist traditionell als touristisches Paradies für seine natürlichen
+test-00001-of-00003_01374,de,s27-24,end,False,8.0,1.166,0.083,0.429,1.682,False,241.4,"scenery, beautiful beaches and cultural diversity","Landschaft, schöne Strände und kulturelle Vielfalt"
