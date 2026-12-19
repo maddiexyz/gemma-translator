@@ -1,0 +1,46 @@
+{
+ "machine": "x86_64",
+ "python": "3.11.18",
+ "A_standalone_receiver_ui": {
+  "bare": {
+   "VmHWM": 12.5,
+   "VmRSS": 12.4
+  },
+  "after_rx_ui_import": {
+   "VmHWM": 13.5,
+   "VmRSS": 13.5
+  },
+  "running": {
+   "VmHWM": 13.8,
+   "VmRSS": 13.8
+  },
+  "messages": 54
+ },
+ "B_receiver_ui_inside_voice_process": {
+  "bare": {
+   "VmHWM": 12.5,
+   "VmRSS": 12.4
+  },
+  "after_tts_import": {
+   "VmHWM": 49.2,
+   "VmRSS": 49.0
+  },
+  "after_rx_ui_import": {
+   "VmHWM": 49.6,
+   "VmRSS": 49.6
+  },
+  "running": {
+   "VmHWM": 49.9,
+   "VmRSS": 49.9
+  },
+  "messages": 41
+ },
+ "C_alsa_aplay": {
+  "aplay_version": "aplay: version 1.2.14 by Jaroslav Kysela <perex@perex.cz>",
+  "sampled_max_rss_mb": 2.9,
+  "hwm_mb": 2.9,
+  "device": "null",
+  "format": "S16_LE mono 22050 Hz, fed in 100 ms chunks"
+ },
+ "B_increment_mb": 0.9
+}

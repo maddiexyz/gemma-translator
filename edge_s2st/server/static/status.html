@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status · Live translation</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<style>
+  :root { --bg:#0f1216; --panel:#171b21; --text:#eef1f4; --muted:#9aa4b1; --line:#29303a; --ok:#6fcf73; --warn:#f0b24a; --bad:#ff6b6b; color-scheme: dark light; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f6f7f9; --panel:#fff; --text:#15191e; --muted:#5d6673; --line:#dfe3e8; --ok:#2e7d32; --warn:#a15c00; --bad:#c62828; } }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1100px; margin:0 auto; padding:14px; }
+  h1 { font-size:1.2rem; margin:4px 0 10px; } h2 { font-size:1rem; margin:0 0 8px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px; margin:10px 0; overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  th, td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; }
+  td.num, th.num { text-align:right; }
+  .kv { display:grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap:6px 14px; }
+  .kv div span { color:var(--muted); display:block; font-size:.8rem; }
+  .muted { color:var(--muted); } .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  pre { margin:0; white-space:pre-wrap; word-break:break-word; font-size:.8rem; }
+  [lang|="ne"]{font-family:"Noto Sans Devanagari",sans-serif} [lang|="dz"]{font-family:"Noto Serif Tibetan",serif}
+  [lang|="ur"]{font-family:"Noto Nastaliq Urdu","Noto Sans Arabic",serif} [lang|="my"]{font-family:"Noto Sans Myanmar",sans-serif}
+  [lang|="si"]{font-family:"Noto Sans Sinhala",sans-serif}
+</style>
+</head>
+<body>
+<main>
+  <h1>Device status <span class="muted" id="updated"></span></h1>
+  <div class="card"><h2>Server</h2><div class="kv" id="server"></div></div>
+  <div class="card"><h2>Channels</h2><table id="channels"></table>
+    <p class="muted">Latency columns: pipeline time from the end of the source speech to publication (p50 / p90 over the
+      last 512 events), measured on the device clock. "Audio" = listeners receiving speech, by codec.</p></div>
+  <div class="card"><h2>Pipeline stages</h2><table id="stages"></table><p class="muted" id="stagesNote"></p></div>
+  <div class="card"><h2>System</h2><div class="kv" id="system"></div></div>
+  <div class="card"><h2>Pipeline telemetry (raw)</h2><pre id="raw"></pre></div>
+</main>
+<script src="/static/status.js"></script>
+</body>
+</html>

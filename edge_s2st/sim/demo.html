@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hub and nodes · demo</title>
+<style>
+  :root { color-scheme: dark; --bg:#14171c; --card:#1d2128; --line:#2c323b; --ink:#e8eaed; --mute:#9aa3ad; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:18px; font-weight:600; }
+  header p { margin:4px 0 0; color:var(--mute); font-size:13px; }
+  main { display:grid; grid-template-columns:minmax(320px, 1fr) 2fr; gap:14px; padding:14px 20px; }
+  @media (max-width: 1000px) { main { grid-template-columns:1fr; } }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden;
+            display:flex; flex-direction:column; min-height:0; }
+  section h2 { margin:0; padding:10px 12px; font-size:14px; font-weight:600; border-bottom:1px solid var(--line); }
+  section h2 small { color:var(--mute); font-weight:400; margin-left:6px; }
+  iframe { border:0; width:100%; display:block; background:#171b21; }
+  #speaker iframe { height:calc(100vh - 185px); min-height:480px; }
+  #nodes { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:14px; }
+  #nodes iframe { height:calc(100vh - 185px); min-height:480px; }
+  .note { color:var(--mute); font-size:13px; padding:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hub and nodes: live demo</h1>
+  <p id="lead">Speak English on the left. The hub recognizes it, translates it into all 10 languages and sends only text, over UDP
+     multicast. Each receiver is a separate node container, like one listener's device: it joins one language and synthesizes that
+     language's speech itself. Pick a language on a receiver to switch that node (its voice loads in about a second); press
+     <b>Tap to start</b> to hear it. Simulated: containers on this PC, so speeds are PC speeds, not Pi 5 or Cubie A7Z speeds.</p>
+</header>
+<main>
+  <section id="speaker">
+    <h2>Hub · speaker<small>microphone → speech recognition → translation</small></h2>
+    <iframe src="/speak" allow="microphone; autoplay" title="Speaker"></iframe>
+  </section>
+  <div id="nodes"></div>
+</main>
+<script>
+(function () {
+  var NODES = /*NODES*/[];
+  var CODE = /*CODE*/"";
+  var INPUT = /*INPUT*/"speak";
+  if (INPUT !== 'speak') {
+    var lead = document.getElementById('lead');
+    lead.innerHTML = lead.innerHTML.replace('Speak English on the left.', 'A recorded English stream is playing into the hub (no microphone in this mode).');
+  }
+  try { if (CODE) localStorage.setItem('s2st.speakerCode', CODE); } catch (e) { /* private mode */ }
+  var box = document.getElementById('nodes');
+  if (!NODES.length) { box.innerHTML = '<p class="note">No nodes were given (--demo-nodes).</p>'; return; }
+  function render() {
+    box.innerHTML = '';
+    NODES.forEach(function (n, i) {
+      var s = document.createElement('section');
+      var h = document.createElement('h2');
+      h.textContent = 'Receiver ' + (i + 1);
+      var sm = document.createElement('small');
+      sm.textContent = 'node container, port ' + n.port + ', starts on ' + n.lang;
+      h.appendChild(sm);
+      var f = document.createElement('iframe');
+      f.src = location.protocol + '//' + location.hostname + ':' + n.port + '/?lang=' + encodeURIComponent(n.lang);
+      f.allow = 'autoplay';
+      f.title = 'Receiver ' + (i + 1);
+      s.appendChild(h); s.appendChild(f); box.appendChild(s);
+    });
+  }
+  render();
+})();
+</script>
+</body>
+</html>

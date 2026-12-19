@@ -1,0 +1,668 @@
+{
+ "a": "x86",
+ "b": "arm64-a76",
+ "cpu": {
+  "a": {
+   "machine": "x86_64",
+   "QEMU_CPU": null,
+   "onnxruntime": "1.32.0",
+   "bundled_ort_versions": {
+    "moonshine_voice.libs/libonnxruntime-13ab8084.so.1": "1.23.2",
+    "moonshine_voice/libmoonshine.so": "1.23.2",
+    "sherpa_onnx/lib/_sherpa_onnx.cpython-311-x86_64-linux-gnu.so": "1.28.2",
+    "sherpa_onnx/lib/libonnxruntime.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-c-api.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-cxx-api.so": "1.28.2"
+   }
+  },
+  "b": {
+   "machine": "aarch64",
+   "QEMU_CPU": "cortex-a76",
+   "onnxruntime": "1.32.0",
+   "bundled_ort_versions": {
+    "moonshine_voice.libs/libonnxruntime-ab8c4363.so.1": "1.23.2",
+    "moonshine_voice/libmoonshine.so": "1.23.2",
+    "sherpa_onnx/lib/_sherpa_onnx.cpython-311-aarch64-linux-gnu.so": "1.28.2",
+    "sherpa_onnx/lib/libonnxruntime.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-c-api.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-cxx-api.so": "1.28.2"
+   },
+   "vs_pi5": {
+    "pi5_features": [
+     "fp",
+     "asimd",
+     "evtstrm",
+     "aes",
+     "pmull",
+     "sha1",
+     "sha2",
+     "crc32",
+     "atomics",
+     "fphp",
+     "asimdhp",
+     "cpuid",
+     "asimdrdm",
+     "lrcpc",
+     "dcpop",
+     "asimddp"
+    ],
+    "missing_vs_pi5": [
+     "evtstrm"
+    ],
+    "extra_vs_pi5": [],
+    "midr_matches_pi5_a76_r4p1": true,
+    "has": {
+     "asimddp": true,
+     "fphp": true,
+     "asimdhp": true,
+     "i8mm": false,
+     "bf16": false,
+     "sve": false,
+     "sve2": false,
+     "sme": false,
+     "sme2": false,
+     "asimdfhm": false
+    }
+   },
+   "hwcap": {
+    "AT_HWCAP": "0x119ffb",
+    "AT_HWCAP2": "0x0",
+    "decoded": [
+     "fp",
+     "asimd",
+     "aes",
+     "pmull",
+     "sha1",
+     "sha2",
+     "crc32",
+     "atomics",
+     "fphp",
+     "asimdhp",
+     "cpuid",
+     "asimdrdm",
+     "lrcpc",
+     "dcpop",
+     "asimddp"
+    ],
+    "decoded_equals_cpuinfo_features": true
+   }
+  }
+ },
+ "mt": {
+  "identical": 13,
+  "different": 17,
+  "total": 30,
+  "src_ids_identical": true,
+  "items": [
+   {
+    "i": 0,
+    "encoder_cross_kv": {
+     "arrays": 24,
+     "bitwise_identical": false,
+     "max_abs_diff": 1.1482011079788208,
+     "max_rel": 0.07410487365824388,
+     "min_corr": 0.998807153060545
+    },
+    "start_step_best_diff": 0.07077884674072266
+   },
+   {
+    "i": 1,
+    "encoder_cross_kv": {
+     "arrays": 24,
+     "bitwise_identical": false,
+     "max_abs_diff": 1.0021919012069702,
+     "max_rel": 0.05698402476556533,
+     "min_corr": 0.9988777812556141
+    },
+    "start_step_best_diff": 0.07639026641845703
+   },
+   {
+    "i": 2,
+    "encoder_cross_kv": {
+     "arrays": 24,
+     "bitwise_identical": false,
+     "max_abs_diff": 0.832486093044281,
+     "max_rel": 0.045031617570588614,
+     "min_corr": 0.9992603658419997
+    },
+    "start_step_best_diff": 0.05580329895019531
+   }
+  ],
+  "differences": [
+   {
+    "sentence": 0,
+    "lang": "npi_Deva",
+    "first_divergent_token": 9,
+    "len_a": 64,
+    "len_b": 65,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁विश्वविद्यालय",
+     "को",
+     "▁मेडिकल"
+    ],
+    "a_next_pieces": [
+     "▁स्कूल",
+     "का",
+     "▁वैज्ञानिक",
+     "हरूले"
+    ],
+    "b_next_pieces": [
+     "▁स्",
+     "कुल",
+     "का",
+     "▁वैज्ञानिक"
+    ],
+    "best_logit_at_divergence_a": 15.579551696777344,
+    "best_logit_at_divergence_b": 15.75263786315918,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "सोमबार स्टानफोर्ड विश्वविद्यालयको मेडिकल स्कूलका वैज्ञानिकहरूले नयाँ निदान उपकरणको आविष्कारको घोषणा गरे जसले कोशिकालाई प्रकार अनुसार क्रमबद्ध गर्न सक्छः एउटा सानो प्रिन्टेबल चिप जुन मानक स्याही जेट प्रिन्टरको प्रयोग गरेर लगभग एक अमेरिकी सेन्टको लागि उत्पादन गर्न सकिन्छ।",
+    "text_b": "सोमबार स्टानफोर्ड विश्वविद्यालयको मेडिकल स्कुलका वैज्ञानिकहरूले नयाँ निदान उपकरणको आविष्कारको घोषणा गरे जसले कोशिकालाई प्रकार अनुसार क्रमबद्ध गर्न सक्छः एउटा सानो प्रिन्टेबल चिप जुन मानक स्याही जेट प्रिन्टरको प्रयोग गरेर लगभग एक अमेरिकी सेन्टको लागि उत्पादन गर्न सकिन्छ।"
+   },
+   {
+    "sentence": 0,
+    "lang": "dzo_Tibt",
+    "first_divergent_token": 44,
+    "len_a": 83,
+    "len_b": 82,
+    "stop_a": "loop",
+    "stop_b": "loop",
+    "context_pieces": [
+     "ཆས་",
+     "གསརཔ་",
+     "ཅིག་"
+    ],
+    "a_next_pieces": [
+     "▁བཟ",
+     "ོ་",
+     "སྐྲ",
+     "ུན་"
+    ],
+    "b_next_pieces": [
+     "བཟོ་",
+     "ཡོད་པའི་",
+     "སྐོར་ལས་",
+     "▁གས"
+    ],
+    "best_logit_at_divergence_a": 15.598654747009277,
+    "best_logit_at_divergence_b": 15.652398109436035,
+    "tokens_equal_after_divergence": 10,
+    "text_a": "ཁ་ཙ་ བདུན་ཕྲག་༡ གི་རིང་ལུ་ ཨིསི་ཊཱན་ཕཱོལ་ ཡུ་ནི་versity གི་སྨན་སྦྱོར་སློབ་གྲྭ་ལས་ཨིན་མི་ ཚན་རིག་པ་ཚུ་གིས་ ཐད་རིག་གི་འཕྲུལ་ཆས་གསརཔ་ཅིག་ བཟོ་སྐྲུན་འབད་ཡོདཔ་ལས་ ཌའི་ལོག་གི་རིགས་དང་འཁྲིལ་ཏེ་ ཌའི་ལོག་གི་ ཌའི་ལོག་གི་རིགས་དབྱེ་ཞིབ་འབད་ཚུགས་ནི་ཨིན་མས། འདི་ཡང་ ཌའི་ལོག་གི་",
+    "text_b": "ཁ་ཙ་ བདུན་ཕྲག་༡ གི་རིང་ལུ་ ཨིསི་ཊཱན་ཕཱོལ་ ཡུ་ནི་versity གི་སྨན་སྦྱོར་སློབ་གྲྭ་ལས་ཨིན་མི་ ཚན་རིག་པ་ཚུ་གིས་ ཐད་རིག་གི་འཕྲུལ་ཆས་གསརཔ་ཅིག་བཟོ་ཡོད་པའི་སྐོར་ལས་ གསལ་བསྒྲགས་འབད་ཡོདཔ་ད་ འདི་གིས་ ཌའི་ལོག་གི་རིགས་དང་བསྟུན་ཏེ་ ཌའི་ལོག་གི་རིགས་དབྱེ་ཞིབ་འབད་ཚུགསཔ་ཨིན། འདི་ཡང་ ཌའི་ལོག་གི་"
+   },
+   {
+    "sentence": 0,
+    "lang": "urd_Arab",
+    "first_divergent_token": 24,
+    "len_a": 81,
+    "len_b": 81,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "ی",
+     "▁آل",
+     "ہ"
+    ],
+    "a_next_pieces": [
+     "▁کی",
+     "▁ایجاد",
+     "▁کا",
+     "▁اعلان"
+    ],
+    "b_next_pieces": [
+     "▁کے",
+     "▁ایجاد",
+     "▁کا",
+     "▁اعلان"
+    ],
+    "best_logit_at_divergence_a": 13.403217315673828,
+    "best_logit_at_divergence_b": 13.34609317779541,
+    "tokens_equal_after_divergence": 56,
+    "text_a": "پیر کو، سٹینفورڈ یونیورسٹی کے میڈیکل اسکول کے سائنسدانوں نے ایک نئے تشخیصی آلہ کی ایجاد کا اعلان کیا جو خلیات کو قسم کے مطابق ترتیب دے سکتا ہے: ایک چھوٹا سا پرنٹ ایبل چپ جو معیاری انک جیٹ پرنٹرز کا استعمال کرتے ہوئے تقریباً ایک امریکی سینٹ ہر ایک کے لئے تیار کیا جا سکتا ہے۔",
+    "text_b": "پیر کو، سٹینفورڈ یونیورسٹی کے میڈیکل اسکول کے سائنسدانوں نے ایک نئے تشخیصی آلہ کے ایجاد کا اعلان کیا جو خلیات کو قسم کے مطابق ترتیب دے سکتا ہے: ایک چھوٹا سا پرنٹ ایبل چپ جو معیاری انک جیٹ پرنٹرز کا استعمال کرتے ہوئے تقریباً ایک امریکی سینٹ ہر ایک کے لئے تیار کیا جا سکتا ہے۔"
+   },
+   {
+    "sentence": 0,
+    "lang": "afr_Latn",
+    "first_divergent_token": 61,
+    "len_a": 66,
+    "len_b": 67,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁ongeveer",
+     "▁een",
+     "▁sent"
+    ],
+    "a_next_pieces": [
+     "▁elk",
+     "▁vervaardig",
+     "▁kan",
+     "▁word"
+    ],
+    "b_next_pieces": [
+     "▁per",
+     "▁stuk",
+     "▁vervaardig",
+     "▁kan"
+    ],
+    "best_logit_at_divergence_a": 15.485674858093262,
+    "best_logit_at_divergence_b": 15.23927116394043,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Op Maandag het wetenskaplikes van die Stanford-universiteit se Skool vir Geneeskunde die uitvinding van 'n nuwe diagnostiese instrument aangekondig wat selle per tipe kan sorteer: 'n klein drukbare skyfie wat met standaard inkjetdrukke vir moontlik ongeveer een sent elk vervaardig kan word.",
+    "text_b": "Op Maandag het wetenskaplikes van die Stanford-universiteit se Skool vir Geneeskunde die uitvinding van 'n nuwe diagnostiese instrument aangekondig wat selle per tipe kan sorteer: 'n klein drukbare skyfie wat met standaard inkjetdrukke vir moontlik ongeveer een sent per stuk vervaardig kan word."
+   },
+   {
+    "sentence": 0,
+    "lang": "mya_Mymr",
+    "first_divergent_token": 36,
+    "len_a": 77,
+    "len_b": 77,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "ကို",
+     "▁တီ",
+     "ထွင်"
+    ],
+    "a_next_pieces": [
+     "ကြ",
+     "ပြီ",
+     "လို့",
+     "▁ကြ"
+    ],
+    "b_next_pieces": [
+     "ထုတ်",
+     "လုပ်",
+     "ကြ",
+     "တယ်လို့"
+    ],
+    "best_logit_at_divergence_a": 14.046797752380371,
+    "best_logit_at_divergence_b": 13.755139350891113,
+    "tokens_equal_after_divergence": 2,
+    "text_a": "တနင်္လာနေ့က Stanford University ဆေးကျောင်းက သိပ္ပံပညာရှင်တွေဟာ ဆဲလ်တွေကို အမျိုးအစားအလိုက် ခွဲခြားနိုင်တဲ့ ရောဂါရှာဖွေရေး ကိရိယာသစ်ကို တီထွင်ကြပြီလို့ ကြေညာခဲ့တယ်။ စံသတ်မှတ်ထားတဲ့ inkjet ပုံနှိပ်စက်တွေနဲ့ ထုတ်လုပ်နိုင်တဲ့ အသေးစား ပုံနှိပ်နိုင်တဲ့ ချစ် (ပ်) တစ်ခုကို တစ်စင်တီလောက်လောက်နဲ့ ထုတ်လုပ်နိုင်ပါတယ်။",
+    "text_b": "တနင်္လာနေ့က Stanford University ဆေးကျောင်းက သိပ္ပံပညာရှင်တွေဟာ ဆဲလ်တွေကို အမျိုးအစားအလိုက် ခွဲခြားနိုင်တဲ့ ရောဂါရှာဖွေရေး ကိရိယာသစ်ကို တီထွင်ထုတ်လုပ်ကြတယ်လို့ ကြေညာခဲ့တယ်။ ပုံနှိပ်နိုင်တဲ့ အသေးစား ချစ် (ပ်) တစ်ခုကို စင်တီတစ်စင်လောက်နဲ့ စံသတ်မှတ်ထားတဲ့ inkjet ပုံနှိပ်စက်တွေနဲ့ ထုတ်လုပ်နိုင်ပါတယ်။"
+   },
+   {
+    "sentence": 0,
+    "lang": "sin_Sinh",
+    "first_divergent_token": 29,
+    "len_a": 57,
+    "len_b": 55,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "ද",
+     "නය",
+     "▁කළේ"
+    ],
+    "a_next_pieces": [
+     ",",
+     "▁ස",
+     "ෛ",
+     "ල"
+    ],
+    "b_next_pieces": [
+     "▁ස",
+     "ෛ",
+     "ල",
+     "▁වර්"
+    ],
+    "best_logit_at_divergence_a": 13.163509368896484,
+    "best_logit_at_divergence_b": 13.474078178405762,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "සඳුදා ස්ටැන්ෆර්ඩ් විශ්ව විද් යාලයේ වෛද් ය විද් යාලයේ විද් යාඥයන් නිවේදනය කළේ, සෛල වර්ගය අනුව වර්ග කළ හැකි නව රෝග විනිශ්චය උපකරණයක් නිපදවීමයි.",
+    "text_b": "සඳුදා ස්ටැන්ෆර්ඩ් විශ්ව විද් යාලයේ වෛද් ය විද් යාලයේ විද් යාඥයන් නිවේදනය කළේ සෛල වර්ගය අනුව වර්ග කළ හැකි නව රෝග විනිශ්චය උපකරණයක් නිර්මාණය කිරීමයි."
+   },
+   {
+    "sentence": 1,
+    "lang": "npi_Deva",
+    "first_divergent_token": 13,
+    "len_a": 58,
+    "len_b": 61,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁भएका",
+     "▁देश",
+     "हरूमा"
+    ],
+    "a_next_pieces": [
+     "▁क्या",
+     "न्",
+     "सर",
+     ","
+    ],
+    "b_next_pieces": [
+     "▁बिरा",
+     "मी",
+     "हरूलाई",
+     "▁क्या"
+    ],
+    "best_logit_at_divergence_a": 13.735128402709961,
+    "best_logit_at_divergence_b": 13.721144676208496,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "अग्रणी अनुसन्धानकर्ताहरूले भने कि यसले कम आय भएका देशहरूमा क्यान्सर, क्षयरोग, एचआईभी र मलेरियाको प्रारम्भिक पहिचान ल्याउन सक्छ, जहाँ स्तन क्यान्सर जस्ता रोगहरूको लागि बाँच्ने दर धनी देशहरूको आधा हुन सक्छ।",
+    "text_b": "अग्रणी अनुसन्धानकर्ताहरूले भने कि यसले कम आय भएका देशहरूमा बिरामीहरूलाई क्यान्सर, क्षयरोग, एचआईभी र मलेरियाको प्रारम्भिक पहिचान ल्याउन सक्छ, जहाँ स्तन क्यान्सर जस्ता रोगहरूको लागि बाँच्ने दर धनी देशहरूको आधा हुन सक्छ।"
+   },
+   {
+    "sentence": 1,
+    "lang": "dzo_Tibt",
+    "first_divergent_token": 7,
+    "len_a": 102,
+    "len_b": 83,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁སླབ་",
+     "མིའི་",
+     "ནང་"
+    ],
+    "a_next_pieces": [
+     "▁འདི་གིས་",
+     "▁ཨ",
+     "ང་",
+     "འབ"
+    ],
+    "b_next_pieces": [
+     "▁དེ་གིས་",
+     "▁ཨ",
+     "ོམ་",
+     "▁kansa"
+    ],
+    "best_logit_at_divergence_a": 13.790522575378418,
+    "best_logit_at_divergence_b": 13.736960411071777,
+    "tokens_equal_after_divergence": 1,
+    "text_a": "ཞིབ་འཚོལ་འགོ་དཔོན་ཚུ་གིས་ སླབ་མིའི་ནང་ འདི་གིས་ ཨང་འབུབ་དང་ ནད་ཡམས་ཧེ་ཅོ་ནསི་དང་ ནད་ཡམས་ཧེ་ཅོ་ནསི་ དེ་ལས་ མལ་ལེ་རི་ཡ་ལུ་བརྟེན་ འོང་འབབ་ཉུང་དྲགས་ཡོད་མི་ རྒྱལ་ཁབ་ཚུ་ནང་ ནདཔ་ཚུ་ལུ་ གནོད་སྐྱོན་འབྱུང་ཚུགས་པའི་ རེ་བ་ཡོདཔ་ད་ ཨང་འབུབ་དང་མཚུངས་པའི་ ནད་གཞི་ཚུ་གི་དོན་ལུ་ སྲོག་ལུས་ཀྱི་ཚད་འདི་ ཕྱུགཔ་རྒྱལ་ཁབ་ཚུ་གི་ ནད་གཞི་ཕྱེད་ཀ་ལས་བརྒལ་ མེདཔ་ཐལ་ནི་མས་ཟེར་ཨིན་པས།",
+    "text_b": "ཞིབ་འཚོལ་འགོ་དཔོན་ཚུ་གིས་ སླབ་མིའི་ནང་ དེ་གིས་ ཨོམ་ kansaདང་ གླང་ནད་དང་ HIV དང་ མལ་ལི་ཡ་ལུ་བརྟེན་ འོང་འབབ་དམའ་བའི་རྒྱལ་ཁབ་ཚུ་ནང་ ནདཔ་ཚུ་ལུ་ ནད་གཞི་ཚུ་ སྔོན་འགོག་འབད་ཚུགས་ཟེར་ཨིནམ་ད་ ཨོམ་ kansaབཟུམ་ ནད་གཞི་ཚུ་གི་དོན་ལུ་ སྲོག་ལུས་ཀྱི་ཚད་འདི་ ཕྱུགཔ་རྒྱལ་ཁབ་ཚུ་གི་ ནད་གཞི་གི་ཕྱེད་ཀ་ལས་བརྒལ་ མེདཔ་ཐལ་ནི་མས་ཟེར་ཨིན་པས།"
+   },
+   {
+    "sentence": 1,
+    "lang": "urd_Arab",
+    "first_divergent_token": 32,
+    "len_a": 62,
+    "len_b": 60,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁کے",
+     "▁مریض",
+     "وں"
+    ],
+    "a_next_pieces": [
+     "▁کا",
+     "▁ابتدائی",
+     "▁پتہ",
+     "▁ل"
+    ],
+    "b_next_pieces": [
+     "▁کو",
+     "▁ابتدائی",
+     "▁تشخیص",
+     "▁مل"
+    ],
+    "best_logit_at_divergence_a": 14.126388549804688,
+    "best_logit_at_divergence_b": 14.257697105407715,
+    "tokens_equal_after_divergence": 1,
+    "text_a": "معروف محققین کا کہنا ہے کہ اس سے کم آمدنی والے ممالک میں کینسر، ٹیبروس، ایچ آئی وی اور ملیریا کے مریضوں کا ابتدائی پتہ لگانا ممکن ہے، جہاں چھاتی کے کینسر جیسی بیماریوں کی شرحیں زیادہ امیر ممالک کی نصف ہوسکتی ہیں۔",
+    "text_b": "معروف محققین کا کہنا ہے کہ اس سے کم آمدنی والے ممالک میں کینسر، ٹیبروس، ایچ آئی وی اور ملیریا کے مریضوں کو ابتدائی تشخیص مل سکتا ہے، جہاں چھاتی کے کینسر جیسی بیماریوں کی شرحیں زیادہ امیر ممالک کی نصف ہوسکتی ہیں۔"
+   },
+   {
+    "sentence": 1,
+    "lang": "swh_Latn",
+    "first_divergent_token": 4,
+    "len_a": 63,
+    "len_b": 59,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "fiti",
+     "▁wana",
+     "ot"
+    ],
+    "a_next_pieces": [
+     "angu",
+     "lia",
+     "▁wan",
+     "asema"
+    ],
+    "b_next_pieces": [
+     "ongoza",
+     "▁wan",
+     "asema",
+     "▁kwamba"
+    ],
+    "best_logit_at_divergence_a": 13.281463623046875,
+    "best_logit_at_divergence_b": 13.421525955200195,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Watafiti wanaotangulia wanasema kwamba hilo linaweza kuleta ugunduzi wa mapema wa saratani, kifua kikuu, VVU na malaria kwa wagonjwa katika nchi zenye mapato ya chini, ambapo viwango vya kuishi kwa magonjwa kama vile saratani ya matiti vinaweza kuwa nusu ya nchi tajiri.",
+    "text_b": "Watafiti wanaotongoza wanasema kwamba hilo linaweza kuleta ugunduzi wa mapema wa kansa, kifua kikuu, VVU na malaria kwa wagonjwa katika nchi zenye mapato ya chini, ambapo viwango vya kuishi kwa magonjwa kama kansa ya matiti vinaweza kuwa nusu ya nchi tajiri."
+   },
+   {
+    "sentence": 1,
+    "lang": "zsm_Latn",
+    "first_divergent_token": 43,
+    "len_a": 51,
+    "len_b": 50,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁kanser",
+     "▁payudara",
+     "▁boleh"
+    ],
+    "a_next_pieces": [
+     "▁menjadi",
+     "▁separuh",
+     "▁daripada",
+     "▁negara"
+    ],
+    "b_next_pieces": [
+     "▁separuh",
+     "▁daripada",
+     "▁negara",
+     "▁yang"
+    ],
+    "best_logit_at_divergence_a": 16.33916664123535,
+    "best_logit_at_divergence_b": 16.276884078979492,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Penyelidik utama mengatakan ini boleh membawa pengesanan awal kanser, tuberkulosis, HIV dan malaria kepada pesakit di negara berpendapatan rendah, di mana kadar kelangsungan hidup untuk penyakit seperti kanser payudara boleh menjadi separuh daripada negara yang lebih kaya.",
+    "text_b": "Penyelidik utama mengatakan ini boleh membawa pengesanan awal kanser, tuberkulosis, HIV dan malaria kepada pesakit di negara berpendapatan rendah, di mana kadar kelangsungan hidup untuk penyakit seperti kanser payudara boleh separuh daripada negara yang lebih kaya."
+   },
+   {
+    "sentence": 1,
+    "lang": "mya_Mymr",
+    "first_divergent_token": 32,
+    "len_a": 71,
+    "len_b": 43,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "ား",
+     "ရောဂါ",
+     "တွေကို"
+    ],
+    "a_next_pieces": [
+     "▁လူ",
+     "နာ",
+     "တွေကို",
+     "▁အစ"
+    ],
+    "b_next_pieces": [
+     "▁အစ",
+     "ော",
+     "ပိုင်း",
+     "မှာ"
+    ],
+    "best_logit_at_divergence_a": 15.229975700378418,
+    "best_logit_at_divergence_b": 14.957344055175781,
+    "tokens_equal_after_divergence": 1,
+    "text_a": "ဦးဆောင်တဲ့ သုတေသီတွေက ပြောတာက ဒါက ဝင်ငွေနိမ့်တဲ့နိုင်ငံတွေမှာ ကင်ဆာ၊ တီဘီ၊ HIV နဲ့ ငှက်ဖျားရောဂါတွေကို လူနာတွေကို အစောပိုင်းမှာ ရှာဖွေနိုင်တယ်လို့ ပြောတယ်။ အဲဒီမှာ ရင်သားကင်ဆာလို ရောဂါတွေအတွက် ရှင်ကျန်မှုနှုန်းတွေဟာ ချမ်းသာတဲ့နိုင်ငံတွေထက် ထက်ဝက်လောက် ရှိနိုင်ပါတယ်။",
+    "text_b": "ဦးဆောင်တဲ့ သုတေသီတွေက ပြောတာက ဒါက ဝင်ငွေနိမ့်တဲ့နိုင်ငံတွေမှာ ကင်ဆာ၊ တီဘီ၊ HIV နဲ့ ငှက်ဖျားရောဂါတွေကို အစောပိုင်းမှာ ရှာဖွေဖို့ ဆောင်ရွက်နိုင်တယ်"
+   },
+   {
+    "sentence": 1,
+    "lang": "sin_Sinh",
+    "first_divergent_token": 45,
+    "len_a": 53,
+    "len_b": 52,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁හඳු",
+     "නා",
+     "ගැනීම"
+    ],
+    "a_next_pieces": [
+     "ක්",
+     "▁ගෙන",
+     "▁ඒ",
+     "මට"
+    ],
+    "b_next_pieces": [
+     "▁ගෙන",
+     "▁ඒ",
+     "මට",
+     "▁හැකි"
+    ],
+    "best_logit_at_divergence_a": 13.548470497131348,
+    "best_logit_at_divergence_b": 13.452518463134766,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "ප් රධාන පර්යේෂකයන් පවසන්නේ මෙය අඩු ආදායම් ලබන රටවල රෝගීන්ට පිළිකා, කුරුලෑ රෝගය, HIV සහ මැලේරියාව මුල් කාලීන හඳුනාගැනීමක් ගෙන ඒමට හැකි බවයි.",
+    "text_b": "ප් රධාන පර්යේෂකයන් පවසන්නේ මෙය අඩු ආදායම් ලබන රටවල රෝගීන්ට පිළිකා, කුරුලෑ රෝගය, HIV සහ මැලේරියාව මුල් කාලීන හඳුනාගැනීම ගෙන ඒමට හැකි බවයි."
+   },
+   {
+    "sentence": 1,
+    "lang": "vie_Latn",
+    "first_divergent_token": 31,
+    "len_a": 60,
+    "len_b": 61,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁ở",
+     "▁các",
+     "▁nước"
+    ],
+    "a_next_pieces": [
+     "▁thu",
+     "▁nhập",
+     "▁thấp",
+     ","
+    ],
+    "b_next_pieces": [
+     "▁có",
+     "▁thu",
+     "▁nhập",
+     "▁thấp"
+    ],
+    "best_logit_at_divergence_a": 16.271501541137695,
+    "best_logit_at_divergence_b": 16.189014434814453,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Các nhà nghiên cứu nói rằng điều này có thể mang lại phát hiện sớm ung thư, lao, HIV và sốt rét cho bệnh nhân ở các nước thu nhập thấp, nơi tỷ lệ sống sót cho các bệnh như ung thư vú có thể là một nửa so với các nước giàu hơn.",
+    "text_b": "Các nhà nghiên cứu nói rằng điều này có thể mang lại phát hiện sớm ung thư, lao, HIV và sốt rét cho bệnh nhân ở các nước có thu nhập thấp, nơi tỷ lệ sống sót cho các bệnh như ung thư vú có thể là một nửa so với các nước giàu hơn."
+   },
+   {
+    "sentence": 2,
+    "lang": "npi_Deva",
+    "first_divergent_token": 19,
+    "len_a": 31,
+    "len_b": 55,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "३",
+     "०",
+     "▁बजे"
+    ],
+    "a_next_pieces": [
+     "▁विमान",
+     "स्थल",
+     "मा",
+     "▁दुर्घटना"
+    ],
+    "b_next_pieces": [
+     "▁(",
+     "२",
+     "३",
+     "०"
+    ],
+    "best_logit_at_divergence_a": 13.263567924499512,
+    "best_logit_at_divergence_b": 13.434603691101074,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "जेएएस ३९सी ग्रिपेन स्थानीय समय अनुसार बिहान ९ः३० बजे विमानस्थलमा दुर्घटनाग्रस्त भएको थियो र विस्फोट भएको थियो ।",
+    "text_b": "जेएएस ३९सी ग्रिपेन स्थानीय समय अनुसार बिहान ९ः३० बजे (२३० यूटीसी) को आसपास धावनमार्गमा दुर्घटनाग्रस्त भएको थियो र विस्फोट भएको थियो, जसले विमानस्थललाई व्यावसायिक उडानहरूको लागि बन्द गरेको थियो।"
+   },
+   {
+    "sentence": 2,
+    "lang": "swh_Latn",
+    "first_divergent_token": 26,
+    "len_a": 38,
+    "len_b": 37,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁kulip",
+     "uka",
+     ","
+    ],
+    "a_next_pieces": [
+     "▁kuf",
+     "unga",
+     "▁uwan",
+     "ja"
+    ],
+    "b_next_pieces": [
+     "▁kufunga",
+     "▁uwan",
+     "ja",
+     "▁wa"
+    ],
+    "best_logit_at_divergence_a": 14.144885063171387,
+    "best_logit_at_divergence_b": 13.928293228149414,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "JAS 39C Gripen ilianguka kwenye uwanja wa ndege karibu 9:30 asubuhi (0230 UTC) na kulipuka, kufunga uwanja wa ndege kwa ndege za kibiashara.",
+    "text_b": "JAS 39C Gripen ilianguka kwenye uwanja wa ndege karibu 9:30 asubuhi (0230 UTC) na kulipuka, kufunga uwanja wa ndege kwa ndege za kibiashara."
+   },
+   {
+    "sentence": 2,
+    "lang": "sin_Sinh",
+    "first_divergent_token": 44,
+    "len_a": 70,
+    "len_b": 69,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁UTC",
+     ")",
+     "▁සහ"
+    ],
+    "a_next_pieces": [
+     "▁පි",
+     "පි",
+     "ර",
+     "ී"
+    ],
+    "b_next_pieces": [
+     "▁පු",
+     "පු",
+     "රා",
+     "▁ගො"
+    ],
+    "best_logit_at_divergence_a": 15.41049575805664,
+    "best_logit_at_divergence_b": 15.28150463104248,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "ජේඑස් 39 සී ග් රිපෙන් ගුවන් තොටුපළට කඩා වැටී ඇත්තේ දේශීය වේලාවෙන් උදෑසන 9.30 ට පමණ (0230 UTC) සහ පිපිරී ඇති අතර ගුවන් තොටුපළ වාණිජ ගුවන් ගමන් සඳහා වසා දමා ඇත.",
+    "text_b": "ජේඑස් 39 සී ග් රිපෙන් ගුවන් තොටුපළට කඩා වැටී ඇත්තේ දේශීය වේලාවෙන් උදෑසන 9.30 ට පමණ (0230 UTC) සහ පුපුරා ගොස් වාණිජ ගුවන් ගමන් සඳහා ගුවන් තොටුපළ වසා දමා ඇත."
+   }
+  ],
+  "best_logit_abs_diff_on_common_prefix": {
+   "n_steps": 1250,
+   "max": 0.790278434753418,
+   "median": 0.09850740432739258,
+   "p99": 0.4576123046874999
+  },
+  "name": "mt_ort3_nllb600m-v3t_int8"
+ }
+}

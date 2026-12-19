@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171b21">
+<title>Live translation</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header id="bar">
+  <button id="langBtn" aria-haspopup="dialog" aria-label="Change language">
+    <span class="native" id="langNative">…</span><small id="langName">Choose language</small>
+  </button>
+  <div id="status" role="status"><span class="dot" id="dot"></span><span id="statusText">Starting…</span></div>
+</header>
+
+<main id="captions" aria-live="polite" aria-atomic="false">
+  <p class="empty" id="empty">Captions appear here while the speaker talks.</p>
+</main>
+<button id="jump" class="hidden">Live ↓</button>
+
+<footer id="controls">
+  <button id="audioBtn" aria-pressed="false" title="Hear the translation from the device">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
+    <span>Audio</span></button>
+  <button id="voiceBtn" aria-pressed="false" title="Read the captions with this phone's own voice">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 15.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+    <span>Phone voice</span></button>
+  <button id="srcBtn" aria-pressed="false" title="Also show the English original"><span>EN</span></button>
+  <span class="grow"></span>
+  <button id="smaller" aria-label="Smaller text">A−</button>
+  <button id="bigger" aria-label="Bigger text">A+</button>
+</footer>
+
+<section id="picker" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+  <h1 id="pickTitle">Choose your language</h1>
+  <p>Live captions and speech from the speaker, translated on this device.</p>
+  <div id="grid"></div>
+</section>
+
+<div id="start" class="hidden">
+  <button id="startBtn" class="primary">Tap to start</button>
+  <p id="startHint">One tap lets this page play sound. Keep the page open.</p>
+</div>
+<div id="hint" class="hidden" role="note"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

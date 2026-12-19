@@ -1,0 +1,118 @@
+{
+ "what": "node memory-cap test texts",
+ "mt": "NLLBMultiORT3 nllb600m-v3k3x .int8 greedy + postprocess",
+ "en": {
+  "long": "When the morning session ends and everyone has returned from the short break, the speaker will explain how the new water project will bring clean drinking water to the villages in the hills, why the local farmers were asked to help plan it, and what each family should do to keep the pumps working during the long dry season.",
+  "short": "Please sit down, the meeting will start soon.",
+  "warm": "Thank you all for coming today."
+ },
+ "en_words": {
+  "long": 59,
+  "short": 8,
+  "warm": 6
+ },
+ "hyp": {
+  "npi_Deva": {
+   "long": "जब बिहानको सत्र समाप्त हुन्छ र सबैजना छोटो ब्रेकबाट फर्किएपछि वक्ताले कसरी नयाँ पानी परियोजनाले पहाडका गाउँहरूमा स्वच्छ पिउने पानी ल्याउने, किन स्थानीय किसानहरूलाई यसको योजना बनाउन सहयोग गर्न भनिएको थियो, र प्रत्येक परिवारले लामो सुक्खा मौसममा पम्पहरू काम गर्नका लागि के गर्नुपर्छ भन्ने कुरा व्याख्या गर्नेछन्।",
+   "short": "कृपया बस्नुहोस्, बैठक चाँडै सुरु हुनेछ।",
+   "warm": "आज आएर सबैलाई धन्यवाद ।"
+  },
+  "dzo_Tibt": {
+   "long": "དྲོ་པའི་ཚོགས་ཆེན་མཇུག་བསྡུ་ཞིནམ་ལས་ མི་ག་ར་གིས་ དུས་ཡུན་ཐུང་ཀུ་ཅིག་ལས་ ལོག་འོང་པའི་ཤུལ་ལས་ གྲོས་སྟོན་པ་གིས་ ཆུ་གི་ལཱ་གསརཔ་གིས་ རི་བརྒྱུད་གཡུས་ཚན་ཚུ་ནང་ འཐུང་ཆུ་གཙང་ཏོག་ཏོ་ ག་དེ་སྦེ་ འབག་འོང་ག་དང་ ས་གནས་ཀྱི་ སོ་ནམ་པ་ཚུ་ལུ་ གྲོས་འཆར་བཟོ་ནི་ལུ་ གྲོགས་རམ་འབད་དགོཔ་ ག་ཅི་འབད་ཡོདཔ་ཨིན་ན་ དེ་ལས་ ཁྱིམ་ཚང་རེ་གིས་ ཆུ་སྣུམ་ཚུ་ སྐམ་ས་རིང་ལུ་ ལཱ་འབད་བཅུག་ནིའི་དོན་ལུ་ ག་ཅི་འབད་དགོཔ་ཨིན་ན་ གསལ་སྟོན་འབད་འོང་།",
+   "short": "བཞུགས་དགོ་ ཁྱོད་ཀྱིས་གྲོས་འཛོམས་འདི་མགྱོགས་པར་འབད་ནི་ཨིན།",
+   "warm": "ཁྱེད་ག་ར་ལུ་ ད་རིས་འོང་མི་ལུ་ བཀའ་དྲིན་ཆེ་ཟེར་ཞུ་ནི་ཨིན།"
+  },
+  "urd_Arab": {
+   "long": "جب صبح کا اجلاس ختم ہو جائے گا اور سبھی لوگ مختصر وقفے سے واپس آ چکے ہوں گے تو اسپیکر بتائے گا کہ نئے پانی کے منصوبے سے پہاڑیوں کے دیہات میں پینے کا صاف پانی کیسے ملے گا، مقامی کسانوں سے اس منصوبے کی منصوبہ بندی میں مدد کے لیے کیوں کہا گیا تھا، اور ہر خاندان کو یہ بتانے کی ضرورت ہے کہ طویل خشک موسم کے دوران پمپوں کو کام کرنے میں کیا مدد ملتی ہے۔",
+   "short": "براہ مہربانی بیٹھ جاؤ، اجلاس جلد ہی شروع ہو جائے گا.",
+   "warm": "آج آنے کے لئے سب کا شکریہ."
+  },
+  "afr_Latn": {
+   "long": "Wanneer die oggend sessie eindig en almal van die kort breek af teruggekeer het, sal die spreker verduidelik hoe die nuwe waterprojek skoon drinkwater na die dorpe in die heuwels sal bring, waarom die plaaslike boere gevra is om dit te help beplan, en wat elke gesin moet doen om die pompe gedurende die lang droë seisoen aan die werk te hou.",
+   "short": "Sit asseblief neer, die vergadering sal binnekort begin.",
+   "warm": "Dankie dat julle almal vandag gekom het."
+  },
+  "swh_Latn": {
+   "long": "Wakati kikao cha asubuhi kitakapoisha na kila mtu amerudi kutoka mapumziko mafupi, msemaji ataelezea jinsi mradi mpya wa maji utakavyoleta maji safi ya kunywa kwa vijiji vya vilima, kwa nini wakulima wa eneo hilo waliombwa kusaidia kupanga, na kila familia inapaswa kufanya nini ili kuweka pampu zikizidi kufanya kazi wakati wa msimu wa ukame mrefu.",
+   "short": "Tafazali kaa chini, mkutano utaanza hivi karibuni.",
+   "warm": "Asanteni wote kwa kuja leo."
+  },
+  "fra_Latn": {
+   "long": "Lorsque la session du matin se terminera et que tout le monde sera rentré de la courte pause, l'orateur expliquera comment le nouveau projet d'eau apportera de l'eau potable propre aux villages des collines, pourquoi les agriculteurs locaux ont été invités à aider à la planifier et ce que chaque famille devrait faire pour maintenir les pompes en marche pendant la longue saison sèche.",
+   "short": "S'il vous plait, assisez-vous, la réunion va bientôt commencer.",
+   "warm": "Merci de venir."
+  },
+  "zsm_Latn": {
+   "long": "Apabila sesi pagi berakhir dan semua orang telah kembali dari rehat singkat, pembicara akan menerangkan bagaimana projek air baru akan membawa air minum bersih ke kampung-kampung di bukit, mengapa petani tempatan diminta untuk membantu merancangnya, dan apa yang harus dilakukan oleh setiap keluarga untuk memastikan pompa berfungsi semasa musim kemarau yang panjang.",
+   "short": "Sila duduk, mesyuarat akan bermula tidak lama lagi.",
+   "warm": "Terima kasih semua kerana datang hari ini."
+  },
+  "mya_Mymr": {
+   "long": "မနက်ခင်းအစည်းအဝေး ပြီးဆုံးပြီး လူတိုင်း အနားယူပြီး ပြန်လာတဲ့အခါ ဟောပြောသူက ရေစီမံကိန်းသစ်က တောင်ကုန်းက ကျေးရွာတွေကို သောက်သုံးရေသန့်ကို ဘယ်လို ဆောင်ရွက်ပေးမလဲ၊ ဒေသခံလယ်သမားတွေကို ဘာကြောင့် စီမံကိန်းကို ကူညီဖို့ တောင်းဆိုခဲ့သလဲ၊ ရေငွေ့ခြောက်ရာသီရှည်အတွင်းမှာ ပလပ်စတစ်တွေ အလုပ်လုပ်နေအောင် မိသားစုတိုင်း ဘာလုပ်သင့်သလဲဆိုတာ ရှင်းပြမှာပါ။",
+   "short": "ထိုင်ပါဦး၊ အစည်းအဝေး မကြာခင် စတင်မှာပါ။",
+   "warm": "ဒီနေ့ လာတာ အားလုံးကို ကျေးဇူးတင်ပါတယ်။"
+  },
+  "sin_Sinh": {
+   "long": "උදෑසන සැසිය අවසන් වූ විට සහ සැවොම කෙටි විවේකයකින් ආපසු පැමිණි විට, කථානායකවරයා පැහැදිලි කරනු ඇත නව ජල ව්‍යාපෘතිය කඳුකර ගම්මාන වෙත පිරිසිදු පානීය ජලය ගෙන ඒමට හැකි වන්නේ කෙසේද, එය සැලසුම් කිරීමට ප්‍රාදේශීය ගොවීන්ගෙන් උදව් කරන ලෙස ඉල්ලා සිටින්නේ ඇයි සහ දිගු වියළි සමයේදී පොම්ප ක්‍රියාත්මක කිරීමට එක් එක් පවුල කුමක් කළ යුතුද යන්න.",
+   "short": "කරුණාකරලා වාඩිවෙන්න, රැස්වීම ඉක්මනින්ම පටන් ගනීවි.",
+   "warm": "අද ආවට ස්තූතියි."
+  },
+  "vie_Latn": {
+   "long": "Khi buổi họp buổi sáng kết thúc và mọi người trở về từ nghỉ ngắn, người nói sẽ giải thích dự án nước mới sẽ mang lại nước uống sạch cho các ngôi làng ở các ngọn đồi, tại sao nông dân địa phương được yêu cầu giúp lập kế hoạch, và mỗi gia đình nên làm gì để giữ cho các máy bơm hoạt động trong mùa khô dài.",
+   "short": "Xin hãy ngồi xuống, cuộc họp sẽ bắt đầu sớm.",
+   "warm": "Cảm ơn mọi người đã đến hôm nay."
+  }
+ },
+ "sentences_by_splitter": {
+  "npi_Deva": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "dzo_Tibt": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "urd_Arab": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "afr_Latn": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "swh_Latn": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "fra_Latn": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "zsm_Latn": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "mya_Mymr": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "sin_Sinh": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  },
+  "vie_Latn": {
+   "long": 1,
+   "short": 1,
+   "warm": 1
+  }
+ }
+}

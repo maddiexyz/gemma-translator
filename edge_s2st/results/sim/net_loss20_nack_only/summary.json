@@ -1,0 +1,1042 @@
+{
+ "tag": "net_loss20_nack_only",
+ "label": "simulated",
+ "config": {
+  "kind": "net",
+  "n_nodes": 10,
+  "mode": "mcast",
+  "repeats": 1,
+  "repeat_gap": 0.03,
+  "nack": true,
+  "hub_netem": "",
+  "node_loss": 0.2,
+  "replay_start_s": 300,
+  "replay_dur_s": 180,
+  "hub_container": "cpu 0, 512 MB",
+  "node_container": "1 cpu each, 600 MB, mock TTS (PC timings, 2 threads)"
+ },
+ "replay_hub": {
+  "items": 280,
+  "speed": 1.0,
+  "duration_s": 182.59,
+  "segments_published": 280,
+  "process_cpu_s": 1.23,
+  "process_cpu_pct": 0.674,
+  "net_thread_cpu_s": {
+   "send": 0.2692827309999992,
+   "repair": 0.04514405399999997
+  },
+  "send_backlog_max": 1,
+  "send_backlog_p99": 0,
+  "net_stats": {
+   "dgrams": 2140,
+   "bytes": 224913,
+   "segs": 280,
+   "nacks": 69,
+   "repairs": 69
+  },
+  "hwm_mb": 32.19140625
+ },
+ "nodes": {
+  "m00": {
+   "node": "m00",
+   "lang": "npi_Deva",
+   "voice": "piper:ne_NP-chitwan-medium",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 15.9,
+    "after_voice_rss": 16.5,
+    "voice_load_s": 0.002,
+    "steady_rss_p50": 34.2,
+    "peak_hwm": 34.4,
+    "cgroup_peak": 23.30078125,
+    "cgroup_max_current": 23.296875
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 26,
+    "skipped": 2,
+    "sped_up": 2
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 26,
+    "p50": 0.274,
+    "p90": 1.0348,
+    "p99": 5.2127,
+    "max": 5.2127,
+    "mean": 0.6854
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 26,
+    "p50": 0.2084,
+    "p90": 0.3258,
+    "p99": 0.4344,
+    "max": 0.4344,
+    "mean": 0.2127
+   },
+   "synth_rtf": {
+    "n": 26,
+    "p50": 0.1047,
+    "p90": 0.1059,
+    "p99": 0.1694,
+    "max": 0.1694,
+    "mean": 0.105
+   },
+   "backlog_s": {
+    "n": 205,
+    "p50": 0.0,
+    "p90": 3.528,
+    "p99": 6.749,
+    "max": 7.378,
+    "mean": 1.1266
+   },
+   "queue_max": 1,
+   "audio_s": 96.29,
+   "cpu_s": 1.12,
+   "cpu_s_per_audio_s": 0.0116,
+   "cpu_pct_by_state": {
+    "idle": 0.35,
+    "synth": 1.0,
+    "receiving": 0.39
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 230,
+     "start_seq": 1,
+     "hb": 139,
+     "delivered": 28,
+     "gaps": 6,
+     "nacks": 10,
+     "rep_rx": 6,
+     "repaired": 6
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.111,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 22,
+    "p50": 0.0004,
+    "p90": 0.0005,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0004
+   },
+   "repair_latency_s": {
+    "n": 6,
+    "p50": 0.1516,
+    "p90": 0.4257,
+    "p99": 0.6545,
+    "max": 0.6545,
+    "mean": 0.3228
+   }
+  },
+  "m01": {
+   "node": "m01",
+   "lang": "dzo_Tibt",
+   "voice": "mms:dzo",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 16.1,
+    "after_voice_rss": 16.5,
+    "voice_load_s": 0.002,
+    "steady_rss_p50": 34.4,
+    "peak_hwm": 34.6,
+    "cgroup_peak": 23.4609375,
+    "cgroup_max_current": 23.3203125
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 22,
+    "skipped": 6,
+    "sped_up": 9
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 22,
+    "p50": 0.6888,
+    "p90": 4.473,
+    "p99": 5.3291,
+    "max": 5.3291,
+    "mean": 1.943
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 22,
+    "p50": 0.4079,
+    "p90": 0.6888,
+    "p99": 1.8772,
+    "max": 1.8772,
+    "mean": 0.5275
+   },
+   "synth_rtf": {
+    "n": 22,
+    "p50": 0.5211,
+    "p90": 0.5473,
+    "p99": 0.6392,
+    "max": 0.6392,
+    "mean": 0.528
+   },
+   "backlog_s": {
+    "n": 207,
+    "p50": 2.309,
+    "p90": 5.983,
+    "p99": 7.947,
+    "max": 9.112,
+    "mean": 2.606
+   },
+   "queue_max": 2,
+   "audio_s": 153.89,
+   "cpu_s": 1.08,
+   "cpu_s_per_audio_s": 0.007,
+   "cpu_pct_by_state": {
+    "idle": 0.35,
+    "synth": 0.55,
+    "receiving": 0.29
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 243,
+     "start_seq": 1,
+     "hb": 143,
+     "delivered": 28,
+     "gaps": 5,
+     "nacks": 5,
+     "rep_rx": 5,
+     "repaired": 5
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.113,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 23,
+    "p50": 0.0003,
+    "p90": 0.0005,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0004
+   },
+   "repair_latency_s": {
+    "n": 5,
+    "p50": 0.1513,
+    "p90": 0.1514,
+    "p99": 0.1514,
+    "max": 0.1514,
+    "mean": 0.1513
+   }
+  },
+  "m02": {
+   "node": "m02",
+   "lang": "urd_Arab",
+   "voice": "piper:ur_PK-fasih-medium",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 15.8,
+    "after_voice_rss": 16.3,
+    "voice_load_s": 0.003,
+    "steady_rss_p50": 34.0,
+    "peak_hwm": 34.3,
+    "cgroup_peak": 23.13671875,
+    "cgroup_max_current": 22.99609375
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 25,
+    "skipped": 3,
+    "sped_up": 2
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 25,
+    "p50": 0.2769,
+    "p90": 2.3755,
+    "p99": 5.0979,
+    "max": 5.0979,
+    "mean": 0.792
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 25,
+    "p50": 0.1887,
+    "p90": 0.346,
+    "p99": 0.4597,
+    "max": 0.4597,
+    "mean": 0.2165
+   },
+   "synth_rtf": {
+    "n": 25,
+    "p50": 0.1068,
+    "p90": 0.1176,
+    "p99": 0.1565,
+    "max": 0.1565,
+    "mean": 0.1102
+   },
+   "backlog_s": {
+    "n": 208,
+    "p50": 0.099,
+    "p90": 3.993,
+    "p99": 6.945,
+    "max": 7.493,
+    "mean": 1.3859
+   },
+   "queue_max": 1,
+   "audio_s": 106.08,
+   "cpu_s": 1.1,
+   "cpu_s_per_audio_s": 0.0104,
+   "cpu_pct_by_state": {
+    "idle": 0.31,
+    "synth": 2.55,
+    "receiving": 0.29
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 245,
+     "start_seq": 1,
+     "hb": 144,
+     "delivered": 28,
+     "gaps": 8,
+     "nacks": 9,
+     "rep_rx": 8,
+     "repaired": 8
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.115,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 20,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0006,
+    "max": 0.0006,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 8,
+    "p50": 0.1515,
+    "p90": 0.1561,
+    "p99": 0.4026,
+    "max": 0.4026,
+    "mean": 0.1834
+   }
+  },
+  "m03": {
+   "node": "m03",
+   "lang": "afr_Latn",
+   "voice": "piper:af_ZA-google-medium",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 15.8,
+    "after_voice_rss": 16.3,
+    "voice_load_s": 0.003,
+    "steady_rss_p50": 33.9,
+    "peak_hwm": 34.1,
+    "cgroup_peak": 23.11328125,
+    "cgroup_max_current": 23.11328125
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 25,
+    "skipped": 3,
+    "sped_up": 3
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 25,
+    "p50": 0.2631,
+    "p90": 3.6727,
+    "p99": 5.454,
+    "max": 5.454,
+    "mean": 0.9106
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 25,
+    "p50": 0.1728,
+    "p90": 0.2747,
+    "p99": 0.5569,
+    "max": 0.5569,
+    "mean": 0.1998
+   },
+   "synth_rtf": {
+    "n": 25,
+    "p50": 0.098,
+    "p90": 0.1235,
+    "p99": 0.148,
+    "max": 0.148,
+    "mean": 0.1038
+   },
+   "backlog_s": {
+    "n": 209,
+    "p50": 0.541,
+    "p90": 4.706,
+    "p99": 7.237,
+    "max": 7.71,
+    "mean": 1.6437
+   },
+   "queue_max": 1,
+   "audio_s": 115.62,
+   "cpu_s": 1.09,
+   "cpu_s_per_audio_s": 0.0094,
+   "cpu_pct_by_state": {
+    "idle": 0.31,
+    "receiving": 0.43,
+    "synth": 0.09
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 234,
+     "start_seq": 1,
+     "hb": 142,
+     "delivered": 28,
+     "gaps": 5,
+     "nacks": 7,
+     "rep_rx": 5,
+     "repaired": 5
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.11,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 23,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 5,
+    "p50": 0.162,
+    "p90": 0.4029,
+    "p99": 0.4029,
+    "max": 0.4029,
+    "mean": 0.2547
+   }
+  },
+  "m04": {
+   "node": "m04",
+   "lang": "swh_Latn",
+   "voice": "piper:sw_CD-lanfrica-medium",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 16.0,
+    "after_voice_rss": 16.5,
+    "voice_load_s": 0.003,
+    "steady_rss_p50": 34.3,
+    "peak_hwm": 34.4,
+    "cgroup_peak": 23.46875,
+    "cgroup_max_current": 23.2890625
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 25,
+    "skipped": 3,
+    "sped_up": 5
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 25,
+    "p50": 0.2686,
+    "p90": 4.383,
+    "p99": 5.3752,
+    "max": 5.3752,
+    "mean": 1.208
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 25,
+    "p50": 0.1742,
+    "p90": 0.2724,
+    "p99": 0.4285,
+    "max": 0.4285,
+    "mean": 0.1847
+   },
+   "synth_rtf": {
+    "n": 25,
+    "p50": 0.092,
+    "p90": 0.0929,
+    "p99": 0.1356,
+    "max": 0.1356,
+    "mean": 0.0912
+   },
+   "backlog_s": {
+    "n": 210,
+    "p50": 0.762,
+    "p90": 5.09,
+    "p99": 7.322,
+    "max": 8.06,
+    "mean": 1.8504
+   },
+   "queue_max": 0,
+   "audio_s": 118.11,
+   "cpu_s": 1.1,
+   "cpu_s_per_audio_s": 0.0093,
+   "cpu_pct_by_state": {
+    "idle": 0.27,
+    "receiving": 0.41,
+    "synth": 0.5
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 254,
+     "start_seq": 1,
+     "hb": 152,
+     "delivered": 28,
+     "gaps": 6,
+     "nacks": 7,
+     "rep_rx": 6,
+     "repaired": 6
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.112,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 22,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 6,
+    "p50": 0.1511,
+    "p90": 0.1516,
+    "p99": 0.4027,
+    "max": 0.4027,
+    "mean": 0.1932
+   }
+  },
+  "m05": {
+   "node": "m05",
+   "lang": "fra_Latn",
+   "voice": "piper:fr_FR-siwis-medium",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 15.6,
+    "after_voice_rss": 16.1,
+    "voice_load_s": 0.002,
+    "steady_rss_p50": 34.1,
+    "peak_hwm": 34.1,
+    "cgroup_peak": 23.13671875,
+    "cgroup_max_current": 23.0
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 25,
+    "skipped": 3,
+    "sped_up": 3
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 25,
+    "p50": 0.2185,
+    "p90": 3.3023,
+    "p99": 5.6417,
+    "max": 5.6417,
+    "mean": 0.8378
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 25,
+    "p50": 0.1693,
+    "p90": 0.2924,
+    "p99": 0.7521,
+    "max": 0.7521,
+    "mean": 0.21
+   },
+   "synth_rtf": {
+    "n": 25,
+    "p50": 0.0959,
+    "p90": 0.1142,
+    "p99": 0.1417,
+    "max": 0.1417,
+    "mean": 0.1011
+   },
+   "backlog_s": {
+    "n": 211,
+    "p50": 0.0,
+    "p90": 4.104,
+    "p99": 6.832,
+    "max": 7.833,
+    "mean": 1.3727
+   },
+   "queue_max": 0,
+   "audio_s": 104.38,
+   "cpu_s": 1.1,
+   "cpu_s_per_audio_s": 0.0105,
+   "cpu_pct_by_state": {
+    "idle": 0.29,
+    "synth": 3.0,
+    "receiving": 0.29
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 255,
+     "start_seq": 1,
+     "hb": 151,
+     "delivered": 28,
+     "gaps": 6,
+     "nacks": 6,
+     "rep_rx": 6,
+     "repaired": 6
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.112,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 22,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 6,
+    "p50": 0.1513,
+    "p90": 0.1514,
+    "p99": 0.1654,
+    "max": 0.1654,
+    "mean": 0.1536
+   }
+  },
+  "m06": {
+   "node": "m06",
+   "lang": "zsm_Latn",
+   "voice": "mms:zlm",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 15.9,
+    "after_voice_rss": 16.5,
+    "voice_load_s": 0.003,
+    "steady_rss_p50": 34.2,
+    "peak_hwm": 34.4,
+    "cgroup_peak": 23.44921875,
+    "cgroup_max_current": 23.44921875
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 24,
+    "skipped": 4,
+    "sped_up": 4
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 24,
+    "p50": 0.6599,
+    "p90": 3.1437,
+    "p99": 5.9362,
+    "max": 5.9362,
+    "mean": 1.3546
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 24,
+    "p50": 0.4205,
+    "p90": 0.6459,
+    "p99": 2.9272,
+    "max": 2.9272,
+    "mean": 0.5506
+   },
+   "synth_rtf": {
+    "n": 24,
+    "p50": 0.5211,
+    "p90": 0.5735,
+    "p99": 0.6751,
+    "max": 0.6751,
+    "mean": 0.5366
+   },
+   "backlog_s": {
+    "n": 212,
+    "p50": 1.267,
+    "p90": 3.69,
+    "p99": 5.001,
+    "max": 5.523,
+    "mean": 1.4928
+   },
+   "queue_max": 2,
+   "audio_s": 133.81,
+   "cpu_s": 1.07,
+   "cpu_s_per_audio_s": 0.008,
+   "cpu_pct_by_state": {
+    "idle": 0.31,
+    "synth": 0.51,
+    "receiving": 0.34
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 239,
+     "start_seq": 1,
+     "hb": 137,
+     "delivered": 28,
+     "gaps": 3,
+     "nacks": 3,
+     "rep_rx": 3,
+     "repaired": 3
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.112,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 25,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 3,
+    "p50": 0.1513,
+    "p90": 0.1514,
+    "p99": 0.1514,
+    "max": 0.1514,
+    "mean": 0.1513
+   }
+  },
+  "m07": {
+   "node": "m07",
+   "lang": "mya_Mymr",
+   "voice": "mms:mya",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 15.9,
+    "after_voice_rss": 16.4,
+    "voice_load_s": 0.003,
+    "steady_rss_p50": 34.4,
+    "peak_hwm": 34.4,
+    "cgroup_peak": 23.48046875,
+    "cgroup_max_current": 23.48046875
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 17,
+    "skipped": 11,
+    "sped_up": 5
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 17,
+    "p50": 0.6914,
+    "p90": 3.6485,
+    "p99": 5.0239,
+    "max": 5.0239,
+    "mean": 1.6115
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 17,
+    "p50": 0.4446,
+    "p90": 0.5802,
+    "p99": 1.2843,
+    "max": 1.2843,
+    "mean": 0.5118
+   },
+   "synth_rtf": {
+    "n": 17,
+    "p50": 0.5135,
+    "p90": 0.5278,
+    "p99": 0.5437,
+    "max": 0.5437,
+    "mean": 0.5151
+   },
+   "backlog_s": {
+    "n": 213,
+    "p50": 2.427,
+    "p90": 5.86,
+    "p99": 8.441,
+    "max": 9.442,
+    "mean": 2.6596
+   },
+   "queue_max": 2,
+   "audio_s": 157.07,
+   "cpu_s": 1.07,
+   "cpu_s_per_audio_s": 0.0068,
+   "cpu_pct_by_state": {
+    "idle": 0.31,
+    "synth": 0.53,
+    "receiving": 0.3
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 246,
+     "start_seq": 1,
+     "hb": 149,
+     "delivered": 28,
+     "gaps": 6,
+     "nacks": 7,
+     "rep_rx": 6,
+     "repaired": 6
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.112,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 22,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 6,
+    "p50": 0.1513,
+    "p90": 0.1664,
+    "p99": 0.4005,
+    "max": 0.4005,
+    "mean": 0.1953
+   }
+  },
+  "m08": {
+   "node": "m08",
+   "lang": "sin_Sinh",
+   "voice": "piper:si_LK-google-medium",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 15.8,
+    "after_voice_rss": 16.1,
+    "voice_load_s": 0.003,
+    "steady_rss_p50": 33.9,
+    "peak_hwm": 34.0,
+    "cgroup_peak": 23.08984375,
+    "cgroup_max_current": 22.9921875
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 24,
+    "skipped": 4,
+    "sped_up": 3
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 24,
+    "p50": 0.3646,
+    "p90": 2.5516,
+    "p99": 5.134,
+    "max": 5.134,
+    "mean": 0.946
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 24,
+    "p50": 0.1666,
+    "p90": 0.3,
+    "p99": 0.4458,
+    "max": 0.4458,
+    "mean": 0.1927
+   },
+   "synth_rtf": {
+    "n": 24,
+    "p50": 0.0952,
+    "p90": 0.0991,
+    "p99": 0.14,
+    "max": 0.14,
+    "mean": 0.0979
+   },
+   "backlog_s": {
+    "n": 214,
+    "p50": 0.834,
+    "p90": 5.418,
+    "p99": 8.422,
+    "max": 9.99,
+    "mean": 1.986
+   },
+   "queue_max": 1,
+   "audio_s": 122.6,
+   "cpu_s": 1.09,
+   "cpu_s_per_audio_s": 0.0089,
+   "cpu_pct_by_state": {
+    "idle": 0.33,
+    "synth": 0.67,
+    "receiving": 0.39
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 246,
+     "start_seq": 1,
+     "hb": 146,
+     "gaps": 6,
+     "nacks": 7,
+     "rep_rx": 6,
+     "repaired": 6,
+     "delivered": 28
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.112,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 22,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 6,
+    "p50": 0.1511,
+    "p90": 0.1512,
+    "p99": 0.444,
+    "max": 0.444,
+    "mean": 0.1999
+   }
+  },
+  "m09": {
+   "node": "m09",
+   "lang": "vie_Latn",
+   "voice": "piper:vi_VN-vais1000-medium",
+   "threads": 2,
+   "stream": "grow128",
+   "mock": true,
+   "buffer_s": 1.0,
+   "ram_mb": {
+    "boot_rss": 16.0,
+    "after_voice_rss": 16.4,
+    "voice_load_s": 0.002,
+    "steady_rss_p50": 34.4,
+    "peak_hwm": 34.4,
+    "cgroup_peak": 23.4296875,
+    "cgroup_max_current": 23.296875
+   },
+   "segments": {
+    "received": 28,
+    "spoken": 28,
+    "skipped": 0,
+    "sped_up": 4
+   },
+   "underruns": 0,
+   "underrun_s": 0.0,
+   "arrival_to_first_audio_s": {
+    "n": 28,
+    "p50": 0.2502,
+    "p90": 2.9325,
+    "p99": 5.8702,
+    "max": 5.8702,
+    "mean": 1.0032
+   },
+   "arrival_to_first_chunk_s": {
+    "n": 28,
+    "p50": 0.1634,
+    "p90": 0.2811,
+    "p99": 0.425,
+    "max": 0.425,
+    "mean": 0.182
+   },
+   "synth_rtf": {
+    "n": 28,
+    "p50": 0.1073,
+    "p90": 0.1323,
+    "p99": 0.1723,
+    "max": 0.1723,
+    "mean": 0.1149
+   },
+   "backlog_s": {
+    "n": 215,
+    "p50": 0.0,
+    "p90": 2.809,
+    "p99": 5.84,
+    "max": 5.956,
+    "mean": 0.8107
+   },
+   "queue_max": 0,
+   "audio_s": 85.21,
+   "cpu_s": 1.1,
+   "cpu_s_per_audio_s": 0.0129,
+   "cpu_pct_by_state": {
+    "idle": 0.36,
+    "synth": 2.5,
+    "receiving": 0.29
+   },
+   "net": {
+    "stats": {
+     "rx_dgrams": 257,
+     "start_seq": 1,
+     "hb": 153,
+     "delivered": 28,
+     "gaps": 6,
+     "nacks": 8,
+     "rep_rx": 6,
+     "repaired": 6
+    },
+    "next_q": 29,
+    "latest": 28,
+    "missing": 0,
+    "cpu_s": 0.11,
+    "mode": "mcast"
+   },
+   "delivery_delay_s": {
+    "n": 22,
+    "p50": 0.0003,
+    "p90": 0.0004,
+    "p99": 0.0005,
+    "max": 0.0005,
+    "mean": 0.0003
+   },
+   "repair_latency_s": {
+    "n": 6,
+    "p50": 0.1512,
+    "p90": 0.4026,
+    "p99": 0.4026,
+    "max": 0.4026,
+    "mean": 0.235
+   }
+  }
+ }
+}

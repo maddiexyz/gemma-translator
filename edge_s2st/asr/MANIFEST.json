@@ -1,0 +1,2326 @@
+{
+ "models": {
+  "nemotron-560": {
+   "name": "nemotron-560",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.tar.bz2",
+   "asset_bytes": 463945051,
+   "asset_digest_github": "sha256:78e2b79fcf7271553a74402a76b771b09ea40117a39566a79f52235b23db6358",
+   "asset_uploaded": "2026-04-25T10:53:11Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25",
+   "upstream": {
+    "hf": "nvidia/nemotron-speech-streaming-en-0.6b",
+    "card_revision": "ebe59e5a817142986528bbbee5dba8db7b38ed50",
+    "license": "NVIDIA Open Model License (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)"
+   },
+   "asset_sha256": "78e2b79fcf7271553a74402a76b771b09ea40117a39566a79f52235b23db6358",
+   "asset_sha256_matches_github_digest": true,
+   "files": {
+    "README.md": {
+     "bytes": 158,
+     "sha256": "ad40d7ecc09840a3c4a58d5c57db02e07b1bc30ccc3d8c982ef39072049daeeb"
+    },
+    "decoder.int8.onnx": {
+     "bytes": 7257753,
+     "sha256": "0be9702c2f427a2b6bb241d298e0d3836a558de1f5b9fd3018f1cce6e2b3fa98"
+    },
+    "encoder.int8.onnx": {
+     "bytes": 652916849,
+     "sha256": "7d932213491ad355c6e5576705dc3494731a52af87d7a1b954559340147909d8"
+    },
+    "joiner.int8.onnx": {
+     "bytes": 1735862,
+     "sha256": "a35eac38a22ebceb04d230ed7afe0d68f446ba6914a036b97f14fece95967e23"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 212044,
+     "sha256": "6bc58a4efdf20daac252b6b1502632601a71efe0308f6757dc1eda34891a7e4f"
+    },
+    "test_wavs/1.wav": {
+     "bytes": 534924,
+     "sha256": "5143a6ba93c4b274e2c4ac22deb75c2c48936c853f0519add1de828b6c79cc5a"
+    },
+    "test_wavs/8k.wav": {
+     "bytes": 77244,
+     "sha256": "9988c305f0d1915c4d593fbf73d035ee4608a401f61e1dc9c820d808211bb60c"
+    },
+    "test_wavs/trans.txt": {
+     "bytes": 449,
+     "sha256": "b9ac44e7b794abb1a2d5faf0005e98a665971e7ac2ed15435832cc34edaa9100"
+    },
+    "tokens.txt": {
+     "bytes": 8952,
+     "sha256": "dc0b4584ab2e4ddbf888425c076c61b736e7356a015250db7d307e6f1a8188ff"
+    }
+   },
+   "readme": "  # Introduction\n  This model is from https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b\n\n  The chunk size is 560ms for the exported ONNX model.\n",
+   "encoder_onnx": {
+    "metadata": {
+     "onnx.infer": "onnxruntime.quant",
+     "vocab_size": "1024",
+     "window_size": "65",
+     "chunk_size_ms": "560",
+     "chunk_shift": "56",
+     "normalize_type": "",
+     "cache_last_channel_dim1": "24",
+     "cache_last_channel_dim2": "70",
+     "cache_last_channel_dim3": "1024",
+     "cache_last_time_dim1": "24",
+     "cache_last_time_dim2": "1024",
+     "cache_last_time_dim3": "8",
+     "pred_rnn_layers": "2",
+     "pred_hidden": "640",
+     "subsampling_factor": "8",
+     "feat_dim": "128",
+     "model_type": "EncDecHybridRNNTCTCBPEModel",
+     "version": "1",
+     "model_author": "NeMo",
+     "url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b",
+     "comment": "Only the transducer branch is exported"
+    },
+    "inputs": {
+     "audio_signal": [
+      "audio_signal_dynamic_axes_1",
+      128,
+      "audio_signal_dynamic_axes_2"
+     ],
+     "length": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel": [
+      "cache_last_channel_dynamic_axes_1",
+      24,
+      "cache_last_channel_dynamic_axes_2",
+      1024
+     ],
+     "cache_last_time": [
+      "cache_last_time_dynamic_axes_1",
+      24,
+      1024,
+      "cache_last_time_dynamic_axes_2"
+     ],
+     "cache_last_channel_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "outputs": {
+     "outputs": [
+      "Sliceoutputs_dim_0",
+      1024,
+      "Sliceoutputs_dim_2"
+     ],
+     "encoded_lengths": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel_next": [
+      "Transposecache_last_channel_next_dim_0",
+      24,
+      "Transposecache_last_channel_next_dim_2",
+      1024
+     ],
+     "cache_last_time_next": [
+      "Transposecache_last_time_next_dim_0",
+      24,
+      1024,
+      "Transposecache_last_time_next_dim_3"
+     ],
+     "cache_last_channel_next_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "opset": [
+     "ai.onnx:17"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Clip",
+     "Concat",
+     "Constant",
+     "ConstantOfShape",
+     "ConvInteger",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GreaterOrEqual",
+     "LayerNormalization",
+     "Less",
+     "LessOrEqual",
+     "MatMul",
+     "MatMulInteger",
+     "Mul",
+     "Neg",
+     "Not",
+     "Pad",
+     "Range",
+     "Relu",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Squeeze",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "encoder.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 1025,
+    "tokens_with_upper": 106,
+    "tokens_with_lower": 939,
+    "punct_chars_in_vocab": "!,.?",
+    "cased": true,
+    "has_punct": true
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.56,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.56,
+    "has_punct": true,
+    "cased": true,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "cache-aware (attention + conv caches; every frame encoded once)",
+    "from_metadata": "chunk_shift=56 x 10 ms feature frames; window_size=65: the 9 extra frames are the pre-encode cache (past context), not lookahead",
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  },
+  "nemotron-160": {
+   "name": "nemotron-160",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25.tar.bz2",
+   "asset_bytes": 463945198,
+   "asset_digest_github": "sha256:0ae73a41cd51599dc7cac9ac083d9d35de53d762ca45923505fde47a3751814b",
+   "asset_uploaded": "2026-04-25T10:53:35Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25",
+   "upstream": {
+    "hf": "nvidia/nemotron-speech-streaming-en-0.6b",
+    "card_revision": "ebe59e5a817142986528bbbee5dba8db7b38ed50",
+    "license": "NVIDIA Open Model License (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)"
+   },
+   "asset_sha256": "0ae73a41cd51599dc7cac9ac083d9d35de53d762ca45923505fde47a3751814b",
+   "asset_sha256_matches_github_digest": true,
+   "files": {
+    "README.md": {
+     "bytes": 158,
+     "sha256": "ff55e0c15ea58f392f153e63a805e902b7836dce9ecf22634eb30f50a9dd6f4c"
+    },
+    "decoder.int8.onnx": {
+     "bytes": 7257753,
+     "sha256": "0be9702c2f427a2b6bb241d298e0d3836a558de1f5b9fd3018f1cce6e2b3fa98"
+    },
+    "encoder.int8.onnx": {
+     "bytes": 652916849,
+     "sha256": "71111f61b18e1e65e01e369434a5c0434868d2f44892742ae54240600c681209"
+    },
+    "joiner.int8.onnx": {
+     "bytes": 1735862,
+     "sha256": "a35eac38a22ebceb04d230ed7afe0d68f446ba6914a036b97f14fece95967e23"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 212044,
+     "sha256": "6bc58a4efdf20daac252b6b1502632601a71efe0308f6757dc1eda34891a7e4f"
+    },
+    "test_wavs/1.wav": {
+     "bytes": 534924,
+     "sha256": "5143a6ba93c4b274e2c4ac22deb75c2c48936c853f0519add1de828b6c79cc5a"
+    },
+    "test_wavs/8k.wav": {
+     "bytes": 77244,
+     "sha256": "9988c305f0d1915c4d593fbf73d035ee4608a401f61e1dc9c820d808211bb60c"
+    },
+    "test_wavs/trans.txt": {
+     "bytes": 449,
+     "sha256": "b9ac44e7b794abb1a2d5faf0005e98a665971e7ac2ed15435832cc34edaa9100"
+    },
+    "tokens.txt": {
+     "bytes": 8952,
+     "sha256": "dc0b4584ab2e4ddbf888425c076c61b736e7356a015250db7d307e6f1a8188ff"
+    }
+   },
+   "readme": "  # Introduction\n  This model is from https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b\n\n  The chunk size is 160ms for the exported ONNX model.\n",
+   "encoder_onnx": {
+    "metadata": {
+     "onnx.infer": "onnxruntime.quant",
+     "vocab_size": "1024",
+     "window_size": "25",
+     "chunk_size_ms": "160",
+     "chunk_shift": "16",
+     "normalize_type": "",
+     "cache_last_channel_dim1": "24",
+     "cache_last_channel_dim2": "70",
+     "cache_last_channel_dim3": "1024",
+     "cache_last_time_dim1": "24",
+     "cache_last_time_dim2": "1024",
+     "cache_last_time_dim3": "8",
+     "pred_rnn_layers": "2",
+     "pred_hidden": "640",
+     "subsampling_factor": "8",
+     "feat_dim": "128",
+     "model_type": "EncDecHybridRNNTCTCBPEModel",
+     "version": "1",
+     "model_author": "NeMo",
+     "url": "https://huggingface.co/nvidia/nemotron-speech-streaming-en-0.6b",
+     "comment": "Only the transducer branch is exported"
+    },
+    "inputs": {
+     "audio_signal": [
+      "audio_signal_dynamic_axes_1",
+      128,
+      "audio_signal_dynamic_axes_2"
+     ],
+     "length": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel": [
+      "cache_last_channel_dynamic_axes_1",
+      24,
+      "cache_last_channel_dynamic_axes_2",
+      1024
+     ],
+     "cache_last_time": [
+      "cache_last_time_dynamic_axes_1",
+      24,
+      1024,
+      "cache_last_time_dynamic_axes_2"
+     ],
+     "cache_last_channel_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "outputs": {
+     "outputs": [
+      "Sliceoutputs_dim_0",
+      1024,
+      "Sliceoutputs_dim_2"
+     ],
+     "encoded_lengths": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel_next": [
+      "Transposecache_last_channel_next_dim_0",
+      24,
+      "Transposecache_last_channel_next_dim_2",
+      1024
+     ],
+     "cache_last_time_next": [
+      "Transposecache_last_time_next_dim_0",
+      24,
+      1024,
+      "Transposecache_last_time_next_dim_3"
+     ],
+     "cache_last_channel_next_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "opset": [
+     "ai.onnx:17"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Clip",
+     "Concat",
+     "Constant",
+     "ConstantOfShape",
+     "ConvInteger",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GreaterOrEqual",
+     "LayerNormalization",
+     "Less",
+     "LessOrEqual",
+     "MatMul",
+     "MatMulInteger",
+     "Mul",
+     "Neg",
+     "Not",
+     "Pad",
+     "Range",
+     "Relu",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Squeeze",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "encoder.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 1025,
+    "tokens_with_upper": 106,
+    "tokens_with_lower": 939,
+    "punct_chars_in_vocab": "!,.?",
+    "cased": true,
+    "has_punct": true
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.16,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.16,
+    "has_punct": true,
+    "cased": true,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "cache-aware (attention + conv caches; every frame encoded once)",
+    "from_metadata": "chunk_shift=16 x 10 ms feature frames; window_size=25: the 9 extra frames are the pre-encode cache (past context), not lookahead",
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  },
+  "parakeet-unified-560": {
+   "name": "parakeet-unified-560",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms.tar.bz2",
+   "asset_bytes": 501360769,
+   "asset_digest_github": "sha256:dd2c2698f102eafbf0ee54bdfd7cd842ec00fa6cf2475cbbb048887f794ff52e",
+   "asset_uploaded": "2026-05-12T03:37:00Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms",
+   "upstream": {
+    "hf": "nvidia/parakeet-unified-en-0.6b",
+    "card_revision": "fe53cd885760c96b6a5f51a0bfd362cb4584a98b",
+    "license": "NVIDIA Open Model License (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)"
+   },
+   "asset_sha256": "dd2c2698f102eafbf0ee54bdfd7cd842ec00fa6cf2475cbbb048887f794ff52e",
+   "asset_sha256_matches_github_digest": true,
+   "files": {
+    "bias.md": {
+     "bytes": 1008,
+     "sha256": "634920adfccd7897759e495166aef1561a04f3d13026afa4fa64fb4097edb9e0"
+    },
+    "decoder.int8.onnx": {
+     "bytes": 7257777,
+     "sha256": "34fea72425d2506600772ba191a6d3f99c0710abdb68d9a3dc89fa8cb2aa473a"
+    },
+    "encoder.int8.onnx": {
+     "bytes": 654046389,
+     "sha256": "e566c3f014598a41724f2df028779a2d4cf7943cbefa324964f6a72e8ee255fb"
+    },
+    "explainability.md": {
+     "bytes": 2428,
+     "sha256": "bd13ed3acf31895d29327ad9649cf1c27f45a0e0acaeb8faf8c1e12feba1a748"
+    },
+    "joiner.int8.onnx": {
+     "bytes": 1735860,
+     "sha256": "869f43f7d24595c55581ad3bf249a935fb8a71389fbdaa7504b9f46f93140f8a"
+    },
+    "privacy.md": {
+     "bytes": 4066,
+     "sha256": "10ec3440299669a2430cf5450732b3c2b04f7af2008350c231b335797fbec55c"
+    },
+    "safety.md": {
+     "bytes": 782,
+     "sha256": "6307181203b91a766440a7b8276d4d53893fb30c8058636ea2965c1756bf5e8c"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 237964,
+     "sha256": "5fceacff0315d49cb59fcc505bcecf1ed5f2f35c2897b1e65a59f30e5d922150"
+    },
+    "tokens.txt": {
+     "bytes": 8952,
+     "sha256": "dc0b4584ab2e4ddbf888425c076c61b736e7356a015250db7d307e6f1a8188ff"
+    }
+   },
+   "encoder_onnx": {
+    "metadata": {
+     "vocab_size": "1024",
+     "normalize_type": "per_feature",
+     "pred_rnn_layers": "2",
+     "pred_hidden": "640",
+     "subsampling_factor": "8",
+     "model_type": "EncDecRNNTBPEModel",
+     "streaming_model_type": "nemo_parakeet_unified_streaming",
+     "buffered_streaming": "1",
+     "left_encoder_frames": "70",
+     "chunk_encoder_frames": "2",
+     "right_encoder_frames": "5",
+     "left_feature_frames": "560",
+     "chunk_feature_frames": "16",
+     "right_feature_frames": "40",
+     "version": "2",
+     "model_author": "NeMo",
+     "url": "https://huggingface.co/nvidia/parakeet-unified-en-0.6b",
+     "comment": "Buffered streaming export, latency=560ms",
+     "feat_dim": "128",
+     "latency": "560ms"
+    },
+    "inputs": {
+     "audio_signal": [
+      "audio_signal_dynamic_axes_1",
+      128,
+      "audio_signal_dynamic_axes_2"
+     ],
+     "length": [
+      "length_dynamic_axes_1"
+     ]
+    },
+    "outputs": {
+     "outputs": [
+      "Transposeoutputs_dim_0",
+      1024,
+      "Transposeoutputs_dim_2"
+     ],
+     "encoded_lengths": [
+      "length_dynamic_axes_1"
+     ]
+    },
+    "opset": [
+     "ai.onnx:17"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Concat",
+     "Constant",
+     "ConstantOfShape",
+     "ConvInteger",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GreaterOrEqual",
+     "LayerNormalization",
+     "Less",
+     "LessOrEqual",
+     "MatMul",
+     "MatMulInteger",
+     "Max",
+     "Min",
+     "Mul",
+     "Not",
+     "Pad",
+     "Range",
+     "Relu",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Squeeze",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "encoder.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 1025,
+    "tokens_with_upper": 106,
+    "tokens_with_lower": 939,
+    "punct_chars_in_vocab": "!,.?",
+    "cased": true,
+    "has_punct": true
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.16,
+    "lookahead_s": 0.4,
+    "algo_latency_s": 0.56,
+    "has_punct": true,
+    "cased": true,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "BUFFERED: no caches; every step re-encodes left context + chunk + right context",
+    "from_metadata": "left/chunk/right feature frames = 560/16/40 x 10 ms (Buffered streaming export, latency=560ms)",
+    "encoder_audio_per_step_s": 6.16,
+    "encoder_recompute_factor": 38.5,
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  },
+  "parakeet-unified-240": {
+   "name": "parakeet-unified-240",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-240ms.tar.bz2",
+   "asset_bytes": 501358456,
+   "asset_digest_github": "sha256:dead05a9149f6f02d373f3eb4553c74af4f189ff74889b5e210b35ca102655da",
+   "asset_uploaded": "2026-05-12T03:37:22Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-240ms.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-240ms",
+   "upstream": {
+    "hf": "nvidia/parakeet-unified-en-0.6b",
+    "card_revision": "fe53cd885760c96b6a5f51a0bfd362cb4584a98b",
+    "license": "NVIDIA Open Model License (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/)"
+   },
+   "asset_sha256": "dead05a9149f6f02d373f3eb4553c74af4f189ff74889b5e210b35ca102655da",
+   "asset_sha256_matches_github_digest": true,
+   "files": {
+    "bias.md": {
+     "bytes": 1008,
+     "sha256": "634920adfccd7897759e495166aef1561a04f3d13026afa4fa64fb4097edb9e0"
+    },
+    "decoder.int8.onnx": {
+     "bytes": 7257777,
+     "sha256": "34fea72425d2506600772ba191a6d3f99c0710abdb68d9a3dc89fa8cb2aa473a"
+    },
+    "encoder.int8.onnx": {
+     "bytes": 654046150,
+     "sha256": "73daf5bbfdf5523f6feb772fddc6b155c78992b893a2fb497b97aaac0c9121de"
+    },
+    "explainability.md": {
+     "bytes": 2428,
+     "sha256": "bd13ed3acf31895d29327ad9649cf1c27f45a0e0acaeb8faf8c1e12feba1a748"
+    },
+    "joiner.int8.onnx": {
+     "bytes": 1735860,
+     "sha256": "869f43f7d24595c55581ad3bf249a935fb8a71389fbdaa7504b9f46f93140f8a"
+    },
+    "privacy.md": {
+     "bytes": 4066,
+     "sha256": "10ec3440299669a2430cf5450732b3c2b04f7af2008350c231b335797fbec55c"
+    },
+    "safety.md": {
+     "bytes": 782,
+     "sha256": "6307181203b91a766440a7b8276d4d53893fb30c8058636ea2965c1756bf5e8c"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 237964,
+     "sha256": "5fceacff0315d49cb59fcc505bcecf1ed5f2f35c2897b1e65a59f30e5d922150"
+    },
+    "tokens.txt": {
+     "bytes": 8952,
+     "sha256": "dc0b4584ab2e4ddbf888425c076c61b736e7356a015250db7d307e6f1a8188ff"
+    }
+   },
+   "encoder_onnx": {
+    "metadata": {
+     "vocab_size": "1024",
+     "normalize_type": "per_feature",
+     "pred_rnn_layers": "2",
+     "pred_hidden": "640",
+     "subsampling_factor": "8",
+     "model_type": "EncDecRNNTBPEModel",
+     "streaming_model_type": "nemo_parakeet_unified_streaming",
+     "buffered_streaming": "1",
+     "left_encoder_frames": "70",
+     "chunk_encoder_frames": "1",
+     "right_encoder_frames": "2",
+     "left_feature_frames": "560",
+     "chunk_feature_frames": "8",
+     "right_feature_frames": "16",
+     "version": "2",
+     "model_author": "NeMo",
+     "url": "https://huggingface.co/nvidia/parakeet-unified-en-0.6b",
+     "comment": "Buffered streaming export, latency=240ms",
+     "feat_dim": "128",
+     "latency": "240ms"
+    },
+    "inputs": {
+     "audio_signal": [
+      "audio_signal_dynamic_axes_1",
+      128,
+      "audio_signal_dynamic_axes_2"
+     ],
+     "length": [
+      "length_dynamic_axes_1"
+     ]
+    },
+    "outputs": {
+     "outputs": [
+      "Transposeoutputs_dim_0",
+      1024,
+      "Transposeoutputs_dim_2"
+     ],
+     "encoded_lengths": [
+      "length_dynamic_axes_1"
+     ]
+    },
+    "opset": [
+     "ai.onnx:17"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Concat",
+     "Constant",
+     "ConstantOfShape",
+     "ConvInteger",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GreaterOrEqual",
+     "LayerNormalization",
+     "Less",
+     "LessOrEqual",
+     "MatMul",
+     "MatMulInteger",
+     "Max",
+     "Min",
+     "Mul",
+     "Not",
+     "Pad",
+     "Range",
+     "Relu",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Squeeze",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "encoder.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 1025,
+    "tokens_with_upper": 106,
+    "tokens_with_lower": 939,
+    "punct_chars_in_vocab": "!,.?",
+    "cased": true,
+    "has_punct": true
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.08,
+    "lookahead_s": 0.16,
+    "algo_latency_s": 0.24,
+    "has_punct": true,
+    "cased": true,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "BUFFERED: no caches; every step re-encodes left context + chunk + right context",
+    "from_metadata": "left/chunk/right feature frames = 560/8/16 x 10 ms (Buffered streaming export, latency=240ms)",
+    "encoder_audio_per_step_s": 5.84,
+    "encoder_recompute_factor": 73.0,
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  },
+  "fastconformer-80": {
+   "name": "fastconformer-80",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8.tar.bz2",
+   "asset_bytes": 102813625,
+   "asset_digest_github": "sha256:7bd33a914e93370a1ba9c2066d9e841bdcad8613fa2a00537c1ae15d851a14d8",
+   "asset_uploaded": "2025-07-08T12:30:53Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8",
+   "upstream": {
+    "ngc": "nvidia/nemo/stt_en_fastconformer_hybrid_large_streaming_80ms",
+    "ngc_version": "1.20.0",
+    "license": "NGC Terms of Use (https://ngc.nvidia.com/legal/terms): the NGC model card's 'Licence' section says use is covered by them unless another licence is specified; none is"
+   },
+   "asset_sha256": "7bd33a914e93370a1ba9c2066d9e841bdcad8613fa2a00537c1ae15d851a14d8",
+   "asset_sha256_matches_github_digest": true,
+   "files": {
+    "decoder.int8.onnx": {
+     "bytes": 3955863,
+     "sha256": "76eec598da07c204747a859a723b99077ef0bbdc19ef4b3f51eb43275662475d"
+    },
+    "encoder.int8.onnx": {
+     "bytes": 131507579,
+     "sha256": "8b982c67b45e3b735d3fee49a4fea525b3149b450ba437f4c8a933f4aa6744c0"
+    },
+    "joiner.int8.onnx": {
+     "bytes": 1408182,
+     "sha256": "67f4291dc170fd06b3695a8511f5199fd5965ee3c77cfbd59afc10e145f173f2"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 212044,
+     "sha256": "6bc58a4efdf20daac252b6b1502632601a71efe0308f6757dc1eda34891a7e4f"
+    },
+    "test_wavs/1.wav": {
+     "bytes": 534924,
+     "sha256": "5143a6ba93c4b274e2c4ac22deb75c2c48936c853f0519add1de828b6c79cc5a"
+    },
+    "test_wavs/8k.wav": {
+     "bytes": 77244,
+     "sha256": "9988c305f0d1915c4d593fbf73d035ee4608a401f61e1dc9c820d808211bb60c"
+    },
+    "test_wavs/trans.txt": {
+     "bytes": 449,
+     "sha256": "b9ac44e7b794abb1a2d5faf0005e98a665971e7ac2ed15435832cc34edaa9100"
+    },
+    "tokens.txt": {
+     "bytes": 11896,
+     "sha256": "618dc110fc2213886b52e063ff42329bbdf37a266ca7705184090fa5f39f3131"
+    }
+   },
+   "encoder_onnx": {
+    "metadata": {
+     "onnx.infer": "onnxruntime.quant",
+     "vocab_size": "1024",
+     "window_size": "25",
+     "chunk_shift": "16",
+     "normalize_type": "",
+     "cache_last_channel_dim1": "17",
+     "cache_last_channel_dim2": "70",
+     "cache_last_channel_dim3": "512",
+     "cache_last_time_dim1": "17",
+     "cache_last_time_dim2": "512",
+     "cache_last_time_dim3": "8",
+     "pred_rnn_layers": "1",
+     "pred_hidden": "640",
+     "subsampling_factor": "8",
+     "model_type": "EncDecHybridRNNTCTCBPEModel",
+     "version": "1",
+     "model_author": "NeMo",
+     "url": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_en_fastconformer_hybrid_large_streaming_80ms",
+     "comment": "Only the transducer branch is exported"
+    },
+    "inputs": {
+     "audio_signal": [
+      "audio_signal_dynamic_axes_1",
+      80,
+      "audio_signal_dynamic_axes_2"
+     ],
+     "length": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel": [
+      "cache_last_channel_dynamic_axes_1",
+      17,
+      "cache_last_channel_dynamic_axes_2",
+      512
+     ],
+     "cache_last_time": [
+      "cache_last_time_dynamic_axes_1",
+      17,
+      512,
+      "cache_last_time_dynamic_axes_2"
+     ],
+     "cache_last_channel_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "outputs": {
+     "outputs": [
+      "Sliceoutputs_dim_0",
+      512,
+      "Sliceoutputs_dim_2"
+     ],
+     "encoded_lengths": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel_next": [
+      "Transposecache_last_channel_next_dim_0",
+      17,
+      "Transposecache_last_channel_next_dim_2",
+      512
+     ],
+     "cache_last_time_next": [
+      "Transposecache_last_time_next_dim_0",
+      17,
+      512,
+      "Transposecache_last_time_next_dim_3"
+     ],
+     "cache_last_channel_next_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "opset": [
+     "ai.onnx:17"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Clip",
+     "Concat",
+     "Constant",
+     "ConstantOfShape",
+     "ConvInteger",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GreaterOrEqual",
+     "LayerNormalization",
+     "Less",
+     "LessOrEqual",
+     "MatMul",
+     "MatMulInteger",
+     "Mul",
+     "Neg",
+     "Not",
+     "Pad",
+     "Range",
+     "Relu",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Squeeze",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "encoder.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 1025,
+    "tokens_with_upper": 0,
+    "tokens_with_lower": 1023,
+    "punct_chars_in_vocab": "",
+    "cased": false,
+    "has_punct": false
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.16,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.16,
+    "has_punct": false,
+    "cased": false,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "cache-aware (attention + conv caches; every frame encoded once)",
+    "from_metadata": "chunk_shift=16 x 10 ms feature frames; window_size=25: the 9 extra frames are the pre-encode cache (past context), not lookahead",
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  },
+  "fastconformer-480": {
+   "name": "fastconformer-480",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8.tar.bz2",
+   "asset_bytes": 105913204,
+   "asset_digest_github": "sha256:da93061cbf7b708b6b65976f70b29f519be29df750d8cdcabf98c65645930f13",
+   "asset_uploaded": "2025-07-08T12:31:16Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8",
+   "upstream": {
+    "ngc": "nvidia/nemo/stt_en_fastconformer_hybrid_large_streaming_480ms",
+    "ngc_version": "1.20.0",
+    "license": "NGC Terms of Use (https://ngc.nvidia.com/legal/terms): the NGC model card's 'Licence' section says use is covered by them unless another licence is specified; none is"
+   },
+   "asset_sha256": "da93061cbf7b708b6b65976f70b29f519be29df750d8cdcabf98c65645930f13",
+   "asset_sha256_matches_github_digest": true,
+   "files": {
+    "decoder.int8.onnx": {
+     "bytes": 3955864,
+     "sha256": "4f04431988472f8c7b815f942aa6901976929c9e22353029681fcdb262da0164"
+    },
+    "encoder.int8.onnx": {
+     "bytes": 131507603,
+     "sha256": "100c5616929a131b5b3c8c8ab0d83aaba2cdcae163acd8d190b4e5ffa5f7d051"
+    },
+    "joiner.int8.onnx": {
+     "bytes": 1408182,
+     "sha256": "d2d8e7290a6a8245a83ed211aa0dd8cdf8effb8a7c64fe392399561111b52f30"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 212044,
+     "sha256": "6bc58a4efdf20daac252b6b1502632601a71efe0308f6757dc1eda34891a7e4f"
+    },
+    "test_wavs/1.wav": {
+     "bytes": 534924,
+     "sha256": "5143a6ba93c4b274e2c4ac22deb75c2c48936c853f0519add1de828b6c79cc5a"
+    },
+    "test_wavs/8k.wav": {
+     "bytes": 77244,
+     "sha256": "9988c305f0d1915c4d593fbf73d035ee4608a401f61e1dc9c820d808211bb60c"
+    },
+    "test_wavs/trans.txt": {
+     "bytes": 449,
+     "sha256": "b9ac44e7b794abb1a2d5faf0005e98a665971e7ac2ed15435832cc34edaa9100"
+    },
+    "tokens.txt": {
+     "bytes": 11896,
+     "sha256": "618dc110fc2213886b52e063ff42329bbdf37a266ca7705184090fa5f39f3131"
+    }
+   },
+   "encoder_onnx": {
+    "metadata": {
+     "onnx.infer": "onnxruntime.quant",
+     "vocab_size": "1024",
+     "window_size": "65",
+     "chunk_shift": "56",
+     "normalize_type": "",
+     "cache_last_channel_dim1": "17",
+     "cache_last_channel_dim2": "70",
+     "cache_last_channel_dim3": "512",
+     "cache_last_time_dim1": "17",
+     "cache_last_time_dim2": "512",
+     "cache_last_time_dim3": "8",
+     "pred_rnn_layers": "1",
+     "pred_hidden": "640",
+     "subsampling_factor": "8",
+     "model_type": "EncDecHybridRNNTCTCBPEModel",
+     "version": "1",
+     "model_author": "NeMo",
+     "url": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_en_fastconformer_hybrid_large_streaming_480ms",
+     "comment": "Only the transducer branch is exported"
+    },
+    "inputs": {
+     "audio_signal": [
+      "audio_signal_dynamic_axes_1",
+      80,
+      "audio_signal_dynamic_axes_2"
+     ],
+     "length": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel": [
+      "cache_last_channel_dynamic_axes_1",
+      17,
+      "cache_last_channel_dynamic_axes_2",
+      512
+     ],
+     "cache_last_time": [
+      "cache_last_time_dynamic_axes_1",
+      17,
+      512,
+      "cache_last_time_dynamic_axes_2"
+     ],
+     "cache_last_channel_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "outputs": {
+     "outputs": [
+      "Sliceoutputs_dim_0",
+      512,
+      "Sliceoutputs_dim_2"
+     ],
+     "encoded_lengths": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel_next": [
+      "Transposecache_last_channel_next_dim_0",
+      17,
+      "Transposecache_last_channel_next_dim_2",
+      512
+     ],
+     "cache_last_time_next": [
+      "Transposecache_last_time_next_dim_0",
+      17,
+      512,
+      "Transposecache_last_time_next_dim_3"
+     ],
+     "cache_last_channel_next_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "opset": [
+     "ai.onnx:17"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Clip",
+     "Concat",
+     "Constant",
+     "ConstantOfShape",
+     "ConvInteger",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GreaterOrEqual",
+     "LayerNormalization",
+     "Less",
+     "LessOrEqual",
+     "MatMul",
+     "MatMulInteger",
+     "Mul",
+     "Neg",
+     "Not",
+     "Pad",
+     "Range",
+     "Relu",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Squeeze",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "encoder.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 1025,
+    "tokens_with_upper": 0,
+    "tokens_with_lower": 1023,
+    "punct_chars_in_vocab": "",
+    "cased": false,
+    "has_punct": false
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.56,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.56,
+    "has_punct": false,
+    "cased": false,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "cache-aware (attention + conv caches; every frame encoded once)",
+    "from_metadata": "chunk_shift=56 x 10 ms feature frames; window_size=65: the 9 extra frames are the pre-encode cache (past context), not lookahead",
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  },
+  "zipformer-20m": {
+   "name": "zipformer-20m",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-streaming-zipformer-en-20M-2023-02-17.tar.bz2",
+   "asset_bytes": 127887156,
+   "asset_digest_github": null,
+   "asset_uploaded": "2024-01-03T02:39:33Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17",
+   "upstream": {
+    "hf": "csukuangfj/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17 (HF mirror of the same export)",
+    "card_revision": "d42f2d9f7ca24806fb667456a18a9f1b60f70d16",
+    "license": "Apache-2.0",
+    "trained_checkpoint": "desh2608/icefall-asr-librispeech-pruned-transducer-stateless7-streaming-small @ be162ecc09bade73063a671fad9d18220149d25b (Apache-2.0; LibriSpeech only), per the export README"
+   },
+   "asset_sha256": "9c559283e8498d3fe95913c79ca1cb454bb26281ac2b102b41306c7d752765d9",
+   "asset_sha256_matches_github_digest": "no GitHub digest for this asset",
+   "files": {
+    "README.md": {
+     "bytes": 304,
+     "sha256": "505f6b0e8a39f066a0794c4fb0b5689533d3bcd9d1dc5e5f47ccffeef1af9877"
+    },
+    "decoder-epoch-99-avg-1.int8.onnx": {
+     "bytes": 539499,
+     "sha256": "21e2a2acd961b3ac72f55be2f10f1a285e1b0b0ba010d7c0b6eab141411b163c"
+    },
+    "decoder-epoch-99-avg-1.onnx": {
+     "bytes": 2092272,
+     "sha256": "45a7f940ecfb53d89fa270ad11b88b961e53a317203eb24b1c8e95ed208b0f30"
+    },
+    "encoder-epoch-99-avg-1.int8.onnx": {
+     "bytes": 42845182,
+     "sha256": "3810755ce7c3ab26b42a8bcf39d191308fa27fb0f53358823ba46141d03b7eb3"
+    },
+    "encoder-epoch-99-avg-1.onnx": {
+     "bytes": 88804590,
+     "sha256": "f77a22f4ff94604e1afb2aeb13504d7699363528c047c97d3436087c95c9b659"
+    },
+    "export-onnx-en-20M.sh": {
+     "bytes": 998,
+     "sha256": "76abe8e1f8f134fa33a1df07d21240a7c8e7033be1d7c9587d45ed36a46d2e59"
+    },
+    "joiner-epoch-99-avg-1.int8.onnx": {
+     "bytes": 259572,
+     "sha256": "e085d73b593cf9b0707f370dbd656d58327d3fe36d80d849202ef81df02cb01e"
+    },
+    "joiner-epoch-99-avg-1.onnx": {
+     "bytes": 1026462,
+     "sha256": "343e17dffa4f386ca206e00d3c406908f68f473c3d35968d6c3cddd5b8559a94"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 212044,
+     "sha256": "6bc58a4efdf20daac252b6b1502632601a71efe0308f6757dc1eda34891a7e4f"
+    },
+    "test_wavs/1.wav": {
+     "bytes": 534924,
+     "sha256": "5143a6ba93c4b274e2c4ac22deb75c2c48936c853f0519add1de828b6c79cc5a"
+    },
+    "test_wavs/8k.wav": {
+     "bytes": 77244,
+     "sha256": "f6f3c8b33e2534cdc154fe773ad2750f1f6a2ca5096179cdf037ae782456613e"
+    },
+    "test_wavs/trans.txt": {
+     "bytes": 449,
+     "sha256": "b9ac44e7b794abb1a2d5faf0005e98a665971e7ac2ed15435832cc34edaa9100"
+    },
+    "tokens.txt": {
+     "bytes": 5048,
+     "sha256": "49e3c2646595fd907228b3c6787069658f67b17377c60aeb8619c4551b2316fb"
+    }
+   },
+   "readme": "---\nlicense: apache-2.0\n---\n# Introduction\n\nThis model is exported from https://huggingface.co/desh2608/icefall-asr-librispeech-pruned-transducer-stateless7-streaming-small.\n\nPlease see https://github.com/k2-fsa/icefall/pull/903.\n\nIt can be run with [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx).\n",
+   "encoder_onnx": {
+    "metadata": {
+     "onnx.infer": "onnxruntime.quant",
+     "model_type": "zipformer",
+     "version": "1",
+     "model_author": "k2-fsa",
+     "decode_chunk_len": "32",
+     "T": "39",
+     "num_encoder_layers": "2,2,2,2,2",
+     "encoder_dims": "256,256,256,256,256",
+     "attention_dims": "192,192,192,192,192",
+     "cnn_module_kernels": "31,31,31,31,31",
+     "left_context_len": "64,32,16,8,32"
+    },
+    "inputs": {
+     "x": [
+      "N",
+      39,
+      80
+     ],
+     "cached_len_0": [
+      2,
+      "N"
+     ],
+     "cached_len_1": [
+      2,
+      "N"
+     ],
+     "cached_len_2": [
+      2,
+      "N"
+     ],
+     "cached_len_3": [
+      2,
+      "N"
+     ],
+     "cached_len_4": [
+      2,
+      "N"
+     ],
+     "cached_avg_0": [
+      2,
+      "N",
+      256
+     ],
+     "cached_avg_1": [
+      2,
+      "N",
+      256
+     ],
+     "cached_avg_2": [
+      2,
+      "N",
+      256
+     ],
+     "cached_avg_3": [
+      2,
+      "N",
+      256
+     ],
+     "cached_avg_4": [
+      2,
+      "N",
+      256
+     ],
+     "cached_key_0": [
+      2,
+      64,
+      "N",
+      192
+     ],
+     "cached_key_1": [
+      2,
+      32,
+      "N",
+      192
+     ],
+     "cached_key_2": [
+      2,
+      16,
+      "N",
+      192
+     ],
+     "cached_key_3": [
+      2,
+      8,
+      "N",
+      192
+     ],
+     "cached_key_4": [
+      2,
+      32,
+      "N",
+      192
+     ],
+     "cached_val_0": [
+      2,
+      64,
+      "N",
+      96
+     ],
+     "cached_val_1": [
+      2,
+      32,
+      "N",
+      96
+     ],
+     "cached_val_2": [
+      2,
+      16,
+      "N",
+      96
+     ],
+     "cached_val_3": [
+      2,
+      8,
+      "N",
+      96
+     ],
+     "cached_val_4": [
+      2,
+      32,
+      "N",
+      96
+     ],
+     "cached_val2_0": [
+      2,
+      64,
+      "N",
+      96
+     ],
+     "cached_val2_1": [
+      2,
+      32,
+      "N",
+      96
+     ],
+     "cached_val2_2": [
+      2,
+      16,
+      "N",
+      96
+     ],
+     "cached_val2_3": [
+      2,
+      8,
+      "N",
+      96
+     ],
+     "cached_val2_4": [
+      2,
+      32,
+      "N",
+      96
+     ],
+     "cached_conv1_0": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv1_1": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv1_2": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv1_3": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv1_4": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv2_0": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv2_1": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv2_2": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv2_3": [
+      2,
+      "N",
+      256,
+      30
+     ],
+     "cached_conv2_4": [
+      2,
+      "N",
+      256,
+      30
+     ]
+    },
+    "outputs": {
+     "encoder_out": [
+      "N",
+      "Addencoder_out_dim_1",
+      512
+     ],
+     "new_cached_len_0": [
+      2,
+      "N"
+     ],
+     "new_cached_len_1": [
+      2,
+      "N"
+     ],
+     "new_cached_len_2": [
+      2,
+      "N"
+     ],
+     "new_cached_len_3": [
+      2,
+      "N"
+     ],
+     "new_cached_len_4": [
+      2,
+      "N"
+     ],
+     "new_cached_avg_0": [
+      2,
+      "N",
+      256
+     ],
+     "new_cached_avg_1": [
+      2,
+      "N",
+      "Concatnew_cached_avg_1_dim_2"
+     ],
+     "new_cached_avg_2": [
+      2,
+      "N",
+      "Concatnew_cached_avg_2_dim_2"
+     ],
+     "new_cached_avg_3": [
+      2,
+      "N",
+      "Concatnew_cached_avg_3_dim_2"
+     ],
+     "new_cached_avg_4": [
+      2,
+      "N",
+      "Concatnew_cached_avg_4_dim_2"
+     ],
+     "new_cached_key_0": [
+      2,
+      "Concatnew_cached_key_0_dim_1",
+      "N",
+      "Concatnew_cached_key_0_dim_3"
+     ],
+     "new_cached_key_1": [
+      2,
+      "Concatnew_cached_key_1_dim_1",
+      "N",
+      "Concatnew_cached_key_1_dim_3"
+     ],
+     "new_cached_key_2": [
+      2,
+      "Concatnew_cached_key_2_dim_1",
+      "N",
+      "Concatnew_cached_key_2_dim_3"
+     ],
+     "new_cached_key_3": [
+      2,
+      "Concatnew_cached_key_3_dim_1",
+      "N",
+      "Concatnew_cached_key_3_dim_3"
+     ],
+     "new_cached_key_4": [
+      2,
+      "Concatnew_cached_key_4_dim_1",
+      "N",
+      "Concatnew_cached_key_4_dim_3"
+     ],
+     "new_cached_val_0": [
+      2,
+      "Concatnew_cached_val_0_dim_1",
+      "N",
+      "Concatnew_cached_val_0_dim_3"
+     ],
+     "new_cached_val_1": [
+      2,
+      "Concatnew_cached_val_1_dim_1",
+      "N",
+      "Concatnew_cached_val_1_dim_3"
+     ],
+     "new_cached_val_2": [
+      2,
+      "Concatnew_cached_val_2_dim_1",
+      "N",
+      "Concatnew_cached_val_2_dim_3"
+     ],
+     "new_cached_val_3": [
+      2,
+      "Concatnew_cached_val_3_dim_1",
+      "N",
+      "Concatnew_cached_val_3_dim_3"
+     ],
+     "new_cached_val_4": [
+      2,
+      "Concatnew_cached_val_4_dim_1",
+      "N",
+      "Concatnew_cached_val_4_dim_3"
+     ],
+     "new_cached_val2_0": [
+      2,
+      "Concatnew_cached_val2_0_dim_1",
+      "N",
+      "Concatnew_cached_val2_0_dim_3"
+     ],
+     "new_cached_val2_1": [
+      2,
+      "Concatnew_cached_val2_1_dim_1",
+      "N",
+      "Concatnew_cached_val2_1_dim_3"
+     ],
+     "new_cached_val2_2": [
+      2,
+      "Concatnew_cached_val2_2_dim_1",
+      "N",
+      "Concatnew_cached_val2_2_dim_3"
+     ],
+     "new_cached_val2_3": [
+      2,
+      "Concatnew_cached_val2_3_dim_1",
+      "N",
+      "Concatnew_cached_val2_3_dim_3"
+     ],
+     "new_cached_val2_4": [
+      2,
+      "Concatnew_cached_val2_4_dim_1",
+      "N",
+      "Concatnew_cached_val2_4_dim_3"
+     ],
+     "new_cached_conv1_0": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv1_0_dim_3"
+     ],
+     "new_cached_conv1_1": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv1_1_dim_3"
+     ],
+     "new_cached_conv1_2": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv1_2_dim_3"
+     ],
+     "new_cached_conv1_3": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv1_3_dim_3"
+     ],
+     "new_cached_conv1_4": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv1_4_dim_3"
+     ],
+     "new_cached_conv2_0": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv2_0_dim_3"
+     ],
+     "new_cached_conv2_1": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv2_1_dim_3"
+     ],
+     "new_cached_conv2_2": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv2_2_dim_3"
+     ],
+     "new_cached_conv2_3": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv2_3_dim_3"
+     ],
+     "new_cached_conv2_4": [
+      2,
+      "N",
+      256,
+      "Concatnew_cached_conv2_4_dim_3"
+     ]
+    },
+    "opset": [
+     "ai.onnx:13",
+     "com.microsoft.experimental:1",
+     "ai.onnx.ml:3",
+     "ai.onnx.training:1",
+     "com.microsoft:1",
+     "com.ms.internal.nhwc:18",
+     "ai.onnx.preview.training:1",
+     "com.microsoft.nchwc:1",
+     "org.pytorch.aten:1"
+    ],
+    "ops": [
+     "Add",
+     "Cast",
+     "Concat",
+     "Conv",
+     "CumSum",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GatherElements",
+     "MatMul",
+     "MatMulInteger",
+     "Mul",
+     "Neg",
+     "Pow",
+     "Range",
+     "Reciprocal",
+     "ReduceMean",
+     "ReduceSum",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "encoder-epoch-99-avg-1.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 502,
+    "tokens_with_upper": 495,
+    "tokens_with_lower": 3,
+    "punct_chars_in_vocab": "",
+    "cased": false,
+    "has_punct": false
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.32,
+    "lookahead_s": 0.07,
+    "algo_latency_s": 0.39,
+    "has_punct": false,
+    "cased": false,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "cache-aware streaming Zipformer",
+    "from_metadata": "decode_chunk_len=32 x 10 ms; T=39: 7 feature frames needed beyond the chunk (frontend context)",
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  },
+  "moonshine-tiny": {
+   "name": "moonshine-tiny",
+   "kind": "moonshine-voice",
+   "runtime": "moonshine-voice 0.1.6 (pip, MIT; bundles its own ONNX Runtime)",
+   "model_arch": "TINY_STREAMING",
+   "catalog_download_url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02",
+   "dir": "/data/models/asr/moonshine/download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02",
+   "catalog_files": [
+    {
+     "name": "adapter.ort",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/adapter.ort",
+     "size": 1319616,
+     "checksum": "8tL9VQ==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "cross_kv.ort",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/cross_kv.ort",
+     "size": 1287504,
+     "checksum": "nwGoTw==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "decoder_kv.ort",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/decoder_kv.ort",
+     "size": 32748720,
+     "checksum": "rpn9LA==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "encoder.ort",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/encoder.ort",
+     "size": 7675392,
+     "checksum": "9j4G6g==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "frontend.model.ort",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/frontend.model.ort",
+     "size": 23392,
+     "checksum": "AxTn9Q==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "frontend.weights.ort",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/frontend.weights.ort",
+     "size": 2093416,
+     "checksum": "lNoOfg==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "streaming_config.json",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/streaming_config.json",
+     "size": 509,
+     "checksum": "HGL0Ug==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "tokenizer.bin",
+     "url": "https://download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02/tokenizer.bin",
+     "size": 249974,
+     "checksum": "B7s10Q==",
+     "checksum_type": "crc32c"
+    }
+   ],
+   "files": {
+    "adapter.ort": {
+     "bytes": 1319616,
+     "sha256": "c5f9f7cc98c27a965d8e200816f7e5c07b892712bb30cf07444bbde4ffd38199"
+    },
+    "cross_kv.ort": {
+     "bytes": 1287504,
+     "sha256": "5f68900da4ea20f40fbe67bbec36399f0d47faedbd7198b29abd9dc5f472ef9f"
+    },
+    "decoder_kv.ort": {
+     "bytes": 32748720,
+     "sha256": "6564f2c9a19de44195a53e336e07d05108f14babab57105d623bb68b79572d75"
+    },
+    "encoder.ort": {
+     "bytes": 7675392,
+     "sha256": "617e403b2aae48f2474e0b148bf835deb9510bc8692efeabfe27203959a3256e"
+    },
+    "frontend.model.ort": {
+     "bytes": 23392,
+     "sha256": "5662679f0e5758646d8eade3bc4b5d9ebda875feb6e696c0cc5f1a08fea2219e"
+    },
+    "frontend.weights.ort": {
+     "bytes": 2093416,
+     "sha256": "55c91d7efab9f7506d7d753131cba72145ff016be3447319fe414a31e13f25b4"
+    },
+    "streaming_config.json": {
+     "bytes": 509,
+     "sha256": "74fe5ddebd63b17caf59e8a3b18c17547ff7bce1642050edbb1c3962674f8950"
+    },
+    "tokenizer.bin": {
+     "bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    }
+   },
+   "upstream": {
+    "hf": "moonshine-ai/moonshine-streaming-tiny",
+    "card_revision": "f8e9dfd8c562c257c151a907b7b7f2fe8ff8511a",
+    "license": "MIT"
+   },
+   "settings": {
+    "runtime": "moonshine",
+    "chunk_s": 0.5,
+    "lookahead_s": 0.08,
+    "algo_latency_s": 0.58,
+    "has_punct": true,
+    "cased": true,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "sliding-window encoder (windows 16 left / 4 right frames of 20 ms in the first two and last two layers, arXiv 2602.12241); the decoder re-decodes the open line at every update (chunk_s = update interval, set in s2st/asr.py), so partial text can be revised; lines end by the library's VAD",
+    "from_metadata": "streaming_config.json total_lookahead=16, frame_len=80 samples; lookahead_s 0.08 is the paper's algorithmic lookahead (its conservative bound for finalized encoder states is 0.32 s)",
+    "punct_case_source": "model card / observed output"
+   }
+  },
+  "moonshine-small": {
+   "name": "moonshine-small",
+   "kind": "moonshine-voice",
+   "runtime": "moonshine-voice 0.1.6 (pip, MIT; bundles its own ONNX Runtime)",
+   "model_arch": "SMALL_STREAMING",
+   "catalog_download_url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02",
+   "dir": "/data/models/asr/moonshine/download.moonshine.ai/model/small-streaming-en/quantized_26_11_02",
+   "catalog_files": [
+    {
+     "name": "adapter.ort",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/adapter.ort",
+     "size": 2870320,
+     "checksum": "yw6hxQ==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "cross_kv.ort",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/cross_kv.ort",
+     "size": 5356496,
+     "checksum": "1rJswQ==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "decoder_kv.ort",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/decoder_kv.ort",
+     "size": 82043616,
+     "checksum": "+Q3U0Q==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "encoder.ort",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/encoder.ort",
+     "size": 44148536,
+     "checksum": "vJtYUQ==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "frontend.model.ort",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/frontend.model.ort",
+     "size": 26992,
+     "checksum": "PJW8eA==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "frontend.weights.ort",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/frontend.weights.ort",
+     "size": 7769416,
+     "checksum": "Fdny+w==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "streaming_config.json",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/streaming_config.json",
+     "size": 512,
+     "checksum": "dPbFiw==",
+     "checksum_type": "crc32c"
+    },
+    {
+     "name": "tokenizer.bin",
+     "url": "https://download.moonshine.ai/model/small-streaming-en/quantized_26_11_02/tokenizer.bin",
+     "size": 249974,
+     "checksum": "B7s10Q==",
+     "checksum_type": "crc32c"
+    }
+   ],
+   "files": {
+    "adapter.ort": {
+     "bytes": 2870320,
+     "sha256": "100d4806a3ba19b739fa9ae5c952e4d5267983090eea4a085e08d3e0bfd6875b"
+    },
+    "cross_kv.ort": {
+     "bytes": 5356496,
+     "sha256": "aa0ed033b7065ef744c36dce00228c708b43f2f2410e8ec782a960105c8595f7"
+    },
+    "decoder_kv.ort": {
+     "bytes": 82043616,
+     "sha256": "e4fae3869851b861177b5e1619c77ec9262365b2747ec322298d11753e88b38d"
+    },
+    "encoder.ort": {
+     "bytes": 44148536,
+     "sha256": "f61486dc7b017cee99196366dcc977a173f45f2f387b0b7977695d0f0565d234"
+    },
+    "frontend.model.ort": {
+     "bytes": 26992,
+     "sha256": "4a8d5ef7e99a5e3011dbf09ffac4176056587f2aec20f885d606b9f55fbed408"
+    },
+    "frontend.weights.ort": {
+     "bytes": 7769416,
+     "sha256": "5379f3dfebe849c6cbacf84f0aa7441956f9572efe1720d44aa267e7dff93056"
+    },
+    "streaming_config.json": {
+     "bytes": 512,
+     "sha256": "26f02b6afb22d60871a5efd85c3d38e569cc0ddb6c5eb6e93d3260152ae8a47a"
+    },
+    "tokenizer.bin": {
+     "bytes": 249974,
+     "sha256": "6884b35fd6377d4c4d32336a0bc152f36b64d1e45b6503683cdc238250a8472d"
+    }
+   },
+   "upstream": {
+    "hf": "moonshine-ai/moonshine-streaming-small",
+    "card_revision": "2c036506f23a09c18df5a50057599ba6d9280999",
+    "license": "MIT"
+   },
+   "settings": {
+    "runtime": "moonshine",
+    "chunk_s": 0.5,
+    "lookahead_s": 0.08,
+    "algo_latency_s": 0.58,
+    "has_punct": true,
+    "cased": true,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "sliding-window encoder (windows 16 left / 4 right frames of 20 ms in the first two and last two layers, arXiv 2602.12241); the decoder re-decodes the open line at every update (chunk_s = update interval, set in s2st/asr.py), so partial text can be revised; lines end by the library's VAD",
+    "from_metadata": "streaming_config.json total_lookahead=16, frame_len=80 samples; lookahead_s 0.08 is the paper's algorithmic lookahead (its conservative bound for finalized encoder states is 0.32 s)",
+    "punct_case_source": "model card / observed output"
+   }
+  },
+  "nemotron-int4": {
+   "name": "nemotron-int4",
+   "kind": "nemotron-int4-onnx",
+   "hf": "Garnet-Owl/nemo-voice-typing-asr",
+   "revision": "c5d3f9b11ddaf05ccd4b93e376a4f3fe1d414a39",
+   "dir": "/gd/.cache/huggingface/hub/models--Garnet-Owl--nemo-voice-typing-asr/snapshots/c5d3f9b11ddaf05ccd4b93e376a4f3fe1d414a39",
+   "files": {
+    "encoder.onnx": {
+     "bytes": 2738954,
+     "sha256": "89b7a08b5b1837bc1c8b3019ae0bc361cdce7250453b2daca6591473c8dd52b4"
+    },
+    "encoder.onnx.data": {
+     "bytes": 687187753,
+     "sha256": "1a7060f5bf919f3f76a48a0269b5134e2ce194e625206f238c4d4ed453093d0b"
+    },
+    "decoder.onnx": {
+     "bytes": 4414,
+     "sha256": "3bbf05aa83ef9942a24d15fb7bc395b55fa369b2aea2883ca71f457b77df7a9b"
+    },
+    "decoder.onnx.data": {
+     "bytes": 28879360,
+     "sha256": "cdeaea6b84d05747168ebc6fae03a58a7b66ebd65e3959f70c8df5bfd18276c0"
+    },
+    "joint.onnx": {
+     "bytes": 1917,
+     "sha256": "4d78d3a0affc978c698e4bb04440e80f35f878e7ed957390c8c148315e31072d"
+    },
+    "joint.onnx.data": {
+     "bytes": 6893060,
+     "sha256": "a9c4504f7cce1935de59de7a8dfff87e7a710c37871286de6a978ff424f1f88f"
+    },
+    "vocab.txt": {
+     "bytes": 4939,
+     "sha256": "fbbb3ac65aebb9f0be6020f46f3e4d0ef326b85d852d7ab92db263798b27be34"
+    },
+    "tokenizer.json": {
+     "bytes": 49581,
+     "sha256": "d8b96152ceaaa6f4df976cecc6f954b354842d09ac2698c62507283a22167d4c"
+    },
+    "silero_vad.onnx": {
+     "bytes": 2243022,
+     "sha256": "a4a068cd6cf1ea8355b84327595838ca748ec29a25bc91fc82e6c299ccdc5808"
+    },
+    "genai_config.json": {
+     "bytes": 2108,
+     "sha256": "05a7eb7cb0d9e1c0858c0624bf248beb3d1dfa1cef6d9a6effc01b479724423c"
+    },
+    "config.json": {
+     "bytes": 1250,
+     "sha256": "6adf05b927a84178cb69b62166169f7fda2ad80769735a7fb4392a6db186e3c7"
+    },
+    "audio_processor_config.json": {
+     "bytes": 413,
+     "sha256": "ab28d41eb87ce3922006edeb9c3fad4d5ce451f9a56a12d84f470f02a5ec157b"
+    },
+    "README.md": {
+     "bytes": 2412,
+     "sha256": "2f62c5fba2d6e5581d58d88486f07a6388b589f6c2a4f420db0b647c6b2d958b"
+    },
+    "LICENSE": {
+     "bytes": 1082,
+     "sha256": "a6f5b307e3ff1acc20fa2fca4ff20fa19c2e2e605fa1f2993e434683803eb61f"
+    },
+    "NOTICES": {
+     "bytes": 372,
+     "sha256": "5ebcc4025ac107ec76fdfb9e17cd03ab29be75cb4977b3085a08446fed706b13"
+    }
+   },
+   "encoder_onnx": {
+    "metadata": {
+     "olive_version": "0.11.0"
+    },
+    "inputs": {
+     "audio_signal": [
+      1,
+      65,
+      128
+     ],
+     "length": [
+      1
+     ],
+     "cache_last_channel": [
+      1,
+      24,
+      70,
+      1024
+     ],
+     "cache_last_time": [
+      1,
+      24,
+      1024,
+      8
+     ],
+     "cache_last_channel_len": [
+      1
+     ]
+    },
+    "outputs": {
+     "outputs": [
+      1,
+      7,
+      1024
+     ],
+     "encoded_lengths": [
+      1
+     ],
+     "cache_last_channel_next": [
+      1,
+      24,
+      70,
+      1024
+     ],
+     "cache_last_time_next": [
+      1,
+      24,
+      1024,
+      8
+     ],
+     "cache_last_channel_len_next": [
+      1
+     ]
+    },
+    "opset": [
+     "ai.onnx:21"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Clip",
+     "Concat",
+     "Conv",
+     "Div",
+     "Expand",
+     "Floor",
+     "Gather",
+     "GreaterOrEqual",
+     "Identity",
+     "LayerNormalization",
+     "Less",
+     "MatMul",
+     "MatMulNBits",
+     "Mul",
+     "Neg",
+     "Not",
+     "Pad",
+     "Relu",
+     "Reshape",
+     "Sigmoid",
+     "SkipLayerNormalization",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "matmulnbits": {
+     "bits=4,block_size=32,accuracy_level=4": 217
+    }
+   },
+   "upstream": {
+    "hf": "Garnet-Owl/nemo-voice-typing-asr",
+    "card_revision": "c5d3f9b11ddaf05ccd4b93e376a4f3fe1d414a39",
+    "license": "NVIDIA Open Model License (https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) for the weights; packaging (Microsoft) MIT per the repo LICENSE; bundled Silero VAD MIT"
+   },
+   "settings": {
+    "runtime": "int4",
+    "chunk_s": 0.56,
+    "lookahead_s": 0.0025,
+    "algo_latency_s": 0.5625,
+    "has_punct": true,
+    "cased": true,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "cache-aware, att_context [70,6] (560 ms chunks: 9 cached + 56 new mel frames)",
+    "from_metadata": "genai_config.json chunk_samples=8960, pre_encode_cache_size=9; lookahead_s = the 40 samples (HALF-HOP) of the last mel window beyond the chunk",
+    "punct_case_source": "model card / observed output"
+   }
+  },
+  "fastconformer-ctc-80": {
+   "name": "fastconformer-ctc-80",
+   "kind": "sherpa-onnx",
+   "release": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models",
+   "asset": "sherpa-onnx-nemo-streaming-fast-conformer-ctc-en-80ms-int8.tar.bz2",
+   "asset_bytes": 99459493,
+   "asset_digest_github": "sha256:479759fbd5c69c909e7175d7773105a1bfabf82fa533de68c546c89d85f234e8",
+   "asset_uploaded": "2025-07-08T12:23:44Z",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-streaming-fast-conformer-ctc-en-80ms-int8.tar.bz2",
+   "dir": "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-ctc-en-80ms-int8",
+   "upstream": {
+    "ngc": "nvidia/nemo/stt_en_fastconformer_hybrid_large_streaming_80ms",
+    "ngc_version": "1.20.0",
+    "license": "NGC Terms of Use (https://ngc.nvidia.com/legal/terms): the NGC model card's 'Licence' section says use is covered by them unless another licence is specified; none is"
+   },
+   "asset_sha256": "479759fbd5c69c909e7175d7773105a1bfabf82fa533de68c546c89d85f234e8",
+   "asset_sha256_matches_github_digest": true,
+   "files": {
+    "model.int8.onnx": {
+     "bytes": 132048406,
+     "sha256": "bf402c371a293707e90413c5df85484c8bc3aaa7081289c0007aab5ee8ac8e22"
+    },
+    "test_wavs/0.wav": {
+     "bytes": 212044,
+     "sha256": "6bc58a4efdf20daac252b6b1502632601a71efe0308f6757dc1eda34891a7e4f"
+    },
+    "test_wavs/1.wav": {
+     "bytes": 534924,
+     "sha256": "5143a6ba93c4b274e2c4ac22deb75c2c48936c853f0519add1de828b6c79cc5a"
+    },
+    "test_wavs/8k.wav": {
+     "bytes": 77244,
+     "sha256": "9988c305f0d1915c4d593fbf73d035ee4608a401f61e1dc9c820d808211bb60c"
+    },
+    "test_wavs/trans.txt": {
+     "bytes": 449,
+     "sha256": "b9ac44e7b794abb1a2d5faf0005e98a665971e7ac2ed15435832cc34edaa9100"
+    },
+    "tokens.txt": {
+     "bytes": 11896,
+     "sha256": "618dc110fc2213886b52e063ff42329bbdf37a266ca7705184090fa5f39f3131"
+    }
+   },
+   "encoder_onnx": {
+    "metadata": {
+     "onnx.infer": "onnxruntime.quant",
+     "vocab_size": "1024",
+     "window_size": "25",
+     "chunk_shift": "16",
+     "normalize_type": "",
+     "cache_last_channel_dim1": "17",
+     "cache_last_channel_dim2": "70",
+     "cache_last_channel_dim3": "512",
+     "cache_last_time_dim1": "17",
+     "cache_last_time_dim2": "512",
+     "cache_last_time_dim3": "8",
+     "subsampling_factor": "8",
+     "model_type": "EncDecHybridRNNTCTCBPEModel",
+     "version": "1",
+     "model_author": "NeMo",
+     "url": "https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_en_fastconformer_hybrid_large_streaming_80ms",
+     "comment": "Only the CTC branch is exported"
+    },
+    "inputs": {
+     "audio_signal": [
+      "audio_signal_dynamic_axes_1",
+      80,
+      "audio_signal_dynamic_axes_2"
+     ],
+     "length": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel": [
+      "cache_last_channel_dynamic_axes_1",
+      17,
+      "cache_last_channel_dynamic_axes_2",
+      512
+     ],
+     "cache_last_time": [
+      "cache_last_time_dynamic_axes_1",
+      17,
+      512,
+      "cache_last_time_dynamic_axes_2"
+     ],
+     "cache_last_channel_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "outputs": {
+     "logprobs": [
+      "LogSoftmaxlogprobs_dim_0",
+      "LogSoftmaxlogprobs_dim_1",
+      1025
+     ],
+     "encoded_lengths": [
+      "length_dynamic_axes_1"
+     ],
+     "cache_last_channel_next": [
+      "Transposecache_last_channel_next_dim_0",
+      17,
+      "Transposecache_last_channel_next_dim_2",
+      512
+     ],
+     "cache_last_time_next": [
+      "Transposecache_last_time_next_dim_0",
+      17,
+      512,
+      "Transposecache_last_time_next_dim_3"
+     ],
+     "cache_last_channel_next_len": [
+      "cache_last_channel_len_dynamic_axes_1"
+     ]
+    },
+    "opset": [
+     "ai.onnx:17"
+    ],
+    "ops": [
+     "Add",
+     "And",
+     "Cast",
+     "Clip",
+     "Concat",
+     "Constant",
+     "ConstantOfShape",
+     "ConvInteger",
+     "Div",
+     "DynamicQuantizeLinear",
+     "Equal",
+     "Expand",
+     "Gather",
+     "GreaterOrEqual",
+     "LayerNormalization",
+     "Less",
+     "LessOrEqual",
+     "LogSoftmax",
+     "MatMul",
+     "MatMulInteger",
+     "Mul",
+     "Neg",
+     "Not",
+     "Pad",
+     "Range",
+     "Relu",
+     "Reshape",
+     "Shape",
+     "Sigmoid",
+     "Slice",
+     "Softmax",
+     "Split",
+     "Squeeze",
+     "Sub",
+     "Tile",
+     "Transpose",
+     "Unsqueeze",
+     "Where"
+    ],
+    "file": "model.int8.onnx"
+   },
+   "tokens": {
+    "n_tokens": 1025,
+    "tokens_with_upper": 0,
+    "tokens_with_lower": 1023,
+    "punct_chars_in_vocab": "",
+    "cased": false,
+    "has_punct": false
+   },
+   "settings": {
+    "runtime": "sherpa",
+    "chunk_s": 0.16,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.16,
+    "has_punct": false,
+    "cased": false,
+    "meaning": "chunk_s = audio per model step (output stride); lookahead_s = audio needed beyond the chunk before it can be decoded; algo_latency_s = chunk_s + lookahead_s = worst-case wait for a word at a chunk start, compute excluded",
+    "streaming": "cache-aware (attention + conv caches; every frame encoded once)",
+    "from_metadata": "chunk_shift=16 x 10 ms feature frames; window_size=25: the 9 extra frames are the pre-encode cache (past context), not lookahead",
+    "punct_case_source": "tokens.txt (punctuation chars and cased pieces in the vocabulary)"
+   }
+  }
+ },
+ "generated": "2026-12-16 14:24:05 UTC",
+ "root": "/data/models/asr",
+ "runtimes": {
+  "sherpa-onnx": {
+   "version": "2.0.4 (pip, in edge-s2st:dev)",
+   "license": "Apache-2.0",
+   "used_by": [
+    "nemotron-560",
+    "nemotron-160",
+    "parakeet-unified-560",
+    "parakeet-unified-240",
+    "fastconformer-80",
+    "fastconformer-480",
+    "fastconformer-ctc-80",
+    "zipformer-20m"
+   ]
+  },
+  "onnxruntime": {
+   "version": "1.32.0 (pip, in edge-s2st:dev)",
+   "license": "MIT",
+   "used_by": [
+    "nemotron-int4"
+   ]
+  },
+  "moonshine-voice": {
+   "version": "0.1.6",
+   "license": "MIT",
+   "image": "edge-s2st:asr (docker/Dockerfile.asr)",
+   "note": "bundles its own libonnxruntime; threads: MOONSHINE_ORT_SINGLE_THREAD=1 or ORT default",
+   "pypi_wheels": {
+    "moonshine_voice-0.1.6-py3-none-manylinux_2_34_x86_64.whl": {
+     "bytes": 20020861,
+     "sha256": "04e438f393af3f963ac7988204f379d04a9c8949801595cab4bd68a7ceedf6c7"
+    },
+    "moonshine_voice-0.1.6-py3-none-manylinux_2_31_aarch64.whl": {
+     "bytes": 18607530,
+     "sha256": "16589b0e86e4a66fbbb7bb1429deaa56a47f33fdc1cd0aef4b781ccbf49c95df"
+    },
+    "moonshine_voice-0.1.6-py3-none-manylinux_2_34_aarch64.whl": {
+     "bytes": 18744603,
+     "sha256": "41bfd82ca61f1878e4681c25cf1a6c8f2692a14c2ca88a6840ffa00c452891fe"
+    }
+   },
+   "used_by": [
+    "moonshine-tiny",
+    "moonshine-small"
+   ]
+  },
+  "edge-s2st:asr image additions": {
+   "dockerfile": "edge_s2st/docker/Dockerfile.asr",
+   "apt": [
+    "lbzip2 2.5-4",
+    "bzip2 1.0.8-6"
+   ],
+   "pip_wheels": {
+    "moonshine_voice-0.1.6-py3-none-manylinux_2_34_x86_64.whl": {
+     "bytes": 20020861,
+     "sha256": "04e438f393af3f963ac7988204f379d04a9c8949801595cab4bd68a7ceedf6c7"
+    },
+    "google_crc32c-1.9.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": {
+     "bytes": 38321,
+     "sha256": "07f444a92e0f75dda21fa73f3e4489c5690370cb5e0300190adab50ec65409a9"
+    },
+    "platformdirs-4.15.1-py3-none-any.whl": {
+     "bytes": 95574,
+     "sha256": "0240841bd188c9faa801d410c660650f3996f9e88c630ac94a3e7d9649f0b630"
+    },
+    "sounddevice-0.5.6-py3-none-any.whl": {
+     "bytes": 32793,
+     "sha256": "de099612311ad81e55d31ccbd83f43ea6bf4d87b48f9b6ea55a1fbcde0eee4e0"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,264 @@
+{
+ "tag": "arm64-a72",
+ "machine": "aarch64",
+ "QEMU_CPU": "cortex-a72",
+ "python": "3.11.18",
+ "onnxruntime": "1.32.0",
+ "nllb_optimized_op_types": {
+  "encode.int8.onnx": {
+   "Add": 38,
+   "Cast": 2,
+   "Concat": 28,
+   "ConstantOfShape": 1,
+   "DynamicQuantizeLinear": 13,
+   "Equal": 2,
+   "Expand": 2,
+   "Gather": 53,
+   "LayerNormalization": 24,
+   "MatMul": 12,
+   "Range": 1,
+   "Relu": 12,
+   "Reshape": 76,
+   "Shape": 26,
+   "Slice": 12,
+   "Softmax": 12,
+   "Sub": 1,
+   "Transpose": 72,
+   "Unsqueeze": 43,
+   "Where": 3,
+   "com.microsoft:DynamicQuantizeMatMul": 36,
+   "com.microsoft:FusedMatMul": 12,
+   "com.microsoft:MatMulIntegerToFloat": 60,
+   "com.microsoft:SkipLayerNormalization": 1
+  },
+  "step.int8.onnx": {
+   "Add": 53,
+   "ArgMax": 1,
+   "Concat": 26,
+   "DynamicQuantizeLinear": 12,
+   "Gather": 4,
+   "LayerNormalization": 36,
+   "LessOrEqual": 1,
+   "MatMul": 24,
+   "Mul": 24,
+   "Range": 2,
+   "ReduceMax": 1,
+   "Relu": 12,
+   "Reshape": 72,
+   "Shape": 2,
+   "Softmax": 24,
+   "Transpose": 72,
+   "Unsqueeze": 5,
+   "Where": 1,
+   "com.microsoft:DynamicQuantizeMatMul": 61,
+   "com.microsoft:FusedMatMul": 24,
+   "com.microsoft:MatMulIntegerToFloat": 36,
+   "com.microsoft:SkipLayerNormalization": 1
+  }
+ },
+ "int4_dir": "/gd/.cache/huggingface/hub/models--Garnet-Owl--nemo-voice-typing-asr/snapshots/c5d3f9b11ddaf05ccd4b93e376a4f3fe1d414a39",
+ "int4_encoder_op_types": {
+  "Add": 85,
+  "And": 3,
+  "Cast": 9,
+  "Clip": 3,
+  "Concat": 74,
+  "Conv": 77,
+  "Div": 27,
+  "Expand": 8,
+  "Floor": 3,
+  "Gather": 48,
+  "GreaterOrEqual": 1,
+  "Identity": 1,
+  "LayerNormalization": 48,
+  "Less": 5,
+  "MatMul": 72,
+  "Mul": 153,
+  "Neg": 1,
+  "Not": 2,
+  "Pad": 48,
+  "Relu": 3,
+  "Reshape": 169,
+  "Sigmoid": 96,
+  "Slice": 100,
+  "Softmax": 24,
+  "Split": 24,
+  "Sub": 4,
+  "Tile": 1,
+  "Transpose": 246,
+  "Unsqueeze": 66,
+  "Where": 72,
+  "com.microsoft:MatMulNBits": 217,
+  "com.microsoft:SkipLayerNormalization": 96
+ },
+ "arrays": {
+  "nllb_cross_0": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_1": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_2": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_3": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_4": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_5": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_6": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_7": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_8": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_9": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_10": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_11": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_12": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_13": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_14": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_15": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_16": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_17": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_18": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_19": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_20": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_21": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_22": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_cross_23": [
+   1,
+   16,
+   58,
+   64
+  ],
+  "nllb_step0_best": [
+   1,
+   1
+  ],
+  "nllb_step0_ids": [
+   1,
+   1
+  ],
+  "int4_enc_0": [
+   1,
+   7,
+   1024
+  ],
+  "int4_enc_1": [
+   1,
+   7,
+   1024
+  ],
+  "int4_enc_2": [
+   1,
+   7,
+   1024
+  ]
+ },
+ "raw": "/data/arm_check/arm64-a72/kernels.npz"
+}

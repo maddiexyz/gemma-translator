@@ -1,0 +1,4546 @@
+{
+ "environment": {
+  "utc": "2026-12-16T18:36:12+00:00",
+  "python": "3.11.18",
+  "machine": "x86_64",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+  "cpu_count": 16,
+  "affinity": [
+   0,
+   2,
+   4,
+   6
+  ],
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "cgroup_cpu_max": "max 100000",
+  "onnxruntime": "1.32.0",
+  "piper-tts": "1.9.2",
+  "numpy": "2.4.6",
+  "espeak-ng": "eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+  "git_commit": null
+ },
+ "config": {
+  "voices": [
+   "piper:ne_NP-chitwan-medium",
+   "mms:dzo",
+   "piper:ur_PK-fasih-medium",
+   "piper:af_ZA-google-medium",
+   "piper:sw_CD-lanfrica-medium",
+   "piper:fr_FR-siwis-medium",
+   "mms:zlm",
+   "mms:mya",
+   "piper:si_LK-google-medium",
+   "piper:vi_VN-vais1000-medium",
+   "piper:ne_NP-google-x_low",
+   "mms:dzo-int8dec",
+   "piper:fr_FR-siwis-low",
+   "mms:zlm-int8dec",
+   "mms:mya-int8dec",
+   "piper:vi_VN-25hours_single-low",
+   "espeak:ne",
+   "espeak:ur",
+   "espeak:af",
+   "espeak:sw",
+   "espeak:fr-fr",
+   "espeak:ms",
+   "espeak:my",
+   "espeak:si",
+   "espeak:vi"
+  ],
+  "threads": [
+   1,
+   4
+  ],
+  "sentences": 10,
+  "texts": "/data/tts_samples/bench_texts.json",
+  "texts_flores_dev_idx": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   13,
+   16,
+   17,
+   18
+  ],
+  "chunk": 32,
+  "overlap": 16,
+  "cpu_list": null
+ },
+ "results": [
+  {
+   "voice": "piper:ne_NP-chitwan-medium",
+   "lang": "npi_Deva",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 59.315,
+   "wall_s": 8.4415,
+   "rtf": 0.14232,
+   "rtf_per_sentence": {
+    "mean": 0.14,
+    "median": 0.13844,
+    "max": 0.15861
+   },
+   "cpu_s_per_audio_s": 0.14263,
+   "ttfa_sentence_s": 1.9522,
+   "first_sentence_audio_s": 12.167,
+   "ttfa_stream_s": 0.721,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.778,
+   "rss_after_load_mb": 140.0,
+   "peak_rss_mb": 646.7,
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "piper:ne_NP-chitwan-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 193,
+     "audio_s": 12.1673,
+     "wall_s": 1.92991,
+     "cpu_s": 1.92981,
+     "rtf": 0.15861
+    },
+    {
+     "chars": 65,
+     "audio_s": 3.8313,
+     "wall_s": 0.53061,
+     "cpu_s": 0.53403,
+     "rtf": 0.13849
+    },
+    {
+     "chars": 91,
+     "audio_s": 4.7137,
+     "wall_s": 0.65662,
+     "cpu_s": 0.67173,
+     "rtf": 0.1393
+    },
+    {
+     "chars": 57,
+     "audio_s": 3.8081,
+     "wall_s": 0.51347,
+     "cpu_s": 0.51382,
+     "rtf": 0.13484
+    },
+    {
+     "chars": 70,
+     "audio_s": 4.6208,
+     "wall_s": 0.63023,
+     "cpu_s": 0.63058,
+     "rtf": 0.13639
+    },
+    {
+     "chars": 78,
+     "audio_s": 4.6556,
+     "wall_s": 0.64638,
+     "cpu_s": 0.64636,
+     "rtf": 0.13884
+    },
+    {
+     "chars": 77,
+     "audio_s": 4.8646,
+     "wall_s": 0.66719,
+     "cpu_s": 0.66717,
+     "rtf": 0.13715
+    },
+    {
+     "chars": 115,
+     "audio_s": 6.8615,
+     "wall_s": 0.94324,
+     "cpu_s": 0.9432,
+     "rtf": 0.13747
+    },
+    {
+     "chars": 125,
+     "audio_s": 7.1285,
+     "wall_s": 1.00153,
+     "cpu_s": 1.00147,
+     "rtf": 0.1405
+    },
+    {
+     "chars": 111,
+     "audio_s": 6.6641,
+     "wall_s": 0.92232,
+     "cpu_s": 0.9222,
+     "rtf": 0.1384
+    }
+   ]
+  },
+  {
+   "voice": "piper:ne_NP-chitwan-medium",
+   "lang": "npi_Deva",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 59.315,
+   "wall_s": 3.4919,
+   "rtf": 0.05887,
+   "rtf_per_sentence": {
+    "mean": 0.05824,
+    "median": 0.05787,
+    "max": 0.06272
+   },
+   "cpu_s_per_audio_s": 0.17863,
+   "ttfa_sentence_s": 0.7882,
+   "first_sentence_audio_s": 12.167,
+   "ttfa_stream_s": 0.35,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.635,
+   "rss_after_load_mb": 139.8,
+   "peak_rss_mb": 645.8,
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "piper:ne_NP-chitwan-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 193,
+     "audio_s": 12.1673,
+     "wall_s": 0.76312,
+     "cpu_s": 2.43085,
+     "rtf": 0.06272
+    },
+    {
+     "chars": 65,
+     "audio_s": 3.8313,
+     "wall_s": 0.2273,
+     "cpu_s": 0.65235,
+     "rtf": 0.05933
+    },
+    {
+     "chars": 91,
+     "audio_s": 4.7137,
+     "wall_s": 0.26771,
+     "cpu_s": 0.7889,
+     "rtf": 0.0568
+    },
+    {
+     "chars": 57,
+     "audio_s": 3.8081,
+     "wall_s": 0.20801,
+     "cpu_s": 0.60377,
+     "rtf": 0.05462
+    },
+    {
+     "chars": 70,
+     "audio_s": 4.6208,
+     "wall_s": 0.26407,
+     "cpu_s": 0.77778,
+     "rtf": 0.05715
+    },
+    {
+     "chars": 78,
+     "audio_s": 4.6556,
+     "wall_s": 0.27289,
+     "cpu_s": 0.80816,
+     "rtf": 0.05861
+    },
+    {
+     "chars": 77,
+     "audio_s": 4.8646,
+     "wall_s": 0.27926,
+     "cpu_s": 0.84237,
+     "rtf": 0.05741
+    },
+    {
+     "chars": 115,
+     "audio_s": 6.8615,
+     "wall_s": 0.39767,
+     "cpu_s": 1.20608,
+     "rtf": 0.05796
+    },
+    {
+     "chars": 125,
+     "audio_s": 7.1285,
+     "wall_s": 0.41193,
+     "cpu_s": 1.26017,
+     "rtf": 0.05779
+    },
+    {
+     "chars": 111,
+     "audio_s": 6.6641,
+     "wall_s": 0.39993,
+     "cpu_s": 1.22523,
+     "rtf": 0.06001
+    }
+   ]
+  },
+  {
+   "voice": "mms:dzo",
+   "lang": "dzo_Tibt",
+   "engine": "mms",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 93.661,
+   "wall_s": 65.4501,
+   "rtf": 0.6988,
+   "rtf_per_sentence": {
+    "mean": 0.70397,
+    "median": 0.72588,
+    "max": 0.75119
+   },
+   "cpu_s_per_audio_s": 0.69915,
+   "ttfa_sentence_s": 8.5969,
+   "first_sentence_audio_s": 13.402,
+   "ttfa_stream_s": 0.0183,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.769,
+   "rss_after_load_mb": 188.6,
+   "peak_rss_mb": 595.0,
+   "info": {
+    "lang": "dzo_Tibt",
+    "voice": "mms:dzo",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 185,
+     "audio_s": 13.4024,
+     "wall_s": 8.58278,
+     "cpu_s": 8.5831,
+     "rtf": 0.64039
+    },
+    {
+     "chars": 90,
+     "audio_s": 6.48,
+     "wall_s": 4.69241,
+     "cpu_s": 4.6921,
+     "rtf": 0.72414
+    },
+    {
+     "chars": 135,
+     "audio_s": 8.88,
+     "wall_s": 6.44562,
+     "cpu_s": 6.44519,
+     "rtf": 0.72586
+    },
+    {
+     "chars": 83,
+     "audio_s": 7.136,
+     "wall_s": 5.36047,
+     "cpu_s": 5.39434,
+     "rtf": 0.75119
+    },
+    {
+     "chars": 80,
+     "audio_s": 5.92,
+     "wall_s": 4.29729,
+     "cpu_s": 4.29688,
+     "rtf": 0.72589
+    },
+    {
+     "chars": 124,
+     "audio_s": 9.696,
+     "wall_s": 7.08727,
+     "cpu_s": 7.08677,
+     "rtf": 0.73095
+    },
+    {
+     "chars": 77,
+     "audio_s": 7.1197,
+     "wall_s": 4.83731,
+     "cpu_s": 4.83837,
+     "rtf": 0.67943
+    },
+    {
+     "chars": 187,
+     "audio_s": 13.264,
+     "wall_s": 9.73791,
+     "cpu_s": 9.73713,
+     "rtf": 0.73416
+    },
+    {
+     "chars": 159,
+     "audio_s": 11.1713,
+     "wall_s": 6.67376,
+     "cpu_s": 6.67454,
+     "rtf": 0.59741
+    },
+    {
+     "chars": 152,
+     "audio_s": 10.592,
+     "wall_s": 7.73531,
+     "cpu_s": 7.73474,
+     "rtf": 0.7303
+    }
+   ]
+  },
+  {
+   "voice": "mms:dzo",
+   "lang": "dzo_Tibt",
+   "engine": "mms",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 93.661,
+   "wall_s": 21.2474,
+   "rtf": 0.22685,
+   "rtf_per_sentence": {
+    "mean": 0.22729,
+    "median": 0.23376,
+    "max": 0.24421
+   },
+   "cpu_s_per_audio_s": 0.81341,
+   "ttfa_sentence_s": 2.7544,
+   "first_sentence_audio_s": 13.402,
+   "ttfa_stream_s": 0.0192,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.811,
+   "rss_after_load_mb": 188.9,
+   "peak_rss_mb": 596.3,
+   "info": {
+    "lang": "dzo_Tibt",
+    "voice": "mms:dzo",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 185,
+     "audio_s": 13.4024,
+     "wall_s": 2.8984,
+     "cpu_s": 10.39416,
+     "rtf": 0.21626
+    },
+    {
+     "chars": 90,
+     "audio_s": 6.48,
+     "wall_s": 1.54146,
+     "cpu_s": 5.49157,
+     "rtf": 0.23788
+    },
+    {
+     "chars": 135,
+     "audio_s": 8.88,
+     "wall_s": 2.0724,
+     "cpu_s": 7.47597,
+     "rtf": 0.23338
+    },
+    {
+     "chars": 83,
+     "audio_s": 7.136,
+     "wall_s": 1.61346,
+     "cpu_s": 5.7545,
+     "rtf": 0.2261
+    },
+    {
+     "chars": 80,
+     "audio_s": 5.92,
+     "wall_s": 1.3861,
+     "cpu_s": 4.98047,
+     "rtf": 0.23414
+    },
+    {
+     "chars": 124,
+     "audio_s": 9.696,
+     "wall_s": 2.32964,
+     "cpu_s": 8.46569,
+     "rtf": 0.24027
+    },
+    {
+     "chars": 77,
+     "audio_s": 7.1197,
+     "wall_s": 1.49451,
+     "cpu_s": 5.33788,
+     "rtf": 0.20991
+    },
+    {
+     "chars": 187,
+     "audio_s": 13.264,
+     "wall_s": 3.23921,
+     "cpu_s": 11.63756,
+     "rtf": 0.24421
+    },
+    {
+     "chars": 159,
+     "audio_s": 11.1713,
+     "wall_s": 2.12108,
+     "cpu_s": 7.40588,
+     "rtf": 0.18987
+    },
+    {
+     "chars": 152,
+     "audio_s": 10.592,
+     "wall_s": 2.55116,
+     "cpu_s": 9.24101,
+     "rtf": 0.24086
+    }
+   ]
+  },
+  {
+   "voice": "piper:ur_PK-fasih-medium",
+   "lang": "urd_Arab",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 63.367,
+   "wall_s": 9.054,
+   "rtf": 0.14288,
+   "rtf_per_sentence": {
+    "mean": 0.13962,
+    "median": 0.13569,
+    "max": 0.1683
+   },
+   "cpu_s_per_audio_s": 0.14319,
+   "ttfa_sentence_s": 1.7695,
+   "first_sentence_audio_s": 11.134,
+   "ttfa_stream_s": 0.6518,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.518,
+   "rss_after_load_mb": 174.1,
+   "peak_rss_mb": 713.1,
+   "info": {
+    "lang": "urd_Arab",
+    "voice": "piper:ur_PK-fasih-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 161,
+     "audio_s": 11.134,
+     "wall_s": 1.87384,
+     "cpu_s": 1.87374,
+     "rtf": 0.1683
+    },
+    {
+     "chars": 63,
+     "audio_s": 3.5062,
+     "wall_s": 0.46001,
+     "cpu_s": 0.46001,
+     "rtf": 0.1312
+    },
+    {
+     "chars": 81,
+     "audio_s": 4.7253,
+     "wall_s": 0.63625,
+     "cpu_s": 0.63893,
+     "rtf": 0.13465
+    },
+    {
+     "chars": 61,
+     "audio_s": 3.5527,
+     "wall_s": 0.47818,
+     "cpu_s": 0.4906,
+     "rtf": 0.1346
+    },
+    {
+     "chars": 82,
+     "audio_s": 4.9575,
+     "wall_s": 0.67376,
+     "cpu_s": 0.67803,
+     "rtf": 0.13591
+    },
+    {
+     "chars": 91,
+     "audio_s": 6.1301,
+     "wall_s": 0.83035,
+     "cpu_s": 0.83048,
+     "rtf": 0.13546
+    },
+    {
+     "chars": 80,
+     "audio_s": 5.1316,
+     "wall_s": 0.67509,
+     "cpu_s": 0.67507,
+     "rtf": 0.13156
+    },
+    {
+     "chars": 139,
+     "audio_s": 7.9296,
+     "wall_s": 1.10942,
+     "cpu_s": 1.10937,
+     "rtf": 0.13991
+    },
+    {
+     "chars": 146,
+     "audio_s": 8.6727,
+     "wall_s": 1.21526,
+     "cpu_s": 1.21518,
+     "rtf": 0.14013
+    },
+    {
+     "chars": 129,
+     "audio_s": 7.6278,
+     "wall_s": 1.10185,
+     "cpu_s": 1.10186,
+     "rtf": 0.14445
+    }
+   ]
+  },
+  {
+   "voice": "piper:ur_PK-fasih-medium",
+   "lang": "urd_Arab",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 63.379,
+   "wall_s": 3.7245,
+   "rtf": 0.05877,
+   "rtf_per_sentence": {
+    "mean": 0.05758,
+    "median": 0.05534,
+    "max": 0.06997
+   },
+   "cpu_s_per_audio_s": 0.17963,
+   "ttfa_sentence_s": 0.7224,
+   "first_sentence_audio_s": 11.134,
+   "ttfa_stream_s": 0.3056,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.493,
+   "rss_after_load_mb": 174.6,
+   "peak_rss_mb": 712.7,
+   "info": {
+    "lang": "urd_Arab",
+    "voice": "piper:ur_PK-fasih-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 161,
+     "audio_s": 11.134,
+     "wall_s": 0.77906,
+     "cpu_s": 2.42842,
+     "rtf": 0.06997
+    },
+    {
+     "chars": 63,
+     "audio_s": 3.5062,
+     "wall_s": 0.2009,
+     "cpu_s": 0.57231,
+     "rtf": 0.0573
+    },
+    {
+     "chars": 81,
+     "audio_s": 4.7253,
+     "wall_s": 0.25724,
+     "cpu_s": 0.76819,
+     "rtf": 0.05444
+    },
+    {
+     "chars": 61,
+     "audio_s": 3.5527,
+     "wall_s": 0.1972,
+     "cpu_s": 0.56739,
+     "rtf": 0.05551
+    },
+    {
+     "chars": 82,
+     "audio_s": 4.9575,
+     "wall_s": 0.27503,
+     "cpu_s": 0.83024,
+     "rtf": 0.05548
+    },
+    {
+     "chars": 91,
+     "audio_s": 6.1417,
+     "wall_s": 0.33593,
+     "cpu_s": 1.02474,
+     "rtf": 0.0547
+    },
+    {
+     "chars": 80,
+     "audio_s": 5.1316,
+     "wall_s": 0.28172,
+     "cpu_s": 0.85785,
+     "rtf": 0.0549
+    },
+    {
+     "chars": 139,
+     "audio_s": 7.9296,
+     "wall_s": 0.43764,
+     "cpu_s": 1.35499,
+     "rtf": 0.05519
+    },
+    {
+     "chars": 146,
+     "audio_s": 8.6727,
+     "wall_s": 0.47775,
+     "cpu_s": 1.47713,
+     "rtf": 0.05509
+    },
+    {
+     "chars": 129,
+     "audio_s": 7.6278,
+     "wall_s": 0.48203,
+     "cpu_s": 1.50374,
+     "rtf": 0.06319
+    }
+   ]
+  },
+  {
+   "voice": "piper:af_ZA-google-medium",
+   "lang": "afr_Latn",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 69.323,
+   "wall_s": 9.492,
+   "rtf": 0.13692,
+   "rtf_per_sentence": {
+    "mean": 0.13459,
+    "median": 0.13064,
+    "max": 0.17289
+   },
+   "cpu_s_per_audio_s": 0.13747,
+   "ttfa_sentence_s": 1.4566,
+   "first_sentence_audio_s": 10.774,
+   "ttfa_stream_s": 0.4822,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.674,
+   "rss_after_load_mb": 152.8,
+   "peak_rss_mb": 585.2,
+   "info": {
+    "lang": "afr_Latn",
+    "voice": "piper:af_ZA-google-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    },
+    "speaker_id": 0
+   },
+   "per_sentence": [
+    {
+     "chars": 150,
+     "audio_s": 10.7741,
+     "wall_s": 1.8627,
+     "cpu_s": 1.86259,
+     "rtf": 0.17289
+    },
+    {
+     "chars": 73,
+     "audio_s": 4.1796,
+     "wall_s": 0.54215,
+     "cpu_s": 0.54214,
+     "rtf": 0.12971
+    },
+    {
+     "chars": 101,
+     "audio_s": 5.4567,
+     "wall_s": 0.71774,
+     "cpu_s": 0.71772,
+     "rtf": 0.13153
+    },
+    {
+     "chars": 78,
+     "audio_s": 5.4335,
+     "wall_s": 0.70335,
+     "cpu_s": 0.71724,
+     "rtf": 0.12945
+    },
+    {
+     "chars": 92,
+     "audio_s": 6.072,
+     "wall_s": 0.79564,
+     "cpu_s": 0.80531,
+     "rtf": 0.13103
+    },
+    {
+     "chars": 87,
+     "audio_s": 5.4102,
+     "wall_s": 0.70906,
+     "cpu_s": 0.72254,
+     "rtf": 0.13106
+    },
+    {
+     "chars": 87,
+     "audio_s": 6.339,
+     "wall_s": 0.82672,
+     "cpu_s": 0.82755,
+     "rtf": 0.13042
+    },
+    {
+     "chars": 163,
+     "audio_s": 9.5898,
+     "wall_s": 1.24777,
+     "cpu_s": 1.2477,
+     "rtf": 0.13011
+    },
+    {
+     "chars": 139,
+     "audio_s": 8.0457,
+     "wall_s": 1.05278,
+     "cpu_s": 1.05272,
+     "rtf": 0.13085
+    },
+    {
+     "chars": 140,
+     "audio_s": 8.0225,
+     "wall_s": 1.03411,
+     "cpu_s": 1.03406,
+     "rtf": 0.1289
+    }
+   ]
+  },
+  {
+   "voice": "piper:af_ZA-google-medium",
+   "lang": "afr_Latn",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 69.323,
+   "wall_s": 3.8907,
+   "rtf": 0.05612,
+   "rtf_per_sentence": {
+    "mean": 0.0555,
+    "median": 0.05438,
+    "max": 0.0676
+   },
+   "cpu_s_per_audio_s": 0.17296,
+   "ttfa_sentence_s": 0.6639,
+   "first_sentence_audio_s": 10.774,
+   "ttfa_stream_s": 0.2291,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.644,
+   "rss_after_load_mb": 153.1,
+   "peak_rss_mb": 584.1,
+   "info": {
+    "lang": "afr_Latn",
+    "voice": "piper:af_ZA-google-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    },
+    "speaker_id": 0
+   },
+   "per_sentence": [
+    {
+     "chars": 150,
+     "audio_s": 10.7741,
+     "wall_s": 0.72828,
+     "cpu_s": 2.3706,
+     "rtf": 0.0676
+    },
+    {
+     "chars": 73,
+     "audio_s": 4.1796,
+     "wall_s": 0.22644,
+     "cpu_s": 0.65105,
+     "rtf": 0.05418
+    },
+    {
+     "chars": 101,
+     "audio_s": 5.4567,
+     "wall_s": 0.29051,
+     "cpu_s": 0.86608,
+     "rtf": 0.05324
+    },
+    {
+     "chars": 78,
+     "audio_s": 5.4335,
+     "wall_s": 0.29585,
+     "cpu_s": 0.87724,
+     "rtf": 0.05445
+    },
+    {
+     "chars": 92,
+     "audio_s": 6.072,
+     "wall_s": 0.34312,
+     "cpu_s": 1.03636,
+     "rtf": 0.05651
+    },
+    {
+     "chars": 87,
+     "audio_s": 5.4102,
+     "wall_s": 0.29561,
+     "cpu_s": 0.86947,
+     "rtf": 0.05464
+    },
+    {
+     "chars": 87,
+     "audio_s": 6.339,
+     "wall_s": 0.34429,
+     "cpu_s": 1.04541,
+     "rtf": 0.05431
+    },
+    {
+     "chars": 163,
+     "audio_s": 9.5898,
+     "wall_s": 0.49554,
+     "cpu_s": 1.56162,
+     "rtf": 0.05167
+    },
+    {
+     "chars": 139,
+     "audio_s": 8.0457,
+     "wall_s": 0.44817,
+     "cpu_s": 1.37805,
+     "rtf": 0.0557
+    },
+    {
+     "chars": 140,
+     "audio_s": 8.0225,
+     "wall_s": 0.42291,
+     "cpu_s": 1.334,
+     "rtf": 0.05271
+    }
+   ]
+  },
+  {
+   "voice": "piper:sw_CD-lanfrica-medium",
+   "lang": "swh_Latn",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 73.77,
+   "wall_s": 9.9288,
+   "rtf": 0.13459,
+   "rtf_per_sentence": {
+    "mean": 0.13274,
+    "median": 0.13085,
+    "max": 0.15883
+   },
+   "cpu_s_per_audio_s": 0.13484,
+   "ttfa_sentence_s": 1.8054,
+   "first_sentence_audio_s": 11.401,
+   "ttfa_stream_s": 0.5181,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.643,
+   "rss_after_load_mb": 139.8,
+   "peak_rss_mb": 594.6,
+   "info": {
+    "lang": "swh_Latn",
+    "voice": "piper:sw_CD-lanfrica-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 140,
+     "audio_s": 11.401,
+     "wall_s": 1.81079,
+     "cpu_s": 1.80852,
+     "rtf": 0.15883
+    },
+    {
+     "chars": 67,
+     "audio_s": 4.0519,
+     "wall_s": 0.51325,
+     "cpu_s": 0.51322,
+     "rtf": 0.12667
+    },
+    {
+     "chars": 106,
+     "audio_s": 6.3158,
+     "wall_s": 0.8176,
+     "cpu_s": 0.82028,
+     "rtf": 0.12945
+    },
+    {
+     "chars": 90,
+     "audio_s": 5.6424,
+     "wall_s": 0.72156,
+     "cpu_s": 0.72152,
+     "rtf": 0.12788
+    },
+    {
+     "chars": 86,
+     "audio_s": 6.3042,
+     "wall_s": 0.7977,
+     "cpu_s": 0.80973,
+     "rtf": 0.12653
+    },
+    {
+     "chars": 102,
+     "audio_s": 6.5712,
+     "wall_s": 0.86431,
+     "cpu_s": 0.87008,
+     "rtf": 0.13153
+    },
+    {
+     "chars": 85,
+     "audio_s": 7.024,
+     "wall_s": 0.93971,
+     "cpu_s": 0.93986,
+     "rtf": 0.13378
+    },
+    {
+     "chars": 139,
+     "audio_s": 8.1502,
+     "wall_s": 1.06518,
+     "cpu_s": 1.06525,
+     "rtf": 0.13069
+    },
+    {
+     "chars": 155,
+     "audio_s": 10.3793,
+     "wall_s": 1.35985,
+     "cpu_s": 1.35971,
+     "rtf": 0.13102
+    },
+    {
+     "chars": 141,
+     "audio_s": 7.9296,
+     "wall_s": 1.03882,
+     "cpu_s": 1.03877,
+     "rtf": 0.13101
+    }
+   ]
+  },
+  {
+   "voice": "piper:sw_CD-lanfrica-medium",
+   "lang": "swh_Latn",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 73.77,
+   "wall_s": 4.0483,
+   "rtf": 0.05488,
+   "rtf_per_sentence": {
+    "mean": 0.05463,
+    "median": 0.05371,
+    "max": 0.06179
+   },
+   "cpu_s_per_audio_s": 0.16927,
+   "ttfa_sentence_s": 0.6375,
+   "first_sentence_audio_s": 11.401,
+   "ttfa_stream_s": 0.2448,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.691,
+   "rss_after_load_mb": 140.4,
+   "peak_rss_mb": 593.6,
+   "info": {
+    "lang": "swh_Latn",
+    "voice": "piper:sw_CD-lanfrica-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 140,
+     "audio_s": 11.401,
+     "wall_s": 0.70448,
+     "cpu_s": 2.22113,
+     "rtf": 0.06179
+    },
+    {
+     "chars": 67,
+     "audio_s": 4.0519,
+     "wall_s": 0.22719,
+     "cpu_s": 0.66532,
+     "rtf": 0.05607
+    },
+    {
+     "chars": 106,
+     "audio_s": 6.3158,
+     "wall_s": 0.34909,
+     "cpu_s": 1.0621,
+     "rtf": 0.05527
+    },
+    {
+     "chars": 90,
+     "audio_s": 5.6424,
+     "wall_s": 0.30444,
+     "cpu_s": 0.92209,
+     "rtf": 0.05395
+    },
+    {
+     "chars": 86,
+     "audio_s": 6.3042,
+     "wall_s": 0.33464,
+     "cpu_s": 1.02502,
+     "rtf": 0.05308
+    },
+    {
+     "chars": 102,
+     "audio_s": 6.5712,
+     "wall_s": 0.35554,
+     "cpu_s": 1.08418,
+     "rtf": 0.05411
+    },
+    {
+     "chars": 85,
+     "audio_s": 7.024,
+     "wall_s": 0.37418,
+     "cpu_s": 1.14347,
+     "rtf": 0.05327
+    },
+    {
+     "chars": 139,
+     "audio_s": 8.1502,
+     "wall_s": 0.43112,
+     "cpu_s": 1.3388,
+     "rtf": 0.0529
+    },
+    {
+     "chars": 155,
+     "audio_s": 10.3793,
+     "wall_s": 0.54368,
+     "cpu_s": 1.7147,
+     "rtf": 0.05238
+    },
+    {
+     "chars": 141,
+     "audio_s": 7.9296,
+     "wall_s": 0.42397,
+     "cpu_s": 1.31012,
+     "rtf": 0.05347
+    }
+   ]
+  },
+  {
+   "voice": "piper:fr_FR-siwis-medium",
+   "lang": "fra_Latn",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 61.684,
+   "wall_s": 8.6805,
+   "rtf": 0.14073,
+   "rtf_per_sentence": {
+    "mean": 0.14156,
+    "median": 0.13641,
+    "max": 0.18591
+   },
+   "cpu_s_per_audio_s": 0.14128,
+   "ttfa_sentence_s": 1.1079,
+   "first_sentence_audio_s": 8.51,
+   "ttfa_stream_s": 0.3873,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.654,
+   "rss_after_load_mb": 139.9,
+   "peak_rss_mb": 517.1,
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "piper:fr_FR-siwis-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 133,
+     "audio_s": 8.5101,
+     "wall_s": 1.25817,
+     "cpu_s": 1.25812,
+     "rtf": 0.14784
+    },
+    {
+     "chars": 69,
+     "audio_s": 3.5991,
+     "wall_s": 0.52016,
+     "cpu_s": 0.52011,
+     "rtf": 0.14453
+    },
+    {
+     "chars": 93,
+     "audio_s": 4.5511,
+     "wall_s": 0.84609,
+     "cpu_s": 0.84606,
+     "rtf": 0.18591
+    },
+    {
+     "chars": 75,
+     "audio_s": 4.8414,
+     "wall_s": 0.67114,
+     "cpu_s": 0.67112,
+     "rtf": 0.13863
+    },
+    {
+     "chars": 82,
+     "audio_s": 4.853,
+     "wall_s": 0.62417,
+     "cpu_s": 0.62412,
+     "rtf": 0.12862
+    },
+    {
+     "chars": 88,
+     "audio_s": 5.2825,
+     "wall_s": 0.68422,
+     "cpu_s": 0.69645,
+     "rtf": 0.12953
+    },
+    {
+     "chars": 86,
+     "audio_s": 5.4683,
+     "wall_s": 0.70949,
+     "cpu_s": 0.7147,
+     "rtf": 0.12975
+    },
+    {
+     "chars": 168,
+     "audio_s": 8.2199,
+     "wall_s": 1.19883,
+     "cpu_s": 1.21515,
+     "rtf": 0.14585
+    },
+    {
+     "chars": 139,
+     "audio_s": 7.8135,
+     "wall_s": 1.0216,
+     "cpu_s": 1.02229,
+     "rtf": 0.13075
+    },
+    {
+     "chars": 185,
+     "audio_s": 8.5449,
+     "wall_s": 1.14663,
+     "cpu_s": 1.14656,
+     "rtf": 0.13419
+    }
+   ]
+  },
+  {
+   "voice": "piper:fr_FR-siwis-medium",
+   "lang": "fra_Latn",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 61.684,
+   "wall_s": 3.3008,
+   "rtf": 0.05351,
+   "rtf_per_sentence": {
+    "mean": 0.05334,
+    "median": 0.05239,
+    "max": 0.05893
+   },
+   "cpu_s_per_audio_s": 0.1648,
+   "ttfa_sentence_s": 0.4554,
+   "first_sentence_audio_s": 8.51,
+   "ttfa_stream_s": 0.1898,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.681,
+   "rss_after_load_mb": 140.3,
+   "peak_rss_mb": 516.6,
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "piper:fr_FR-siwis-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 133,
+     "audio_s": 8.5101,
+     "wall_s": 0.50149,
+     "cpu_s": 1.59214,
+     "rtf": 0.05893
+    },
+    {
+     "chars": 69,
+     "audio_s": 3.5991,
+     "wall_s": 0.19883,
+     "cpu_s": 0.57265,
+     "rtf": 0.05524
+    },
+    {
+     "chars": 93,
+     "audio_s": 4.5511,
+     "wall_s": 0.2367,
+     "cpu_s": 0.70338,
+     "rtf": 0.05201
+    },
+    {
+     "chars": 75,
+     "audio_s": 4.8414,
+     "wall_s": 0.25048,
+     "cpu_s": 0.75797,
+     "rtf": 0.05174
+    },
+    {
+     "chars": 82,
+     "audio_s": 4.853,
+     "wall_s": 0.25556,
+     "cpu_s": 0.77112,
+     "rtf": 0.05266
+    },
+    {
+     "chars": 88,
+     "audio_s": 5.2825,
+     "wall_s": 0.2731,
+     "cpu_s": 0.81683,
+     "rtf": 0.0517
+    },
+    {
+     "chars": 86,
+     "audio_s": 5.4683,
+     "wall_s": 0.29002,
+     "cpu_s": 0.87337,
+     "rtf": 0.05304
+    },
+    {
+     "chars": 168,
+     "audio_s": 8.2199,
+     "wall_s": 0.42847,
+     "cpu_s": 1.33976,
+     "rtf": 0.05213
+    },
+    {
+     "chars": 139,
+     "audio_s": 7.8135,
+     "wall_s": 0.42083,
+     "cpu_s": 1.3254,
+     "rtf": 0.05386
+    },
+    {
+     "chars": 185,
+     "audio_s": 8.5449,
+     "wall_s": 0.44531,
+     "cpu_s": 1.41316,
+     "rtf": 0.05211
+    }
+   ]
+  },
+  {
+   "voice": "mms:zlm",
+   "lang": "zsm_Latn",
+   "engine": "mms",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 82.208,
+   "wall_s": 60.5419,
+   "rtf": 0.73645,
+   "rtf_per_sentence": {
+    "mean": 0.73638,
+    "median": 0.73261,
+    "max": 0.76639
+   },
+   "cpu_s_per_audio_s": 0.7364,
+   "ttfa_sentence_s": 9.1613,
+   "first_sentence_audio_s": 12.512,
+   "ttfa_stream_s": 0.8864,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.713,
+   "rss_after_load_mb": 188.7,
+   "peak_rss_mb": 617.6,
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "mms:zlm",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 153,
+     "audio_s": 12.512,
+     "wall_s": 9.5104,
+     "cpu_s": 9.50963,
+     "rtf": 0.7601
+    },
+    {
+     "chars": 60,
+     "audio_s": 4.416,
+     "wall_s": 3.25207,
+     "cpu_s": 3.25186,
+     "rtf": 0.73643
+    },
+    {
+     "chars": 95,
+     "audio_s": 6.576,
+     "wall_s": 4.79251,
+     "cpu_s": 4.79218,
+     "rtf": 0.72879
+    },
+    {
+     "chars": 80,
+     "audio_s": 6.0,
+     "wall_s": 4.59835,
+     "cpu_s": 4.59805,
+     "rtf": 0.76639
+    },
+    {
+     "chars": 89,
+     "audio_s": 7.168,
+     "wall_s": 5.29683,
+     "cpu_s": 5.29644,
+     "rtf": 0.73895
+    },
+    {
+     "chars": 104,
+     "audio_s": 7.856,
+     "wall_s": 5.65306,
+     "cpu_s": 5.65268,
+     "rtf": 0.71958
+    },
+    {
+     "chars": 92,
+     "audio_s": 9.376,
+     "wall_s": 6.83217,
+     "cpu_s": 6.8317,
+     "rtf": 0.72869
+    },
+    {
+     "chars": 147,
+     "audio_s": 10.016,
+     "wall_s": 7.23144,
+     "cpu_s": 7.23095,
+     "rtf": 0.72199
+    },
+    {
+     "chars": 147,
+     "audio_s": 9.248,
+     "wall_s": 6.69452,
+     "cpu_s": 6.69403,
+     "rtf": 0.72389
+    },
+    {
+     "chars": 126,
+     "audio_s": 9.04,
+     "wall_s": 6.68053,
+     "cpu_s": 6.68007,
+     "rtf": 0.739
+    }
+   ]
+  },
+  {
+   "voice": "mms:zlm",
+   "lang": "zsm_Latn",
+   "engine": "mms",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 82.208,
+   "wall_s": 19.092,
+   "rtf": 0.23224,
+   "rtf_per_sentence": {
+    "mean": 0.2312,
+    "median": 0.23002,
+    "max": 0.23797
+   },
+   "cpu_s_per_audio_s": 0.83699,
+   "ttfa_sentence_s": 3.0484,
+   "first_sentence_audio_s": 12.512,
+   "ttfa_stream_s": 0.3824,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.834,
+   "rss_after_load_mb": 189.1,
+   "peak_rss_mb": 618.1,
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "mms:zlm",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 153,
+     "audio_s": 12.512,
+     "wall_s": 2.97746,
+     "cpu_s": 10.79116,
+     "rtf": 0.23797
+    },
+    {
+     "chars": 60,
+     "audio_s": 4.416,
+     "wall_s": 0.97804,
+     "cpu_s": 3.50992,
+     "rtf": 0.22148
+    },
+    {
+     "chars": 95,
+     "audio_s": 6.576,
+     "wall_s": 1.50644,
+     "cpu_s": 5.41573,
+     "rtf": 0.22908
+    },
+    {
+     "chars": 80,
+     "audio_s": 6.0,
+     "wall_s": 1.37824,
+     "cpu_s": 4.93478,
+     "rtf": 0.22971
+    },
+    {
+     "chars": 89,
+     "audio_s": 7.168,
+     "wall_s": 1.64547,
+     "cpu_s": 5.87738,
+     "rtf": 0.22956
+    },
+    {
+     "chars": 104,
+     "audio_s": 7.856,
+     "wall_s": 1.79736,
+     "cpu_s": 6.5008,
+     "rtf": 0.22879
+    },
+    {
+     "chars": 92,
+     "audio_s": 9.376,
+     "wall_s": 2.15953,
+     "cpu_s": 7.78442,
+     "rtf": 0.23033
+    },
+    {
+     "chars": 147,
+     "audio_s": 10.016,
+     "wall_s": 2.32128,
+     "cpu_s": 8.45593,
+     "rtf": 0.23176
+    },
+    {
+     "chars": 147,
+     "audio_s": 9.248,
+     "wall_s": 2.19301,
+     "cpu_s": 7.85795,
+     "rtf": 0.23713
+    },
+    {
+     "chars": 126,
+     "audio_s": 9.04,
+     "wall_s": 2.13517,
+     "cpu_s": 7.67948,
+     "rtf": 0.23619
+    }
+   ]
+  },
+  {
+   "voice": "mms:mya",
+   "lang": "mya_Mymr",
+   "engine": "mms",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 113.554,
+   "wall_s": 73.8426,
+   "rtf": 0.65028,
+   "rtf_per_sentence": {
+    "mean": 0.63879,
+    "median": 0.65014,
+    "max": 0.73713
+   },
+   "cpu_s_per_audio_s": 0.65029,
+   "ttfa_sentence_s": 8.9527,
+   "first_sentence_audio_s": 15.153,
+   "ttfa_stream_s": 0.0192,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.742,
+   "rss_after_load_mb": 188.7,
+   "peak_rss_mb": 636.1,
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "mms:mya",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 168,
+     "audio_s": 15.1532,
+     "wall_s": 8.88239,
+     "cpu_s": 8.88322,
+     "rtf": 0.58617
+    },
+    {
+     "chars": 69,
+     "audio_s": 5.4146,
+     "wall_s": 2.33117,
+     "cpu_s": 2.33214,
+     "rtf": 0.43053
+    },
+    {
+     "chars": 95,
+     "audio_s": 9.856,
+     "wall_s": 7.10203,
+     "cpu_s": 7.10129,
+     "rtf": 0.72058
+    },
+    {
+     "chars": 85,
+     "audio_s": 11.5053,
+     "wall_s": 7.1696,
+     "cpu_s": 7.17013,
+     "rtf": 0.62316
+    },
+    {
+     "chars": 76,
+     "audio_s": 7.0578,
+     "wall_s": 4.55311,
+     "cpu_s": 4.55328,
+     "rtf": 0.64512
+    },
+    {
+     "chars": 98,
+     "audio_s": 9.5144,
+     "wall_s": 6.23341,
+     "cpu_s": 6.23338,
+     "rtf": 0.65516
+    },
+    {
+     "chars": 65,
+     "audio_s": 9.1837,
+     "wall_s": 6.11862,
+     "cpu_s": 6.11859,
+     "rtf": 0.66625
+    },
+    {
+     "chars": 177,
+     "audio_s": 16.4,
+     "wall_s": 11.93535,
+     "cpu_s": 11.93445,
+     "rtf": 0.72777
+    },
+    {
+     "chars": 152,
+     "audio_s": 15.6293,
+     "wall_s": 9.31504,
+     "cpu_s": 9.31606,
+     "rtf": 0.596
+    },
+    {
+     "chars": 163,
+     "audio_s": 13.84,
+     "wall_s": 10.20188,
+     "cpu_s": 10.20116,
+     "rtf": 0.73713
+    }
+   ]
+  },
+  {
+   "voice": "mms:mya",
+   "lang": "mya_Mymr",
+   "engine": "mms",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 113.554,
+   "wall_s": 23.8234,
+   "rtf": 0.2098,
+   "rtf_per_sentence": {
+    "mean": 0.20545,
+    "median": 0.2026,
+    "max": 0.24873
+   },
+   "cpu_s_per_audio_s": 0.75114,
+   "ttfa_sentence_s": 2.8584,
+   "first_sentence_audio_s": 15.153,
+   "ttfa_stream_s": 0.0192,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.74,
+   "rss_after_load_mb": 189.0,
+   "peak_rss_mb": 636.3,
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "mms:mya",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 168,
+     "audio_s": 15.1532,
+     "wall_s": 2.8967,
+     "cpu_s": 10.31475,
+     "rtf": 0.19116
+    },
+    {
+     "chars": 69,
+     "audio_s": 5.4146,
+     "wall_s": 0.73202,
+     "cpu_s": 2.51278,
+     "rtf": 0.13519
+    },
+    {
+     "chars": 95,
+     "audio_s": 9.856,
+     "wall_s": 2.32508,
+     "cpu_s": 8.34188,
+     "rtf": 0.2359
+    },
+    {
+     "chars": 85,
+     "audio_s": 11.5053,
+     "wall_s": 2.28743,
+     "cpu_s": 8.09872,
+     "rtf": 0.19882
+    },
+    {
+     "chars": 76,
+     "audio_s": 7.0578,
+     "wall_s": 1.41242,
+     "cpu_s": 5.0051,
+     "rtf": 0.20012
+    },
+    {
+     "chars": 98,
+     "audio_s": 9.5144,
+     "wall_s": 1.95133,
+     "cpu_s": 6.97866,
+     "rtf": 0.20509
+    },
+    {
+     "chars": 65,
+     "audio_s": 9.1837,
+     "wall_s": 1.99213,
+     "cpu_s": 7.08747,
+     "rtf": 0.21692
+    },
+    {
+     "chars": 177,
+     "audio_s": 16.4,
+     "wall_s": 3.82168,
+     "cpu_s": 13.95355,
+     "rtf": 0.23303
+    },
+    {
+     "chars": 152,
+     "audio_s": 15.6293,
+     "wall_s": 2.96219,
+     "cpu_s": 10.47407,
+     "rtf": 0.18953
+    },
+    {
+     "chars": 163,
+     "audio_s": 13.84,
+     "wall_s": 3.44237,
+     "cpu_s": 12.52779,
+     "rtf": 0.24873
+    }
+   ]
+  },
+  {
+   "voice": "piper:si_LK-google-medium",
+   "lang": "sin_Sinh",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 76.928,
+   "wall_s": 10.3733,
+   "rtf": 0.13484,
+   "rtf_per_sentence": {
+    "mean": 0.13282,
+    "median": 0.13106,
+    "max": 0.14794
+   },
+   "cpu_s_per_audio_s": 0.13508,
+   "ttfa_sentence_s": 2.1883,
+   "first_sentence_audio_s": 13.816,
+   "ttfa_stream_s": 0.6634,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.689,
+   "rss_after_load_mb": 152.9,
+   "peak_rss_mb": 678.5,
+   "info": {
+    "lang": "sin_Sinh",
+    "voice": "piper:si_LK-google-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    },
+    "speaker_id": 0
+   },
+   "per_sentence": [
+    {
+     "chars": 160,
+     "audio_s": 13.8159,
+     "wall_s": 2.04397,
+     "cpu_s": 2.04679,
+     "rtf": 0.14794
+    },
+    {
+     "chars": 60,
+     "audio_s": 4.0054,
+     "wall_s": 0.51049,
+     "cpu_s": 0.52158,
+     "rtf": 0.12745
+    },
+    {
+     "chars": 101,
+     "audio_s": 6.9544,
+     "wall_s": 0.90768,
+     "cpu_s": 0.91226,
+     "rtf": 0.13052
+    },
+    {
+     "chars": 77,
+     "audio_s": 5.4915,
+     "wall_s": 0.70515,
+     "cpu_s": 0.70513,
+     "rtf": 0.12841
+    },
+    {
+     "chars": 58,
+     "audio_s": 4.8646,
+     "wall_s": 0.62522,
+     "cpu_s": 0.6252,
+     "rtf": 0.12853
+    },
+    {
+     "chars": 85,
+     "audio_s": 7.3607,
+     "wall_s": 0.96696,
+     "cpu_s": 0.96692,
+     "rtf": 0.13137
+    },
+    {
+     "chars": 69,
+     "audio_s": 6.3507,
+     "wall_s": 0.83178,
+     "cpu_s": 0.83173,
+     "rtf": 0.13098
+    },
+    {
+     "chars": 124,
+     "audio_s": 9.6247,
+     "wall_s": 1.26222,
+     "cpu_s": 1.26212,
+     "rtf": 0.13114
+    },
+    {
+     "chars": 136,
+     "audio_s": 10.5419,
+     "wall_s": 1.47541,
+     "cpu_s": 1.47533,
+     "rtf": 0.13996
+    },
+    {
+     "chars": 109,
+     "audio_s": 7.918,
+     "wall_s": 1.04439,
+     "cpu_s": 1.04432,
+     "rtf": 0.1319
+    }
+   ]
+  },
+  {
+   "voice": "piper:si_LK-google-medium",
+   "lang": "sin_Sinh",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 76.928,
+   "wall_s": 4.1972,
+   "rtf": 0.05456,
+   "rtf_per_sentence": {
+    "mean": 0.05422,
+    "median": 0.05391,
+    "max": 0.05844
+   },
+   "cpu_s_per_audio_s": 0.16772,
+   "ttfa_sentence_s": 0.8435,
+   "first_sentence_audio_s": 13.816,
+   "ttfa_stream_s": 0.3037,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.723,
+   "rss_after_load_mb": 153.3,
+   "peak_rss_mb": 678.8,
+   "info": {
+    "lang": "sin_Sinh",
+    "voice": "piper:si_LK-google-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    },
+    "speaker_id": 0
+   },
+   "per_sentence": [
+    {
+     "chars": 160,
+     "audio_s": 13.8159,
+     "wall_s": 0.80735,
+     "cpu_s": 2.60782,
+     "rtf": 0.05844
+    },
+    {
+     "chars": 60,
+     "audio_s": 4.0054,
+     "wall_s": 0.20926,
+     "cpu_s": 0.6136,
+     "rtf": 0.05224
+    },
+    {
+     "chars": 101,
+     "audio_s": 6.9544,
+     "wall_s": 0.38004,
+     "cpu_s": 1.15436,
+     "rtf": 0.05465
+    },
+    {
+     "chars": 77,
+     "audio_s": 5.4915,
+     "wall_s": 0.29927,
+     "cpu_s": 0.89687,
+     "rtf": 0.0545
+    },
+    {
+     "chars": 58,
+     "audio_s": 4.8646,
+     "wall_s": 0.25773,
+     "cpu_s": 0.77347,
+     "rtf": 0.05298
+    },
+    {
+     "chars": 85,
+     "audio_s": 7.3607,
+     "wall_s": 0.39245,
+     "cpu_s": 1.22276,
+     "rtf": 0.05332
+    },
+    {
+     "chars": 69,
+     "audio_s": 6.3507,
+     "wall_s": 0.34836,
+     "cpu_s": 1.05688,
+     "rtf": 0.05485
+    },
+    {
+     "chars": 124,
+     "audio_s": 9.6247,
+     "wall_s": 0.51315,
+     "cpu_s": 1.54873,
+     "rtf": 0.05332
+    },
+    {
+     "chars": 136,
+     "audio_s": 10.5419,
+     "wall_s": 0.54421,
+     "cpu_s": 1.72108,
+     "rtf": 0.05162
+    },
+    {
+     "chars": 109,
+     "audio_s": 7.918,
+     "wall_s": 0.4454,
+     "cpu_s": 1.30651,
+     "rtf": 0.05625
+    }
+   ]
+  },
+  {
+   "voice": "piper:vi_VN-vais1000-medium",
+   "lang": "vie_Latn",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 49.946,
+   "wall_s": 7.1881,
+   "rtf": 0.14392,
+   "rtf_per_sentence": {
+    "mean": 0.14211,
+    "median": 0.13986,
+    "max": 0.16248
+   },
+   "cpu_s_per_audio_s": 0.14428,
+   "ttfa_sentence_s": 1.2082,
+   "first_sentence_audio_s": 8.069,
+   "ttfa_stream_s": 0.4683,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.695,
+   "rss_after_load_mb": 140.1,
+   "peak_rss_mb": 552.2,
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "piper:vi_VN-vais1000-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 142,
+     "audio_s": 8.0689,
+     "wall_s": 1.31101,
+     "cpu_s": 1.31092,
+     "rtf": 0.16248
+    },
+    {
+     "chars": 61,
+     "audio_s": 2.4381,
+     "wall_s": 0.34125,
+     "cpu_s": 0.34123,
+     "rtf": 0.13997
+    },
+    {
+     "chars": 79,
+     "audio_s": 3.8893,
+     "wall_s": 0.52881,
+     "cpu_s": 0.52879,
+     "rtf": 0.13596
+    },
+    {
+     "chars": 56,
+     "audio_s": 3.1927,
+     "wall_s": 0.44338,
+     "cpu_s": 0.44336,
+     "rtf": 0.13887
+    },
+    {
+     "chars": 76,
+     "audio_s": 4.2144,
+     "wall_s": 0.59175,
+     "cpu_s": 0.59172,
+     "rtf": 0.14041
+    },
+    {
+     "chars": 93,
+     "audio_s": 4.3073,
+     "wall_s": 0.58946,
+     "cpu_s": 0.5894,
+     "rtf": 0.13685
+    },
+    {
+     "chars": 79,
+     "audio_s": 5.1084,
+     "wall_s": 0.70379,
+     "cpu_s": 0.71688,
+     "rtf": 0.13777
+    },
+    {
+     "chars": 134,
+     "audio_s": 5.805,
+     "wall_s": 0.83156,
+     "cpu_s": 0.83675,
+     "rtf": 0.14325
+    },
+    {
+     "chars": 125,
+     "audio_s": 6.1301,
+     "wall_s": 0.85661,
+     "cpu_s": 0.8567,
+     "rtf": 0.13974
+    },
+    {
+     "chars": 137,
+     "audio_s": 6.7918,
+     "wall_s": 0.99043,
+     "cpu_s": 0.99035,
+     "rtf": 0.14583
+    }
+   ]
+  },
+  {
+   "voice": "piper:vi_VN-vais1000-medium",
+   "lang": "vie_Latn",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 49.946,
+   "wall_s": 2.9283,
+   "rtf": 0.05863,
+   "rtf_per_sentence": {
+    "mean": 0.05823,
+    "median": 0.05739,
+    "max": 0.06408
+   },
+   "cpu_s_per_audio_s": 0.17456,
+   "ttfa_sentence_s": 0.5167,
+   "first_sentence_audio_s": 8.069,
+   "ttfa_stream_s": 0.2253,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.658,
+   "rss_after_load_mb": 140.1,
+   "peak_rss_mb": 551.6,
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "piper:vi_VN-vais1000-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 142,
+     "audio_s": 8.0689,
+     "wall_s": 0.51707,
+     "cpu_s": 1.59358,
+     "rtf": 0.06408
+    },
+    {
+     "chars": 61,
+     "audio_s": 2.4381,
+     "wall_s": 0.147,
+     "cpu_s": 0.40482,
+     "rtf": 0.06029
+    },
+    {
+     "chars": 79,
+     "audio_s": 3.8893,
+     "wall_s": 0.2219,
+     "cpu_s": 0.64268,
+     "rtf": 0.05705
+    },
+    {
+     "chars": 56,
+     "audio_s": 3.1927,
+     "wall_s": 0.18301,
+     "cpu_s": 0.51682,
+     "rtf": 0.05732
+    },
+    {
+     "chars": 76,
+     "audio_s": 4.2144,
+     "wall_s": 0.23967,
+     "cpu_s": 0.69185,
+     "rtf": 0.05687
+    },
+    {
+     "chars": 93,
+     "audio_s": 4.3073,
+     "wall_s": 0.24147,
+     "cpu_s": 0.70394,
+     "rtf": 0.05606
+    },
+    {
+     "chars": 79,
+     "audio_s": 5.1084,
+     "wall_s": 0.27915,
+     "cpu_s": 0.84116,
+     "rtf": 0.05464
+    },
+    {
+     "chars": 134,
+     "audio_s": 5.805,
+     "wall_s": 0.34418,
+     "cpu_s": 1.03016,
+     "rtf": 0.05929
+    },
+    {
+     "chars": 125,
+     "audio_s": 6.1301,
+     "wall_s": 0.35215,
+     "cpu_s": 1.05857,
+     "rtf": 0.05745
+    },
+    {
+     "chars": 137,
+     "audio_s": 6.7918,
+     "wall_s": 0.40265,
+     "cpu_s": 1.2349,
+     "rtf": 0.05928
+    }
+   ]
+  },
+  {
+   "voice": "piper:ne_NP-google-x_low",
+   "lang": "npi_Deva",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 78.64,
+   "wall_s": 6.5471,
+   "rtf": 0.08325,
+   "rtf_per_sentence": {
+    "mean": 0.0817,
+    "median": 0.07922,
+    "max": 0.09527
+   },
+   "cpu_s_per_audio_s": 0.08372,
+   "ttfa_sentence_s": 1.6596,
+   "first_sentence_audio_s": 17.424,
+   "ttfa_stream_s": 0.3352,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.606,
+   "rss_after_load_mb": 103.2,
+   "peak_rss_mb": 605.4,
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "piper:ne_NP-google-x_low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    },
+    "speaker_id": 0
+   },
+   "per_sentence": [
+    {
+     "chars": 193,
+     "audio_s": 17.424,
+     "wall_s": 1.66001,
+     "cpu_s": 1.65987,
+     "rtf": 0.09527
+    },
+    {
+     "chars": 65,
+     "audio_s": 4.832,
+     "wall_s": 0.41806,
+     "cpu_s": 0.41806,
+     "rtf": 0.08652
+    },
+    {
+     "chars": 91,
+     "audio_s": 6.032,
+     "wall_s": 0.49007,
+     "cpu_s": 0.49004,
+     "rtf": 0.08124
+    },
+    {
+     "chars": 57,
+     "audio_s": 4.688,
+     "wall_s": 0.37227,
+     "cpu_s": 0.37227,
+     "rtf": 0.07941
+    },
+    {
+     "chars": 70,
+     "audio_s": 5.184,
+     "wall_s": 0.41959,
+     "cpu_s": 0.41953,
+     "rtf": 0.08094
+    },
+    {
+     "chars": 78,
+     "audio_s": 6.16,
+     "wall_s": 0.48629,
+     "cpu_s": 0.50224,
+     "rtf": 0.07894
+    },
+    {
+     "chars": 77,
+     "audio_s": 6.48,
+     "wall_s": 0.51007,
+     "cpu_s": 0.52496,
+     "rtf": 0.07872
+    },
+    {
+     "chars": 115,
+     "audio_s": 8.8,
+     "wall_s": 0.69544,
+     "cpu_s": 0.70125,
+     "rtf": 0.07903
+    },
+    {
+     "chars": 125,
+     "audio_s": 10.944,
+     "wall_s": 0.86251,
+     "cpu_s": 0.86245,
+     "rtf": 0.07881
+    },
+    {
+     "chars": 111,
+     "audio_s": 8.096,
+     "wall_s": 0.6328,
+     "cpu_s": 0.63276,
+     "rtf": 0.07816
+    }
+   ]
+  },
+  {
+   "voice": "piper:ne_NP-google-x_low",
+   "lang": "npi_Deva",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 78.64,
+   "wall_s": 2.756,
+   "rtf": 0.03505,
+   "rtf_per_sentence": {
+    "mean": 0.03491,
+    "median": 0.03385,
+    "max": 0.03895
+   },
+   "cpu_s_per_audio_s": 0.10409,
+   "ttfa_sentence_s": 0.7609,
+   "first_sentence_audio_s": 17.424,
+   "ttfa_stream_s": 0.1943,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.574,
+   "rss_after_load_mb": 103.5,
+   "peak_rss_mb": 605.1,
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "piper:ne_NP-google-x_low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    },
+    "speaker_id": 0
+   },
+   "per_sentence": [
+    {
+     "chars": 193,
+     "audio_s": 17.424,
+     "wall_s": 0.63087,
+     "cpu_s": 1.97295,
+     "rtf": 0.03621
+    },
+    {
+     "chars": 65,
+     "audio_s": 4.832,
+     "wall_s": 0.16474,
+     "cpu_s": 0.46036,
+     "rtf": 0.03409
+    },
+    {
+     "chars": 91,
+     "audio_s": 6.032,
+     "wall_s": 0.20233,
+     "cpu_s": 0.58932,
+     "rtf": 0.03354
+    },
+    {
+     "chars": 57,
+     "audio_s": 4.688,
+     "wall_s": 0.15749,
+     "cpu_s": 0.44958,
+     "rtf": 0.03359
+    },
+    {
+     "chars": 70,
+     "audio_s": 5.184,
+     "wall_s": 0.1883,
+     "cpu_s": 0.53314,
+     "rtf": 0.03632
+    },
+    {
+     "chars": 78,
+     "audio_s": 6.16,
+     "wall_s": 0.20695,
+     "cpu_s": 0.59888,
+     "rtf": 0.0336
+    },
+    {
+     "chars": 77,
+     "audio_s": 6.48,
+     "wall_s": 0.25238,
+     "cpu_s": 0.72889,
+     "rtf": 0.03895
+    },
+    {
+     "chars": 115,
+     "audio_s": 8.8,
+     "wall_s": 0.31878,
+     "cpu_s": 0.94389,
+     "rtf": 0.03622
+    },
+    {
+     "chars": 125,
+     "audio_s": 10.944,
+     "wall_s": 0.36517,
+     "cpu_s": 1.108,
+     "rtf": 0.03337
+    },
+    {
+     "chars": 111,
+     "audio_s": 8.096,
+     "wall_s": 0.26894,
+     "cpu_s": 0.80074,
+     "rtf": 0.03322
+    }
+   ]
+  },
+  {
+   "voice": "mms:dzo-int8dec",
+   "lang": "dzo_Tibt",
+   "engine": "mms",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 93.661,
+   "wall_s": 52.6799,
+   "rtf": 0.56245,
+   "rtf_per_sentence": {
+    "mean": 0.56453,
+    "median": 0.58692,
+    "max": 0.60515
+   },
+   "cpu_s_per_audio_s": 0.56243,
+   "ttfa_sentence_s": 6.85,
+   "first_sentence_audio_s": 13.402,
+   "ttfa_stream_s": 0.0183,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.784,
+   "rss_after_load_mb": 155.0,
+   "peak_rss_mb": 572.0,
+   "info": {
+    "lang": "dzo_Tibt",
+    "voice": "mms:dzo-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 185,
+     "audio_s": 13.4024,
+     "wall_s": 7.01705,
+     "cpu_s": 7.01726,
+     "rtf": 0.52356
+    },
+    {
+     "chars": 90,
+     "audio_s": 6.48,
+     "wall_s": 3.89251,
+     "cpu_s": 3.89209,
+     "rtf": 0.6007
+    },
+    {
+     "chars": 135,
+     "audio_s": 8.88,
+     "wall_s": 5.29943,
+     "cpu_s": 5.29899,
+     "rtf": 0.59678
+    },
+    {
+     "chars": 83,
+     "audio_s": 7.136,
+     "wall_s": 3.97736,
+     "cpu_s": 3.97706,
+     "rtf": 0.55737
+    },
+    {
+     "chars": 80,
+     "audio_s": 5.92,
+     "wall_s": 3.41622,
+     "cpu_s": 3.41599,
+     "rtf": 0.57706
+    },
+    {
+     "chars": 124,
+     "audio_s": 9.696,
+     "wall_s": 5.82364,
+     "cpu_s": 5.82317,
+     "rtf": 0.60062
+    },
+    {
+     "chars": 77,
+     "audio_s": 7.1197,
+     "wall_s": 3.72792,
+     "cpu_s": 3.72819,
+     "rtf": 0.52361
+    },
+    {
+     "chars": 187,
+     "audio_s": 13.264,
+     "wall_s": 8.02672,
+     "cpu_s": 8.02607,
+     "rtf": 0.60515
+    },
+    {
+     "chars": 159,
+     "audio_s": 11.1713,
+     "wall_s": 5.15038,
+     "cpu_s": 5.15119,
+     "rtf": 0.46104
+    },
+    {
+     "chars": 152,
+     "audio_s": 10.592,
+     "wall_s": 6.34868,
+     "cpu_s": 6.34816,
+     "rtf": 0.59938
+    }
+   ]
+  },
+  {
+   "voice": "mms:dzo-int8dec",
+   "lang": "dzo_Tibt",
+   "engine": "mms",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 93.661,
+   "wall_s": 20.208,
+   "rtf": 0.21576,
+   "rtf_per_sentence": {
+    "mean": 0.21438,
+    "median": 0.21622,
+    "max": 0.2402
+   },
+   "cpu_s_per_audio_s": 0.66258,
+   "ttfa_sentence_s": 2.7428,
+   "first_sentence_audio_s": 13.402,
+   "ttfa_stream_s": 0.0187,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.702,
+   "rss_after_load_mb": 155.7,
+   "peak_rss_mb": 573.2,
+   "info": {
+    "lang": "dzo_Tibt",
+    "voice": "mms:dzo-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 185,
+     "audio_s": 13.4024,
+     "wall_s": 2.8755,
+     "cpu_s": 8.76794,
+     "rtf": 0.21455
+    },
+    {
+     "chars": 90,
+     "audio_s": 6.48,
+     "wall_s": 1.41194,
+     "cpu_s": 4.32543,
+     "rtf": 0.21789
+    },
+    {
+     "chars": 135,
+     "audio_s": 8.88,
+     "wall_s": 2.02218,
+     "cpu_s": 6.24737,
+     "rtf": 0.22772
+    },
+    {
+     "chars": 83,
+     "audio_s": 7.136,
+     "wall_s": 1.45388,
+     "cpu_s": 4.32761,
+     "rtf": 0.20374
+    },
+    {
+     "chars": 80,
+     "audio_s": 5.92,
+     "wall_s": 1.22812,
+     "cpu_s": 3.75455,
+     "rtf": 0.20745
+    },
+    {
+     "chars": 124,
+     "audio_s": 9.696,
+     "wall_s": 2.26634,
+     "cpu_s": 7.07712,
+     "rtf": 0.23374
+    },
+    {
+     "chars": 77,
+     "audio_s": 7.1197,
+     "wall_s": 1.36129,
+     "cpu_s": 4.1367,
+     "rtf": 0.1912
+    },
+    {
+     "chars": 187,
+     "audio_s": 13.264,
+     "wall_s": 3.13216,
+     "cpu_s": 9.90026,
+     "rtf": 0.23614
+    },
+    {
+     "chars": 159,
+     "audio_s": 11.1713,
+     "wall_s": 1.9124,
+     "cpu_s": 5.60153,
+     "rtf": 0.17119
+    },
+    {
+     "chars": 152,
+     "audio_s": 10.592,
+     "wall_s": 2.54423,
+     "cpu_s": 7.91957,
+     "rtf": 0.2402
+    }
+   ]
+  },
+  {
+   "voice": "piper:fr_FR-siwis-low",
+   "lang": "fra_Latn",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 64.496,
+   "wall_s": 5.0281,
+   "rtf": 0.07796,
+   "rtf_per_sentence": {
+    "mean": 0.07737,
+    "median": 0.07642,
+    "max": 0.0877
+   },
+   "cpu_s_per_audio_s": 0.07796,
+   "ttfa_sentence_s": 0.7082,
+   "first_sentence_audio_s": 9.12,
+   "ttfa_stream_s": 0.1552,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.712,
+   "rss_after_load_mb": 111.6,
+   "peak_rss_mb": 367.4,
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "piper:fr_FR-siwis-low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 133,
+     "audio_s": 9.12,
+     "wall_s": 0.79983,
+     "cpu_s": 0.79975,
+     "rtf": 0.0877
+    },
+    {
+     "chars": 69,
+     "audio_s": 4.112,
+     "wall_s": 0.31288,
+     "cpu_s": 0.31288,
+     "rtf": 0.07609
+    },
+    {
+     "chars": 93,
+     "audio_s": 4.992,
+     "wall_s": 0.38139,
+     "cpu_s": 0.38136,
+     "rtf": 0.0764
+    },
+    {
+     "chars": 75,
+     "audio_s": 4.88,
+     "wall_s": 0.36553,
+     "cpu_s": 0.36553,
+     "rtf": 0.0749
+    },
+    {
+     "chars": 82,
+     "audio_s": 5.168,
+     "wall_s": 0.39001,
+     "cpu_s": 0.39001,
+     "rtf": 0.07547
+    },
+    {
+     "chars": 88,
+     "audio_s": 5.2,
+     "wall_s": 0.3929,
+     "cpu_s": 0.39287,
+     "rtf": 0.07556
+    },
+    {
+     "chars": 86,
+     "audio_s": 5.584,
+     "wall_s": 0.42821,
+     "cpu_s": 0.42821,
+     "rtf": 0.07669
+    },
+    {
+     "chars": 168,
+     "audio_s": 8.16,
+     "wall_s": 0.63286,
+     "cpu_s": 0.63279,
+     "rtf": 0.07756
+    },
+    {
+     "chars": 139,
+     "audio_s": 8.624,
+     "wall_s": 0.65925,
+     "cpu_s": 0.6592,
+     "rtf": 0.07644
+    },
+    {
+     "chars": 185,
+     "audio_s": 8.656,
+     "wall_s": 0.66522,
+     "cpu_s": 0.6652,
+     "rtf": 0.07685
+    }
+   ]
+  },
+  {
+   "voice": "piper:fr_FR-siwis-low",
+   "lang": "fra_Latn",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 64.496,
+   "wall_s": 2.1104,
+   "rtf": 0.03272,
+   "rtf_per_sentence": {
+    "mean": 0.03264,
+    "median": 0.0325,
+    "max": 0.03524
+   },
+   "cpu_s_per_audio_s": 0.09624,
+   "ttfa_sentence_s": 0.3128,
+   "first_sentence_audio_s": 9.12,
+   "ttfa_stream_s": 0.1029,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.663,
+   "rss_after_load_mb": 111.8,
+   "peak_rss_mb": 367.9,
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "piper:fr_FR-siwis-low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 133,
+     "audio_s": 9.12,
+     "wall_s": 0.32138,
+     "cpu_s": 1.00032,
+     "rtf": 0.03524
+    },
+    {
+     "chars": 69,
+     "audio_s": 4.112,
+     "wall_s": 0.1339,
+     "cpu_s": 0.37138,
+     "rtf": 0.03256
+    },
+    {
+     "chars": 93,
+     "audio_s": 4.992,
+     "wall_s": 0.1592,
+     "cpu_s": 0.45752,
+     "rtf": 0.03189
+    },
+    {
+     "chars": 75,
+     "audio_s": 4.88,
+     "wall_s": 0.15498,
+     "cpu_s": 0.44344,
+     "rtf": 0.03176
+    },
+    {
+     "chars": 82,
+     "audio_s": 5.168,
+     "wall_s": 0.17365,
+     "cpu_s": 0.48891,
+     "rtf": 0.0336
+    },
+    {
+     "chars": 88,
+     "audio_s": 5.2,
+     "wall_s": 0.16919,
+     "cpu_s": 0.48295,
+     "rtf": 0.03254
+    },
+    {
+     "chars": 86,
+     "audio_s": 5.584,
+     "wall_s": 0.18132,
+     "cpu_s": 0.52283,
+     "rtf": 0.03247
+    },
+    {
+     "chars": 168,
+     "audio_s": 8.16,
+     "wall_s": 0.26184,
+     "cpu_s": 0.78017,
+     "rtf": 0.03209
+    },
+    {
+     "chars": 139,
+     "audio_s": 8.624,
+     "wall_s": 0.26844,
+     "cpu_s": 0.80436,
+     "rtf": 0.03113
+    },
+    {
+     "chars": 185,
+     "audio_s": 8.656,
+     "wall_s": 0.28646,
+     "cpu_s": 0.85543,
+     "rtf": 0.03309
+    }
+   ]
+  },
+  {
+   "voice": "mms:zlm-int8dec",
+   "lang": "zsm_Latn",
+   "engine": "mms",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 82.208,
+   "wall_s": 48.3003,
+   "rtf": 0.58754,
+   "rtf_per_sentence": {
+    "mean": 0.58335,
+    "median": 0.58949,
+    "max": 0.61186
+   },
+   "cpu_s_per_audio_s": 0.58748,
+   "ttfa_sentence_s": 7.6149,
+   "first_sentence_audio_s": 12.512,
+   "ttfa_stream_s": 0.7332,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.757,
+   "rss_after_load_mb": 155.7,
+   "peak_rss_mb": 562.7,
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "mms:zlm-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 153,
+     "audio_s": 12.512,
+     "wall_s": 7.65559,
+     "cpu_s": 7.65487,
+     "rtf": 0.61186
+    },
+    {
+     "chars": 60,
+     "audio_s": 4.416,
+     "wall_s": 2.43585,
+     "cpu_s": 2.43564,
+     "rtf": 0.5516
+    },
+    {
+     "chars": 95,
+     "audio_s": 6.576,
+     "wall_s": 3.76603,
+     "cpu_s": 3.76567,
+     "rtf": 0.57269
+    },
+    {
+     "chars": 80,
+     "audio_s": 6.0,
+     "wall_s": 3.423,
+     "cpu_s": 3.42269,
+     "rtf": 0.5705
+    },
+    {
+     "chars": 89,
+     "audio_s": 7.168,
+     "wall_s": 4.07975,
+     "cpu_s": 4.07938,
+     "rtf": 0.56916
+    },
+    {
+     "chars": 104,
+     "audio_s": 7.856,
+     "wall_s": 4.64131,
+     "cpu_s": 4.64088,
+     "rtf": 0.5908
+    },
+    {
+     "chars": 92,
+     "audio_s": 9.376,
+     "wall_s": 5.52871,
+     "cpu_s": 5.52821,
+     "rtf": 0.58967
+    },
+    {
+     "chars": 147,
+     "audio_s": 10.016,
+     "wall_s": 5.96362,
+     "cpu_s": 5.96305,
+     "rtf": 0.59541
+    },
+    {
+     "chars": 147,
+     "audio_s": 9.248,
+     "wall_s": 5.47896,
+     "cpu_s": 5.47839,
+     "rtf": 0.59245
+    },
+    {
+     "chars": 126,
+     "audio_s": 9.04,
+     "wall_s": 5.32749,
+     "cpu_s": 5.32697,
+     "rtf": 0.58932
+    }
+   ]
+  },
+  {
+   "voice": "mms:zlm-int8dec",
+   "lang": "zsm_Latn",
+   "engine": "mms",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 82.208,
+   "wall_s": 19.0717,
+   "rtf": 0.23199,
+   "rtf_per_sentence": {
+    "mean": 0.22731,
+    "median": 0.22742,
+    "max": 0.27118
+   },
+   "cpu_s_per_audio_s": 0.71806,
+   "ttfa_sentence_s": 2.9803,
+   "first_sentence_audio_s": 12.512,
+   "ttfa_stream_s": 0.3443,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.701,
+   "rss_after_load_mb": 155.5,
+   "peak_rss_mb": 562.6,
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "mms:zlm-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 153,
+     "audio_s": 12.512,
+     "wall_s": 3.39295,
+     "cpu_s": 10.53491,
+     "rtf": 0.27118
+    },
+    {
+     "chars": 60,
+     "audio_s": 4.416,
+     "wall_s": 0.87289,
+     "cpu_s": 2.63059,
+     "rtf": 0.19766
+    },
+    {
+     "chars": 95,
+     "audio_s": 6.576,
+     "wall_s": 1.4012,
+     "cpu_s": 4.29699,
+     "rtf": 0.21308
+    },
+    {
+     "chars": 80,
+     "audio_s": 6.0,
+     "wall_s": 1.29597,
+     "cpu_s": 3.91168,
+     "rtf": 0.21599
+    },
+    {
+     "chars": 89,
+     "audio_s": 7.168,
+     "wall_s": 1.54684,
+     "cpu_s": 4.74673,
+     "rtf": 0.2158
+    },
+    {
+     "chars": 104,
+     "audio_s": 7.856,
+     "wall_s": 1.78294,
+     "cpu_s": 5.51746,
+     "rtf": 0.22695
+    },
+    {
+     "chars": 92,
+     "audio_s": 9.376,
+     "wall_s": 2.18135,
+     "cpu_s": 6.75475,
+     "rtf": 0.23265
+    },
+    {
+     "chars": 147,
+     "audio_s": 10.016,
+     "wall_s": 2.28255,
+     "cpu_s": 7.13685,
+     "rtf": 0.22789
+    },
+    {
+     "chars": 147,
+     "audio_s": 9.248,
+     "wall_s": 2.19235,
+     "cpu_s": 6.8732,
+     "rtf": 0.23706
+    },
+    {
+     "chars": 126,
+     "audio_s": 9.04,
+     "wall_s": 2.12266,
+     "cpu_s": 6.6268,
+     "rtf": 0.23481
+    }
+   ]
+  },
+  {
+   "voice": "mms:mya-int8dec",
+   "lang": "mya_Mymr",
+   "engine": "mms",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 113.554,
+   "wall_s": 59.4957,
+   "rtf": 0.52394,
+   "rtf_per_sentence": {
+    "mean": 0.51059,
+    "median": 0.50221,
+    "max": 0.61766
+   },
+   "cpu_s_per_audio_s": 0.52395,
+   "ttfa_sentence_s": 7.0963,
+   "first_sentence_audio_s": 15.153,
+   "ttfa_stream_s": 0.019,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.725,
+   "rss_after_load_mb": 155.4,
+   "peak_rss_mb": 599.6,
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "mms:mya-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 168,
+     "audio_s": 15.1532,
+     "wall_s": 7.23856,
+     "cpu_s": 7.23913,
+     "rtf": 0.47769
+    },
+    {
+     "chars": 69,
+     "audio_s": 5.4146,
+     "wall_s": 1.75888,
+     "cpu_s": 1.75977,
+     "rtf": 0.32484
+    },
+    {
+     "chars": 95,
+     "audio_s": 9.856,
+     "wall_s": 5.72156,
+     "cpu_s": 5.72106,
+     "rtf": 0.58052
+    },
+    {
+     "chars": 85,
+     "audio_s": 11.5053,
+     "wall_s": 5.70198,
+     "cpu_s": 5.70275,
+     "rtf": 0.4956
+    },
+    {
+     "chars": 76,
+     "audio_s": 7.0578,
+     "wall_s": 3.49059,
+     "cpu_s": 3.49079,
+     "rtf": 0.49457
+    },
+    {
+     "chars": 98,
+     "audio_s": 9.5144,
+     "wall_s": 4.84102,
+     "cpu_s": 4.84102,
+     "rtf": 0.50881
+    },
+    {
+     "chars": 65,
+     "audio_s": 9.1837,
+     "wall_s": 4.81704,
+     "cpu_s": 4.81712,
+     "rtf": 0.52452
+    },
+    {
+     "chars": 177,
+     "audio_s": 16.4,
+     "wall_s": 10.0237,
+     "cpu_s": 10.0228,
+     "rtf": 0.6112
+    },
+    {
+     "chars": 152,
+     "audio_s": 15.6293,
+     "wall_s": 7.35389,
+     "cpu_s": 7.35513,
+     "rtf": 0.47052
+    },
+    {
+     "chars": 163,
+     "audio_s": 13.84,
+     "wall_s": 8.54847,
+     "cpu_s": 8.54757,
+     "rtf": 0.61766
+    }
+   ]
+  },
+  {
+   "voice": "mms:mya-int8dec",
+   "lang": "mya_Mymr",
+   "engine": "mms",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 113.554,
+   "wall_s": 24.0651,
+   "rtf": 0.21193,
+   "rtf_per_sentence": {
+    "mean": 0.20666,
+    "median": 0.21098,
+    "max": 0.25406
+   },
+   "cpu_s_per_audio_s": 0.64394,
+   "ttfa_sentence_s": 2.8382,
+   "first_sentence_audio_s": 15.153,
+   "ttfa_stream_s": 0.0193,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.737,
+   "rss_after_load_mb": 156.0,
+   "peak_rss_mb": 600.9,
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "mms:mya-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 168,
+     "audio_s": 15.1532,
+     "wall_s": 2.93866,
+     "cpu_s": 9.03444,
+     "rtf": 0.19393
+    },
+    {
+     "chars": 69,
+     "audio_s": 5.4146,
+     "wall_s": 0.73369,
+     "cpu_s": 2.03825,
+     "rtf": 0.1355
+    },
+    {
+     "chars": 95,
+     "audio_s": 9.856,
+     "wall_s": 2.27412,
+     "cpu_s": 7.12788,
+     "rtf": 0.23073
+    },
+    {
+     "chars": 85,
+     "audio_s": 11.5053,
+     "wall_s": 2.47928,
+     "cpu_s": 7.34296,
+     "rtf": 0.21549
+    },
+    {
+     "chars": 76,
+     "audio_s": 7.0578,
+     "wall_s": 1.51684,
+     "cpu_s": 4.32501,
+     "rtf": 0.21492
+    },
+    {
+     "chars": 98,
+     "audio_s": 9.5144,
+     "wall_s": 1.75468,
+     "cpu_s": 5.251,
+     "rtf": 0.18442
+    },
+    {
+     "chars": 65,
+     "audio_s": 9.1837,
+     "wall_s": 1.90137,
+     "cpu_s": 5.81744,
+     "rtf": 0.20704
+    },
+    {
+     "chars": 177,
+     "audio_s": 16.4,
+     "wall_s": 4.16657,
+     "cpu_s": 13.05017,
+     "rtf": 0.25406
+    },
+    {
+     "chars": 152,
+     "audio_s": 15.6293,
+     "wall_s": 2.97696,
+     "cpu_s": 8.80453,
+     "rtf": 0.19047
+    },
+    {
+     "chars": 163,
+     "audio_s": 13.84,
+     "wall_s": 3.3229,
+     "cpu_s": 10.33078,
+     "rtf": 0.24009
+    }
+   ]
+  },
+  {
+   "voice": "piper:vi_VN-25hours_single-low",
+   "lang": "vie_Latn",
+   "engine": "piper",
+   "threads": 1,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 63.968,
+   "wall_s": 6.4553,
+   "rtf": 0.10091,
+   "rtf_per_sentence": {
+    "mean": 0.09988,
+    "median": 0.09801,
+    "max": 0.11113
+   },
+   "cpu_s_per_audio_s": 0.10119,
+   "ttfa_sentence_s": 1.1332,
+   "first_sentence_audio_s": 10.4,
+   "ttfa_stream_s": 0.4213,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.678,
+   "rss_after_load_mb": 140.3,
+   "peak_rss_mb": 430.5,
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "piper:vi_VN-25hours_single-low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 1,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 142,
+     "audio_s": 10.4,
+     "wall_s": 1.15577,
+     "cpu_s": 1.15569,
+     "rtf": 0.11113
+    },
+    {
+     "chars": 61,
+     "audio_s": 3.712,
+     "wall_s": 0.36341,
+     "cpu_s": 0.36341,
+     "rtf": 0.0979
+    },
+    {
+     "chars": 79,
+     "audio_s": 4.928,
+     "wall_s": 0.48195,
+     "cpu_s": 0.4819,
+     "rtf": 0.0978
+    },
+    {
+     "chars": 56,
+     "audio_s": 4.016,
+     "wall_s": 0.39269,
+     "cpu_s": 0.39266,
+     "rtf": 0.09778
+    },
+    {
+     "chars": 76,
+     "audio_s": 5.296,
+     "wall_s": 0.51209,
+     "cpu_s": 0.51209,
+     "rtf": 0.09669
+    },
+    {
+     "chars": 93,
+     "audio_s": 5.968,
+     "wall_s": 0.57608,
+     "cpu_s": 0.57606,
+     "rtf": 0.09653
+    },
+    {
+     "chars": 79,
+     "audio_s": 6.384,
+     "wall_s": 0.62633,
+     "cpu_s": 0.6263,
+     "rtf": 0.09811
+    },
+    {
+     "chars": 134,
+     "audio_s": 7.296,
+     "wall_s": 0.75522,
+     "cpu_s": 0.76779,
+     "rtf": 0.10351
+    },
+    {
+     "chars": 125,
+     "audio_s": 8.112,
+     "wall_s": 0.80594,
+     "cpu_s": 0.81103,
+     "rtf": 0.09935
+    },
+    {
+     "chars": 137,
+     "audio_s": 7.856,
+     "wall_s": 0.7858,
+     "cpu_s": 0.78612,
+     "rtf": 0.10003
+    }
+   ]
+  },
+  {
+   "voice": "piper:vi_VN-25hours_single-low",
+   "lang": "vie_Latn",
+   "engine": "piper",
+   "threads": 4,
+   "sample_rate": 16000,
+   "sentences": 10,
+   "audio_s": 63.968,
+   "wall_s": 2.7087,
+   "rtf": 0.04235,
+   "rtf_per_sentence": {
+    "mean": 0.04219,
+    "median": 0.04186,
+    "max": 0.04474
+   },
+   "cpu_s_per_audio_s": 0.12432,
+   "ttfa_sentence_s": 0.4721,
+   "first_sentence_audio_s": 10.4,
+   "ttfa_stream_s": 0.2151,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.625,
+   "rss_after_load_mb": 140.3,
+   "peak_rss_mb": 429.8,
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "piper:vi_VN-25hours_single-low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "per_sentence": [
+    {
+     "chars": 142,
+     "audio_s": 10.4,
+     "wall_s": 0.46525,
+     "cpu_s": 1.42685,
+     "rtf": 0.04474
+    },
+    {
+     "chars": 61,
+     "audio_s": 3.712,
+     "wall_s": 0.15985,
+     "cpu_s": 0.43903,
+     "rtf": 0.04306
+    },
+    {
+     "chars": 79,
+     "audio_s": 4.928,
+     "wall_s": 0.20312,
+     "cpu_s": 0.57693,
+     "rtf": 0.04122
+    },
+    {
+     "chars": 56,
+     "audio_s": 4.016,
+     "wall_s": 0.16845,
+     "cpu_s": 0.46363,
+     "rtf": 0.04194
+    },
+    {
+     "chars": 76,
+     "audio_s": 5.296,
+     "wall_s": 0.21564,
+     "cpu_s": 0.61889,
+     "rtf": 0.04072
+    },
+    {
+     "chars": 93,
+     "audio_s": 5.968,
+     "wall_s": 0.24675,
+     "cpu_s": 0.71243,
+     "rtf": 0.04134
+    },
+    {
+     "chars": 79,
+     "audio_s": 6.384,
+     "wall_s": 0.27987,
+     "cpu_s": 0.82869,
+     "rtf": 0.04384
+    },
+    {
+     "chars": 134,
+     "audio_s": 7.296,
+     "wall_s": 0.30482,
+     "cpu_s": 0.90108,
+     "rtf": 0.04178
+    },
+    {
+     "chars": 125,
+     "audio_s": 8.112,
+     "wall_s": 0.33298,
+     "cpu_s": 0.99484,
+     "rtf": 0.04105
+    },
+    {
+     "chars": 137,
+     "audio_s": 7.856,
+     "wall_s": 0.33202,
+     "cpu_s": 0.99001,
+     "rtf": 0.04226
+    }
+   ]
+  },
+  {
+   "voice": "espeak:ne",
+   "lang": "npi_Deva",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 76.72,
+   "wall_s": 0.2573,
+   "rtf": 0.00335,
+   "rtf_per_sentence": {
+    "mean": 0.00351,
+    "median": 0.00347,
+    "max": 0.00421
+   },
+   "cpu_s_per_audio_s": 0.00361,
+   "ttfa_sentence_s": 0.0427,
+   "first_sentence_audio_s": 15.727,
+   "ttfa_stream_s": 0.0422,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 32.2,
+   "peak_rss_mb": 38.0,
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "espeak:ne",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 193,
+     "audio_s": 15.7273,
+     "wall_s": 0.04219,
+     "cpu_s": 0.04629,
+     "rtf": 0.00268
+    },
+    {
+     "chars": 65,
+     "audio_s": 4.8709,
+     "wall_s": 0.01964,
+     "cpu_s": 0.02094,
+     "rtf": 0.00403
+    },
+    {
+     "chars": 91,
+     "audio_s": 5.9733,
+     "wall_s": 0.02197,
+     "cpu_s": 0.02347,
+     "rtf": 0.00368
+    },
+    {
+     "chars": 57,
+     "audio_s": 4.3996,
+     "wall_s": 0.01851,
+     "cpu_s": 0.01964,
+     "rtf": 0.00421
+    },
+    {
+     "chars": 70,
+     "audio_s": 5.6096,
+     "wall_s": 0.02074,
+     "cpu_s": 0.02213,
+     "rtf": 0.0037
+    },
+    {
+     "chars": 78,
+     "audio_s": 6.2615,
+     "wall_s": 0.02217,
+     "cpu_s": 0.02393,
+     "rtf": 0.00354
+    },
+    {
+     "chars": 77,
+     "audio_s": 6.7759,
+     "wall_s": 0.02312,
+     "cpu_s": 0.02476,
+     "rtf": 0.00341
+    },
+    {
+     "chars": 115,
+     "audio_s": 8.8544,
+     "wall_s": 0.02944,
+     "cpu_s": 0.0313,
+     "rtf": 0.00333
+    },
+    {
+     "chars": 125,
+     "audio_s": 9.712,
+     "wall_s": 0.03071,
+     "cpu_s": 0.03361,
+     "rtf": 0.00316
+    },
+    {
+     "chars": 111,
+     "audio_s": 8.5355,
+     "wall_s": 0.0288,
+     "cpu_s": 0.03099,
+     "rtf": 0.00337
+    }
+   ]
+  },
+  {
+   "voice": "espeak:ur",
+   "lang": "urd_Arab",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 80.088,
+   "wall_s": 0.2772,
+   "rtf": 0.00346,
+   "rtf_per_sentence": {
+    "mean": 0.00358,
+    "median": 0.00351,
+    "max": 0.00476
+   },
+   "cpu_s_per_audio_s": 0.00354,
+   "ttfa_sentence_s": 0.04,
+   "first_sentence_audio_s": 14.084,
+   "ttfa_stream_s": 0.0398,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 32.0,
+   "peak_rss_mb": 36.7,
+   "info": {
+    "lang": "urd_Arab",
+    "voice": "espeak:ur",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 161,
+     "audio_s": 14.0838,
+     "wall_s": 0.03956,
+     "cpu_s": 0.04241,
+     "rtf": 0.00281
+    },
+    {
+     "chars": 63,
+     "audio_s": 4.6374,
+     "wall_s": 0.01941,
+     "cpu_s": 0.02047,
+     "rtf": 0.00419
+    },
+    {
+     "chars": 81,
+     "audio_s": 5.8025,
+     "wall_s": 0.02162,
+     "cpu_s": 0.02253,
+     "rtf": 0.00373
+    },
+    {
+     "chars": 61,
+     "audio_s": 4.8489,
+     "wall_s": 0.01887,
+     "cpu_s": 0.01997,
+     "rtf": 0.00389
+    },
+    {
+     "chars": 82,
+     "audio_s": 6.2576,
+     "wall_s": 0.02447,
+     "cpu_s": 0.02564,
+     "rtf": 0.00391
+    },
+    {
+     "chars": 91,
+     "audio_s": 7.942,
+     "wall_s": 0.02617,
+     "cpu_s": 0.02822,
+     "rtf": 0.0033
+    },
+    {
+     "chars": 80,
+     "audio_s": 6.5135,
+     "wall_s": 0.0213,
+     "cpu_s": 0.02278,
+     "rtf": 0.00327
+    },
+    {
+     "chars": 139,
+     "audio_s": 9.8927,
+     "wall_s": 0.02929,
+     "cpu_s": 0.03142,
+     "rtf": 0.00296
+    },
+    {
+     "chars": 146,
+     "audio_s": 10.713,
+     "wall_s": 0.03179,
+     "cpu_s": 0.03456,
+     "rtf": 0.00297
+    },
+    {
+     "chars": 129,
+     "audio_s": 9.3966,
+     "wall_s": 0.0447,
+     "cpu_s": 0.0355,
+     "rtf": 0.00476
+    }
+   ]
+  },
+  {
+   "voice": "espeak:af",
+   "lang": "afr_Latn",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 74.438,
+   "wall_s": 0.2472,
+   "rtf": 0.00332,
+   "rtf_per_sentence": {
+    "mean": 0.00345,
+    "median": 0.0033,
+    "max": 0.0045
+   },
+   "cpu_s_per_audio_s": 0.00355,
+   "ttfa_sentence_s": 0.0316,
+   "first_sentence_audio_s": 11.291,
+   "ttfa_stream_s": 0.0317,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 31.9,
+   "peak_rss_mb": 35.7,
+   "info": {
+    "lang": "afr_Latn",
+    "voice": "espeak:af",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 150,
+     "audio_s": 11.2905,
+     "wall_s": 0.03298,
+     "cpu_s": 0.03508,
+     "rtf": 0.00292
+    },
+    {
+     "chars": 73,
+     "audio_s": 4.3111,
+     "wall_s": 0.01942,
+     "cpu_s": 0.02067,
+     "rtf": 0.0045
+    },
+    {
+     "chars": 101,
+     "audio_s": 6.1228,
+     "wall_s": 0.02208,
+     "cpu_s": 0.02362,
+     "rtf": 0.00361
+    },
+    {
+     "chars": 78,
+     "audio_s": 5.4458,
+     "wall_s": 0.02068,
+     "cpu_s": 0.0221,
+     "rtf": 0.0038
+    },
+    {
+     "chars": 92,
+     "audio_s": 6.5426,
+     "wall_s": 0.02182,
+     "cpu_s": 0.02338,
+     "rtf": 0.00334
+    },
+    {
+     "chars": 87,
+     "audio_s": 5.5722,
+     "wall_s": 0.02232,
+     "cpu_s": 0.02369,
+     "rtf": 0.00401
+    },
+    {
+     "chars": 87,
+     "audio_s": 7.1956,
+     "wall_s": 0.02347,
+     "cpu_s": 0.02524,
+     "rtf": 0.00326
+    },
+    {
+     "chars": 163,
+     "audio_s": 9.6612,
+     "wall_s": 0.02838,
+     "cpu_s": 0.03032,
+     "rtf": 0.00294
+    },
+    {
+     "chars": 139,
+     "audio_s": 9.4912,
+     "wall_s": 0.02883,
+     "cpu_s": 0.03102,
+     "rtf": 0.00304
+    },
+    {
+     "chars": 140,
+     "audio_s": 8.8049,
+     "wall_s": 0.02722,
+     "cpu_s": 0.02904,
+     "rtf": 0.00309
+    }
+   ]
+  },
+  {
+   "voice": "espeak:sw",
+   "lang": "swh_Latn",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 92.44,
+   "wall_s": 0.2873,
+   "rtf": 0.00311,
+   "rtf_per_sentence": {
+    "mean": 0.00318,
+    "median": 0.00308,
+    "max": 0.0039
+   },
+   "cpu_s_per_audio_s": 0.00334,
+   "ttfa_sentence_s": 0.0384,
+   "first_sentence_audio_s": 14.187,
+   "ttfa_stream_s": 0.0393,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 31.6,
+   "peak_rss_mb": 36.4,
+   "info": {
+    "lang": "swh_Latn",
+    "voice": "espeak:sw",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 140,
+     "audio_s": 14.1868,
+     "wall_s": 0.03844,
+     "cpu_s": 0.04163,
+     "rtf": 0.00271
+    },
+    {
+     "chars": 67,
+     "audio_s": 5.2841,
+     "wall_s": 0.02063,
+     "cpu_s": 0.02213,
+     "rtf": 0.0039
+    },
+    {
+     "chars": 106,
+     "audio_s": 7.7779,
+     "wall_s": 0.02632,
+     "cpu_s": 0.02819,
+     "rtf": 0.00338
+    },
+    {
+     "chars": 90,
+     "audio_s": 7.7878,
+     "wall_s": 0.02643,
+     "cpu_s": 0.02865,
+     "rtf": 0.00339
+    },
+    {
+     "chars": 86,
+     "audio_s": 7.2648,
+     "wall_s": 0.02409,
+     "cpu_s": 0.02609,
+     "rtf": 0.00332
+    },
+    {
+     "chars": 102,
+     "audio_s": 9.1675,
+     "wall_s": 0.02754,
+     "cpu_s": 0.02935,
+     "rtf": 0.003
+    },
+    {
+     "chars": 85,
+     "audio_s": 8.4204,
+     "wall_s": 0.02647,
+     "cpu_s": 0.02858,
+     "rtf": 0.00314
+    },
+    {
+     "chars": 139,
+     "audio_s": 10.7958,
+     "wall_s": 0.03262,
+     "cpu_s": 0.03464,
+     "rtf": 0.00302
+    },
+    {
+     "chars": 155,
+     "audio_s": 11.6922,
+     "wall_s": 0.03482,
+     "cpu_s": 0.03746,
+     "rtf": 0.00298
+    },
+    {
+     "chars": 141,
+     "audio_s": 10.0628,
+     "wall_s": 0.02994,
+     "cpu_s": 0.03218,
+     "rtf": 0.00297
+    }
+   ]
+  },
+  {
+   "voice": "espeak:fr-fr",
+   "lang": "fra_Latn",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 57.294,
+   "wall_s": 0.211,
+   "rtf": 0.00368,
+   "rtf_per_sentence": {
+    "mean": 0.00379,
+    "median": 0.00371,
+    "max": 0.0047
+   },
+   "cpu_s_per_audio_s": 0.00395,
+   "ttfa_sentence_s": 0.028,
+   "first_sentence_audio_s": 8.805,
+   "ttfa_stream_s": 0.0278,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 31.7,
+   "peak_rss_mb": 35.0,
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "espeak:fr-fr",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 133,
+     "audio_s": 8.8051,
+     "wall_s": 0.02748,
+     "cpu_s": 0.02986,
+     "rtf": 0.00312
+    },
+    {
+     "chars": 69,
+     "audio_s": 3.6006,
+     "wall_s": 0.01693,
+     "cpu_s": 0.01786,
+     "rtf": 0.0047
+    },
+    {
+     "chars": 93,
+     "audio_s": 4.1916,
+     "wall_s": 0.01745,
+     "cpu_s": 0.01885,
+     "rtf": 0.00416
+    },
+    {
+     "chars": 75,
+     "audio_s": 4.4655,
+     "wall_s": 0.01838,
+     "cpu_s": 0.01897,
+     "rtf": 0.00412
+    },
+    {
+     "chars": 82,
+     "audio_s": 4.6517,
+     "wall_s": 0.01788,
+     "cpu_s": 0.01919,
+     "rtf": 0.00384
+    },
+    {
+     "chars": 88,
+     "audio_s": 4.7364,
+     "wall_s": 0.01786,
+     "cpu_s": 0.01952,
+     "rtf": 0.00377
+    },
+    {
+     "chars": 86,
+     "audio_s": 5.2295,
+     "wall_s": 0.01902,
+     "cpu_s": 0.02055,
+     "rtf": 0.00364
+    },
+    {
+     "chars": 168,
+     "audio_s": 6.8215,
+     "wall_s": 0.02327,
+     "cpu_s": 0.02478,
+     "rtf": 0.00341
+    },
+    {
+     "chars": 139,
+     "audio_s": 6.8277,
+     "wall_s": 0.02498,
+     "cpu_s": 0.02696,
+     "rtf": 0.00366
+    },
+    {
+     "chars": 185,
+     "audio_s": 7.9642,
+     "wall_s": 0.02772,
+     "cpu_s": 0.02949,
+     "rtf": 0.00348
+    }
+   ]
+  },
+  {
+   "voice": "espeak:ms",
+   "lang": "zsm_Latn",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 78.101,
+   "wall_s": 0.2461,
+   "rtf": 0.00315,
+   "rtf_per_sentence": {
+    "mean": 0.00328,
+    "median": 0.00312,
+    "max": 0.00437
+   },
+   "cpu_s_per_audio_s": 0.0034,
+   "ttfa_sentence_s": 0.0356,
+   "first_sentence_audio_s": 13.282,
+   "ttfa_stream_s": 0.0354,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 31.9,
+   "peak_rss_mb": 36.4,
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "espeak:ms",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 153,
+     "audio_s": 13.2817,
+     "wall_s": 0.03452,
+     "cpu_s": 0.03767,
+     "rtf": 0.0026
+    },
+    {
+     "chars": 60,
+     "audio_s": 4.0922,
+     "wall_s": 0.0179,
+     "cpu_s": 0.0196,
+     "rtf": 0.00437
+    },
+    {
+     "chars": 95,
+     "audio_s": 6.151,
+     "wall_s": 0.02211,
+     "cpu_s": 0.0237,
+     "rtf": 0.0036
+    },
+    {
+     "chars": 80,
+     "audio_s": 5.8116,
+     "wall_s": 0.02139,
+     "cpu_s": 0.02286,
+     "rtf": 0.00368
+    },
+    {
+     "chars": 89,
+     "audio_s": 6.9405,
+     "wall_s": 0.02269,
+     "cpu_s": 0.02442,
+     "rtf": 0.00327
+    },
+    {
+     "chars": 104,
+     "audio_s": 7.3241,
+     "wall_s": 0.02268,
+     "cpu_s": 0.02412,
+     "rtf": 0.0031
+    },
+    {
+     "chars": 92,
+     "audio_s": 7.6378,
+     "wall_s": 0.02401,
+     "cpu_s": 0.02672,
+     "rtf": 0.00314
+    },
+    {
+     "chars": 147,
+     "audio_s": 9.0537,
+     "wall_s": 0.02732,
+     "cpu_s": 0.029,
+     "rtf": 0.00302
+    },
+    {
+     "chars": 147,
+     "audio_s": 9.648,
+     "wall_s": 0.02839,
+     "cpu_s": 0.0302,
+     "rtf": 0.00294
+    },
+    {
+     "chars": 126,
+     "audio_s": 8.1605,
+     "wall_s": 0.02511,
+     "cpu_s": 0.02713,
+     "rtf": 0.00308
+    }
+   ]
+  },
+  {
+   "voice": "espeak:my",
+   "lang": "mya_Mymr",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 100.357,
+   "wall_s": 0.2681,
+   "rtf": 0.00267,
+   "rtf_per_sentence": {
+    "mean": 0.00278,
+    "median": 0.00264,
+    "max": 0.0036
+   },
+   "cpu_s_per_audio_s": 0.00286,
+   "ttfa_sentence_s": 0.0355,
+   "first_sentence_audio_s": 14.176,
+   "ttfa_stream_s": 0.0356,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 32.0,
+   "peak_rss_mb": 37.2,
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "espeak:my",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 168,
+     "audio_s": 14.1761,
+     "wall_s": 0.03484,
+     "cpu_s": 0.03725,
+     "rtf": 0.00246
+    },
+    {
+     "chars": 69,
+     "audio_s": 9.8963,
+     "wall_s": 0.02865,
+     "cpu_s": 0.03083,
+     "rtf": 0.00289
+    },
+    {
+     "chars": 95,
+     "audio_s": 6.222,
+     "wall_s": 0.02036,
+     "cpu_s": 0.02194,
+     "rtf": 0.00327
+    },
+    {
+     "chars": 85,
+     "audio_s": 9.2082,
+     "wall_s": 0.02445,
+     "cpu_s": 0.02615,
+     "rtf": 0.00266
+    },
+    {
+     "chars": 76,
+     "audio_s": 5.8144,
+     "wall_s": 0.02093,
+     "cpu_s": 0.0223,
+     "rtf": 0.0036
+    },
+    {
+     "chars": 98,
+     "audio_s": 9.5158,
+     "wall_s": 0.02494,
+     "cpu_s": 0.02661,
+     "rtf": 0.00262
+    },
+    {
+     "chars": 65,
+     "audio_s": 6.9918,
+     "wall_s": 0.0213,
+     "cpu_s": 0.02287,
+     "rtf": 0.00305
+    },
+    {
+     "chars": 177,
+     "audio_s": 12.3018,
+     "wall_s": 0.02984,
+     "cpu_s": 0.03221,
+     "rtf": 0.00243
+    },
+    {
+     "chars": 152,
+     "audio_s": 15.0155,
+     "wall_s": 0.0365,
+     "cpu_s": 0.03897,
+     "rtf": 0.00243
+    },
+    {
+     "chars": 163,
+     "audio_s": 11.2151,
+     "wall_s": 0.02632,
+     "cpu_s": 0.02833,
+     "rtf": 0.00235
+    }
+   ]
+  },
+  {
+   "voice": "espeak:si",
+   "lang": "sin_Sinh",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 79.276,
+   "wall_s": 0.2758,
+   "rtf": 0.00348,
+   "rtf_per_sentence": {
+    "mean": 0.00362,
+    "median": 0.00368,
+    "max": 0.00488
+   },
+   "cpu_s_per_audio_s": 0.00372,
+   "ttfa_sentence_s": 0.0411,
+   "first_sentence_audio_s": 14.261,
+   "ttfa_stream_s": 0.0406,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 31.9,
+   "peak_rss_mb": 36.7,
+   "info": {
+    "lang": "sin_Sinh",
+    "voice": "espeak:si",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 160,
+     "audio_s": 14.2606,
+     "wall_s": 0.03923,
+     "cpu_s": 0.04269,
+     "rtf": 0.00275
+    },
+    {
+     "chars": 60,
+     "audio_s": 3.9733,
+     "wall_s": 0.0194,
+     "cpu_s": 0.02041,
+     "rtf": 0.00488
+    },
+    {
+     "chars": 101,
+     "audio_s": 7.1936,
+     "wall_s": 0.02627,
+     "cpu_s": 0.02759,
+     "rtf": 0.00365
+    },
+    {
+     "chars": 77,
+     "audio_s": 5.8859,
+     "wall_s": 0.02185,
+     "cpu_s": 0.02309,
+     "rtf": 0.00371
+    },
+    {
+     "chars": 58,
+     "audio_s": 5.1846,
+     "wall_s": 0.01921,
+     "cpu_s": 0.02053,
+     "rtf": 0.0037
+    },
+    {
+     "chars": 85,
+     "audio_s": 7.9873,
+     "wall_s": 0.02495,
+     "cpu_s": 0.02704,
+     "rtf": 0.00312
+    },
+    {
+     "chars": 69,
+     "audio_s": 6.5515,
+     "wall_s": 0.02223,
+     "cpu_s": 0.02378,
+     "rtf": 0.00339
+    },
+    {
+     "chars": 124,
+     "audio_s": 9.7419,
+     "wall_s": 0.03799,
+     "cpu_s": 0.04036,
+     "rtf": 0.0039
+    },
+    {
+     "chars": 136,
+     "audio_s": 10.3107,
+     "wall_s": 0.02961,
+     "cpu_s": 0.0324,
+     "rtf": 0.00287
+    },
+    {
+     "chars": 109,
+     "audio_s": 8.1861,
+     "wall_s": 0.03503,
+     "cpu_s": 0.03707,
+     "rtf": 0.00428
+    }
+   ]
+  },
+  {
+   "voice": "espeak:vi",
+   "lang": "vie_Latn",
+   "engine": "espeak",
+   "threads": 1,
+   "sample_rate": 22050,
+   "sentences": 10,
+   "audio_s": 58.529,
+   "wall_s": 0.2202,
+   "rtf": 0.00376,
+   "rtf_per_sentence": {
+    "mean": 0.00396,
+    "median": 0.00411,
+    "max": 0.00513
+   },
+   "cpu_s_per_audio_s": 0.00399,
+   "ttfa_sentence_s": 0.0286,
+   "first_sentence_audio_s": 9.526,
+   "ttfa_stream_s": 0.0292,
+   "stream_chunk_frames": 32,
+   "stream_overlap_frames": 16,
+   "load_s": 0.0,
+   "rss_after_load_mb": 32.2,
+   "peak_rss_mb": 35.3,
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "espeak:vi",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 1,
+    "seeded_noise": true
+   },
+   "per_sentence": [
+    {
+     "chars": 142,
+     "audio_s": 9.5257,
+     "wall_s": 0.02902,
+     "cpu_s": 0.03116,
+     "rtf": 0.00305
+    },
+    {
+     "chars": 61,
+     "audio_s": 3.3252,
+     "wall_s": 0.01706,
+     "cpu_s": 0.01784,
+     "rtf": 0.00513
+    },
+    {
+     "chars": 79,
+     "audio_s": 4.1325,
+     "wall_s": 0.01817,
+     "cpu_s": 0.01907,
+     "rtf": 0.0044
+    },
+    {
+     "chars": 56,
+     "audio_s": 3.8473,
+     "wall_s": 0.01763,
+     "cpu_s": 0.01864,
+     "rtf": 0.00458
+    },
+    {
+     "chars": 76,
+     "audio_s": 5.1151,
+     "wall_s": 0.02087,
+     "cpu_s": 0.02213,
+     "rtf": 0.00408
+    },
+    {
+     "chars": 93,
+     "audio_s": 5.0615,
+     "wall_s": 0.02113,
+     "cpu_s": 0.02239,
+     "rtf": 0.00417
+    },
+    {
+     "chars": 79,
+     "audio_s": 5.1995,
+     "wall_s": 0.02153,
+     "cpu_s": 0.02253,
+     "rtf": 0.00414
+    },
+    {
+     "chars": 134,
+     "audio_s": 7.0999,
+     "wall_s": 0.02438,
+     "cpu_s": 0.02593,
+     "rtf": 0.00343
+    },
+    {
+     "chars": 125,
+     "audio_s": 7.2533,
+     "wall_s": 0.02509,
+     "cpu_s": 0.02621,
+     "rtf": 0.00346
+    },
+    {
+     "chars": 137,
+     "audio_s": 7.9691,
+     "wall_s": 0.02537,
+     "cpu_s": 0.02741,
+     "rtf": 0.00318
+    }
+   ]
+  }
+ ],
+ "errors": []
+}

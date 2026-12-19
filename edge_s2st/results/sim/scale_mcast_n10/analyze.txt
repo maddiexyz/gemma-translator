@@ -1,0 +1,48 @@
+{
+ "tag": "scale_mcast_n10",
+ "label": "simulated",
+ "config": {
+  "kind": "net",
+  "n_nodes": 10,
+  "mode": "mcast",
+  "repeats": 3,
+  "repeat_gap": 0.03,
+  "nack": true,
+  "hub_netem": "",
+  "node_loss": 0.0,
+  "replay_start_s": 60,
+  "replay_dur_s": 240,
+  "hub_container": "cpu 0, 512 MB",
+  "node_container": "1 cpu each, 600 MB, mock TTS (PC timings, 2 threads)"
+ },
+ "replay_hub": {
+  "items": 460,
+  "speed": 1.0,
+  "duration_s": 242.99,
+  "segments_published": 460,
+  "process_cpu_s": 1.68,
+  "process_cpu_pct": 0.691,
+  "net_thread_cpu_s": {
+   "send": 0.5450649049999992,
+   "repair": 0.04031097200000003
+  },
+  "send_backlog_max": 21,
+  "send_backlog_p99": 4,
+  "net_stats": {
+   "dgrams": 3840,
+   "bytes": 525103,
+   "segs": 460
+  },
+  "hwm_mb": 32.015625
+ }
+}
+m00 npi_Deva piper:ne_NP-chitwan-medium {'received': 46, 'spoken': 46, 'skipped': 0, 'sped_up': 4} underruns 0 e2e None ram {'boot_rss': 15.9, 'after_voice_rss': 16.4, 'voice_load_s': 0.002, 'steady_rss_p50': 34.4, 'peak_hwm': 34.4, 'cgroup_peak': 23.33203125, 'cgroup_max_current': 23.33203125}
+m01 dzo_Tibt mms:dzo {'received': 46, 'spoken': 41, 'skipped': 5, 'sped_up': 11} underruns 0 e2e None ram {'boot_rss': 15.8, 'after_voice_rss': 16.2, 'voice_load_s': 0.003, 'steady_rss_p50': 34.1, 'peak_hwm': 34.2, 'cgroup_peak': 23.1171875, 'cgroup_max_current': 23.1171875}
+m02 urd_Arab piper:ur_PK-fasih-medium {'received': 46, 'spoken': 45, 'skipped': 1, 'sped_up': 6} underruns 0 e2e None ram {'boot_rss': 16.1, 'after_voice_rss': 16.6, 'voice_load_s': 0.003, 'steady_rss_p50': 34.3, 'peak_hwm': 34.5, 'cgroup_peak': 23.40625, 'cgroup_max_current': 23.40625}
+m03 afr_Latn piper:af_ZA-google-medium {'received': 46, 'spoken': 45, 'skipped': 1, 'sped_up': 5} underruns 0 e2e None ram {'boot_rss': 16.3, 'after_voice_rss': 16.6, 'voice_load_s': 0.002, 'steady_rss_p50': 34.6, 'peak_hwm': 34.6, 'cgroup_peak': 23.4140625, 'cgroup_max_current': 23.4140625}
+m04 swh_Latn piper:sw_CD-lanfrica-medium {'received': 46, 'spoken': 46, 'skipped': 0, 'sped_up': 5} underruns 0 e2e None ram {'boot_rss': 16.1, 'after_voice_rss': 16.4, 'voice_load_s': 0.003, 'steady_rss_p50': 34.4, 'peak_hwm': 34.4, 'cgroup_peak': 23.3125, 'cgroup_max_current': 23.3125}
+m05 fra_Latn piper:fr_FR-siwis-medium {'received': 46, 'spoken': 45, 'skipped': 1, 'sped_up': 5} underruns 0 e2e None ram {'boot_rss': 16.3, 'after_voice_rss': 16.6, 'voice_load_s': 0.003, 'steady_rss_p50': 34.6, 'peak_hwm': 34.7, 'cgroup_peak': 23.37890625, 'cgroup_max_current': 23.37890625}
+m06 zsm_Latn mms:zlm {'received': 46, 'spoken': 44, 'skipped': 2, 'sped_up': 4} underruns 0 e2e None ram {'boot_rss': 15.8, 'after_voice_rss': 16.3, 'voice_load_s': 0.003, 'steady_rss_p50': 34.2, 'peak_hwm': 34.2, 'cgroup_peak': 23.09375, 'cgroup_max_current': 23.09375}
+m07 mya_Mymr mms:mya {'received': 46, 'spoken': 36, 'skipped': 10, 'sped_up': 10} underruns 0 e2e None ram {'boot_rss': 15.9, 'after_voice_rss': 16.4, 'voice_load_s': 0.003, 'steady_rss_p50': 34.2, 'peak_hwm': 34.3, 'cgroup_peak': 23.125, 'cgroup_max_current': 23.125}
+m08 sin_Sinh piper:si_LK-google-medium {'received': 46, 'spoken': 45, 'skipped': 1, 'sped_up': 8} underruns 0 e2e None ram {'boot_rss': 16.1, 'after_voice_rss': 16.6, 'voice_load_s': 0.003, 'steady_rss_p50': 34.4, 'peak_hwm': 34.5, 'cgroup_peak': 23.41796875, 'cgroup_max_current': 23.41796875}
+m09 vie_Latn piper:vi_VN-vais1000-medium {'received': 46, 'spoken': 46, 'skipped': 0, 'sped_up': 3} underruns 0 e2e None ram {'boot_rss': 15.9, 'after_voice_rss': 16.4, 'voice_load_s': 0.003, 'steady_rss_p50': 34.4, 'peak_hwm': 34.4, 'cgroup_peak': 23.30078125, 'cgroup_max_current': 23.30078125}

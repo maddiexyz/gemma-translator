@@ -1,0 +1,30 @@
+{
+ "note": "SNR dB; None = bitwise identical",
+ "voices": {
+  "mms:dzo-int8dec": {
+   "x86_vs_x86_perturbed_z": 44.39,
+   "x86_vs_x86_wav": null,
+   "x86_vs_arm64-a76_wav": 44.39
+  },
+  "mms:zlm-int8dec": {
+   "x86_vs_x86_perturbed_z": 37.68,
+   "x86_vs_x86_wav": null,
+   "x86_vs_arm64-a76_wav": 37.73
+  },
+  "mms:mya-int8dec": {
+   "x86_vs_x86_perturbed_z": null,
+   "x86_vs_x86_wav": null,
+   "x86_vs_arm64-a76_wav": 37.31
+  },
+  "mms:dzo": {
+   "x86_vs_x86_perturbed_z": 103.58,
+   "x86_vs_x86_wav": null,
+   "x86_vs_arm64-a76_wav": 90.62
+  },
+  "piper:fr_FR-siwis-medium": {
+   "x86_vs_x86_perturbed_z": 104.47,
+   "x86_vs_x86_wav": null,
+   "x86_vs_arm64-a76_wav": 95.82
+  }
+ }
+}

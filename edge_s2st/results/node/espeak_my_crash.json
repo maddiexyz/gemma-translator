@@ -1,0 +1,114 @@
+{
+ "what": "espeak-ng -v my on the Burmese benchmark texts (results/boards/bench_texts.json hyp.mya_Mymr), one process per sentence",
+ "kind": "simulated",
+ "where": "edge-s2st:sim container on the x86 PC",
+ "espeak_version": "eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+ "rows": [
+  {
+   "length": "short",
+   "index": 0,
+   "chars": 39,
+   "returncode": 0,
+   "wav_bytes": 120184,
+   "stderr": ""
+  },
+  {
+   "length": "short",
+   "index": 1,
+   "chars": 36,
+   "returncode": 0,
+   "wav_bytes": 168728,
+   "stderr": ""
+  },
+  {
+   "length": "short",
+   "index": 2,
+   "chars": 34,
+   "returncode": 0,
+   "wav_bytes": 124966,
+   "stderr": ""
+  },
+  {
+   "length": "short",
+   "index": 3,
+   "chars": 37,
+   "returncode": 0,
+   "wav_bytes": 114668,
+   "stderr": ""
+  },
+  {
+   "length": "short",
+   "index": 4,
+   "chars": 40,
+   "returncode": 0,
+   "wav_bytes": 140394,
+   "stderr": ""
+  },
+  {
+   "length": "medium",
+   "index": 0,
+   "chars": 127,
+   "returncode": 0,
+   "wav_bytes": 350078,
+   "stderr": ""
+  },
+  {
+   "length": "medium",
+   "index": 1,
+   "chars": 118,
+   "returncode": 0,
+   "wav_bytes": 326566,
+   "stderr": ""
+  },
+  {
+   "length": "medium",
+   "index": 2,
+   "chars": 104,
+   "returncode": -6,
+   "wav_bytes": 0,
+   "stderr": "*** buffer overflow detected ***: terminated"
+  },
+  {
+   "length": "medium",
+   "index": 3,
+   "chars": 89,
+   "returncode": 0,
+   "wav_bytes": 252768,
+   "stderr": ""
+  },
+  {
+   "length": "medium",
+   "index": 4,
+   "chars": 90,
+   "returncode": 0,
+   "wav_bytes": 241460,
+   "stderr": ""
+  },
+  {
+   "length": "long",
+   "index": 0,
+   "chars": 333,
+   "returncode": -6,
+   "wav_bytes": 0,
+   "stderr": "*** buffer overflow detected ***: terminated"
+  },
+  {
+   "length": "long",
+   "index": 1,
+   "chars": 197,
+   "returncode": -6,
+   "wav_bytes": 0,
+   "stderr": "*** buffer overflow detected ***: terminated"
+  },
+  {
+   "length": "warm",
+   "index": 0,
+   "chars": 38,
+   "returncode": 0,
+   "wav_bytes": 111958,
+   "stderr": ""
+  }
+ ],
+ "crashed": 3,
+ "total": 13
+}

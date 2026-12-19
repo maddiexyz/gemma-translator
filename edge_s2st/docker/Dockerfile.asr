@@ -1,0 +1,10 @@
+# edge-s2st:asr = edge-s2st:dev + what the ASR stage needs on top:
+#   moonshine-voice 0.1.6 (MIT): official runtime for Moonshine v2 streaming (sherpa-onnx has no
+#     streaming Moonshine); it bundles its own ONNX Runtime build.
+#   lbzip2: unpacks the sherpa-onnx .tar.bz2 model archives on all cores (python's tarfile is
+#     single-threaded and took ~9 min for one 442 MiB archive).
+# Build: docker build -t edge-s2st:asr -f docker/Dockerfile.asr docker
+FROM edge-s2st:dev
+RUN apt-get update && apt-get install -y --no-install-recommends lbzip2 bzip2 \
+    && rm -rf /var/lib/apt/lists/*
+RUN pip install "moonshine-voice==0.1.6"

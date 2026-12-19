@@ -1,0 +1,1262 @@
+{
+ "a": "x86",
+ "b": "arm64-a76",
+ "cpu": {
+  "a": {
+   "machine": "x86_64",
+   "QEMU_CPU": null,
+   "onnxruntime": "1.32.0",
+   "bundled_ort_versions": {
+    "moonshine_voice.libs/libonnxruntime-13ab8084.so.1": "1.23.2",
+    "moonshine_voice/libmoonshine.so": "1.23.2",
+    "sherpa_onnx/lib/_sherpa_onnx.cpython-311-x86_64-linux-gnu.so": "1.28.2",
+    "sherpa_onnx/lib/libonnxruntime.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-c-api.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-cxx-api.so": "1.28.2"
+   }
+  },
+  "b": {
+   "machine": "aarch64",
+   "QEMU_CPU": "cortex-a76",
+   "onnxruntime": "1.32.0",
+   "bundled_ort_versions": {
+    "moonshine_voice.libs/libonnxruntime-ab8c4363.so.1": "1.23.2",
+    "moonshine_voice/libmoonshine.so": "1.23.2",
+    "sherpa_onnx/lib/_sherpa_onnx.cpython-311-aarch64-linux-gnu.so": "1.28.2",
+    "sherpa_onnx/lib/libonnxruntime.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-c-api.so": "1.28.2",
+    "sherpa_onnx/lib/libsherpa-onnx-cxx-api.so": "1.28.2"
+   },
+   "vs_pi5": {
+    "pi5_features": [
+     "fp",
+     "asimd",
+     "evtstrm",
+     "aes",
+     "pmull",
+     "sha1",
+     "sha2",
+     "crc32",
+     "atomics",
+     "fphp",
+     "asimdhp",
+     "cpuid",
+     "asimdrdm",
+     "lrcpc",
+     "dcpop",
+     "asimddp"
+    ],
+    "missing_vs_pi5": [
+     "evtstrm"
+    ],
+    "extra_vs_pi5": [],
+    "midr_matches_pi5_a76_r4p1": true,
+    "has": {
+     "asimddp": true,
+     "fphp": true,
+     "asimdhp": true,
+     "i8mm": false,
+     "bf16": false,
+     "sve": false,
+     "sve2": false,
+     "sme": false,
+     "sme2": false,
+     "asimdfhm": false
+    }
+   },
+   "hwcap": {
+    "AT_HWCAP": "0x119ffb",
+    "AT_HWCAP2": "0x0",
+    "decoded": [
+     "fp",
+     "asimd",
+     "aes",
+     "pmull",
+     "sha1",
+     "sha2",
+     "crc32",
+     "atomics",
+     "fphp",
+     "asimdhp",
+     "cpuid",
+     "asimdrdm",
+     "lrcpc",
+     "dcpop",
+     "asimddp"
+    ],
+    "decoded_equals_cpuinfo_features": true
+   }
+  }
+ },
+ "mt": {
+  "identical": 13,
+  "different": 17,
+  "total": 30,
+  "src_ids_identical": true,
+  "items": [
+   {
+    "i": 0,
+    "encoder_cross_kv": {
+     "arrays": 24,
+     "bitwise_identical": false,
+     "max_abs_diff": 1.1482011079788208,
+     "max_rel": 0.07410487365824388,
+     "min_corr": 0.998807153060545
+    },
+    "start_step_best_diff": 0.07146263122558594
+   },
+   {
+    "i": 1,
+    "encoder_cross_kv": {
+     "arrays": 24,
+     "bitwise_identical": false,
+     "max_abs_diff": 1.0021919012069702,
+     "max_rel": 0.05698402476556533,
+     "min_corr": 0.9988777812556141
+    },
+    "start_step_best_diff": 0.1186075210571289
+   },
+   {
+    "i": 2,
+    "encoder_cross_kv": {
+     "arrays": 24,
+     "bitwise_identical": false,
+     "max_abs_diff": 0.832486093044281,
+     "max_rel": 0.045031617570588614,
+     "min_corr": 0.9992603658419997
+    },
+    "start_step_best_diff": 0.05580329895019531
+   }
+  ],
+  "differences": [
+   {
+    "sentence": 0,
+    "lang": "dzo_Tibt",
+    "first_divergent_token": 18,
+    "len_a": 101,
+    "len_b": 82,
+    "stop_a": "eos",
+    "stop_b": "loop",
+    "context_pieces": [
+     "ཱ",
+     "ོལ་",
+     "▁ཡུ་"
+    ],
+    "a_next_pieces": [
+     "ནི",
+     "སི་",
+     "ཊ",
+     "ཱ"
+    ],
+    "b_next_pieces": [
+     "ནི་",
+     "vers",
+     "ity",
+     "▁གི་"
+    ],
+    "best_logit_at_divergence_a": 15.982278823852539,
+    "best_logit_at_divergence_b": 16.139253616333008,
+    "tokens_equal_after_divergence": 3,
+    "text_a": "ཁ་ཙ་ བདུན་ཕྲག་༡ གི་རིང་ལུ་ ཨིསི་ཊཱན་ཕཱོལ་ ཡུ་ནིསི་ཊཱོལ་ གི་སྨན་སློབ་གྲྭ་ལས་ ཚན་རིག་པ་ཚུ་གིས་ ཐད་རིག་གི་འཕྲུལ་ཆས་གསརཔ་ཅིག་བཟོ་ཡོད་པའི་སྐོར་ལས་ བཤད་ཅི། འདི་ནང་ ཚད་ལྡན་གི་ ཨེན་ཀཇེཊ་ཨེབ་ཊར་ལག་ལེན་འཐབ་ཐོག་ལས་ ཨེབ་ཊར་བཏུབ་པའི་ chipཆུང་ཀུ་ཅིག་ཨིན་ འདི་ནང་ ཨེབ་ཊར་རེ་ལུ་ ཡུ་ཨེསི་གི་དངུལ་ཀྲམ་༡ རེ་རེ་ བཟོ་ཚུགས་འོང་།",
+    "text_b": "ཁ་ཙ་ བདུན་ཕྲག་༡ གི་རིང་ལུ་ ཨིསི་ཊཱན་ཕཱོལ་ ཡུ་ནི་versity གི་སྨན་སྦྱོར་སློབ་གྲྭ་ལས་ཨིན་མི་ ཚན་རིག་པ་ཚུ་གིས་ ཐད་རིག་གི་འཕྲུལ་ཆས་གསརཔ་ཅིག་བཟོ་ཡོད་པའི་སྐོར་ལས་ གསལ་བསྒྲགས་འབད་ཡོདཔ་ད་ འདི་གིས་ ཌའི་ལོག་གི་རིགས་དང་བསྟུན་ཏེ་ ཌའི་ལོག་གི་རིགས་དབྱེ་ཞིབ་འབད་ཚུགསཔ་ཨིན། འདི་ཡང་ ཌའི་ལོག་གི་"
+   },
+   {
+    "sentence": 0,
+    "lang": "urd_Arab",
+    "first_divergent_token": 24,
+    "len_a": 81,
+    "len_b": 81,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "ی",
+     "▁آل",
+     "ہ"
+    ],
+    "a_next_pieces": [
+     "▁کی",
+     "▁ایجاد",
+     "▁کا",
+     "▁اعلان"
+    ],
+    "b_next_pieces": [
+     "▁کے",
+     "▁ایجاد",
+     "▁کا",
+     "▁اعلان"
+    ],
+    "best_logit_at_divergence_a": 13.39321231842041,
+    "best_logit_at_divergence_b": 13.34609317779541,
+    "tokens_equal_after_divergence": 56,
+    "text_a": "پیر کو، سٹینفورڈ یونیورسٹی کے میڈیکل اسکول کے سائنسدانوں نے ایک نئے تشخیصی آلہ کی ایجاد کا اعلان کیا جو خلیات کو قسم کے مطابق ترتیب دے سکتا ہے: ایک چھوٹا سا پرنٹ ایبل چپ جو معیاری انک جیٹ پرنٹرز کا استعمال کرتے ہوئے تقریباً ایک امریکی سینٹ ہر ایک کے لئے تیار کیا جا سکتا ہے۔",
+    "text_b": "پیر کو، سٹینفورڈ یونیورسٹی کے میڈیکل اسکول کے سائنسدانوں نے ایک نئے تشخیصی آلہ کے ایجاد کا اعلان کیا جو خلیات کو قسم کے مطابق ترتیب دے سکتا ہے: ایک چھوٹا سا پرنٹ ایبل چپ جو معیاری انک جیٹ پرنٹرز کا استعمال کرتے ہوئے تقریباً ایک امریکی سینٹ ہر ایک کے لئے تیار کیا جا سکتا ہے۔"
+   },
+   {
+    "sentence": 0,
+    "lang": "afr_Latn",
+    "first_divergent_token": 55,
+    "len_a": 66,
+    "len_b": 67,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁ink",
+     "jet",
+     "druk"
+    ],
+    "a_next_pieces": [
+     "ker",
+     "▁vir",
+     "▁moontlik",
+     "▁ongeveer"
+    ],
+    "b_next_pieces": [
+     "ke",
+     "▁vir",
+     "▁moontlik",
+     "▁ongeveer"
+    ],
+    "best_logit_at_divergence_a": 12.865044593811035,
+    "best_logit_at_divergence_b": 12.79723072052002,
+    "tokens_equal_after_divergence": 5,
+    "text_a": "Op Maandag het wetenskaplikes van die Stanford-universiteit se Skool vir Geneeskunde die uitvinding van 'n nuwe diagnostiese instrument aangekondig wat selle per tipe kan sorteer: 'n klein drukbare skyfie wat met standaard inkjetdrukker vir moontlik ongeveer een sent elk vervaardig kan word.",
+    "text_b": "Op Maandag het wetenskaplikes van die Stanford-universiteit se Skool vir Geneeskunde die uitvinding van 'n nuwe diagnostiese instrument aangekondig wat selle per tipe kan sorteer: 'n klein drukbare skyfie wat met standaard inkjetdrukke vir moontlik ongeveer een sent per stuk vervaardig kan word."
+   },
+   {
+    "sentence": 0,
+    "lang": "fra_Latn",
+    "first_divergent_token": 83,
+    "len_a": 88,
+    "len_b": 85,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁de",
+     "▁centi",
+     "me"
+    ],
+    "a_next_pieces": [
+     "▁de",
+     "▁l",
+     "'",
+     "un"
+    ],
+    "b_next_pieces": [
+     "▁chacun",
+     "."
+    ],
+    "best_logit_at_divergence_a": 13.49389362335205,
+    "best_logit_at_divergence_b": 13.642264366149902,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Lundi, des scientifiques de l'École de médecine de l'Université de Stanford ont annoncé l'invention d'un nouvel outil de diagnostic capable de trier les cellules par type: une minuscule puce imprimable qui peut être fabriquée à l'aide d'imprimantes à jet d'encre standard pour environ un centime de centime de l'un.",
+    "text_b": "Lundi, des scientifiques de l'École de médecine de l'Université de Stanford ont annoncé l'invention d'un nouvel outil de diagnostic capable de trier les cellules par type: une minuscule puce imprimable qui peut être fabriquée à l'aide d'imprimantes à jet d'encre standard pour environ un centime de centime chacun."
+   },
+   {
+    "sentence": 0,
+    "lang": "zsm_Latn",
+    "first_divergent_token": 50,
+    "len_a": 52,
+    "len_b": 53,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "kira",
+     "▁satu",
+     "▁sen"
+    ],
+    "a_next_pieces": [
+     "▁setiap",
+     "."
+    ],
+    "b_next_pieces": [
+     "▁AS",
+     "▁setiap",
+     "."
+    ],
+    "best_logit_at_divergence_a": 15.45315933227539,
+    "best_logit_at_divergence_b": 15.608796119689941,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Pada Isnin, para saintis dari Sekolah Perubatan Universiti Stanford mengumumkan penemuan alat diagnostik baru yang boleh mengurutkan sel mengikut jenis: cip kecil yang boleh dicetak yang boleh dihasilkan menggunakan pencetak inkjet standard dengan kira-kira satu sen setiap.",
+    "text_b": "Pada Isnin, para saintis dari Sekolah Perubatan Universiti Stanford mengumumkan penemuan alat diagnostik baru yang boleh mengurutkan sel mengikut jenis: cip kecil yang boleh dicetak yang boleh dihasilkan menggunakan pencetak inkjet standard dengan kira-kira satu sen AS setiap."
+   },
+   {
+    "sentence": 0,
+    "lang": "mya_Mymr",
+    "first_divergent_token": 36,
+    "len_a": 75,
+    "len_b": 77,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "ကို",
+     "▁တီ",
+     "ထွင်"
+    ],
+    "a_next_pieces": [
+     "ကြ",
+     "ပြီ",
+     "လို့",
+     "▁ကြ"
+    ],
+    "b_next_pieces": [
+     "ထုတ်",
+     "လုပ်",
+     "ကြ",
+     "တယ်လို့"
+    ],
+    "best_logit_at_divergence_a": 13.888575553894043,
+    "best_logit_at_divergence_b": 13.755139350891113,
+    "tokens_equal_after_divergence": 1,
+    "text_a": "တနင်္လာနေ့က Stanford University ဆေးကျောင်းက သိပ္ပံပညာရှင်တွေဟာ ဆဲလ်တွေကို အမျိုးအစားအလိုက် ခွဲခြားနိုင်တဲ့ ရောဂါရှာဖွေရေး ကိရိယာသစ်ကို တီထွင်ကြပြီလို့ ကြေညာခဲ့တယ်။ ပုံနှိပ်နိုင်တဲ့ သေးငယ်တဲ့ ချစ်ပ်တစ်ခုပါ၊ စံသတ်မှတ်ထားတဲ့ inkjet ပုံနှိပ်စက်တွေကို သုံးပြီး တစ်စင်တီလောက်နဲ့ ထုတ်လုပ်နိုင်ပါတယ်။",
+    "text_b": "တနင်္လာနေ့က Stanford University ဆေးကျောင်းက သိပ္ပံပညာရှင်တွေဟာ ဆဲလ်တွေကို အမျိုးအစားအလိုက် ခွဲခြားနိုင်တဲ့ ရောဂါရှာဖွေရေး ကိရိယာသစ်ကို တီထွင်ထုတ်လုပ်ကြတယ်လို့ ကြေညာခဲ့တယ်။ ပုံနှိပ်နိုင်တဲ့ အသေးစား ချစ် (ပ်) တစ်ခုကို စင်တီတစ်စင်လောက်နဲ့ စံသတ်မှတ်ထားတဲ့ inkjet ပုံနှိပ်စက်တွေနဲ့ ထုတ်လုပ်နိုင်ပါတယ်။"
+   },
+   {
+    "sentence": 0,
+    "lang": "sin_Sinh",
+    "first_divergent_token": 24,
+    "len_a": 64,
+    "len_b": 55,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁යා",
+     "ඥ",
+     "යන්"
+    ],
+    "a_next_pieces": [
+     "▁විසින්",
+     "▁නව",
+     "▁රෝ",
+     "ග"
+    ],
+    "b_next_pieces": [
+     "▁නි",
+     "වේ",
+     "ද",
+     "නය"
+    ],
+    "best_logit_at_divergence_a": 14.649750709533691,
+    "best_logit_at_divergence_b": 14.58872127532959,
+    "tokens_equal_after_divergence": 1,
+    "text_a": "සඳුදා ස්ටැන්ෆර්ඩ් විශ්ව විද් යාලයේ වෛද් ය විද් යාලයේ විද් යාඥයන් විසින් නව රෝග විනිශ්චය උපකරණයක් නිපදවීම ප් රකාශයට පත් කරන ලදී. එම උපකරණයෙන් සෛල වර්ග අනුව වර්ග කළ හැකිය.",
+    "text_b": "සඳුදා ස්ටැන්ෆර්ඩ් විශ්ව විද් යාලයේ වෛද් ය විද් යාලයේ විද් යාඥයන් නිවේදනය කළේ සෛල වර්ගය අනුව වර්ග කළ හැකි නව රෝග විනිශ්චය උපකරණයක් නිර්මාණය කිරීමයි."
+   },
+   {
+    "sentence": 1,
+    "lang": "npi_Deva",
+    "first_divergent_token": 13,
+    "len_a": 58,
+    "len_b": 61,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁भएका",
+     "▁देश",
+     "हरूमा"
+    ],
+    "a_next_pieces": [
+     "▁क्या",
+     "न्",
+     "सर",
+     ","
+    ],
+    "b_next_pieces": [
+     "▁बिरा",
+     "मी",
+     "हरूलाई",
+     "▁क्या"
+    ],
+    "best_logit_at_divergence_a": 13.779598236083984,
+    "best_logit_at_divergence_b": 13.721144676208496,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "अग्रणी अनुसन्धानकर्ताहरूले भने कि यसले कम आय भएका देशहरूमा क्यान्सर, क्षयरोग, एचआईभी र मलेरियाको प्रारम्भिक पहिचान ल्याउन सक्छ, जहाँ स्तन क्यान्सर जस्ता रोगहरूको लागि बाँच्ने दर धनी देशहरूको आधा हुन सक्छ।",
+    "text_b": "अग्रणी अनुसन्धानकर्ताहरूले भने कि यसले कम आय भएका देशहरूमा बिरामीहरूलाई क्यान्सर, क्षयरोग, एचआईभी र मलेरियाको प्रारम्भिक पहिचान ल्याउन सक्छ, जहाँ स्तन क्यान्सर जस्ता रोगहरूको लागि बाँच्ने दर धनी देशहरूको आधा हुन सक्छ।"
+   },
+   {
+    "sentence": 1,
+    "lang": "dzo_Tibt",
+    "first_divergent_token": 7,
+    "len_a": 100,
+    "len_b": 83,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁སླབ་",
+     "མིའི་",
+     "ནང་"
+    ],
+    "a_next_pieces": [
+     "▁འདི་གིས་",
+     "▁ཨ",
+     "ང་",
+     "འབ"
+    ],
+    "b_next_pieces": [
+     "▁དེ་གིས་",
+     "▁ཨ",
+     "ོམ་",
+     "▁kansa"
+    ],
+    "best_logit_at_divergence_a": 13.806086540222168,
+    "best_logit_at_divergence_b": 13.736960411071777,
+    "tokens_equal_after_divergence": 1,
+    "text_a": "ཞིབ་འཚོལ་འགོ་དཔོན་ཚུ་གིས་ སླབ་མིའི་ནང་ འདི་གིས་ ཨང་འབུབ་དང་ ནད་ཡམས་ཧེ་ཅིའི་ནད་གཞི་དང་ ནད་ཡམས་ཧེ་ཅིའི་ནད་གཞི་ དེ་ལས་ མལ་རི་ཡ་ལུ་ འོང་འབབ་དམའ་བའི་རྒྱལ་ཁབ་ཚུ་ནང་ ནདཔ་ཚུ་ལུ་ གནོད་སྐྱོན་འབྱུང་ཚུགས་པའི་ རེ་བ་བསྐྱེད་དོ་ཡོདཔ་ད་ ཨང་འབུབ་དང་འདྲཝ་ ནད་གཞི་ཚུ་གི་དོན་ལུ་ སྲོག་ལུས་ཀྱི་ཚད་འདི་ ཕྱུགཔ་རྒྱལ་ཁབ་ཚུ་གི་ ནད་གཞི་ཕྱེད་ཀ་ལས་བརྒལ་ མེདཔ་ཐལ་ནི་མས་ཟེར་ཨིན་པས།",
+    "text_b": "ཞིབ་འཚོལ་འགོ་དཔོན་ཚུ་གིས་ སླབ་མིའི་ནང་ དེ་གིས་ ཨོམ་ kansaདང་ གླང་ནད་དང་ HIV དང་ མལ་ལི་ཡ་ལུ་བརྟེན་ འོང་འབབ་དམའ་བའི་རྒྱལ་ཁབ་ཚུ་ནང་ ནདཔ་ཚུ་ལུ་ ནད་གཞི་ཚུ་ སྔོན་འགོག་འབད་ཚུགས་ཟེར་ཨིནམ་ད་ ཨོམ་ kansaབཟུམ་ ནད་གཞི་ཚུ་གི་དོན་ལུ་ སྲོག་ལུས་ཀྱི་ཚད་འདི་ ཕྱུགཔ་རྒྱལ་ཁབ་ཚུ་གི་ ནད་གཞི་གི་ཕྱེད་ཀ་ལས་བརྒལ་ མེདཔ་ཐལ་ནི་མས་ཟེར་ཨིན་པས།"
+   },
+   {
+    "sentence": 1,
+    "lang": "swh_Latn",
+    "first_divergent_token": 4,
+    "len_a": 61,
+    "len_b": 59,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "fiti",
+     "▁wana",
+     "ot"
+    ],
+    "a_next_pieces": [
+     "angu",
+     "lia",
+     "▁wan",
+     "asema"
+    ],
+    "b_next_pieces": [
+     "ongoza",
+     "▁wan",
+     "asema",
+     "▁kwamba"
+    ],
+    "best_logit_at_divergence_a": 13.293715476989746,
+    "best_logit_at_divergence_b": 13.421525955200195,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Watafiti wanaotangulia wanasema kwamba hilo linaweza kuleta ugunduzi wa mapema wa saratani, kifua kikuu, VVU na malaria kwa wagonjwa katika nchi zenye mapato ya chini, ambapo viwango vya kuishi kwa magonjwa kama kansa ya matiti vinaweza kuwa nusu ya nchi tajiri.",
+    "text_b": "Watafiti wanaotongoza wanasema kwamba hilo linaweza kuleta ugunduzi wa mapema wa kansa, kifua kikuu, VVU na malaria kwa wagonjwa katika nchi zenye mapato ya chini, ambapo viwango vya kuishi kwa magonjwa kama kansa ya matiti vinaweza kuwa nusu ya nchi tajiri."
+   },
+   {
+    "sentence": 1,
+    "lang": "fra_Latn",
+    "first_divergent_token": 62,
+    "len_a": 67,
+    "len_b": 65,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁ceux",
+     "▁des",
+     "▁pays"
+    ],
+    "a_next_pieces": [
+     "▁les",
+     "▁plus",
+     "▁ri",
+     "ches"
+    ],
+    "b_next_pieces": [
+     "▁ri",
+     "ches",
+     "."
+    ],
+    "best_logit_at_divergence_a": 15.068451881408691,
+    "best_logit_at_divergence_b": 14.986955642700195,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Les chercheurs principaux disent que cela pourrait permettre de détecter tôt le cancer, la tuberculose, le VIH et le paludisme chez les patients des pays à faible revenu, où les taux de survie de maladies telles que le cancer du sein peuvent être la moitié de ceux des pays les plus riches.",
+    "text_b": "Les chercheurs principaux disent que cela pourrait permettre de détecter tôt le cancer, la tuberculose, le VIH et le paludisme chez les patients des pays à faible revenu, où les taux de survie de maladies telles que le cancer du sein peuvent être la moitié de ceux des pays riches."
+   },
+   {
+    "sentence": 1,
+    "lang": "zsm_Latn",
+    "first_divergent_token": 43,
+    "len_a": 51,
+    "len_b": 50,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁kanser",
+     "▁payudara",
+     "▁boleh"
+    ],
+    "a_next_pieces": [
+     "▁menjadi",
+     "▁separuh",
+     "▁daripada",
+     "▁negara"
+    ],
+    "b_next_pieces": [
+     "▁separuh",
+     "▁daripada",
+     "▁negara",
+     "▁yang"
+    ],
+    "best_logit_at_divergence_a": 16.20291519165039,
+    "best_logit_at_divergence_b": 16.276884078979492,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "Penyelidik utama mengatakan ini boleh membawa pengesanan awal kanser, tuberkulosis, HIV dan malaria kepada pesakit di negara berpendapatan rendah, di mana kadar kelangsungan hidup untuk penyakit seperti kanser payudara boleh menjadi separuh daripada negara yang lebih kaya.",
+    "text_b": "Penyelidik utama mengatakan ini boleh membawa pengesanan awal kanser, tuberkulosis, HIV dan malaria kepada pesakit di negara berpendapatan rendah, di mana kadar kelangsungan hidup untuk penyakit seperti kanser payudara boleh separuh daripada negara yang lebih kaya."
+   },
+   {
+    "sentence": 1,
+    "lang": "mya_Mymr",
+    "first_divergent_token": 32,
+    "len_a": 71,
+    "len_b": 43,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "ား",
+     "ရောဂါ",
+     "တွေကို"
+    ],
+    "a_next_pieces": [
+     "▁လူ",
+     "နာ",
+     "တွေကို",
+     "▁အစ"
+    ],
+    "b_next_pieces": [
+     "▁အစ",
+     "ော",
+     "ပိုင်း",
+     "မှာ"
+    ],
+    "best_logit_at_divergence_a": 15.091598510742188,
+    "best_logit_at_divergence_b": 14.957344055175781,
+    "tokens_equal_after_divergence": 1,
+    "text_a": "ဦးဆောင်တဲ့ သုတေသီတွေက ပြောတာက ဒါက ဝင်ငွေနိမ့်တဲ့နိုင်ငံတွေမှာ ကင်ဆာ၊ တီဘီ၊ HIV နဲ့ ငှက်ဖျားရောဂါတွေကို လူနာတွေကို အစောပိုင်းမှာ ရှာဖွေနိုင်တယ်လို့ ပြောတယ်။ အဲဒီမှာ ရင်သားကင်ဆာလို ရောဂါတွေအတွက် ရှင်ကျန်မှုနှုန်းတွေဟာ ချမ်းသာတဲ့နိုင်ငံတွေထက် ထက်ဝက်လောက် ရှိနိုင်ပါတယ်။",
+    "text_b": "ဦးဆောင်တဲ့ သုတေသီတွေက ပြောတာက ဒါက ဝင်ငွေနိမ့်တဲ့နိုင်ငံတွေမှာ ကင်ဆာ၊ တီဘီ၊ HIV နဲ့ ငှက်ဖျားရောဂါတွေကို အစောပိုင်းမှာ ရှာဖွေဖို့ ဆောင်ရွက်နိုင်တယ်"
+   },
+   {
+    "sentence": 1,
+    "lang": "sin_Sinh",
+    "first_divergent_token": 45,
+    "len_a": 53,
+    "len_b": 52,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁හඳු",
+     "නා",
+     "ගැනීම"
+    ],
+    "a_next_pieces": [
+     "ක්",
+     "▁ගෙන",
+     "▁ඒ",
+     "මට"
+    ],
+    "b_next_pieces": [
+     "▁ගෙන",
+     "▁ඒ",
+     "මට",
+     "▁හැකි"
+    ],
+    "best_logit_at_divergence_a": 13.4371976852417,
+    "best_logit_at_divergence_b": 13.452518463134766,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "ප් රධාන පර්යේෂකයන් පවසන්නේ මෙය අඩු ආදායම් ලබන රටවල රෝගීන්ට පිළිකා, කුරුලෑ රෝගය, HIV සහ මැලේරියාව මුල් කාලීන හඳුනාගැනීමක් ගෙන ඒමට හැකි බවයි.",
+    "text_b": "ප් රධාන පර්යේෂකයන් පවසන්නේ මෙය අඩු ආදායම් ලබන රටවල රෝගීන්ට පිළිකා, කුරුලෑ රෝගය, HIV සහ මැලේරියාව මුල් කාලීන හඳුනාගැනීම ගෙන ඒමට හැකි බවයි."
+   },
+   {
+    "sentence": 2,
+    "lang": "swh_Latn",
+    "first_divergent_token": 26,
+    "len_a": 38,
+    "len_b": 37,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁kulip",
+     "uka",
+     ","
+    ],
+    "a_next_pieces": [
+     "▁kuf",
+     "unga",
+     "▁uwan",
+     "ja"
+    ],
+    "b_next_pieces": [
+     "▁kufunga",
+     "▁uwan",
+     "ja",
+     "▁wa"
+    ],
+    "best_logit_at_divergence_a": 14.251151084899902,
+    "best_logit_at_divergence_b": 13.928293228149414,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "JAS 39C Gripen ilianguka kwenye uwanja wa ndege karibu 9:30 asubuhi (0230 UTC) na kulipuka, kufunga uwanja wa ndege kwa ndege za kibiashara.",
+    "text_b": "JAS 39C Gripen ilianguka kwenye uwanja wa ndege karibu 9:30 asubuhi (0230 UTC) na kulipuka, kufunga uwanja wa ndege kwa ndege za kibiashara."
+   },
+   {
+    "sentence": 2,
+    "lang": "sin_Sinh",
+    "first_divergent_token": 24,
+    "len_a": 71,
+    "len_b": 69,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     "▁වැට",
+     "ී",
+     "▁ඇත්තේ"
+    ],
+    "a_next_pieces": [
+     "▁ප්",
+     "▁රා",
+     "දේශ",
+     "ීය"
+    ],
+    "b_next_pieces": [
+     "▁දේශ",
+     "ීය",
+     "▁වේ",
+     "ලා"
+    ],
+    "best_logit_at_divergence_a": 13.77163314819336,
+    "best_logit_at_divergence_b": 14.105506896972656,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "ජේඑස් 39 සී ග් රිපෙන් ගුවන් තොටුපළට කඩා වැටී ඇත්තේ ප් රාදේශීය වේලාවෙන් උදෑසන 9.30 ට පමණ (0230 UTC) සහ පුපුරා ගොස් වාණිජ ගුවන් ගමන් සඳහා ගුවන් තොටුපළ වසා දමා ඇත.",
+    "text_b": "ජේඑස් 39 සී ග් රිපෙන් ගුවන් තොටුපළට කඩා වැටී ඇත්තේ දේශීය වේලාවෙන් උදෑසන 9.30 ට පමණ (0230 UTC) සහ පුපුරා ගොස් වාණිජ ගුවන් ගමන් සඳහා ගුවන් තොටුපළ වසා දමා ඇත."
+   },
+   {
+    "sentence": 2,
+    "lang": "vie_Latn",
+    "first_divergent_token": 26,
+    "len_a": 38,
+    "len_b": 39,
+    "stop_a": "eos",
+    "stop_b": "eos",
+    "context_pieces": [
+     ")",
+     "▁và",
+     "▁nổ"
+    ],
+    "a_next_pieces": [
+     ",",
+     "▁đóng",
+     "▁cửa",
+     "▁sân"
+    ],
+    "b_next_pieces": [
+     "▁tung",
+     ",",
+     "▁đóng",
+     "▁cửa"
+    ],
+    "best_logit_at_divergence_a": 15.24713134765625,
+    "best_logit_at_divergence_b": 15.429932594299316,
+    "tokens_equal_after_divergence": 0,
+    "text_a": "JAS 39C Gripen rơi xuống đường băng vào khoảng 9:30 sáng theo giờ địa phương (0230 UTC) và nổ, đóng cửa sân bay cho các chuyến bay thương mại.",
+    "text_b": "JAS 39C Gripen rơi xuống đường băng vào khoảng 9:30 sáng theo giờ địa phương (0230 UTC) và nổ tung, đóng cửa sân bay cho các chuyến bay thương mại."
+   }
+  ],
+  "best_logit_abs_diff_on_common_prefix": {
+   "n_steps": 1322,
+   "max": 1.1532392501831055,
+   "median": 0.09176063537597656,
+   "p99": 0.44688195228576655
+  },
+  "name": "mt"
+ },
+ "tts": {
+  "voices": [
+   {
+    "voice": "piper:ne_NP-chitwan-medium",
+    "lang": "npi_Deva",
+    "variants": [
+     "primary"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 51200,
+    "samples_b": 51200,
+    "same_length": true,
+    "seconds_a": 2.322,
+    "seconds_b": 2.322,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.9999999999347265,
+    "snr_db": 98.84
+   },
+   {
+    "voice": "mms:dzo",
+    "lang": "dzo_Tibt",
+    "variants": [
+     "primary"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 57088,
+    "samples_b": 57088,
+    "same_length": true,
+    "seconds_a": 3.568,
+    "seconds_b": 3.568,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 2,
+    "corr": 0.999999999569728,
+    "snr_db": 90.62
+   },
+   {
+    "voice": "piper:ur_PK-fasih-medium",
+    "lang": "urd_Arab",
+    "variants": [
+     "primary",
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 47360,
+    "samples_b": 47360,
+    "same_length": true,
+    "seconds_a": 2.148,
+    "seconds_b": 2.148,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.999999999879962,
+    "snr_db": 96.19
+   },
+   {
+    "voice": "piper:af_ZA-google-medium",
+    "lang": "afr_Latn",
+    "variants": [
+     "primary",
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 60928,
+    "samples_b": 60928,
+    "same_length": true,
+    "seconds_a": 2.763,
+    "seconds_b": 2.763,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.9999999998202214,
+    "snr_db": 94.42
+   },
+   {
+    "voice": "piper:sw_CD-lanfrica-medium",
+    "lang": "swh_Latn",
+    "variants": [
+     "primary",
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 70656,
+    "samples_b": 70656,
+    "same_length": true,
+    "seconds_a": 3.204,
+    "seconds_b": 3.204,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 4,
+    "corr": 0.9999999996029637,
+    "snr_db": 91.0
+   },
+   {
+    "voice": "piper:fr_FR-siwis-medium",
+    "lang": "fra_Latn",
+    "variants": [
+     "primary"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 58880,
+    "samples_b": 58880,
+    "same_length": true,
+    "seconds_a": 2.67,
+    "seconds_b": 2.67,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.9999999998689583,
+    "snr_db": 95.82
+   },
+   {
+    "voice": "mms:zlm",
+    "lang": "zsm_Latn",
+    "variants": [
+     "primary"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 55296,
+    "samples_b": 55296,
+    "same_length": true,
+    "seconds_a": 3.456,
+    "seconds_b": 3.456,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.9999999996078743,
+    "snr_db": 91.06
+   },
+   {
+    "voice": "mms:mya",
+    "lang": "mya_Mymr",
+    "variants": [
+     "primary"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 68352,
+    "samples_b": 68352,
+    "same_length": true,
+    "seconds_a": 4.272,
+    "seconds_b": 4.272,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 3,
+    "corr": 0.999999999342322,
+    "snr_db": 88.68
+   },
+   {
+    "voice": "piper:si_LK-google-medium",
+    "lang": "sin_Sinh",
+    "variants": [
+     "primary",
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 80640,
+    "samples_b": 80640,
+    "same_length": true,
+    "seconds_a": 3.657,
+    "seconds_b": 3.657,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.9999999998846455,
+    "snr_db": 96.37
+   },
+   {
+    "voice": "piper:vi_VN-vais1000-medium",
+    "lang": "vie_Latn",
+    "variants": [
+     "primary"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 41472,
+    "samples_b": 41472,
+    "same_length": true,
+    "seconds_a": 1.881,
+    "seconds_b": 1.881,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 2,
+    "corr": 0.9999999996210471,
+    "snr_db": 91.2
+   },
+   {
+    "voice": "piper:ne_NP-google-x_low",
+    "lang": "npi_Deva",
+    "variants": [
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 34816,
+    "samples_b": 34816,
+    "same_length": true,
+    "seconds_a": 2.176,
+    "seconds_b": 2.176,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.9999999997966939,
+    "snr_db": 93.9
+   },
+   {
+    "voice": "mms:dzo-int8dec",
+    "lang": "dzo_Tibt",
+    "variants": [
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 57088,
+    "samples_b": 57088,
+    "same_length": true,
+    "seconds_a": 3.568,
+    "seconds_b": 3.568,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 537,
+    "corr": 0.9999817944553103,
+    "snr_db": 44.39
+   },
+   {
+    "voice": "piper:fr_FR-siwis-low",
+    "lang": "fra_Latn",
+    "variants": [
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 38912,
+    "samples_b": 38912,
+    "same_length": true,
+    "seconds_a": 2.432,
+    "seconds_b": 2.432,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.999999999758604,
+    "snr_db": 93.16
+   },
+   {
+    "voice": "mms:zlm-int8dec",
+    "lang": "zsm_Latn",
+    "variants": [
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 55296,
+    "samples_b": 55296,
+    "same_length": true,
+    "seconds_a": 3.456,
+    "seconds_b": 3.456,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1128,
+    "corr": 0.9999156835707779,
+    "snr_db": 37.73
+   },
+   {
+    "voice": "mms:mya-int8dec",
+    "lang": "mya_Mymr",
+    "variants": [
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 68352,
+    "samples_b": 68352,
+    "same_length": true,
+    "seconds_a": 4.272,
+    "seconds_b": 4.272,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 783,
+    "corr": 0.9999073273531035,
+    "snr_db": 37.31
+   },
+   {
+    "voice": "piper:vi_VN-25hours_single-low",
+    "lang": "vie_Latn",
+    "variants": [
+     "fast"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 16000,
+    "samples_a": 41216,
+    "samples_b": 41216,
+    "same_length": true,
+    "seconds_a": 2.576,
+    "seconds_b": 2.576,
+    "bitwise_identical": false,
+    "max_abs_diff_int16": 1,
+    "corr": 0.9999999996942026,
+    "snr_db": 92.13
+   },
+   {
+    "voice": "espeak:ne",
+    "lang": "npi_Deva",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 60466,
+    "samples_b": 60466,
+    "same_length": true,
+    "seconds_a": 2.742,
+    "seconds_b": 2.742,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:ur",
+    "lang": "urd_Arab",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 68247,
+    "samples_b": 68247,
+    "same_length": true,
+    "seconds_a": 3.095,
+    "seconds_b": 3.095,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 0.9999999999999999,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:af",
+    "lang": "afr_Latn",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 60032,
+    "samples_b": 60032,
+    "same_length": true,
+    "seconds_a": 2.723,
+    "seconds_b": 2.723,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:sw",
+    "lang": "swh_Latn",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 92647,
+    "samples_b": 92647,
+    "same_length": true,
+    "seconds_a": 4.202,
+    "seconds_b": 4.202,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:fr-fr",
+    "lang": "fra_Latn",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 47214,
+    "samples_b": 47214,
+    "same_length": true,
+    "seconds_a": 2.141,
+    "seconds_b": 2.141,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:ms",
+    "lang": "zsm_Latn",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 72744,
+    "samples_b": 72744,
+    "same_length": true,
+    "seconds_a": 3.299,
+    "seconds_b": 3.299,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:my",
+    "lang": "mya_Mymr",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 62978,
+    "samples_b": 62978,
+    "same_length": true,
+    "seconds_a": 2.856,
+    "seconds_b": 2.856,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:si",
+    "lang": "sin_Sinh",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 84337,
+    "samples_b": 84337,
+    "same_length": true,
+    "seconds_a": 3.825,
+    "seconds_b": 3.825,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   },
+   {
+    "voice": "espeak:vi",
+    "lang": "vie_Latn",
+    "variants": [
+     "espeak"
+    ],
+    "ok_a": true,
+    "ok_b": true,
+    "sr": 22050,
+    "samples_a": 53830,
+    "samples_b": 53830,
+    "same_length": true,
+    "seconds_a": 2.441,
+    "seconds_b": 2.441,
+    "bitwise_identical": true,
+    "max_abs_diff_int16": 0,
+    "corr": 1.0,
+    "snr_db": null
+   }
+  ],
+  "ok_a": 25,
+  "ok_b": 25,
+  "n": 25
+ },
+ "asr": {
+  "models": {
+   "nemotron-560": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 16,
+    "n_partials_b": 16,
+    "word_times_identical": true
+   },
+   "nemotron-160": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 33,
+    "n_partials_b": 32,
+    "word_times_identical": false
+   },
+   "parakeet-unified-560": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 29,
+    "n_partials_b": 29,
+    "word_times_identical": true
+   },
+   "parakeet-unified-240": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 1,
+    "errors_b": 1,
+    "n_partials_a": 37,
+    "n_partials_b": 38,
+    "word_times_identical": false
+   },
+   "fastconformer-80": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 34,
+    "n_partials_b": 34,
+    "word_times_identical": true
+   },
+   "fastconformer-480": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 18,
+    "n_partials_b": 18,
+    "word_times_identical": true
+   },
+   "fastconformer-ctc-80": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 40,
+    "n_partials_b": 40,
+    "word_times_identical": true
+   },
+   "zipformer-20m": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 1,
+    "errors_b": 1,
+    "n_partials_a": 26,
+    "n_partials_b": 26,
+    "word_times_identical": true
+   },
+   "moonshine-tiny": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 19,
+    "n_partials_b": 18
+   },
+   "moonshine-small": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 19,
+    "n_partials_b": 19
+   },
+   "nemotron-int4": {
+    "ok_a": true,
+    "ok_b": true,
+    "text_identical": true,
+    "errors_a": 0,
+    "errors_b": 0,
+    "n_partials_a": 16,
+    "n_partials_b": 16,
+    "word_times_identical": false
+   }
+  },
+  "n_text_identical": 11,
+  "n": 11
+ }
+}

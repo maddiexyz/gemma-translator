@@ -1,0 +1,1731 @@
+{
+ "tag": "x86",
+ "machine": "x86_64",
+ "QEMU_CPU": null,
+ "python": "3.11.18",
+ "onnxruntime": "1.32.0",
+ "clip": "/data/eval/fleurs_en_us/wav/17824557748066874904.wav",
+ "clip_seconds": 11.9,
+ "clip_peak": 0.8044,
+ "reference": "Remember that even though music on the main stages may have finished, there may be sections of the festival that will keep playing music until late into the night.",
+ "feed": {
+  "lead_s": 0.5,
+  "tail_s": 1.0,
+  "chunk_ms": 100,
+  "agc": false
+ },
+ "threads": 4,
+ "models": {
+  "nemotron-560": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "Remember that even though music on the main stages may have finished There may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 16,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.3,
+    11.9
+   ],
+   "words": [
+    {
+     "w": "Remember",
+     "t_start": 1.76,
+     "t_end": 1.92
+    },
+    {
+     "w": "that",
+     "t_start": 2.24,
+     "t_end": 2.32
+    },
+    {
+     "w": "even",
+     "t_start": 2.56,
+     "t_end": 2.64
+    },
+    {
+     "w": "though",
+     "t_start": 2.8,
+     "t_end": 2.88
+    },
+    {
+     "w": "music",
+     "t_start": 3.04,
+     "t_end": 3.2
+    },
+    {
+     "w": "on",
+     "t_start": 3.52,
+     "t_end": 3.6
+    },
+    {
+     "w": "the",
+     "t_start": 3.52,
+     "t_end": 3.6
+    },
+    {
+     "w": "main",
+     "t_start": 3.92,
+     "t_end": 4.0
+    },
+    {
+     "w": "stages",
+     "t_start": 4.48,
+     "t_end": 4.56
+    },
+    {
+     "w": "may",
+     "t_start": 4.64,
+     "t_end": 4.72
+    },
+    {
+     "w": "have",
+     "t_start": 4.8,
+     "t_end": 4.88
+    },
+    {
+     "w": "finished",
+     "t_start": 5.04,
+     "t_end": 5.12
+    },
+    {
+     "w": "There",
+     "t_start": 6.16,
+     "t_end": 6.24
+    },
+    {
+     "w": "may",
+     "t_start": 6.32,
+     "t_end": 6.4
+    },
+    {
+     "w": "be",
+     "t_start": 6.48,
+     "t_end": 6.56
+    },
+    {
+     "w": "sections",
+     "t_start": 6.64,
+     "t_end": 6.8
+    },
+    {
+     "w": "of",
+     "t_start": 6.8,
+     "t_end": 6.88
+    },
+    {
+     "w": "the",
+     "t_start": 7.28,
+     "t_end": 7.36
+    },
+    {
+     "w": "festival",
+     "t_start": 7.36,
+     "t_end": 7.52
+    },
+    {
+     "w": "that",
+     "t_start": 7.84,
+     "t_end": 7.92
+    },
+    {
+     "w": "will",
+     "t_start": 7.92,
+     "t_end": 8.0
+    },
+    {
+     "w": "keep",
+     "t_start": 8.48,
+     "t_end": 8.56
+    },
+    {
+     "w": "playing",
+     "t_start": 8.64,
+     "t_end": 8.72
+    },
+    {
+     "w": "music",
+     "t_start": 9.04,
+     "t_end": 9.2
+    },
+    {
+     "w": "until",
+     "t_start": 9.52,
+     "t_end": 9.6
+    },
+    {
+     "w": "late",
+     "t_start": 10.24,
+     "t_end": 10.32
+    },
+    {
+     "w": "into",
+     "t_start": 10.64,
+     "t_end": 10.72
+    },
+    {
+     "w": "the",
+     "t_start": 10.8,
+     "t_end": 10.88
+    },
+    {
+     "w": "night",
+     "t_start": 10.88,
+     "t_end": 10.96
+    }
+   ],
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "nemotron-560",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.56,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.56,
+    "has_punct": true,
+    "cased": true,
+    "tail_s": 0.86,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/encoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/decoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-560ms-int8-2026-04-25/joiner.int8.onnx"
+   ]
+  },
+  "nemotron-160": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "Remember that even though music on the main stages may have finished There may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 33,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.2,
+    12.2
+   ],
+   "words": [
+    {
+     "w": "Remember",
+     "t_start": 1.92,
+     "t_end": 2.16
+    },
+    {
+     "w": "that",
+     "t_start": 2.4,
+     "t_end": 2.48
+    },
+    {
+     "w": "even",
+     "t_start": 2.72,
+     "t_end": 2.8
+    },
+    {
+     "w": "though",
+     "t_start": 2.88,
+     "t_end": 2.96
+    },
+    {
+     "w": "music",
+     "t_start": 3.28,
+     "t_end": 3.52
+    },
+    {
+     "w": "on",
+     "t_start": 3.6,
+     "t_end": 3.68
+    },
+    {
+     "w": "the",
+     "t_start": 3.76,
+     "t_end": 3.84
+    },
+    {
+     "w": "main",
+     "t_start": 4.0,
+     "t_end": 4.08
+    },
+    {
+     "w": "stages",
+     "t_start": 4.48,
+     "t_end": 4.56
+    },
+    {
+     "w": "may",
+     "t_start": 4.72,
+     "t_end": 4.8
+    },
+    {
+     "w": "have",
+     "t_start": 4.88,
+     "t_end": 4.96
+    },
+    {
+     "w": "finished",
+     "t_start": 5.12,
+     "t_end": 5.2
+    },
+    {
+     "w": "There",
+     "t_start": 6.56,
+     "t_end": 6.64
+    },
+    {
+     "w": "may",
+     "t_start": 6.64,
+     "t_end": 6.72
+    },
+    {
+     "w": "be",
+     "t_start": 6.72,
+     "t_end": 6.8
+    },
+    {
+     "w": "sections",
+     "t_start": 6.88,
+     "t_end": 6.96
+    },
+    {
+     "w": "of",
+     "t_start": 7.04,
+     "t_end": 7.12
+    },
+    {
+     "w": "the",
+     "t_start": 7.36,
+     "t_end": 7.44
+    },
+    {
+     "w": "festival",
+     "t_start": 7.52,
+     "t_end": 7.76
+    },
+    {
+     "w": "that",
+     "t_start": 8.0,
+     "t_end": 8.08
+    },
+    {
+     "w": "will",
+     "t_start": 8.48,
+     "t_end": 8.56
+    },
+    {
+     "w": "keep",
+     "t_start": 8.72,
+     "t_end": 8.8
+    },
+    {
+     "w": "playing",
+     "t_start": 8.88,
+     "t_end": 9.04
+    },
+    {
+     "w": "music",
+     "t_start": 9.12,
+     "t_end": 9.36
+    },
+    {
+     "w": "until",
+     "t_start": 9.76,
+     "t_end": 9.84
+    },
+    {
+     "w": "late",
+     "t_start": 10.4,
+     "t_end": 10.48
+    },
+    {
+     "w": "into",
+     "t_start": 10.72,
+     "t_end": 10.8
+    },
+    {
+     "w": "the",
+     "t_start": 10.88,
+     "t_end": 10.96
+    },
+    {
+     "w": "night",
+     "t_start": 11.04,
+     "t_end": 11.12
+    }
+   ],
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "nemotron-160",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.16,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.16,
+    "has_punct": true,
+    "cased": true,
+    "tail_s": 0.46,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25/encoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25/decoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemotron-speech-streaming-en-0.6b-160ms-int8-2026-04-25/joiner.int8.onnx"
+   ]
+  },
+  "parakeet-unified-560": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "Remember that even though music on the main stages may have finished there may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 29,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.5,
+    12.3
+   ],
+   "words": [
+    {
+     "w": "Remember",
+     "t_start": 2.08,
+     "t_end": 2.24
+    },
+    {
+     "w": "that",
+     "t_start": 2.48,
+     "t_end": 2.56
+    },
+    {
+     "w": "even",
+     "t_start": 2.72,
+     "t_end": 2.88
+    },
+    {
+     "w": "though",
+     "t_start": 2.96,
+     "t_end": 3.04
+    },
+    {
+     "w": "music",
+     "t_start": 3.2,
+     "t_end": 3.36
+    },
+    {
+     "w": "on",
+     "t_start": 3.68,
+     "t_end": 3.76
+    },
+    {
+     "w": "the",
+     "t_start": 3.84,
+     "t_end": 3.92
+    },
+    {
+     "w": "main",
+     "t_start": 3.92,
+     "t_end": 4.0
+    },
+    {
+     "w": "stages",
+     "t_start": 4.16,
+     "t_end": 4.32
+    },
+    {
+     "w": "may",
+     "t_start": 4.88,
+     "t_end": 4.96
+    },
+    {
+     "w": "have",
+     "t_start": 5.04,
+     "t_end": 5.12
+    },
+    {
+     "w": "finished",
+     "t_start": 5.2,
+     "t_end": 5.28
+    },
+    {
+     "w": "there",
+     "t_start": 6.24,
+     "t_end": 6.32
+    },
+    {
+     "w": "may",
+     "t_start": 6.4,
+     "t_end": 6.48
+    },
+    {
+     "w": "be",
+     "t_start": 6.48,
+     "t_end": 6.56
+    },
+    {
+     "w": "sections",
+     "t_start": 6.64,
+     "t_end": 6.72
+    },
+    {
+     "w": "of",
+     "t_start": 7.2,
+     "t_end": 7.28
+    },
+    {
+     "w": "the",
+     "t_start": 7.36,
+     "t_end": 7.44
+    },
+    {
+     "w": "festival",
+     "t_start": 7.44,
+     "t_end": 7.6
+    },
+    {
+     "w": "that",
+     "t_start": 8.16,
+     "t_end": 8.24
+    },
+    {
+     "w": "will",
+     "t_start": 8.32,
+     "t_end": 8.4
+    },
+    {
+     "w": "keep",
+     "t_start": 8.56,
+     "t_end": 8.64
+    },
+    {
+     "w": "playing",
+     "t_start": 8.8,
+     "t_end": 8.96
+    },
+    {
+     "w": "music",
+     "t_start": 9.2,
+     "t_end": 9.36
+    },
+    {
+     "w": "until",
+     "t_start": 9.84,
+     "t_end": 10.0
+    },
+    {
+     "w": "late",
+     "t_start": 10.16,
+     "t_end": 10.32
+    },
+    {
+     "w": "into",
+     "t_start": 10.64,
+     "t_end": 10.72
+    },
+    {
+     "w": "the",
+     "t_start": 10.88,
+     "t_end": 10.96
+    },
+    {
+     "w": "night",
+     "t_start": 10.96,
+     "t_end": 11.04
+    }
+   ],
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "parakeet-unified-560",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.16,
+    "lookahead_s": 0.4,
+    "algo_latency_s": 0.56,
+    "has_punct": true,
+    "cased": true,
+    "tail_s": 0.86,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms/encoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms/decoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-560ms/joiner.int8.onnx"
+   ]
+  },
+  "parakeet-unified-240": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "Remember that even though music on the main stage may have finished there may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 37,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.3,
+    12.0
+   ],
+   "words": [
+    {
+     "w": "Remember",
+     "t_start": 2.08,
+     "t_end": 2.24
+    },
+    {
+     "w": "that",
+     "t_start": 2.48,
+     "t_end": 2.56
+    },
+    {
+     "w": "even",
+     "t_start": 2.72,
+     "t_end": 2.88
+    },
+    {
+     "w": "though",
+     "t_start": 2.96,
+     "t_end": 3.04
+    },
+    {
+     "w": "music",
+     "t_start": 3.2,
+     "t_end": 3.36
+    },
+    {
+     "w": "on",
+     "t_start": 3.68,
+     "t_end": 3.76
+    },
+    {
+     "w": "the",
+     "t_start": 3.84,
+     "t_end": 3.92
+    },
+    {
+     "w": "main",
+     "t_start": 3.92,
+     "t_end": 4.0
+    },
+    {
+     "w": "stage",
+     "t_start": 4.16,
+     "t_end": 4.32
+    },
+    {
+     "w": "may",
+     "t_start": 4.88,
+     "t_end": 4.96
+    },
+    {
+     "w": "have",
+     "t_start": 4.96,
+     "t_end": 5.04
+    },
+    {
+     "w": "finished",
+     "t_start": 5.2,
+     "t_end": 5.28
+    },
+    {
+     "w": "there",
+     "t_start": 6.24,
+     "t_end": 6.4
+    },
+    {
+     "w": "may",
+     "t_start": 6.4,
+     "t_end": 6.48
+    },
+    {
+     "w": "be",
+     "t_start": 6.48,
+     "t_end": 6.56
+    },
+    {
+     "w": "sections",
+     "t_start": 6.64,
+     "t_end": 6.8
+    },
+    {
+     "w": "of",
+     "t_start": 7.2,
+     "t_end": 7.28
+    },
+    {
+     "w": "the",
+     "t_start": 7.36,
+     "t_end": 7.44
+    },
+    {
+     "w": "festival",
+     "t_start": 7.44,
+     "t_end": 7.6
+    },
+    {
+     "w": "that",
+     "t_start": 8.16,
+     "t_end": 8.24
+    },
+    {
+     "w": "will",
+     "t_start": 8.32,
+     "t_end": 8.4
+    },
+    {
+     "w": "keep",
+     "t_start": 8.56,
+     "t_end": 8.64
+    },
+    {
+     "w": "playing",
+     "t_start": 8.8,
+     "t_end": 8.96
+    },
+    {
+     "w": "music",
+     "t_start": 9.2,
+     "t_end": 9.36
+    },
+    {
+     "w": "until",
+     "t_start": 9.84,
+     "t_end": 10.0
+    },
+    {
+     "w": "late",
+     "t_start": 10.16,
+     "t_end": 10.32
+    },
+    {
+     "w": "into",
+     "t_start": 10.64,
+     "t_end": 10.72
+    },
+    {
+     "w": "the",
+     "t_start": 10.88,
+     "t_end": 10.96
+    },
+    {
+     "w": "night",
+     "t_start": 10.96,
+     "t_end": 11.04
+    }
+   ],
+   "word_errors_vs_ref": 1,
+   "ref_words": 29,
+   "info": {
+    "name": "parakeet-unified-240",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.08,
+    "lookahead_s": 0.16,
+    "algo_latency_s": 0.24,
+    "has_punct": true,
+    "cased": true,
+    "tail_s": 0.54,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-240ms/encoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-240ms/decoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-parakeet-unified-en-0.6b-int8-streaming-240ms/joiner.int8.onnx"
+   ]
+  },
+  "fastconformer-80": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "remember that even though music on the main stages may have finished there may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 34,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.4,
+    12.2
+   ],
+   "words": [
+    {
+     "w": "remember",
+     "t_start": 2.16,
+     "t_end": 2.24
+    },
+    {
+     "w": "that",
+     "t_start": 2.72,
+     "t_end": 2.8
+    },
+    {
+     "w": "even",
+     "t_start": 2.8,
+     "t_end": 2.88
+    },
+    {
+     "w": "though",
+     "t_start": 3.04,
+     "t_end": 3.12
+    },
+    {
+     "w": "music",
+     "t_start": 3.36,
+     "t_end": 3.6
+    },
+    {
+     "w": "on",
+     "t_start": 3.68,
+     "t_end": 3.76
+    },
+    {
+     "w": "the",
+     "t_start": 3.92,
+     "t_end": 4.0
+    },
+    {
+     "w": "main",
+     "t_start": 4.08,
+     "t_end": 4.24
+    },
+    {
+     "w": "stages",
+     "t_start": 4.4,
+     "t_end": 4.72
+    },
+    {
+     "w": "may",
+     "t_start": 4.8,
+     "t_end": 4.88
+    },
+    {
+     "w": "have",
+     "t_start": 4.96,
+     "t_end": 5.04
+    },
+    {
+     "w": "finished",
+     "t_start": 5.12,
+     "t_end": 5.44
+    },
+    {
+     "w": "there",
+     "t_start": 6.4,
+     "t_end": 6.48
+    },
+    {
+     "w": "may",
+     "t_start": 6.48,
+     "t_end": 6.56
+    },
+    {
+     "w": "be",
+     "t_start": 6.64,
+     "t_end": 6.72
+    },
+    {
+     "w": "sections",
+     "t_start": 6.72,
+     "t_end": 7.04
+    },
+    {
+     "w": "of",
+     "t_start": 7.2,
+     "t_end": 7.28
+    },
+    {
+     "w": "the",
+     "t_start": 7.44,
+     "t_end": 7.52
+    },
+    {
+     "w": "festival",
+     "t_start": 7.52,
+     "t_end": 7.84
+    },
+    {
+     "w": "that",
+     "t_start": 8.0,
+     "t_end": 8.08
+    },
+    {
+     "w": "will",
+     "t_start": 8.24,
+     "t_end": 8.32
+    },
+    {
+     "w": "keep",
+     "t_start": 8.64,
+     "t_end": 8.72
+    },
+    {
+     "w": "playing",
+     "t_start": 8.96,
+     "t_end": 9.12
+    },
+    {
+     "w": "music",
+     "t_start": 9.2,
+     "t_end": 9.44
+    },
+    {
+     "w": "until",
+     "t_start": 9.76,
+     "t_end": 9.84
+    },
+    {
+     "w": "late",
+     "t_start": 10.4,
+     "t_end": 10.56
+    },
+    {
+     "w": "into",
+     "t_start": 10.72,
+     "t_end": 10.8
+    },
+    {
+     "w": "the",
+     "t_start": 10.88,
+     "t_end": 10.96
+    },
+    {
+     "w": "night",
+     "t_start": 11.04,
+     "t_end": 11.12
+    }
+   ],
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "fastconformer-80",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.16,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.16,
+    "has_punct": false,
+    "cased": false,
+    "tail_s": 0.46,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8/encoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8/decoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-80ms-int8/joiner.int8.onnx"
+   ]
+  },
+  "fastconformer-480": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "remember that even though music on the main stages may have finished there may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 18,
+   "n_finals": 1,
+   "final_t_audio": [
+    12.5
+   ],
+   "words": [
+    {
+     "w": "remember",
+     "t_start": 2.08,
+     "t_end": 2.16
+    },
+    {
+     "w": "that",
+     "t_start": 2.56,
+     "t_end": 2.64
+    },
+    {
+     "w": "even",
+     "t_start": 2.8,
+     "t_end": 2.88
+    },
+    {
+     "w": "though",
+     "t_start": 3.04,
+     "t_end": 3.12
+    },
+    {
+     "w": "music",
+     "t_start": 3.36,
+     "t_end": 3.68
+    },
+    {
+     "w": "on",
+     "t_start": 3.84,
+     "t_end": 3.92
+    },
+    {
+     "w": "the",
+     "t_start": 4.0,
+     "t_end": 4.08
+    },
+    {
+     "w": "main",
+     "t_start": 4.08,
+     "t_end": 4.32
+    },
+    {
+     "w": "stages",
+     "t_start": 4.48,
+     "t_end": 4.88
+    },
+    {
+     "w": "may",
+     "t_start": 4.96,
+     "t_end": 5.04
+    },
+    {
+     "w": "have",
+     "t_start": 5.2,
+     "t_end": 5.28
+    },
+    {
+     "w": "finished",
+     "t_start": 5.36,
+     "t_end": 5.76
+    },
+    {
+     "w": "there",
+     "t_start": 6.24,
+     "t_end": 6.32
+    },
+    {
+     "w": "may",
+     "t_start": 6.48,
+     "t_end": 6.56
+    },
+    {
+     "w": "be",
+     "t_start": 6.64,
+     "t_end": 6.72
+    },
+    {
+     "w": "sections",
+     "t_start": 6.88,
+     "t_end": 7.2
+    },
+    {
+     "w": "of",
+     "t_start": 7.28,
+     "t_end": 7.36
+    },
+    {
+     "w": "the",
+     "t_start": 7.44,
+     "t_end": 7.52
+    },
+    {
+     "w": "festival",
+     "t_start": 7.6,
+     "t_end": 8.08
+    },
+    {
+     "w": "that",
+     "t_start": 8.24,
+     "t_end": 8.32
+    },
+    {
+     "w": "will",
+     "t_start": 8.4,
+     "t_end": 8.48
+    },
+    {
+     "w": "keep",
+     "t_start": 8.72,
+     "t_end": 8.8
+    },
+    {
+     "w": "playing",
+     "t_start": 9.04,
+     "t_end": 9.28
+    },
+    {
+     "w": "music",
+     "t_start": 9.36,
+     "t_end": 9.68
+    },
+    {
+     "w": "until",
+     "t_start": 9.92,
+     "t_end": 10.0
+    },
+    {
+     "w": "late",
+     "t_start": 10.4,
+     "t_end": 10.64
+    },
+    {
+     "w": "into",
+     "t_start": 10.72,
+     "t_end": 10.8
+    },
+    {
+     "w": "the",
+     "t_start": 11.04,
+     "t_end": 11.12
+    },
+    {
+     "w": "night",
+     "t_start": 11.28,
+     "t_end": 11.36
+    }
+   ],
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "fastconformer-480",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.56,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.56,
+    "has_punct": false,
+    "cased": false,
+    "tail_s": 0.86,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8/encoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8/decoder.int8.onnx",
+    "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-transducer-en-480ms-int8/joiner.int8.onnx"
+   ]
+  },
+  "fastconformer-ctc-80": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "remember that even though music on the main stages may have finished there may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 40,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.6,
+    12.2
+   ],
+   "words": [
+    {
+     "w": "remember",
+     "t_start": 2.24,
+     "t_end": 2.32
+    },
+    {
+     "w": "that",
+     "t_start": 2.72,
+     "t_end": 2.8
+    },
+    {
+     "w": "even",
+     "t_start": 2.88,
+     "t_end": 2.96
+    },
+    {
+     "w": "though",
+     "t_start": 3.12,
+     "t_end": 3.2
+    },
+    {
+     "w": "music",
+     "t_start": 3.36,
+     "t_end": 3.6
+    },
+    {
+     "w": "on",
+     "t_start": 3.76,
+     "t_end": 3.84
+    },
+    {
+     "w": "the",
+     "t_start": 3.92,
+     "t_end": 4.0
+    },
+    {
+     "w": "main",
+     "t_start": 4.08,
+     "t_end": 4.24
+    },
+    {
+     "w": "stages",
+     "t_start": 4.4,
+     "t_end": 4.72
+    },
+    {
+     "w": "may",
+     "t_start": 4.88,
+     "t_end": 4.96
+    },
+    {
+     "w": "have",
+     "t_start": 5.04,
+     "t_end": 5.12
+    },
+    {
+     "w": "finished",
+     "t_start": 5.12,
+     "t_end": 5.52
+    },
+    {
+     "w": "there",
+     "t_start": 6.4,
+     "t_end": 6.48
+    },
+    {
+     "w": "may",
+     "t_start": 6.56,
+     "t_end": 6.64
+    },
+    {
+     "w": "be",
+     "t_start": 6.64,
+     "t_end": 6.72
+    },
+    {
+     "w": "sections",
+     "t_start": 6.8,
+     "t_end": 7.12
+    },
+    {
+     "w": "of",
+     "t_start": 7.28,
+     "t_end": 7.36
+    },
+    {
+     "w": "the",
+     "t_start": 7.44,
+     "t_end": 7.52
+    },
+    {
+     "w": "festival",
+     "t_start": 7.52,
+     "t_end": 7.92
+    },
+    {
+     "w": "that",
+     "t_start": 8.08,
+     "t_end": 8.16
+    },
+    {
+     "w": "will",
+     "t_start": 8.32,
+     "t_end": 8.4
+    },
+    {
+     "w": "keep",
+     "t_start": 8.64,
+     "t_end": 8.72
+    },
+    {
+     "w": "playing",
+     "t_start": 8.96,
+     "t_end": 9.12
+    },
+    {
+     "w": "music",
+     "t_start": 9.2,
+     "t_end": 9.52
+    },
+    {
+     "w": "until",
+     "t_start": 9.92,
+     "t_end": 10.0
+    },
+    {
+     "w": "late",
+     "t_start": 10.4,
+     "t_end": 10.56
+    },
+    {
+     "w": "into",
+     "t_start": 10.72,
+     "t_end": 10.8
+    },
+    {
+     "w": "the",
+     "t_start": 10.88,
+     "t_end": 10.96
+    },
+    {
+     "w": "night",
+     "t_start": 11.04,
+     "t_end": 11.12
+    }
+   ],
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "fastconformer-ctc-80",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.16,
+    "lookahead_s": 0.0,
+    "algo_latency_s": 0.16,
+    "has_punct": false,
+    "cased": false,
+    "tail_s": 0.46,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-nemo-streaming-fast-conformer-ctc-en-80ms-int8/model.int8.onnx"
+   ]
+  },
+  "zipformer-20m": {
+   "kind": "sherpa",
+   "ok": true,
+   "text": "ER THAT EVEN THOUGH MUSIC ON THE MAIN STAGES MAY HAVE FINISHED THERE MAY BE SECTIONS OF THE FESTIVAL THAT WILL KEEP PLAYING MUSIC UNTIL LATE INTO THE NIGHT",
+   "n_partials": 26,
+   "n_finals": 1,
+   "final_t_audio": [
+    12.3
+   ],
+   "words": [
+    {
+     "w": "ER",
+     "t_start": 2.28,
+     "t_end": 2.32
+    },
+    {
+     "w": "THAT",
+     "t_start": 2.56,
+     "t_end": 2.6
+    },
+    {
+     "w": "EVEN",
+     "t_start": 2.72,
+     "t_end": 2.76
+    },
+    {
+     "w": "THOUGH",
+     "t_start": 3.0,
+     "t_end": 3.04
+    },
+    {
+     "w": "MUSIC",
+     "t_start": 3.28,
+     "t_end": 3.56
+    },
+    {
+     "w": "ON",
+     "t_start": 3.72,
+     "t_end": 3.76
+    },
+    {
+     "w": "THE",
+     "t_start": 3.88,
+     "t_end": 3.92
+    },
+    {
+     "w": "MAIN",
+     "t_start": 4.04,
+     "t_end": 4.2
+    },
+    {
+     "w": "STAGES",
+     "t_start": 4.28,
+     "t_end": 4.68
+    },
+    {
+     "w": "MAY",
+     "t_start": 4.84,
+     "t_end": 4.88
+    },
+    {
+     "w": "HAVE",
+     "t_start": 5.12,
+     "t_end": 5.16
+    },
+    {
+     "w": "FINISHED",
+     "t_start": 5.28,
+     "t_end": 5.76
+    },
+    {
+     "w": "THERE",
+     "t_start": 6.16,
+     "t_end": 6.2
+    },
+    {
+     "w": "MAY",
+     "t_start": 6.4,
+     "t_end": 6.44
+    },
+    {
+     "w": "BE",
+     "t_start": 6.52,
+     "t_end": 6.56
+    },
+    {
+     "w": "SECTIONS",
+     "t_start": 6.72,
+     "t_end": 7.12
+    },
+    {
+     "w": "OF",
+     "t_start": 7.24,
+     "t_end": 7.28
+    },
+    {
+     "w": "THE",
+     "t_start": 7.4,
+     "t_end": 7.44
+    },
+    {
+     "w": "FESTIVAL",
+     "t_start": 7.56,
+     "t_end": 7.92
+    },
+    {
+     "w": "THAT",
+     "t_start": 8.08,
+     "t_end": 8.12
+    },
+    {
+     "w": "WILL",
+     "t_start": 8.36,
+     "t_end": 8.4
+    },
+    {
+     "w": "KEEP",
+     "t_start": 8.64,
+     "t_end": 8.68
+    },
+    {
+     "w": "PLAYING",
+     "t_start": 8.96,
+     "t_end": 9.16
+    },
+    {
+     "w": "MUSIC",
+     "t_start": 9.32,
+     "t_end": 9.6
+    },
+    {
+     "w": "UNTIL",
+     "t_start": 9.92,
+     "t_end": 9.96
+    },
+    {
+     "w": "LATE",
+     "t_start": 10.32,
+     "t_end": 10.56
+    },
+    {
+     "w": "INTO",
+     "t_start": 10.68,
+     "t_end": 10.72
+    },
+    {
+     "w": "THE",
+     "t_start": 10.96,
+     "t_end": 11.0
+    },
+    {
+     "w": "NIGHT",
+     "t_start": 11.16,
+     "t_end": 11.2
+    }
+   ],
+   "word_errors_vs_ref": 1,
+   "ref_words": 29,
+   "info": {
+    "name": "zipformer-20m",
+    "kind": "sherpa",
+    "threads": 4,
+    "chunk_s": 0.32,
+    "lookahead_s": 0.07,
+    "algo_latency_s": 0.39,
+    "has_punct": false,
+    "cased": false,
+    "tail_s": 0.69,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": [
+    "/data/models/asr/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/encoder-epoch-99-avg-1.int8.onnx",
+    "/data/models/asr/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/decoder-epoch-99-avg-1.int8.onnx",
+    "/data/models/asr/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/joiner-epoch-99-avg-1.int8.onnx"
+   ]
+  },
+  "moonshine-tiny": {
+   "kind": "moonshine",
+   "ok": true,
+   "text": "Remember that even though music on the main stages may have finished, There may be sections of the festival that will keep playing music until late into the night.",
+   "n_partials": 19,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.0,
+    12.0
+   ],
+   "words": null,
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "moonshine-tiny",
+    "kind": "moonshine",
+    "threads": 4,
+    "chunk_s": 0.5,
+    "lookahead_s": 0.08,
+    "algo_latency_s": 0.58,
+    "has_punct": true,
+    "cased": true,
+    "tail_s": 0.0,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": "/data/models/asr/moonshine/download.moonshine.ai/model/tiny-streaming-en/quantized_26_11_02"
+  },
+  "moonshine-small": {
+   "kind": "moonshine",
+   "ok": true,
+   "text": "Remember that even though music on the main stages may have finished, There may be sections of the festival that will keep playing music until late into the night.",
+   "n_partials": 19,
+   "n_finals": 2,
+   "final_t_audio": [
+    6.0,
+    12.0
+   ],
+   "words": null,
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "moonshine-small",
+    "kind": "moonshine",
+    "threads": 4,
+    "chunk_s": 0.5,
+    "lookahead_s": 0.08,
+    "algo_latency_s": 0.58,
+    "has_punct": true,
+    "cased": true,
+    "tail_s": 0.0,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": "/data/models/asr/moonshine/download.moonshine.ai/model/small-streaming-en/quantized_26_11_02"
+  },
+  "nemotron-int4": {
+   "kind": "int4",
+   "ok": true,
+   "text": "Remember that even though music on the main stages may have finished , there may be sections of the festival that will keep playing music until late into the night",
+   "n_partials": 16,
+   "n_finals": 3,
+   "final_t_audio": [
+    6.2,
+    10.1,
+    12.4
+   ],
+   "words": [
+    {
+     "w": "Remember",
+     "t_start": 1.84,
+     "t_end": 2.0
+    },
+    {
+     "w": "that",
+     "t_start": 2.32,
+     "t_end": 2.4
+    },
+    {
+     "w": "even",
+     "t_start": 2.8,
+     "t_end": 2.88
+    },
+    {
+     "w": "though",
+     "t_start": 2.88,
+     "t_end": 2.96
+    },
+    {
+     "w": "music",
+     "t_start": 3.36,
+     "t_end": 3.52
+    },
+    {
+     "w": "on",
+     "t_start": 3.6,
+     "t_end": 3.68
+    },
+    {
+     "w": "the",
+     "t_start": 3.76,
+     "t_end": 3.84
+    },
+    {
+     "w": "main",
+     "t_start": 4.0,
+     "t_end": 4.08
+    },
+    {
+     "w": "stages",
+     "t_start": 4.48,
+     "t_end": 4.56
+    },
+    {
+     "w": "may",
+     "t_start": 4.72,
+     "t_end": 4.8
+    },
+    {
+     "w": "have",
+     "t_start": 4.8,
+     "t_end": 4.88
+    },
+    {
+     "w": "finished",
+     "t_start": 5.12,
+     "t_end": 5.2
+    },
+    {
+     "w": ",",
+     "t_start": 6.16,
+     "t_end": 6.24
+    },
+    {
+     "w": "there",
+     "t_start": 6.24,
+     "t_end": 6.32
+    },
+    {
+     "w": "may",
+     "t_start": 6.56,
+     "t_end": 6.64
+    },
+    {
+     "w": "be",
+     "t_start": 6.64,
+     "t_end": 6.72
+    },
+    {
+     "w": "sections",
+     "t_start": 6.88,
+     "t_end": 6.96
+    },
+    {
+     "w": "of",
+     "t_start": 7.28,
+     "t_end": 7.36
+    },
+    {
+     "w": "the",
+     "t_start": 7.36,
+     "t_end": 7.44
+    },
+    {
+     "w": "festival",
+     "t_start": 7.52,
+     "t_end": 7.68
+    },
+    {
+     "w": "that",
+     "t_start": 8.0,
+     "t_end": 8.08
+    },
+    {
+     "w": "will",
+     "t_start": 8.4,
+     "t_end": 8.48
+    },
+    {
+     "w": "keep",
+     "t_start": 8.56,
+     "t_end": 8.64
+    },
+    {
+     "w": "playing",
+     "t_start": 8.88,
+     "t_end": 9.04
+    },
+    {
+     "w": "music",
+     "t_start": 9.12,
+     "t_end": 9.28
+    },
+    {
+     "w": "until",
+     "t_start": 10.08,
+     "t_end": 10.16
+    },
+    {
+     "w": "late",
+     "t_start": 10.24,
+     "t_end": 10.32
+    },
+    {
+     "w": "into",
+     "t_start": 10.64,
+     "t_end": 10.72
+    },
+    {
+     "w": "the",
+     "t_start": 10.8,
+     "t_end": 10.88
+    },
+    {
+     "w": "night",
+     "t_start": 11.2,
+     "t_end": 11.28
+    }
+   ],
+   "word_errors_vs_ref": 0,
+   "ref_words": 29,
+   "info": {
+    "name": "nemotron-int4",
+    "kind": "int4",
+    "threads": 4,
+    "chunk_s": 0.56,
+    "lookahead_s": 0.0025,
+    "algo_latency_s": 0.5625,
+    "has_punct": true,
+    "cased": true,
+    "tail_s": 0.75,
+    "endpoint": [
+     true,
+     2.4,
+     0.8,
+     20.0
+    ],
+    "agc": null
+   },
+   "files": "/gd/.cache/huggingface/hub/models--Garnet-Owl--nemo-voice-typing-asr/snapshots/c5d3f9b11ddaf05ccd4b93e376a4f3fe1d414a39"
+  }
+ }
+}

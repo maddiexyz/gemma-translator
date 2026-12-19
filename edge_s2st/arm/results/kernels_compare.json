@@ -1,0 +1,101 @@
+{
+ "reference": "arm64-a76",
+ "tags": [
+  "arm64-a76",
+  "arm64-a72",
+  "arm64-max",
+  "x86"
+ ],
+ "pairs": {
+  "arm64-a76_vs_arm64-a72": {
+   "nllb_encoder_int8": {
+    "arrays": 24,
+    "bitwise_identical": true,
+    "max_abs_diff": 0.0,
+    "max_rel": 0.0,
+    "rel_rms_max": 0.0,
+    "corr_min": 0.9999999999999998,
+    "frac_elements_differing": 0.0
+   },
+   "nllb_step0": {
+    "arrays": 1,
+    "bitwise_identical": true,
+    "max_abs_diff": 0.0,
+    "max_rel": 0.0,
+    "rel_rms_max": 0.0,
+    "corr_min": null,
+    "frac_elements_differing": 0.0
+   },
+   "nemotron_int4_encoder": {
+    "arrays": 3,
+    "bitwise_identical": false,
+    "max_abs_diff": 0.0017643272876739502,
+    "max_rel": 0.011613506060097142,
+    "rel_rms_max": 0.018213523717114308,
+    "corr_min": 0.999836271416232,
+    "frac_elements_differing": 1.0
+   },
+   "nllb_step0_argmax_identical": true
+  },
+  "arm64-a76_vs_arm64-max": {
+   "nllb_encoder_int8": {
+    "arrays": 24,
+    "bitwise_identical": false,
+    "max_abs_diff": 1.1485061645507812,
+    "max_rel": 0.05354636541910736,
+    "rel_rms_max": 0.047915282745371476,
+    "corr_min": 0.9988512712176124,
+    "frac_elements_differing": 1.0
+   },
+   "nllb_step0": {
+    "arrays": 1,
+    "bitwise_identical": false,
+    "max_abs_diff": 0.01671123504638672,
+    "max_rel": 0.001391915309781583,
+    "rel_rms_max": 0.001391915309781583,
+    "corr_min": null,
+    "frac_elements_differing": 1.0
+   },
+   "nemotron_int4_encoder": {
+    "arrays": 3,
+    "bitwise_identical": false,
+    "max_abs_diff": 0.001241518184542656,
+    "max_rel": 0.008658738441418507,
+    "rel_rms_max": 0.015345374305617634,
+    "corr_min": 0.9998822809082717,
+    "frac_elements_differing": 1.0
+   },
+   "nllb_step0_argmax_identical": true
+  },
+  "arm64-a76_vs_x86": {
+   "nllb_encoder_int8": {
+    "arrays": 24,
+    "bitwise_identical": false,
+    "max_abs_diff": 1.1482011079788208,
+    "max_rel": 0.07299076565838847,
+    "rel_rms_max": 0.04884161330130594,
+    "corr_min": 0.998807153060545,
+    "frac_elements_differing": 1.0
+   },
+   "nllb_step0": {
+    "arrays": 1,
+    "bitwise_identical": false,
+    "max_abs_diff": 0.07146263122558594,
+    "max_rel": 0.0059522788234419415,
+    "rel_rms_max": 0.0059522788234419415,
+    "corr_min": null,
+    "frac_elements_differing": 1.0
+   },
+   "nemotron_int4_encoder": {
+    "arrays": 3,
+    "bitwise_identical": false,
+    "max_abs_diff": 0.0017081588157452643,
+    "max_rel": 0.011913237023902215,
+    "rel_rms_max": 0.017255006032944976,
+    "corr_min": 0.9998524947792635,
+    "frac_elements_differing": 1.0
+   },
+   "nllb_step0_argmax_identical": true
+  }
+ }
+}

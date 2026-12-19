@@ -1,0 +1,266 @@
+{"ev": "node_boot", "node": "m01", "rss_mb": 16.0, "cg_mb": 11.5390625, "args": {"lang": "dzo_Tibt", "voice": "mms:dzo", "threads": 2, "stream": "grow128", "buffer_s": 1.0, "max_late_s": 6.0, "rate_late_s": 2.5, "fast_scale": 0.8, "hub": "172.30.0.10", "net_mode": null, "no_nack": false, "audio": "sim", "ui": "none", "log": "results/sim/net_loss10/node_m01.jsonl", "node_id": "m01", "duration": 220.0, "mock": "results/sim/mock_timings_2c.json", "trace": null, "trace_speed": 1.0}, "wall": 1797545998.276837}
+{"ev": "voice_loaded", "lang": "dzo_Tibt", "voice": "mms:dzo", "load_s": 0.002, "cpu_s": 0.001, "rss_mb": 16.5, "hwm_mb": 16.5, "cg_mb": 11.5390625, "wall": 1797545998.2798855}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.58203125, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797545999.2855403}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 1.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546000.2865252}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546001.2874048}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546002.288353}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 1.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546003.2894037}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546004.290436}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546005.2916567}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 1.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546006.292899}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.59765625, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546007.2939398}
+{"ev": "net_join", "group": ["239.192.10.12", 5412], "mode": "mcast", "hub": ["172.30.0.10", 5399], "wall": 1797546007.9015458}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6015625, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546008.293068}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6171875, "cpu_pct": 1.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546009.2940936}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6171875, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546010.295181}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6171875, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546011.2963393}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6171875, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546012.2974477}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6171875, "cpu_pct": 1.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546013.298517}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6171875, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546014.2998981}
+{"ev": "res", "rss_mb": 16.8, "hwm_mb": 16.8, "cg_mb": 11.6171875, "cpu_pct": 0.0, "state": "idle", "backlog_s": 0.0, "queue": 0, "wall": 1797546015.3010688}
+{"ev": "seg_rx", "q": 1, "seg": 55, "t_send": 1797546015.8617861, "t_recv": 1797546015.8621182, "t_deliver": 1797546015.8621519, "via": "seg", "chars": 111, "backlog_s": 0.0, "wall": 1797546015.8621902}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1015625, "cpu_pct": 23.0, "state": "synth", "backlog_s": 0.0, "queue": 0, "wall": 1797546016.3022037}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1015625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 0.747, "queue": 0, "wall": 1797546017.303293}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1484375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.756, "queue": 0, "wall": 1797546018.3045428}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1484375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.259, "queue": 0, "wall": 1797546019.3058846}
+{"ev": "seg_rx", "q": 2, "seg": 56, "t_send": 1797546019.6019773, "t_recv": 1797546019.602408, "t_deliver": 1797546019.6024544, "via": "seg", "chars": 49, "backlog_s": 2.963, "wall": 1797546019.602506}
+{"ev": "seg_tts", "q": 1, "seg": 55, "chars": 111, "t_recv": 1797546015.8621182, "t_send": 1797546015.8617861, "t_src_end": 1797546013.2115316, "t_synth0": 1797546015.8622744, "t_first_chunk": 1797546016.5452611, "t_synth_done": 1797546019.975001, "play_start": 1797546016.5452611, "play_end": 1797546024.0699487, "audio_s": 7.525, "synth_s": 4.1127, "cpu_s": 0.2353, "rtf": 0.5466, "underruns": 0, "underrun_s": 0.0, "chunks": 5, "arrival_to_audio_s": 0.6831, "queue": 1, "late_s": 0.0, "scale": null, "wall": 1797546019.975133}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 1.0, "state": "synth", "backlog_s": 3.763, "queue": 0, "wall": 1797546020.3072016}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 1.0, "state": "synth", "backlog_s": 2.762, "queue": 0, "wall": 1797546021.308323}
+{"ev": "seg_tts", "q": 2, "seg": 56, "chars": 49, "t_recv": 1797546019.602408, "t_send": 1797546019.6019773, "t_src_end": 1797546017.6915317, "t_synth0": 1797546019.9758236, "t_first_chunk": 1797546021.4742064, "t_synth_done": 1797546021.4742515, "play_start": 1797546024.0699482, "play_end": 1797546026.7272606, "audio_s": 2.657, "synth_s": 1.4984, "cpu_s": 0.0044, "rtf": 0.5639, "underruns": 0, "underrun_s": 0.0, "chunks": 1, "arrival_to_audio_s": 4.4675, "queue": 0, "late_s": 4.468, "scale": 0.8, "wall": 1797546021.4743097}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 4.418, "queue": 0, "wall": 1797546022.3095338}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.417, "queue": 0, "wall": 1797546023.310647}
+{"ev": "seg_rx", "q": 3, "seg": 57, "t_send": 1797546024.0032918, "t_recv": 1797546024.003544, "t_deliver": 1797546024.0035708, "via": "seg", "chars": 62, "backlog_s": 2.724, "wall": 1797546024.00361}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.416, "queue": 0, "wall": 1797546024.31172}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.096, "queue": 0, "wall": 1797546025.3127983}
+{"ev": "seg_tts", "q": 3, "seg": 57, "chars": 62, "t_recv": 1797546024.003544, "t_send": 1797546024.0032918, "t_src_end": 1797546022.2515318, "t_synth0": 1797546024.0037053, "t_first_chunk": 1797546024.351497, "t_synth_done": 1797546025.8441033, "play_start": 1797546026.7272606, "play_end": 1797546030.0896356, "audio_s": 3.362, "synth_s": 1.8404, "cpu_s": 0.0045, "rtf": 0.5474, "underruns": 0, "underrun_s": 0.0, "chunks": 2, "arrival_to_audio_s": 2.7237, "queue": 0, "late_s": 2.724, "scale": 0.8, "wall": 1797546025.8441486}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 3.776, "queue": 0, "wall": 1797546026.3139133}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.15625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 2.775, "queue": 0, "wall": 1797546027.3151948}
+{"ev": "seg_rx", "q": 4, "seg": 58, "t_send": 1797546027.658623, "t_recv": 1797546027.658952, "t_deliver": 1797546027.6589851, "via": "seg", "chars": 20, "backlog_s": 2.431, "wall": 1797546027.6590927}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.774, "queue": 0, "wall": 1797546028.3163927}
+{"ev": "seg_tts", "q": 4, "seg": 58, "chars": 20, "t_recv": 1797546027.658952, "t_send": 1797546027.658623, "t_src_end": 1797546026.7315319, "t_synth0": 1797546027.659195, "t_first_chunk": 1797546028.525764, "t_synth_done": 1797546028.5257938, "play_start": 1797546030.0896354, "play_end": 1797546031.4453855, "audio_s": 1.356, "synth_s": 0.8666, "cpu_s": 0.0029, "rtf": 0.6392, "underruns": 0, "underrun_s": 0.0, "chunks": 1, "arrival_to_audio_s": 2.4307, "queue": 0, "late_s": 2.431, "scale": null, "wall": 1797546028.5258434}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 2.128, "queue": 0, "wall": 1797546029.3175495}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.127, "queue": 0, "wall": 1797546030.3186889}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.126, "queue": 0, "wall": 1797546031.3199785}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546032.3211277}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546033.3222775}
+{"ev": "seg_rx", "q": 5, "seg": 59, "t_send": 1797546034.2176094, "t_recv": 1797546034.217945, "t_deliver": 1797546034.2179759, "via": "seg", "chars": 57, "backlog_s": 0.0, "wall": 1797546034.2180154}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 1.0, "state": "synth", "backlog_s": 0.0, "queue": 0, "wall": 1797546034.3235052}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 1.0, "state": "synth", "backlog_s": 1.184, "queue": 0, "wall": 1797546035.3246593}
+{"ev": "seg_tts", "q": 5, "seg": 59, "chars": 57, "t_recv": 1797546034.217945, "t_send": 1797546034.2176094, "t_src_end": 1797546032.0115318, "t_synth0": 1797546034.2181227, "t_first_chunk": 1797546034.5759234, "t_synth_done": 1797546036.301961, "play_start": 1797546034.5759234, "play_end": 1797546038.4399235, "audio_s": 3.864, "synth_s": 2.0838, "cpu_s": 0.0051, "rtf": 0.5393, "underruns": 0, "underrun_s": 0.0, "chunks": 2, "arrival_to_audio_s": 0.358, "queue": 0, "late_s": 0.0, "scale": null, "wall": 1797546036.3020177}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 2.114, "queue": 0, "wall": 1797546036.3257103}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.16796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.114, "queue": 0, "wall": 1797546037.3265464}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.115, "queue": 0, "wall": 1797546038.325702}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546039.3267567}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546040.3279316}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546041.3290646}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546042.3299313}
+{"ev": "seg_rx", "q": 6, "seg": 60, "t_send": 1797546042.3558235, "t_recv": 1797546042.3561475, "t_deliver": 1797546042.3561728, "via": "seg", "chars": 86, "backlog_s": 0.0, "wall": 1797546042.356229}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 1.0, "state": "synth", "backlog_s": 1.366, "queue": 0, "wall": 1797546043.3312352}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.307, "queue": 0, "wall": 1797546044.3327613}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.306, "queue": 0, "wall": 1797546045.3340454}
+{"ev": "seg_tts", "q": 6, "seg": 60, "chars": 86, "t_recv": 1797546042.3561475, "t_send": 1797546042.3558235, "t_src_end": 1797546040.6515317, "t_synth0": 1797546042.3563194, "t_first_chunk": 1797546042.7531438, "t_synth_done": 1797546045.3942869, "play_start": 1797546042.7531438, "play_end": 1797546048.5830812, "audio_s": 5.83, "synth_s": 3.038, "cpu_s": 0.0083, "rtf": 0.5211, "underruns": 0, "underrun_s": 0.0, "chunks": 3, "arrival_to_audio_s": 0.397, "queue": 0, "late_s": 0.0, "scale": null, "wall": 1797546045.3943233}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 2.248, "queue": 0, "wall": 1797546046.3353496}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1796875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.247, "queue": 0, "wall": 1797546047.3367093}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.245, "queue": 0, "wall": 1797546048.3380735}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546049.3393223}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546050.340522}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546051.3416007}
+{"ev": "seg_rx", "q": 7, "seg": 61, "t_send": 1797546052.1791108, "t_recv": 1797546052.1793182, "t_deliver": 1797546052.1793392, "via": "seg", "chars": 106, "backlog_s": 0.0, "wall": 1797546052.1793807}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 0.0, "queue": 0, "wall": 1797546052.3425698}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.057, "queue": 0, "wall": 1797546053.3435826}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 1.0, "state": "synth", "backlog_s": 1.852, "queue": 0, "wall": 1797546054.3448036}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.647, "queue": 0, "wall": 1797546055.3459177}
+{"ev": "seg_tts", "q": 7, "seg": 61, "chars": 106, "t_recv": 1797546052.1793182, "t_send": 1797546052.1791108, "t_src_end": 1797546049.6115317, "t_synth0": 1797546052.1794753, "t_first_chunk": 1797546052.6034055, "t_synth_done": 1797546055.8753626, "play_start": 1797546052.6034055, "play_end": 1797546059.7889054, "audio_s": 7.186, "synth_s": 3.6959, "cpu_s": 0.0099, "rtf": 0.5144, "underruns": 0, "underrun_s": 0.0, "chunks": 4, "arrival_to_audio_s": 0.4241, "queue": 0, "late_s": 0.0, "scale": null, "wall": 1797546055.8754256}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.442, "queue": 0, "wall": 1797546056.3470497}
+{"ev": "seg_rx", "q": 8, "seg": 62, "t_send": 1797546056.6114616, "t_recv": 1797546056.6118047, "t_deliver": 1797546056.6118286, "via": "seg", "chars": 94, "backlog_s": 3.177, "wall": 1797546056.6118743}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.1875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.14, "queue": 0, "wall": 1797546057.348074}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.19921875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.839, "queue": 0, "wall": 1797546058.3490813}
+{"ev": "seg_tts", "q": 8, "seg": 62, "chars": 94, "t_recv": 1797546056.6118047, "t_send": 1797546056.6114616, "t_src_end": 1797546054.8115318, "t_synth0": 1797546056.611972, "t_first_chunk": 1797546056.9942825, "t_synth_done": 1797546059.2946074, "play_start": 1797546059.7889056, "play_end": 1797546064.8866556, "audio_s": 5.098, "synth_s": 2.6826, "cpu_s": 0.007, "rtf": 0.5262, "underruns": 0, "underrun_s": 0.0, "chunks": 3, "arrival_to_audio_s": 3.1771, "queue": 0, "late_s": 3.177, "scale": 0.8, "wall": 1797546059.294657}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 5.537, "queue": 0, "wall": 1797546059.3504426}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 4.535, "queue": 0, "wall": 1797546060.3517196}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.534, "queue": 0, "wall": 1797546061.3529809}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 2.533, "queue": 0, "wall": 1797546062.3542209}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.532, "queue": 0, "wall": 1797546063.3554742}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.53, "queue": 0, "wall": 1797546064.3566968}
+{"ev": "seg_rx", "q": 9, "seg": 63, "t_send": 1797546064.82387, "t_recv": 1797546064.8241124, "t_deliver": 1797546064.8241363, "via": "seg", "chars": 108, "backlog_s": 0.062, "wall": 1797546064.8241687}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.723, "queue": 0, "wall": 1797546065.3579834}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 0.722, "queue": 0, "wall": 1797546066.3590052}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.203125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.552, "queue": 0, "wall": 1797546067.359944}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.383, "queue": 0, "wall": 1797546068.3591874}
+{"ev": "seg_tts", "q": 9, "seg": 63, "chars": 108, "t_recv": 1797546064.8241124, "t_send": 1797546064.82387, "t_src_end": 1797546063.4515316, "t_synth0": 1797546064.8242571, "t_first_chunk": 1797546065.2508345, "t_synth_done": 1797546068.5841625, "play_start": 1797546065.2508345, "play_end": 1797546072.5720844, "audio_s": 7.321, "synth_s": 3.7599, "cpu_s": 0.0101, "rtf": 0.5136, "underruns": 0, "underrun_s": 0.0, "chunks": 4, "arrival_to_audio_s": 0.4267, "queue": 0, "late_s": 0.063, "scale": null, "wall": 1797546068.58421}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 3.212, "queue": 0, "wall": 1797546069.360309}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 2.211, "queue": 0, "wall": 1797546070.3613}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.21, "queue": 0, "wall": 1797546071.3622372}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.209, "queue": 0, "wall": 1797546072.363558}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546073.3647387}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546074.3659813}
+{"ev": "res", "rss_mb": 34.3, "hwm_mb": 34.3, "cg_mb": 23.2109375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546075.3672943}
+{"ev": "seg_rx", "q": 10, "seg": 64, "t_send": 1797546075.6583874, "t_recv": 1797546075.6587472, "t_deliver": 1797546075.6587715, "via": "seg", "chars": 176, "backlog_s": 0.0, "wall": 1797546075.6588056}
+{"ev": "seg_rx", "q": 11, "seg": 65, "t_send": 1797546076.1917324, "t_recv": 1797546076.1920328, "t_deliver": 1797546076.192058, "via": "seg", "chars": 33, "backlog_s": 1.689, "wall": 1797546076.192084}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2109375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.513, "queue": 1, "wall": 1797546076.3684745}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2109375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.216, "queue": 1, "wall": 1797546077.3696742}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 1.0, "state": "synth", "backlog_s": 2.919, "queue": 1, "wall": 1797546078.371051}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.623, "queue": 1, "wall": 1797546079.3721633}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.326, "queue": 1, "wall": 1797546080.3732793}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 5.029, "queue": 1, "wall": 1797546081.3742855}
+{"ev": "seg_tts", "q": 10, "seg": 64, "chars": 176, "t_recv": 1797546075.6587472, "t_send": 1797546075.6583874, "t_src_end": 1797546072.7315319, "t_synth0": 1797546075.6588993, "t_first_chunk": 1797546076.1769128, "t_synth_done": 1797546081.6577523, "play_start": 1797546076.1769128, "play_end": 1797546088.1075377, "audio_s": 11.931, "synth_s": 5.9989, "cpu_s": 0.0163, "rtf": 0.5028, "underruns": 0, "underrun_s": 0.0, "chunks": 7, "arrival_to_audio_s": 0.5182, "queue": 1, "late_s": 0.0, "scale": null, "wall": 1797546081.6578176}
+{"ev": "seg_skip", "q": 11, "seg": 65, "late_s": 11.916, "queue": 0, "wall": 1797546081.6583626}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 5.733, "queue": 0, "wall": 1797546082.3753097}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 4.731, "queue": 0, "wall": 1797546083.3764088}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.73, "queue": 0, "wall": 1797546084.3776648}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 2.729, "queue": 0, "wall": 1797546085.378761}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 1.728, "queue": 0, "wall": 1797546086.3798501}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.22265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.727, "queue": 0, "wall": 1797546087.3810544}
+{"ev": "seg_rx", "q": 12, "seg": 66, "t_send": 1797546088.0368736, "t_recv": 1797546088.0372405, "t_deliver": 1797546088.0372722, "via": "seg", "chars": 148, "backlog_s": 0.07, "wall": 1797546088.0373175}
+{"ev": "seg_rx", "q": 13, "seg": 67, "t_send": 1797546088.2483716, "t_recv": 1797546088.2487416, "t_deliver": 1797546088.2487652, "via": "seg", "chars": 4, "backlog_s": 0.0, "wall": 1797546088.24879}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23046875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 0.0, "queue": 1, "wall": 1797546088.382122}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 0.807, "queue": 1, "wall": 1797546089.3830717}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 1.0, "state": "synth", "backlog_s": 3.15, "queue": 1, "wall": 1797546090.3842256}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.821, "queue": 1, "wall": 1797546091.3852997}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.492, "queue": 1, "wall": 1797546092.386345}
+{"ev": "seg_tts", "q": 12, "seg": 66, "chars": 148, "t_recv": 1797546088.0372405, "t_send": 1797546088.0368736, "t_src_end": 1797546084.9715316, "t_synth0": 1797546088.037416, "t_first_chunk": 1797546088.5177872, "t_synth_done": 1797546093.1150014, "play_start": 1797546088.5177872, "play_end": 1797546098.550537, "audio_s": 10.033, "synth_s": 5.0776, "cpu_s": 0.0143, "rtf": 0.5061, "underruns": 0, "underrun_s": 0.0, "chunks": 6, "arrival_to_audio_s": 0.4805, "queue": 1, "late_s": 0.07, "scale": null, "wall": 1797546093.1150525}
+{"ev": "seg_skip", "q": 13, "seg": 67, "late_s": 10.302, "queue": 0, "wall": 1797546093.1156998}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 5.163, "queue": 0, "wall": 1797546093.3873975}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 4.162, "queue": 0, "wall": 1797546094.3888192}
+{"ev": "seg_rx", "q": 14, "seg": 68, "t_send": 1797546094.9780316, "t_recv": 1797546094.9785476, "t_deliver": 1797546094.978573, "via": "seg", "chars": 81, "backlog_s": 3.572, "wall": 1797546094.9786086}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 5.357, "queue": 0, "wall": 1797546095.3899174}
+{"ev": "seg_rx", "q": 15, "seg": 69, "t_send": 1797546095.5501435, "t_recv": 1797546095.55047, "t_deliver": 1797546095.5504947, "via": "seg", "chars": 32, "backlog_s": 5.196, "wall": 1797546095.5505233}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.356, "queue": 1, "wall": 1797546096.391011}
+{"ev": "seg_tts", "q": 14, "seg": 68, "chars": 81, "t_recv": 1797546094.9785476, "t_send": 1797546094.9780316, "t_src_end": 1797546092.8915317, "t_synth0": 1797546094.9787073, "t_first_chunk": 1797546095.3470063, "t_synth_done": 1797546097.3192394, "play_start": 1797546098.5505378, "play_end": 1797546102.9432878, "audio_s": 4.393, "synth_s": 2.3405, "cpu_s": 0.0063, "rtf": 0.5328, "underruns": 0, "underrun_s": 0.0, "chunks": 2, "arrival_to_audio_s": 3.572, "queue": 1, "late_s": 3.572, "scale": 0.8, "wall": 1797546097.3192897}
+{"ev": "seg_skip", "q": 15, "seg": 69, "late_s": 7.393, "queue": 0, "wall": 1797546097.3199327}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.23828125, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 5.551, "queue": 0, "wall": 1797546097.3922691}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 4.552, "queue": 0, "wall": 1797546098.391165}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.551, "queue": 0, "wall": 1797546099.3924723}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 2.55, "queue": 0, "wall": 1797546100.3936777}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.549, "queue": 0, "wall": 1797546101.3949244}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.547, "queue": 0, "wall": 1797546102.3962045}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546103.3973818}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546104.3988233}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546105.3999574}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546106.4010563}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.24609375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546107.4023287}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546108.4034858}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546109.4046047}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546110.4056377}
+{"ev": "seg_rx", "q": 16, "seg": 70, "t_send": 1797546110.6125205, "t_recv": 1797546110.6129327, "t_deliver": 1797546110.6129587, "via": "seg", "chars": 233, "backlog_s": 0.0, "wall": 1797546110.612993}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 1.0, "state": "synth", "backlog_s": 1.381, "queue": 0, "wall": 1797546111.4068353}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.959, "queue": 0, "wall": 1797546112.408251}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.537, "queue": 0, "wall": 1797546113.409655}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.115, "queue": 0, "wall": 1797546114.4109156}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 1.0, "state": "synth", "backlog_s": 5.273, "queue": 0, "wall": 1797546115.412194}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 5.851, "queue": 0, "wall": 1797546116.4135835}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.25390625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 6.429, "queue": 0, "wall": 1797546117.4148824}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 1.0, "state": "synth", "backlog_s": 7.008, "queue": 0, "wall": 1797546118.4161391}
+{"ev": "seg_tts", "q": 16, "seg": 70, "chars": 233, "t_recv": 1797546110.6129327, "t_send": 1797546110.6125205, "t_src_end": 1797546107.9315317, "t_synth0": 1797546110.6130953, "t_first_chunk": 1797546111.2079043, "t_synth_done": 1797546118.48708, "play_start": 1797546111.2079043, "play_end": 1797546127.0029044, "audio_s": 15.795, "synth_s": 7.874, "cpu_s": 0.0224, "rtf": 0.4985, "underruns": 0, "underrun_s": 0.0, "chunks": 10, "arrival_to_audio_s": 0.595, "queue": 0, "late_s": 0.0, "scale": null, "wall": 1797546118.4871283}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 7.586, "queue": 0, "wall": 1797546119.41747}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 6.585, "queue": 0, "wall": 1797546120.4186807}
+{"ev": "seg_rx", "q": 17, "seg": 71, "t_send": 1797546120.8507924, "t_recv": 1797546120.851066, "t_deliver": 1797546120.851091, "via": "seg", "chars": 107, "backlog_s": 6.152, "wall": 1797546120.8511229}
+{"ev": "seg_skip", "q": 17, "seg": 71, "late_s": 6.152, "queue": 0, "wall": 1797546120.8512144}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 5.584, "queue": 0, "wall": 1797546121.419639}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 4.582, "queue": 0, "wall": 1797546122.4208481}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.581, "queue": 0, "wall": 1797546123.4221077}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 2.0, "state": "receiving", "backlog_s": 2.58, "queue": 0, "wall": 1797546124.4233568}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.579, "queue": 0, "wall": 1797546125.4246714}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.577, "queue": 0, "wall": 1797546126.4259481}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.26171875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546127.4271455}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546128.4267669}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546129.428062}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546130.4294426}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546131.4307399}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546132.4320173}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546133.4329977}
+{"ev": "seg_rx", "q": 18, "seg": 72, "t_send": 1797546133.5461187, "t_recv": 1797546133.5464926, "t_deliver": 1797546133.5465176, "via": "seg", "chars": 255, "backlog_s": 0.0, "wall": 1797546133.5465617}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.309, "queue": 0, "wall": 1797546134.434255}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.879, "queue": 0, "wall": 1797546135.4352555}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 1.0, "state": "synth", "backlog_s": 2.449, "queue": 0, "wall": 1797546136.4365466}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.265625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.591, "queue": 0, "wall": 1797546137.4377992}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 1.0, "state": "synth", "backlog_s": 5.161, "queue": 0, "wall": 1797546138.4391272}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 5.731, "queue": 0, "wall": 1797546139.4403303}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 6.302, "queue": 0, "wall": 1797546140.4414046}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 8.443, "queue": 0, "wall": 1797546141.4425285}
+{"ev": "seg_tts", "q": 18, "seg": 72, "chars": 255, "t_recv": 1797546133.5464926, "t_send": 1797546133.5461187, "t_src_end": 1797546129.8515317, "t_synth0": 1797546133.5466595, "t_first_chunk": 1797546134.171216, "t_synth_done": 1797546142.1443279, "play_start": 1797546134.171216, "play_end": 1797546151.4570286, "audio_s": 17.286, "synth_s": 8.5977, "cpu_s": 0.0238, "rtf": 0.4974, "underruns": 0, "underrun_s": 0.0, "chunks": 11, "arrival_to_audio_s": 0.6247, "queue": 0, "late_s": 0.0, "scale": null, "wall": 1797546142.1443696}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 9.013, "queue": 0, "wall": 1797546142.4439504}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 8.012, "queue": 0, "wall": 1797546143.445093}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 7.011, "queue": 0, "wall": 1797546144.4462953}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 6.01, "queue": 0, "wall": 1797546145.4476786}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 5.009, "queue": 0, "wall": 1797546146.448821}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 4.007, "queue": 0, "wall": 1797546147.4500465}
+{"ev": "seg_rx", "q": 19, "seg": 73, "t_send": 1797546148.2478158, "t_recv": 1797546148.2483256, "t_deliver": 1797546148.2483537, "via": "seg", "chars": 200, "backlog_s": 3.209, "wall": 1797546148.2483957}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.006, "queue": 0, "wall": 1797546148.451285}
+{"ev": "seg_rx", "q": 20, "seg": 74, "t_send": 1797546148.7675865, "t_recv": 1797546148.7677798, "t_deliver": 1797546148.7677996, "via": "seg", "chars": 13, "backlog_s": 4.239, "wall": 1797546148.7678244}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2734375, "cpu_pct": 1.0, "state": "synth", "backlog_s": 3.554, "queue": 1, "wall": 1797546149.452371}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 5.652, "queue": 1, "wall": 1797546150.4536479}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 6.2, "queue": 1, "wall": 1797546151.4549086}
+{"ev": "seg_rx", "q": 21, "seg": 75, "t_send": 1797546151.4615479, "t_recv": 1797546151.461898, "t_deliver": 1797546151.4619386, "via": "seg", "chars": 10, "backlog_s": 6.193, "wall": 1797546151.4619687}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 6.748, "queue": 2, "wall": 1797546152.456147}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 1.0, "state": "synth", "backlog_s": 7.297, "queue": 2, "wall": 1797546153.4573584}
+{"ev": "seg_tts", "q": 19, "seg": 73, "chars": 200, "t_recv": 1797546148.2483256, "t_send": 1797546148.2478158, "t_src_end": 1797546144.8915317, "t_synth0": 1797546148.2484987, "t_first_chunk": 1797546148.7451146, "t_synth_done": 1797546153.7210178, "play_start": 1797546151.4570296, "play_end": 1797546162.303092, "audio_s": 10.846, "synth_s": 5.4725, "cpu_s": 0.0165, "rtf": 0.5046, "underruns": 0, "underrun_s": 0.0, "chunks": 7, "arrival_to_audio_s": 3.2087, "queue": 2, "late_s": 3.209, "scale": 0.8, "wall": 1797546153.721076}
+{"ev": "seg_skip", "q": 20, "seg": 74, "late_s": 13.535, "queue": 1, "wall": 1797546153.7217312}
+{"ev": "seg_skip", "q": 21, "seg": 75, "late_s": 10.841, "queue": 0, "wall": 1797546153.722077}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 7.845, "queue": 0, "wall": 1797546154.458528}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 6.844, "queue": 0, "wall": 1797546155.4596848}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 5.843, "queue": 0, "wall": 1797546156.4608166}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28125, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 4.841, "queue": 0, "wall": 1797546157.462226}
+{"ev": "seg_rx", "q": 22, "seg": 76, "t_send": 1797546157.7130377, "t_recv": 1797546157.7133596, "t_deliver": 1797546157.7133842, "via": "seg", "chars": 85, "backlog_s": 4.59, "wall": 1797546157.7134151}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 5.379, "queue": 0, "wall": 1797546158.461458}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 5.914, "queue": 0, "wall": 1797546159.462642}
+{"ev": "seg_tts", "q": 22, "seg": 76, "chars": 85, "t_recv": 1797546157.7133596, "t_send": 1797546157.7130377, "t_src_end": 1797546155.6915317, "t_synth0": 1797546157.7135096, "t_first_chunk": 1797546158.0861268, "t_synth_done": 1797546160.1592603, "play_start": 1797546162.3030922, "play_end": 1797546166.9127798, "audio_s": 4.61, "synth_s": 2.4458, "cpu_s": 0.0065, "rtf": 0.5306, "underruns": 0, "underrun_s": 0.0, "chunks": 3, "arrival_to_audio_s": 4.5897, "queue": 0, "late_s": 4.59, "scale": 0.8, "wall": 1797546160.1593137}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 6.449, "queue": 0, "wall": 1797546160.4638052}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 5.448, "queue": 0, "wall": 1797546161.4649308}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 4.447, "queue": 0, "wall": 1797546162.466121}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.446, "queue": 0, "wall": 1797546163.467248}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 2.445, "queue": 0, "wall": 1797546164.4685287}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 1.443, "queue": 0, "wall": 1797546165.4698544}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.442, "queue": 0, "wall": 1797546166.4710789}
+{"ev": "seg_rx", "q": 23, "seg": 77, "t_send": 1797546166.774813, "t_recv": 1797546166.7750907, "t_deliver": 1797546166.7751188, "via": "seg", "chars": 99, "backlog_s": 0.138, "wall": 1797546166.7751484}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.28515625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.395, "queue": 0, "wall": 1797546167.4721987}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2890625, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.072, "queue": 0, "wall": 1797546168.4733932}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.2890625, "cpu_pct": 1.0, "state": "synth", "backlog_s": 2.748, "queue": 0, "wall": 1797546169.4747922}
+{"ev": "seg_tts", "q": 23, "seg": 77, "chars": 99, "t_recv": 1797546166.7750907, "t_send": 1797546166.774813, "t_src_end": 1797546163.9315317, "t_synth0": 1797546166.775237, "t_first_chunk": 1797546167.1896095, "t_synth_done": 1797546170.2408164, "play_start": 1797546167.1896095, "play_end": 1797546173.9006095, "audio_s": 6.711, "synth_s": 3.4656, "cpu_s": 0.0101, "rtf": 0.5164, "underruns": 0, "underrun_s": 0.0, "chunks": 4, "arrival_to_audio_s": 0.4145, "queue": 0, "late_s": 0.138, "scale": null, "wall": 1797546170.2408612}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.425, "queue": 0, "wall": 1797546170.4758728}
+{"ev": "seg_rx", "q": 24, "seg": 78, "t_send": 1797546170.7200625, "t_recv": 1797546170.7203326, "t_deliver": 1797546170.7203553, "via": "seg", "chars": 89, "backlog_s": 3.18, "wall": 1797546170.7203865}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.033, "queue": 0, "wall": 1797546171.4769173}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.641, "queue": 0, "wall": 1797546172.4781127}
+{"ev": "seg_tts", "q": 24, "seg": 78, "chars": 89, "t_recv": 1797546170.7203326, "t_send": 1797546170.7200625, "t_src_end": 1797546169.0515318, "t_synth0": 1797546170.720478, "t_first_chunk": 1797546171.0974286, "t_synth_done": 1797546173.2716224, "play_start": 1797546173.90061, "play_end": 1797546178.727235, "audio_s": 4.827, "synth_s": 2.5511, "cpu_s": 0.0067, "rtf": 0.5286, "underruns": 0, "underrun_s": 0.0, "chunks": 3, "arrival_to_audio_s": 3.1803, "queue": 0, "late_s": 3.18, "scale": 0.8, "wall": 1797546173.271678}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 5.248, "queue": 0, "wall": 1797546173.4793055}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 4.247, "queue": 0, "wall": 1797546174.4806333}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.246, "queue": 0, "wall": 1797546175.481937}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 2.245, "queue": 0, "wall": 1797546176.4828844}
+{"ev": "seg_rx", "q": 25, "seg": 79, "t_send": 1797546177.4184365, "t_recv": 1797546177.4187443, "t_deliver": 1797546177.4187698, "via": "seg", "chars": 94, "backlog_s": 1.308, "wall": 1797546177.4188025}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.29296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.243, "queue": 0, "wall": 1797546177.4840393}
+{"ev": "seg_rx", "q": 26, "seg": 80, "t_send": 1797546178.395073, "t_recv": 1797546178.3953075, "t_deliver": 1797546178.3953311, "via": "seg", "chars": 27, "backlog_s": 1.925, "wall": 1797546178.3953564}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 1.835, "queue": 1, "wall": 1797546178.4851513}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.428, "queue": 1, "wall": 1797546179.48609}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 1.0, "state": "synth", "backlog_s": 3.02, "queue": 1, "wall": 1797546180.487146}
+{"ev": "seg_tts", "q": 25, "seg": 79, "chars": 94, "t_recv": 1797546177.4187443, "t_send": 1797546177.4184365, "t_src_end": 1797546175.6115317, "t_synth0": 1797546177.4188962, "t_first_chunk": 1797546177.826462, "t_synth_done": 1797546180.719976, "play_start": 1797546178.727235, "play_end": 1797546185.0994852, "audio_s": 6.372, "synth_s": 3.3011, "cpu_s": 0.0096, "rtf": 0.518, "underruns": 0, "underrun_s": 0.0, "chunks": 4, "arrival_to_audio_s": 1.3085, "queue": 1, "late_s": 1.308, "scale": null, "wall": 1797546180.7200263}
+{"ev": "seg_skip", "q": 26, "seg": 80, "late_s": 6.704, "queue": 0, "wall": 1797546180.7205946}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.611, "queue": 0, "wall": 1797546181.4883745}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 2.61, "queue": 0, "wall": 1797546182.4895294}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 1.609, "queue": 0, "wall": 1797546183.4906435}
+{"ev": "seg_rx", "q": 27, "seg": 81, "t_send": 1797546183.5886283, "t_recv": 1797546183.5888975, "t_deliver": 1797546183.588919, "via": "seg", "chars": 94, "backlog_s": 1.511, "wall": 1797546183.5889452}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.201, "queue": 0, "wall": 1797546184.491826}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.793, "queue": 0, "wall": 1797546185.4929893}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.385, "queue": 0, "wall": 1797546186.4943194}
+{"ev": "seg_tts", "q": 27, "seg": 81, "chars": 94, "t_recv": 1797546183.5888975, "t_send": 1797546183.5886283, "t_src_end": 1797546181.4515316, "t_synth0": 1797546183.589022, "t_first_chunk": 1797546183.996577, "t_synth_done": 1797546186.8900976, "play_start": 1797546185.0994847, "play_end": 1797546191.4717348, "audio_s": 6.372, "synth_s": 3.3011, "cpu_s": 0.0089, "rtf": 0.518, "underruns": 0, "underrun_s": 0.0, "chunks": 4, "arrival_to_audio_s": 1.5106, "queue": 0, "late_s": 1.511, "scale": null, "wall": 1797546186.8901484}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.296875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 3.976, "queue": 0, "wall": 1797546187.4956944}
+{"ev": "seg_rx", "q": 28, "seg": 82, "t_send": 1797546188.4390128, "t_recv": 1797546188.4392762, "t_deliver": 1797546188.4392974, "via": "seg", "chars": 87, "backlog_s": 3.032, "wall": 1797546188.4393287}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.30078125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 2.977, "queue": 0, "wall": 1797546188.4948404}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.30078125, "cpu_pct": 0.0, "state": "synth", "backlog_s": 3.549, "queue": 0, "wall": 1797546189.49595}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "synth", "backlog_s": 4.12, "queue": 0, "wall": 1797546190.497106}
+{"ev": "seg_tts", "q": 28, "seg": 82, "chars": 87, "t_recv": 1797546188.4392762, "t_send": 1797546188.4390128, "t_src_end": 1797546186.3315318, "t_synth0": 1797546188.4394011, "t_first_chunk": 1797546188.8141768, "t_synth_done": 1797546190.937817, "play_start": 1797546191.4717343, "play_end": 1797546196.1897967, "audio_s": 4.718, "synth_s": 2.4984, "cpu_s": 0.0075, "rtf": 0.5295, "underruns": 0, "underrun_s": 0.0, "chunks": 3, "arrival_to_audio_s": 3.0325, "queue": 0, "late_s": 3.032, "scale": 0.8, "wall": 1797546190.9378695}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 4.692, "queue": 0, "wall": 1797546191.498456}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 3.69, "queue": 0, "wall": 1797546192.4996772}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 2.689, "queue": 0, "wall": 1797546193.5008957}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 1.688, "queue": 0, "wall": 1797546194.5020714}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.687, "queue": 0, "wall": 1797546195.5033126}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546196.504511}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546197.505693}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546198.506971}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546199.5082142}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546200.5093052}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546201.5102952}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546202.5115106}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 1.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546203.5126753}
+{"ev": "res", "rss_mb": 34.4, "hwm_mb": 34.4, "cg_mb": 23.3046875, "cpu_pct": 0.0, "state": "receiving", "backlog_s": 0.0, "queue": 0, "wall": 1797546204.5137904}
+{"ev": "node_end", "net": {"stats": {"rx_dgrams": 326, "start_seq": 1, "hb": 165, "delivered": 28, "dup_old": 51}, "next_q": 29, "latest": 28, "missing": 0, "cpu_s": 0.118, "mode": "mcast"}, "stats": {"received": 28, "spoken": 21, "sped_up": 8, "skipped": 7}, "underruns": 0, "underrun_s": 0.0, "audio_s": 148.09, "cpu_s": 1.07, "hwm_mb": 34.4, "cg_peak_mb": 23.3046875, "state_cpu_s": {"idle": 0.05, "synth": 0.4, "receiving": 0.38}, "state_wall_s": {"idle": 17.0, "synth": 76.1, "receiving": 113.1}, "delay": [0.00033211708068847656, 0.0004305839538574219, 0.0002522468566894531, 0.00032901763916015625, 0.000335693359375, 0.00032401084899902344, 0.00020742416381835938, 0.00034308433532714844, 0.00024247169494628906, 0.0003597736358642578, 0.00030040740966796875, 0.0003669261932373047, 0.000370025634765625, 0.0005159378051757812, 0.0003266334533691406, 0.00041222572326660156, 0.00027370452880859375, 0.00037384033203125, 0.0005097389221191406, 0.0001933574676513672, 0.0003502368927001953, 0.0003218650817871094, 0.0002777576446533203, 0.0002701282501220703, 0.0003077983856201172, 0.0002346038818359375, 0.00026917457580566406, 0.00026345252990722656], "repair_lat": [], "wall": 1797546205.66948}

@@ -1,0 +1,3931 @@
+{
+ "mms": {
+  "dzo": {
+   "vocab_size": 58,
+   "blank_token": "་",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "nonspace_chars": 152539,
+     "digits_in_text": 937,
+     "dropped_raw_total": 2557,
+     "dropped_raw_letters_marks_digits": 1209,
+     "lines_losing_letters_marks_digits_raw": 337,
+     "latin_letters_spoken_by_espeak_fallback": 31,
+     "lines_with_latin_runs": 5,
+     "dropped_after_prenormalize_total": 1176,
+     "dropped_after_prenormalize_letters_marks_digits": 8,
+     "missing_raw": [
+      {
+       "char": "།",
+       "U+": "0F0D",
+       "name": "TIBETAN MARK SHAD",
+       "category": "Po",
+       "count": 1000
+      },
+      {
+       "char": "ཊ",
+       "U+": "0F4A",
+       "name": "TIBETAN LETTER TTA",
+       "category": "Lo",
+       "count": 226
+      },
+      {
+       "char": "༠",
+       "U+": "0F20",
+       "name": "TIBETAN DIGIT ZERO",
+       "category": "Nd",
+       "count": 209
+      },
+      {
+       "char": "༡",
+       "U+": "0F21",
+       "name": "TIBETAN DIGIT ONE",
+       "category": "Nd",
+       "count": 184
+      },
+      {
+       "char": "༌",
+       "U+": "0F0C",
+       "name": "TIBETAN MARK DELIMITER TSHEG BSTAR",
+       "category": "Po",
+       "count": 180
+      },
+      {
+       "char": "༢",
+       "U+": "0F22",
+       "name": "TIBETAN DIGIT TWO",
+       "category": "Nd",
+       "count": 124
+      },
+      {
+       "char": "༩",
+       "U+": "0F29",
+       "name": "TIBETAN DIGIT NINE",
+       "category": "Nd",
+       "count": 81
+      },
+      {
+       "char": "༣",
+       "U+": "0F23",
+       "name": "TIBETAN DIGIT THREE",
+       "category": "Nd",
+       "count": 64
+      },
+      {
+       "char": "༥",
+       "U+": "0F25",
+       "name": "TIBETAN DIGIT FIVE",
+       "category": "Nd",
+       "count": 63
+      },
+      {
+       "char": "༤",
+       "U+": "0F24",
+       "name": "TIBETAN DIGIT FOUR",
+       "category": "Nd",
+       "count": 61
+      },
+      {
+       "char": "༨",
+       "U+": "0F28",
+       "name": "TIBETAN DIGIT EIGHT",
+       "category": "Nd",
+       "count": 55
+      },
+      {
+       "char": "༦",
+       "U+": "0F26",
+       "name": "TIBETAN DIGIT SIX",
+       "category": "Nd",
+       "count": 53
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 48
+      },
+      {
+       "char": "༧",
+       "U+": "0F27",
+       "name": "TIBETAN DIGIT SEVEN",
+       "category": "Nd",
+       "count": 41
+      },
+      {
+       "char": "༼",
+       "U+": "0F3C",
+       "name": "TIBETAN MARK ANG KHANG GYON",
+       "category": "Ps",
+       "count": 28
+      },
+      {
+       "char": "༽",
+       "U+": "0F3D",
+       "name": "TIBETAN MARK ANG KHANG GYAS",
+       "category": "Pe",
+       "count": 28
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 15
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 15
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 8
+      },
+      {
+       "char": "“",
+       "U+": "201C",
+       "name": "LEFT DOUBLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 5
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 5
+      },
+      {
+       "char": "ཽ",
+       "U+": "0F7D",
+       "name": "TIBETAN VOWEL SIGN OO",
+       "category": "Mn",
+       "count": 5
+      },
+      {
+       "char": "?",
+       "U+": "003F",
+       "name": "QUESTION MARK",
+       "category": "Po",
+       "count": 5
+      },
+      {
+       "char": "i",
+       "U+": "0069",
+       "name": "LATIN SMALL LETTER I",
+       "category": "Ll",
+       "count": 4
+      },
+      {
+       "char": "s",
+       "U+": "0073",
+       "name": "LATIN SMALL LETTER S",
+       "category": "Ll",
+       "count": 4
+      },
+      {
+       "char": "a",
+       "U+": "0061",
+       "name": "LATIN SMALL LETTER A",
+       "category": "Ll",
+       "count": 4
+      },
+      {
+       "char": "l",
+       "U+": "006C",
+       "name": "LATIN SMALL LETTER L",
+       "category": "Ll",
+       "count": 3
+      },
+      {
+       "char": "e",
+       "U+": "0065",
+       "name": "LATIN SMALL LETTER E",
+       "category": "Ll",
+       "count": 3
+      },
+      {
+       "char": "r",
+       "U+": "0072",
+       "name": "LATIN SMALL LETTER R",
+       "category": "Ll",
+       "count": 3
+      },
+      {
+       "char": "྄",
+       "U+": "0F84",
+       "name": "TIBETAN MARK HALANTA",
+       "category": "Mn",
+       "count": 3
+      },
+      {
+       "char": "d",
+       "U+": "0064",
+       "name": "LATIN SMALL LETTER D",
+       "category": "Ll",
+       "count": 3
+      },
+      {
+       "char": "v",
+       "U+": "0076",
+       "name": "LATIN SMALL LETTER V",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "'",
+       "U+": "0027",
+       "name": "APOSTROPHE",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "õ",
+       "U+": "00F5",
+       "name": "LATIN SMALL LETTER O WITH TILDE",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "*",
+       "U+": "002A",
+       "name": "ASTERISK",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "t",
+       "U+": "0074",
+       "name": "LATIN SMALL LETTER T",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "ཻ",
+       "U+": "0F7B",
+       "name": "TIBETAN VOWEL SIGN EE",
+       "category": "Mn",
+       "count": 1
+      },
+      {
+       "char": "”",
+       "U+": "201D",
+       "name": "RIGHT DOUBLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 1
+      },
+      {
+       "char": "5",
+       "U+": "0035",
+       "name": "DIGIT FIVE",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": "1",
+       "U+": "0031",
+       "name": "DIGIT ONE",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": "ྥ",
+       "U+": "0FA5",
+       "name": "TIBETAN SUBJOINED LETTER PHA",
+       "category": "Mn",
+       "count": 1
+      },
+      {
+       "char": "k",
+       "U+": "006B",
+       "name": "LATIN SMALL LETTER K",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "o",
+       "U+": "006F",
+       "name": "LATIN SMALL LETTER O",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "n",
+       "U+": "006E",
+       "name": "LATIN SMALL LETTER N",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "ཎ",
+       "U+": "0F4E",
+       "name": "TIBETAN LETTER NNA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ྠ",
+       "U+": "0FA0",
+       "name": "TIBETAN SUBJOINED LETTER THA",
+       "category": "Mn",
+       "count": 1
+      },
+      {
+       "char": "ྶ",
+       "U+": "0FB6",
+       "name": "TIBETAN SUBJOINED LETTER SA",
+       "category": "Mn",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": "།",
+       "U+": "0F0D",
+       "name": "TIBETAN MARK SHAD",
+       "category": "Po",
+       "count": 1000
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 48
+      },
+      {
+       "char": "༼",
+       "U+": "0F3C",
+       "name": "TIBETAN MARK ANG KHANG GYON",
+       "category": "Ps",
+       "count": 28
+      },
+      {
+       "char": "༽",
+       "U+": "0F3D",
+       "name": "TIBETAN MARK ANG KHANG GYAS",
+       "category": "Pe",
+       "count": 28
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 15
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 15
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 8
+      },
+      {
+       "char": "“",
+       "U+": "201C",
+       "name": "LEFT DOUBLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 5
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 5
+      },
+      {
+       "char": "?",
+       "U+": "003F",
+       "name": "QUESTION MARK",
+       "category": "Po",
+       "count": 5
+      },
+      {
+       "char": "྄",
+       "U+": "0F84",
+       "name": "TIBETAN MARK HALANTA",
+       "category": "Mn",
+       "count": 3
+      },
+      {
+       "char": "'",
+       "U+": "0027",
+       "name": "APOSTROPHE",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "õ",
+       "U+": "00F5",
+       "name": "LATIN SMALL LETTER O WITH TILDE",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "*",
+       "U+": "002A",
+       "name": "ASTERISK",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "”",
+       "U+": "201D",
+       "name": "RIGHT DOUBLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 1
+      },
+      {
+       "char": "ྥ",
+       "U+": "0FA5",
+       "name": "TIBETAN SUBJOINED LETTER PHA",
+       "category": "Mn",
+       "count": 1
+      },
+      {
+       "char": "ྠ",
+       "U+": "0FA0",
+       "name": "TIBETAN SUBJOINED LETTER THA",
+       "category": "Mn",
+       "count": 1
+      },
+      {
+       "char": "ྶ",
+       "U+": "0FB6",
+       "name": "TIBETAN SUBJOINED LETTER SA",
+       "category": "Mn",
+       "count": 1
+      }
+     ]
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "nonspace_chars": 15610,
+     "digits_in_text": 173,
+     "dropped_raw_total": 1208,
+     "dropped_raw_letters_marks_digits": 1070,
+     "lines_losing_letters_marks_digits_raw": 69,
+     "latin_letters_spoken_by_espeak_fallback": 855,
+     "lines_with_latin_runs": 45,
+     "dropped_after_prenormalize_total": 146,
+     "dropped_after_prenormalize_letters_marks_digits": 11,
+     "missing_raw": [
+      {
+       "char": "e",
+       "U+": "0065",
+       "name": "LATIN SMALL LETTER E",
+       "category": "Ll",
+       "count": 97
+      },
+      {
+       "char": "a",
+       "U+": "0061",
+       "name": "LATIN SMALL LETTER A",
+       "category": "Ll",
+       "count": 86
+      },
+      {
+       "char": "།",
+       "U+": "0F0D",
+       "name": "TIBETAN MARK SHAD",
+       "category": "Po",
+       "count": 82
+      },
+      {
+       "char": "r",
+       "U+": "0072",
+       "name": "LATIN SMALL LETTER R",
+       "category": "Ll",
+       "count": 76
+      },
+      {
+       "char": "o",
+       "U+": "006F",
+       "name": "LATIN SMALL LETTER O",
+       "category": "Ll",
+       "count": 71
+      },
+      {
+       "char": "s",
+       "U+": "0073",
+       "name": "LATIN SMALL LETTER S",
+       "category": "Ll",
+       "count": 50
+      },
+      {
+       "char": "i",
+       "U+": "0069",
+       "name": "LATIN SMALL LETTER I",
+       "category": "Ll",
+       "count": 49
+      },
+      {
+       "char": "n",
+       "U+": "006E",
+       "name": "LATIN SMALL LETTER N",
+       "category": "Ll",
+       "count": 49
+      },
+      {
+       "char": "༠",
+       "U+": "0F20",
+       "name": "TIBETAN DIGIT ZERO",
+       "category": "Nd",
+       "count": 41
+      },
+      {
+       "char": "l",
+       "U+": "006C",
+       "name": "LATIN SMALL LETTER L",
+       "category": "Ll",
+       "count": 41
+      },
+      {
+       "char": "t",
+       "U+": "0074",
+       "name": "LATIN SMALL LETTER T",
+       "category": "Ll",
+       "count": 39
+      },
+      {
+       "char": "༡",
+       "U+": "0F21",
+       "name": "TIBETAN DIGIT ONE",
+       "category": "Nd",
+       "count": 33
+      },
+      {
+       "char": "ཊ",
+       "U+": "0F4A",
+       "name": "TIBETAN LETTER TTA",
+       "category": "Lo",
+       "count": 31
+      },
+      {
+       "char": "c",
+       "U+": "0063",
+       "name": "LATIN SMALL LETTER C",
+       "category": "Ll",
+       "count": 31
+      },
+      {
+       "char": "d",
+       "U+": "0064",
+       "name": "LATIN SMALL LETTER D",
+       "category": "Ll",
+       "count": 31
+      },
+      {
+       "char": "h",
+       "U+": "0068",
+       "name": "LATIN SMALL LETTER H",
+       "category": "Ll",
+       "count": 30
+      },
+      {
+       "char": "m",
+       "U+": "006D",
+       "name": "LATIN SMALL LETTER M",
+       "category": "Ll",
+       "count": 30
+      },
+      {
+       "char": "u",
+       "U+": "0075",
+       "name": "LATIN SMALL LETTER U",
+       "category": "Ll",
+       "count": 26
+      },
+      {
+       "char": "g",
+       "U+": "0067",
+       "name": "LATIN SMALL LETTER G",
+       "category": "Ll",
+       "count": 24
+      },
+      {
+       "char": "p",
+       "U+": "0070",
+       "name": "LATIN SMALL LETTER P",
+       "category": "Ll",
+       "count": 23
+      },
+      {
+       "char": "b",
+       "U+": "0062",
+       "name": "LATIN SMALL LETTER B",
+       "category": "Ll",
+       "count": 21
+      },
+      {
+       "char": "༢",
+       "U+": "0F22",
+       "name": "TIBETAN DIGIT TWO",
+       "category": "Nd",
+       "count": 19
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 19
+      },
+      {
+       "char": "༩",
+       "U+": "0F29",
+       "name": "TIBETAN DIGIT NINE",
+       "category": "Nd",
+       "count": 17
+      },
+      {
+       "char": "y",
+       "U+": "0079",
+       "name": "LATIN SMALL LETTER Y",
+       "category": "Ll",
+       "count": 17
+      },
+      {
+       "char": "w",
+       "U+": "0077",
+       "name": "LATIN SMALL LETTER W",
+       "category": "Ll",
+       "count": 15
+      },
+      {
+       "char": "j",
+       "U+": "006A",
+       "name": "LATIN SMALL LETTER J",
+       "category": "Ll",
+       "count": 13
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 13
+      },
+      {
+       "char": "f",
+       "U+": "0066",
+       "name": "LATIN SMALL LETTER F",
+       "category": "Ll",
+       "count": 12
+      },
+      {
+       "char": "k",
+       "U+": "006B",
+       "name": "LATIN SMALL LETTER K",
+       "category": "Ll",
+       "count": 12
+      },
+      {
+       "char": "༦",
+       "U+": "0F26",
+       "name": "TIBETAN DIGIT SIX",
+       "category": "Nd",
+       "count": 12
+      },
+      {
+       "char": "༤",
+       "U+": "0F24",
+       "name": "TIBETAN DIGIT FOUR",
+       "category": "Nd",
+       "count": 11
+      },
+      {
+       "char": "༣",
+       "U+": "0F23",
+       "name": "TIBETAN DIGIT THREE",
+       "category": "Nd",
+       "count": 10
+      },
+      {
+       "char": "༨",
+       "U+": "0F28",
+       "name": "TIBETAN DIGIT EIGHT",
+       "category": "Nd",
+       "count": 9
+      },
+      {
+       "char": "༥",
+       "U+": "0F25",
+       "name": "TIBETAN DIGIT FIVE",
+       "category": "Nd",
+       "count": 9
+      },
+      {
+       "char": "v",
+       "U+": "0076",
+       "name": "LATIN SMALL LETTER V",
+       "category": "Ll",
+       "count": 6
+      },
+      {
+       "char": "༧",
+       "U+": "0F27",
+       "name": "TIBETAN DIGIT SEVEN",
+       "category": "Nd",
+       "count": 6
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 4
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 4
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 3
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 3
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "z",
+       "U+": "007A",
+       "name": "LATIN SMALL LETTER Z",
+       "category": "Ll",
+       "count": 3
+      },
+      {
+       "char": "q",
+       "U+": "0071",
+       "name": "LATIN SMALL LETTER Q",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "୍",
+       "U+": "0B4D",
+       "name": "ORIYA SIGN VIRAMA",
+       "category": "Mn",
+       "count": 2
+      },
+      {
+       "char": "'",
+       "U+": "0027",
+       "name": "APOSTROPHE",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "1",
+       "U+": "0031",
+       "name": "DIGIT ONE",
+       "category": "Nd",
+       "count": 2
+      },
+      {
+       "char": "3",
+       "U+": "0033",
+       "name": "DIGIT THREE",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": "9",
+       "U+": "0039",
+       "name": "DIGIT NINE",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "ଲ",
+       "U+": "0B32",
+       "name": "ORIYA LETTER LA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ୟ",
+       "U+": "0B5F",
+       "name": "ORIYA LETTER YYA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ା",
+       "U+": "0B3E",
+       "name": "ORIYA VOWEL SIGN AA",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "ଣ",
+       "U+": "0B23",
+       "name": "ORIYA LETTER NNA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ଡ",
+       "U+": "0B21",
+       "name": "ORIYA LETTER DDA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "x",
+       "U+": "0078",
+       "name": "LATIN SMALL LETTER X",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "&",
+       "U+": "0026",
+       "name": "AMPERSAND",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "⁇",
+       "U+": "2047",
+       "name": "DOUBLE QUESTION MARK",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "्",
+       "U+": "094D",
+       "name": "DEVANAGARI SIGN VIRAMA",
+       "category": "Mn",
+       "count": 1
+      },
+      {
+       "char": "र",
+       "U+": "0930",
+       "name": "DEVANAGARI LETTER RA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ो",
+       "U+": "094B",
+       "name": "DEVANAGARI VOWEL SIGN O",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "त",
+       "U+": "0924",
+       "name": "DEVANAGARI LETTER TA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "7",
+       "U+": "0037",
+       "name": "DIGIT SEVEN",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": "6",
+       "U+": "0036",
+       "name": "DIGIT SIX",
+       "category": "Nd",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": "།",
+       "U+": "0F0D",
+       "name": "TIBETAN MARK SHAD",
+       "category": "Po",
+       "count": 82
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 19
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 13
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 4
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 3
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 3
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "୍",
+       "U+": "0B4D",
+       "name": "ORIYA SIGN VIRAMA",
+       "category": "Mn",
+       "count": 2
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "ଲ",
+       "U+": "0B32",
+       "name": "ORIYA LETTER LA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ୟ",
+       "U+": "0B5F",
+       "name": "ORIYA LETTER YYA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ା",
+       "U+": "0B3E",
+       "name": "ORIYA VOWEL SIGN AA",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "ଣ",
+       "U+": "0B23",
+       "name": "ORIYA LETTER NNA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ଡ",
+       "U+": "0B21",
+       "name": "ORIYA LETTER DDA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "&",
+       "U+": "0026",
+       "name": "AMPERSAND",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "'",
+       "U+": "0027",
+       "name": "APOSTROPHE",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "⁇",
+       "U+": "2047",
+       "name": "DOUBLE QUESTION MARK",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "्",
+       "U+": "094D",
+       "name": "DEVANAGARI SIGN VIRAMA",
+       "category": "Mn",
+       "count": 1
+      },
+      {
+       "char": "र",
+       "U+": "0930",
+       "name": "DEVANAGARI LETTER RA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ो",
+       "U+": "094B",
+       "name": "DEVANAGARI VOWEL SIGN O",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "त",
+       "U+": "0924",
+       "name": "DEVANAGARI LETTER TA",
+       "category": "Lo",
+       "count": 1
+      }
+     ]
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "nonspace_chars": 194,
+     "digits_in_text": 4,
+     "dropped_raw_total": 8,
+     "dropped_raw_letters_marks_digits": 4,
+     "lines_losing_letters_marks_digits_raw": 1,
+     "latin_letters_spoken_by_espeak_fallback": 0,
+     "lines_with_latin_runs": 0,
+     "dropped_after_prenormalize_total": 4,
+     "dropped_after_prenormalize_letters_marks_digits": 0,
+     "missing_raw": [
+      {
+       "char": "།",
+       "U+": "0F0D",
+       "name": "TIBETAN MARK SHAD",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "༠",
+       "U+": "0F20",
+       "name": "TIBETAN DIGIT ZERO",
+       "category": "Nd",
+       "count": 2
+      },
+      {
+       "char": "༢",
+       "U+": "0F22",
+       "name": "TIBETAN DIGIT TWO",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "༥",
+       "U+": "0F25",
+       "name": "TIBETAN DIGIT FIVE",
+       "category": "Nd",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": "།",
+       "U+": "0F0D",
+       "name": "TIBETAN MARK SHAD",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 1
+      }
+     ]
+    }
+   }
+  },
+  "mya": {
+   "vocab_size": 57,
+   "blank_token": "်",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "nonspace_chars": 146616,
+     "digits_in_text": 927,
+     "dropped_raw_total": 5784,
+     "dropped_raw_letters_marks_digits": 2745,
+     "lines_losing_letters_marks_digits_raw": 334,
+     "latin_letters_spoken_by_espeak_fallback": 1804,
+     "lines_with_latin_runs": 176,
+     "dropped_after_prenormalize_total": 2223,
+     "dropped_after_prenormalize_letters_marks_digits": 14,
+     "missing_raw": [
+      {
+       "char": "။",
+       "U+": "104B",
+       "name": "MYANMAR SIGN SECTION",
+       "category": "Po",
+       "count": 1108
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 470
+      },
+      {
+       "char": "၏",
+       "U+": "104F",
+       "name": "MYANMAR SYMBOL GENITIVE",
+       "category": "Po",
+       "count": 423
+      },
+      {
+       "char": "၊",
+       "U+": "104A",
+       "name": "MYANMAR SIGN LITTLE SECTION",
+       "category": "Po",
+       "count": 352
+      },
+      {
+       "char": "၀",
+       "U+": "1040",
+       "name": "MYANMAR DIGIT ZERO",
+       "category": "Nd",
+       "count": 235
+      },
+      {
+       "char": "၎",
+       "U+": "104E",
+       "name": "MYANMAR SYMBOL AFOREMENTIONED",
+       "category": "Po",
+       "count": 204
+      },
+      {
+       "char": "a",
+       "U+": "0061",
+       "name": "LATIN SMALL LETTER A",
+       "category": "Ll",
+       "count": 200
+      },
+      {
+       "char": "၁",
+       "U+": "1041",
+       "name": "MYANMAR DIGIT ONE",
+       "category": "Nd",
+       "count": 169
+      },
+      {
+       "char": "e",
+       "U+": "0065",
+       "name": "LATIN SMALL LETTER E",
+       "category": "Ll",
+       "count": 154
+      },
+      {
+       "char": "n",
+       "U+": "006E",
+       "name": "LATIN SMALL LETTER N",
+       "category": "Ll",
+       "count": 136
+      },
+      {
+       "char": "r",
+       "U+": "0072",
+       "name": "LATIN SMALL LETTER R",
+       "category": "Ll",
+       "count": 133
+      },
+      {
+       "char": "၍",
+       "U+": "104D",
+       "name": "MYANMAR SYMBOL COMPLETED",
+       "category": "Po",
+       "count": 127
+      },
+      {
+       "char": "o",
+       "U+": "006F",
+       "name": "LATIN SMALL LETTER O",
+       "category": "Ll",
+       "count": 123
+      },
+      {
+       "char": "i",
+       "U+": "0069",
+       "name": "LATIN SMALL LETTER I",
+       "category": "Ll",
+       "count": 121
+      },
+      {
+       "char": "၂",
+       "U+": "1042",
+       "name": "MYANMAR DIGIT TWO",
+       "category": "Nd",
+       "count": 115
+      },
+      {
+       "char": "s",
+       "U+": "0073",
+       "name": "LATIN SMALL LETTER S",
+       "category": "Ll",
+       "count": 112
+      },
+      {
+       "char": "t",
+       "U+": "0074",
+       "name": "LATIN SMALL LETTER T",
+       "category": "Ll",
+       "count": 104
+      },
+      {
+       "char": "l",
+       "U+": "006C",
+       "name": "LATIN SMALL LETTER L",
+       "category": "Ll",
+       "count": 93
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 88
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 88
+      },
+      {
+       "char": "၉",
+       "U+": "1049",
+       "name": "MYANMAR DIGIT NINE",
+       "category": "Nd",
+       "count": 79
+      },
+      {
+       "char": "c",
+       "U+": "0063",
+       "name": "LATIN SMALL LETTER C",
+       "category": "Ll",
+       "count": 70
+      },
+      {
+       "char": "၄",
+       "U+": "1044",
+       "name": "MYANMAR DIGIT FOUR",
+       "category": "Nd",
+       "count": 67
+      },
+      {
+       "char": "m",
+       "U+": "006D",
+       "name": "LATIN SMALL LETTER M",
+       "category": "Ll",
+       "count": 67
+      },
+      {
+       "char": "h",
+       "U+": "0068",
+       "name": "LATIN SMALL LETTER H",
+       "category": "Ll",
+       "count": 66
+      },
+      {
+       "char": "d",
+       "U+": "0064",
+       "name": "LATIN SMALL LETTER D",
+       "category": "Ll",
+       "count": 66
+      },
+      {
+       "char": "၅",
+       "U+": "1045",
+       "name": "MYANMAR DIGIT FIVE",
+       "category": "Nd",
+       "count": 62
+      },
+      {
+       "char": "၃",
+       "U+": "1043",
+       "name": "MYANMAR DIGIT THREE",
+       "category": "Nd",
+       "count": 61
+      },
+      {
+       "char": "u",
+       "U+": "0075",
+       "name": "LATIN SMALL LETTER U",
+       "category": "Ll",
+       "count": 57
+      },
+      {
+       "char": "g",
+       "U+": "0067",
+       "name": "LATIN SMALL LETTER G",
+       "category": "Ll",
+       "count": 54
+      },
+      {
+       "char": "၆",
+       "U+": "1046",
+       "name": "MYANMAR DIGIT SIX",
+       "category": "Nd",
+       "count": 54
+      },
+      {
+       "char": "p",
+       "U+": "0070",
+       "name": "LATIN SMALL LETTER P",
+       "category": "Ll",
+       "count": 50
+      },
+      {
+       "char": "၈",
+       "U+": "1048",
+       "name": "MYANMAR DIGIT EIGHT",
+       "category": "Nd",
+       "count": 49
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 47
+      },
+      {
+       "char": "k",
+       "U+": "006B",
+       "name": "LATIN SMALL LETTER K",
+       "category": "Ll",
+       "count": 46
+      },
+      {
+       "char": "၌",
+       "U+": "104C",
+       "name": "MYANMAR SYMBOL LOCATIVE",
+       "category": "Po",
+       "count": 41
+      },
+      {
+       "char": "၇",
+       "U+": "1047",
+       "name": "MYANMAR DIGIT SEVEN",
+       "category": "Nd",
+       "count": 36
+      },
+      {
+       "char": "b",
+       "U+": "0062",
+       "name": "LATIN SMALL LETTER B",
+       "category": "Ll",
+       "count": 36
+      },
+      {
+       "char": "y",
+       "U+": "0079",
+       "name": "LATIN SMALL LETTER Y",
+       "category": "Ll",
+       "count": 31
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 24
+      },
+      {
+       "char": "w",
+       "U+": "0077",
+       "name": "LATIN SMALL LETTER W",
+       "category": "Ll",
+       "count": 22
+      },
+      {
+       "char": "v",
+       "U+": "0076",
+       "name": "LATIN SMALL LETTER V",
+       "category": "Ll",
+       "count": 20
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 19
+      },
+      {
+       "char": "f",
+       "U+": "0066",
+       "name": "LATIN SMALL LETTER F",
+       "category": "Ll",
+       "count": 17
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 11
+      },
+      {
+       "char": "j",
+       "U+": "006A",
+       "name": "LATIN SMALL LETTER J",
+       "category": "Ll",
+       "count": 9
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 7
+      },
+      {
+       "char": "q",
+       "U+": "0071",
+       "name": "LATIN SMALL LETTER Q",
+       "category": "Ll",
+       "count": 7
+      },
+      {
+       "char": "x",
+       "U+": "0078",
+       "name": "LATIN SMALL LETTER X",
+       "category": "Ll",
+       "count": 6
+      },
+      {
+       "char": "ဠ",
+       "U+": "1020",
+       "name": "MYANMAR LETTER LLA",
+       "category": "Lo",
+       "count": 6
+      },
+      {
+       "char": "“",
+       "U+": "201C",
+       "name": "LEFT DOUBLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 5
+      },
+      {
+       "char": "”",
+       "U+": "201D",
+       "name": "RIGHT DOUBLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 5
+      },
+      {
+       "char": "%",
+       "U+": "0025",
+       "name": "PERCENT SIGN",
+       "category": "Po",
+       "count": 4
+      },
+      {
+       "char": "$",
+       "U+": "0024",
+       "name": "DOLLAR SIGN",
+       "category": "Sc",
+       "count": 4
+      },
+      {
+       "char": "z",
+       "U+": "007A",
+       "name": "LATIN SMALL LETTER Z",
+       "category": "Ll",
+       "count": 4
+      },
+      {
+       "char": "‌",
+       "U+": "200C",
+       "name": "ZERO WIDTH NON-JOINER",
+       "category": "Cf",
+       "count": 3
+      },
+      {
+       "char": "–",
+       "U+": "2013",
+       "name": "EN DASH",
+       "category": "Pd",
+       "count": 3
+      },
+      {
+       "char": "°",
+       "U+": "00B0",
+       "name": "DEGREE SIGN",
+       "category": "So",
+       "count": 2
+      },
+      {
+       "char": "õ",
+       "U+": "00F5",
+       "name": "LATIN SMALL LETTER O WITH TILDE",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "—",
+       "U+": "2014",
+       "name": "EM DASH",
+       "category": "Pd",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "‘",
+       "U+": "2018",
+       "name": "LEFT SINGLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 1
+      },
+      {
+       "char": "’",
+       "U+": "2019",
+       "name": "RIGHT SINGLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 1
+      },
+      {
+       "char": "£",
+       "U+": "00A3",
+       "name": "POUND SIGN",
+       "category": "Sc",
+       "count": 1
+      },
+      {
+       "char": "ú",
+       "U+": "00FA",
+       "name": "LATIN SMALL LETTER U WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "í",
+       "U+": "00ED",
+       "name": "LATIN SMALL LETTER I WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "ó",
+       "U+": "00F3",
+       "name": "LATIN SMALL LETTER O WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": "။",
+       "U+": "104B",
+       "name": "MYANMAR SIGN SECTION",
+       "category": "Po",
+       "count": 1108
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 470
+      },
+      {
+       "char": "၊",
+       "U+": "104A",
+       "name": "MYANMAR SIGN LITTLE SECTION",
+       "category": "Po",
+       "count": 352
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 88
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 88
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 47
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 11
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 8
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 7
+      },
+      {
+       "char": "ဠ",
+       "U+": "1020",
+       "name": "MYANMAR LETTER LLA",
+       "category": "Lo",
+       "count": 6
+      },
+      {
+       "char": "“",
+       "U+": "201C",
+       "name": "LEFT DOUBLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 5
+      },
+      {
+       "char": "”",
+       "U+": "201D",
+       "name": "RIGHT DOUBLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 5
+      },
+      {
+       "char": "%",
+       "U+": "0025",
+       "name": "PERCENT SIGN",
+       "category": "Po",
+       "count": 4
+      },
+      {
+       "char": "$",
+       "U+": "0024",
+       "name": "DOLLAR SIGN",
+       "category": "Sc",
+       "count": 4
+      },
+      {
+       "char": "‌",
+       "U+": "200C",
+       "name": "ZERO WIDTH NON-JOINER",
+       "category": "Cf",
+       "count": 3
+      },
+      {
+       "char": "–",
+       "U+": "2013",
+       "name": "EN DASH",
+       "category": "Pd",
+       "count": 3
+      },
+      {
+       "char": "°",
+       "U+": "00B0",
+       "name": "DEGREE SIGN",
+       "category": "So",
+       "count": 2
+      },
+      {
+       "char": "õ",
+       "U+": "00F5",
+       "name": "LATIN SMALL LETTER O WITH TILDE",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "—",
+       "U+": "2014",
+       "name": "EM DASH",
+       "category": "Pd",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "‘",
+       "U+": "2018",
+       "name": "LEFT SINGLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 1
+      },
+      {
+       "char": "’",
+       "U+": "2019",
+       "name": "RIGHT SINGLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 1
+      },
+      {
+       "char": "£",
+       "U+": "00A3",
+       "name": "POUND SIGN",
+       "category": "Sc",
+       "count": 1
+      },
+      {
+       "char": "ú",
+       "U+": "00FA",
+       "name": "LATIN SMALL LETTER U WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "í",
+       "U+": "00ED",
+       "name": "LATIN SMALL LETTER I WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "ó",
+       "U+": "00F3",
+       "name": "LATIN SMALL LETTER O WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      }
+     ]
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "nonspace_chars": 13105,
+     "digits_in_text": 179,
+     "dropped_raw_total": 1861,
+     "dropped_raw_letters_marks_digits": 1681,
+     "lines_losing_letters_marks_digits_raw": 83,
+     "latin_letters_spoken_by_espeak_fallback": 1497,
+     "lines_with_latin_runs": 76,
+     "dropped_after_prenormalize_total": 171,
+     "dropped_after_prenormalize_letters_marks_digits": 5,
+     "missing_raw": [
+      {
+       "char": "a",
+       "U+": "0061",
+       "name": "LATIN SMALL LETTER A",
+       "category": "Ll",
+       "count": 172
+      },
+      {
+       "char": "e",
+       "U+": "0065",
+       "name": "LATIN SMALL LETTER E",
+       "category": "Ll",
+       "count": 135
+      },
+      {
+       "char": "o",
+       "U+": "006F",
+       "name": "LATIN SMALL LETTER O",
+       "category": "Ll",
+       "count": 131
+      },
+      {
+       "char": "r",
+       "U+": "0072",
+       "name": "LATIN SMALL LETTER R",
+       "category": "Ll",
+       "count": 118
+      },
+      {
+       "char": "n",
+       "U+": "006E",
+       "name": "LATIN SMALL LETTER N",
+       "category": "Ll",
+       "count": 110
+      },
+      {
+       "char": "။",
+       "U+": "104B",
+       "name": "MYANMAR SIGN SECTION",
+       "category": "Po",
+       "count": 103
+      },
+      {
+       "char": "i",
+       "U+": "0069",
+       "name": "LATIN SMALL LETTER I",
+       "category": "Ll",
+       "count": 102
+      },
+      {
+       "char": "l",
+       "U+": "006C",
+       "name": "LATIN SMALL LETTER L",
+       "category": "Ll",
+       "count": 90
+      },
+      {
+       "char": "s",
+       "U+": "0073",
+       "name": "LATIN SMALL LETTER S",
+       "category": "Ll",
+       "count": 88
+      },
+      {
+       "char": "t",
+       "U+": "0074",
+       "name": "LATIN SMALL LETTER T",
+       "category": "Ll",
+       "count": 73
+      },
+      {
+       "char": "d",
+       "U+": "0064",
+       "name": "LATIN SMALL LETTER D",
+       "category": "Ll",
+       "count": 48
+      },
+      {
+       "char": "p",
+       "U+": "0070",
+       "name": "LATIN SMALL LETTER P",
+       "category": "Ll",
+       "count": 48
+      },
+      {
+       "char": "c",
+       "U+": "0063",
+       "name": "LATIN SMALL LETTER C",
+       "category": "Ll",
+       "count": 46
+      },
+      {
+       "char": "h",
+       "U+": "0068",
+       "name": "LATIN SMALL LETTER H",
+       "category": "Ll",
+       "count": 45
+      },
+      {
+       "char": "m",
+       "U+": "006D",
+       "name": "LATIN SMALL LETTER M",
+       "category": "Ll",
+       "count": 41
+      },
+      {
+       "char": "u",
+       "U+": "0075",
+       "name": "LATIN SMALL LETTER U",
+       "category": "Ll",
+       "count": 39
+      },
+      {
+       "char": "g",
+       "U+": "0067",
+       "name": "LATIN SMALL LETTER G",
+       "category": "Ll",
+       "count": 39
+      },
+      {
+       "char": "၀",
+       "U+": "1040",
+       "name": "MYANMAR DIGIT ZERO",
+       "category": "Nd",
+       "count": 36
+      },
+      {
+       "char": "b",
+       "U+": "0062",
+       "name": "LATIN SMALL LETTER B",
+       "category": "Ll",
+       "count": 29
+      },
+      {
+       "char": "k",
+       "U+": "006B",
+       "name": "LATIN SMALL LETTER K",
+       "category": "Ll",
+       "count": 28
+      },
+      {
+       "char": "၁",
+       "U+": "1041",
+       "name": "MYANMAR DIGIT ONE",
+       "category": "Nd",
+       "count": 28
+      },
+      {
+       "char": "y",
+       "U+": "0079",
+       "name": "LATIN SMALL LETTER Y",
+       "category": "Ll",
+       "count": 25
+      },
+      {
+       "char": "v",
+       "U+": "0076",
+       "name": "LATIN SMALL LETTER V",
+       "category": "Ll",
+       "count": 23
+      },
+      {
+       "char": "၂",
+       "U+": "1042",
+       "name": "MYANMAR DIGIT TWO",
+       "category": "Nd",
+       "count": 21
+      },
+      {
+       "char": "f",
+       "U+": "0066",
+       "name": "LATIN SMALL LETTER F",
+       "category": "Ll",
+       "count": 20
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 20
+      },
+      {
+       "char": "w",
+       "U+": "0077",
+       "name": "LATIN SMALL LETTER W",
+       "category": "Ll",
+       "count": 18
+      },
+      {
+       "char": "၊",
+       "U+": "104A",
+       "name": "MYANMAR SIGN LITTLE SECTION",
+       "category": "Po",
+       "count": 16
+      },
+      {
+       "char": "j",
+       "U+": "006A",
+       "name": "LATIN SMALL LETTER J",
+       "category": "Ll",
+       "count": 16
+      },
+      {
+       "char": "၉",
+       "U+": "1049",
+       "name": "MYANMAR DIGIT NINE",
+       "category": "Nd",
+       "count": 15
+      },
+      {
+       "char": "၆",
+       "U+": "1046",
+       "name": "MYANMAR DIGIT SIX",
+       "category": "Nd",
+       "count": 12
+      },
+      {
+       "char": "၄",
+       "U+": "1044",
+       "name": "MYANMAR DIGIT FOUR",
+       "category": "Nd",
+       "count": 11
+      },
+      {
+       "char": "၅",
+       "U+": "1045",
+       "name": "MYANMAR DIGIT FIVE",
+       "category": "Nd",
+       "count": 11
+      },
+      {
+       "char": "၈",
+       "U+": "1048",
+       "name": "MYANMAR DIGIT EIGHT",
+       "category": "Nd",
+       "count": 8
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 8
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 7
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 7
+      },
+      {
+       "char": "1",
+       "U+": "0031",
+       "name": "DIGIT ONE",
+       "category": "Nd",
+       "count": 7
+      },
+      {
+       "char": "၇",
+       "U+": "1047",
+       "name": "MYANMAR DIGIT SEVEN",
+       "category": "Nd",
+       "count": 7
+      },
+      {
+       "char": "0",
+       "U+": "0030",
+       "name": "DIGIT ZERO",
+       "category": "Nd",
+       "count": 6
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 6
+      },
+      {
+       "char": "၃",
+       "U+": "1043",
+       "name": "MYANMAR DIGIT THREE",
+       "category": "Nd",
+       "count": 5
+      },
+      {
+       "char": "၏",
+       "U+": "104F",
+       "name": "MYANMAR SYMBOL GENITIVE",
+       "category": "Po",
+       "count": 5
+      },
+      {
+       "char": "z",
+       "U+": "007A",
+       "name": "LATIN SMALL LETTER Z",
+       "category": "Ll",
+       "count": 5
+      },
+      {
+       "char": "q",
+       "U+": "0071",
+       "name": "LATIN SMALL LETTER Q",
+       "category": "Ll",
+       "count": 4
+      },
+      {
+       "char": "x",
+       "U+": "0078",
+       "name": "LATIN SMALL LETTER X",
+       "category": "Ll",
+       "count": 4
+      },
+      {
+       "char": "2",
+       "U+": "0032",
+       "name": "DIGIT TWO",
+       "category": "Nd",
+       "count": 3
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "3",
+       "U+": "0033",
+       "name": "DIGIT THREE",
+       "category": "Nd",
+       "count": 2
+      },
+      {
+       "char": "9",
+       "U+": "0039",
+       "name": "DIGIT NINE",
+       "category": "Nd",
+       "count": 2
+      },
+      {
+       "char": "၍",
+       "U+": "104D",
+       "name": "MYANMAR SYMBOL COMPLETED",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "7",
+       "U+": "0037",
+       "name": "DIGIT SEVEN",
+       "category": "Nd",
+       "count": 2
+      },
+      {
+       "char": "6",
+       "U+": "0036",
+       "name": "DIGIT SIX",
+       "category": "Nd",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "%",
+       "U+": "0025",
+       "name": "PERCENT SIGN",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "8",
+       "U+": "0038",
+       "name": "DIGIT EIGHT",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": "ဃ",
+       "U+": "1003",
+       "name": "MYANMAR LETTER GHA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "၎",
+       "U+": "104E",
+       "name": "MYANMAR SYMBOL AFOREMENTIONED",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "ा",
+       "U+": "093E",
+       "name": "DEVANAGARI VOWEL SIGN AA",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "न",
+       "U+": "0928",
+       "name": "DEVANAGARI LETTER NA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ो",
+       "U+": "094B",
+       "name": "DEVANAGARI VOWEL SIGN O",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "ã",
+       "U+": "00E3",
+       "name": "LATIN SMALL LETTER A WITH TILDE",
+       "category": "Ll",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": "။",
+       "U+": "104B",
+       "name": "MYANMAR SIGN SECTION",
+       "category": "Po",
+       "count": 103
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 20
+      },
+      {
+       "char": "၊",
+       "U+": "104A",
+       "name": "MYANMAR SIGN LITTLE SECTION",
+       "category": "Po",
+       "count": 16
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 7
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 7
+      },
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 6
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "-",
+       "U+": "002D",
+       "name": "HYPHEN-MINUS",
+       "category": "Pd",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "%",
+       "U+": "0025",
+       "name": "PERCENT SIGN",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "ဃ",
+       "U+": "1003",
+       "name": "MYANMAR LETTER GHA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ा",
+       "U+": "093E",
+       "name": "DEVANAGARI VOWEL SIGN AA",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "न",
+       "U+": "0928",
+       "name": "DEVANAGARI LETTER NA",
+       "category": "Lo",
+       "count": 1
+      },
+      {
+       "char": "ो",
+       "U+": "094B",
+       "name": "DEVANAGARI VOWEL SIGN O",
+       "category": "Mc",
+       "count": 1
+      },
+      {
+       "char": "ã",
+       "U+": "00E3",
+       "name": "LATIN SMALL LETTER A WITH TILDE",
+       "category": "Ll",
+       "count": 1
+      }
+     ]
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "nonspace_chars": 144,
+     "digits_in_text": 4,
+     "dropped_raw_total": 7,
+     "dropped_raw_letters_marks_digits": 4,
+     "lines_losing_letters_marks_digits_raw": 1,
+     "latin_letters_spoken_by_espeak_fallback": 0,
+     "lines_with_latin_runs": 0,
+     "dropped_after_prenormalize_total": 3,
+     "dropped_after_prenormalize_letters_marks_digits": 0,
+     "missing_raw": [
+      {
+       "char": "။",
+       "U+": "104B",
+       "name": "MYANMAR SIGN SECTION",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "၀",
+       "U+": "1040",
+       "name": "MYANMAR DIGIT ZERO",
+       "category": "Nd",
+       "count": 2
+      },
+      {
+       "char": "၂",
+       "U+": "1042",
+       "name": "MYANMAR DIGIT TWO",
+       "category": "Nd",
+       "count": 1
+      },
+      {
+       "char": "၅",
+       "U+": "1045",
+       "name": "MYANMAR DIGIT FIVE",
+       "category": "Nd",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": "။",
+       "U+": "104B",
+       "name": "MYANMAR SIGN SECTION",
+       "category": "Po",
+       "count": 3
+      }
+     ]
+    }
+   }
+  },
+  "zlm": {
+   "vocab_size": 34,
+   "blank_token": "y",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "nonspace_chars": 122162,
+     "digits_in_text": 929,
+     "dropped_raw_total": 3239,
+     "dropped_raw_letters_marks_digits": 692,
+     "lines_losing_letters_marks_digits_raw": 332,
+     "latin_letters_spoken_by_espeak_fallback": 0,
+     "lines_with_latin_runs": 0,
+     "dropped_after_prenormalize_total": 2499,
+     "dropped_after_prenormalize_letters_marks_digits": 0,
+     "missing_raw": [
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 1128
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 992
+      },
+      {
+       "char": "v",
+       "U+": "0076",
+       "name": "LATIN SMALL LETTER V",
+       "category": "Ll",
+       "count": 197
+      },
+      {
+       "char": "1",
+       "U+": "0031",
+       "name": "DIGIT ONE",
+       "category": "Nd",
+       "count": 172
+      },
+      {
+       "char": "2",
+       "U+": "0032",
+       "name": "DIGIT TWO",
+       "category": "Nd",
+       "count": 114
+      },
+      {
+       "char": "“",
+       "U+": "201C",
+       "name": "LEFT DOUBLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 87
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 84
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 83
+      },
+      {
+       "char": "9",
+       "U+": "0039",
+       "name": "DIGIT NINE",
+       "category": "Nd",
+       "count": 82
+      },
+      {
+       "char": "”",
+       "U+": "201D",
+       "name": "RIGHT DOUBLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 81
+      },
+      {
+       "char": "8",
+       "U+": "0038",
+       "name": "DIGIT EIGHT",
+       "category": "Nd",
+       "count": 49
+      },
+      {
+       "char": "7",
+       "U+": "0037",
+       "name": "DIGIT SEVEN",
+       "category": "Nd",
+       "count": 37
+      },
+      {
+       "char": "x",
+       "U+": "0078",
+       "name": "LATIN SMALL LETTER X",
+       "category": "Ll",
+       "count": 27
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 20
+      },
+      {
+       "char": ";",
+       "U+": "003B",
+       "name": "SEMICOLON",
+       "category": "Po",
+       "count": 18
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 15
+      },
+      {
+       "char": "$",
+       "U+": "0024",
+       "name": "DOLLAR SIGN",
+       "category": "Sc",
+       "count": 6
+      },
+      {
+       "char": "?",
+       "U+": "003F",
+       "name": "QUESTION MARK",
+       "category": "Po",
+       "count": 5
+      },
+      {
+       "char": "%",
+       "U+": "0025",
+       "name": "PERCENT SIGN",
+       "category": "Po",
+       "count": 4
+      },
+      {
+       "char": "!",
+       "U+": "0021",
+       "name": "EXCLAMATION MARK",
+       "category": "Po",
+       "count": 4
+      },
+      {
+       "char": "&",
+       "U+": "0026",
+       "name": "AMPERSAND",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "’",
+       "U+": "2019",
+       "name": "RIGHT SINGLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 3
+      },
+      {
+       "char": "°",
+       "U+": "00B0",
+       "name": "DEGREE SIGN",
+       "category": "So",
+       "count": 3
+      },
+      {
+       "char": "ü",
+       "U+": "00FC",
+       "name": "LATIN SMALL LETTER U WITH DIAERESIS",
+       "category": "Ll",
+       "count": 3
+      },
+      {
+       "char": "ç",
+       "U+": "00E7",
+       "name": "LATIN SMALL LETTER C WITH CEDILLA",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "—",
+       "U+": "2014",
+       "name": "EM DASH",
+       "category": "Pd",
+       "count": 2
+      },
+      {
+       "char": "õ",
+       "U+": "00F5",
+       "name": "LATIN SMALL LETTER O WITH TILDE",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "í",
+       "U+": "00ED",
+       "name": "LATIN SMALL LETTER I WITH ACUTE",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "é",
+       "U+": "00E9",
+       "name": "LATIN SMALL LETTER E WITH ACUTE",
+       "category": "Ll",
+       "count": 2
+      },
+      {
+       "char": "<",
+       "U+": "003C",
+       "name": "LESS-THAN SIGN",
+       "category": "Sm",
+       "count": 2
+      },
+      {
+       "char": ">",
+       "U+": "003E",
+       "name": "GREATER-THAN SIGN",
+       "category": "Sm",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "ã",
+       "U+": "00E3",
+       "name": "LATIN SMALL LETTER A WITH TILDE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "£",
+       "U+": "00A3",
+       "name": "POUND SIGN",
+       "category": "Sc",
+       "count": 1
+      },
+      {
+       "char": "ú",
+       "U+": "00FA",
+       "name": "LATIN SMALL LETTER U WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "ó",
+       "U+": "00F3",
+       "name": "LATIN SMALL LETTER O WITH ACUTE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "‚",
+       "U+": "201A",
+       "name": "SINGLE LOW-9 QUOTATION MARK",
+       "category": "Ps",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 1114
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 962
+      },
+      {
+       "char": "“",
+       "U+": "201C",
+       "name": "LEFT DOUBLE QUOTATION MARK",
+       "category": "Pi",
+       "count": 87
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 84
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 83
+      },
+      {
+       "char": "”",
+       "U+": "201D",
+       "name": "RIGHT DOUBLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 81
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 20
+      },
+      {
+       "char": ";",
+       "U+": "003B",
+       "name": "SEMICOLON",
+       "category": "Po",
+       "count": 18
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 15
+      },
+      {
+       "char": "$",
+       "U+": "0024",
+       "name": "DOLLAR SIGN",
+       "category": "Sc",
+       "count": 6
+      },
+      {
+       "char": "?",
+       "U+": "003F",
+       "name": "QUESTION MARK",
+       "category": "Po",
+       "count": 5
+      },
+      {
+       "char": "!",
+       "U+": "0021",
+       "name": "EXCLAMATION MARK",
+       "category": "Po",
+       "count": 4
+      },
+      {
+       "char": "&",
+       "U+": "0026",
+       "name": "AMPERSAND",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "’",
+       "U+": "2019",
+       "name": "RIGHT SINGLE QUOTATION MARK",
+       "category": "Pf",
+       "count": 3
+      },
+      {
+       "char": "°",
+       "U+": "00B0",
+       "name": "DEGREE SIGN",
+       "category": "So",
+       "count": 3
+      },
+      {
+       "char": "—",
+       "U+": "2014",
+       "name": "EM DASH",
+       "category": "Pd",
+       "count": 2
+      },
+      {
+       "char": "<",
+       "U+": "003C",
+       "name": "LESS-THAN SIGN",
+       "category": "Sm",
+       "count": 2
+      },
+      {
+       "char": ">",
+       "U+": "003E",
+       "name": "GREATER-THAN SIGN",
+       "category": "Sm",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "£",
+       "U+": "00A3",
+       "name": "POUND SIGN",
+       "category": "Sc",
+       "count": 1
+      },
+      {
+       "char": "‚",
+       "U+": "201A",
+       "name": "SINGLE LOW-9 QUOTATION MARK",
+       "category": "Ps",
+       "count": 1
+      }
+     ]
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "nonspace_chars": 12374,
+     "digits_in_text": 170,
+     "dropped_raw_total": 390,
+     "dropped_raw_letters_marks_digits": 127,
+     "lines_losing_letters_marks_digits_raw": 59,
+     "latin_letters_spoken_by_espeak_fallback": 0,
+     "lines_with_latin_runs": 0,
+     "dropped_after_prenormalize_total": 257,
+     "dropped_after_prenormalize_letters_marks_digits": 0,
+     "missing_raw": [
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 113
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 99
+      },
+      {
+       "char": "1",
+       "U+": "0031",
+       "name": "DIGIT ONE",
+       "category": "Nd",
+       "count": 33
+      },
+      {
+       "char": "v",
+       "U+": "0076",
+       "name": "LATIN SMALL LETTER V",
+       "category": "Ll",
+       "count": 31
+      },
+      {
+       "char": "2",
+       "U+": "0032",
+       "name": "DIGIT TWO",
+       "category": "Nd",
+       "count": 22
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 20
+      },
+      {
+       "char": "9",
+       "U+": "0039",
+       "name": "DIGIT NINE",
+       "category": "Nd",
+       "count": 17
+      },
+      {
+       "char": "8",
+       "U+": "0038",
+       "name": "DIGIT EIGHT",
+       "category": "Nd",
+       "count": 9
+      },
+      {
+       "char": "7",
+       "U+": "0037",
+       "name": "DIGIT SEVEN",
+       "category": "Nd",
+       "count": 8
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 7
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 5
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 5
+      },
+      {
+       "char": "x",
+       "U+": "0078",
+       "name": "LATIN SMALL LETTER X",
+       "category": "Ll",
+       "count": 4
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "⁇",
+       "U+": "2047",
+       "name": "DOUBLE QUESTION MARK",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "$",
+       "U+": "0024",
+       "name": "DOLLAR SIGN",
+       "category": "Sc",
+       "count": 2
+      },
+      {
+       "char": "ç",
+       "U+": "00E7",
+       "name": "LATIN SMALL LETTER C WITH CEDILLA",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": "%",
+       "U+": "0025",
+       "name": "PERCENT SIGN",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": ";",
+       "U+": "003B",
+       "name": "SEMICOLON",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "&",
+       "U+": "0026",
+       "name": "AMPERSAND",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "°",
+       "U+": "00B0",
+       "name": "DEGREE SIGN",
+       "category": "So",
+       "count": 1
+      },
+      {
+       "char": "ã",
+       "U+": "00E3",
+       "name": "LATIN SMALL LETTER A WITH TILDE",
+       "category": "Ll",
+       "count": 1
+      },
+      {
+       "char": "ü",
+       "U+": "00FC",
+       "name": "LATIN SMALL LETTER U WITH DIAERESIS",
+       "category": "Ll",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 110
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 97
+      },
+      {
+       "char": "\"",
+       "U+": "0022",
+       "name": "QUOTATION MARK",
+       "category": "Po",
+       "count": 20
+      },
+      {
+       "char": ":",
+       "U+": "003A",
+       "name": "COLON",
+       "category": "Po",
+       "count": 7
+      },
+      {
+       "char": "(",
+       "U+": "0028",
+       "name": "LEFT PARENTHESIS",
+       "category": "Ps",
+       "count": 5
+      },
+      {
+       "char": ")",
+       "U+": "0029",
+       "name": "RIGHT PARENTHESIS",
+       "category": "Pe",
+       "count": 5
+      },
+      {
+       "char": "/",
+       "U+": "002F",
+       "name": "SOLIDUS",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": "⁇",
+       "U+": "2047",
+       "name": "DOUBLE QUESTION MARK",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "$",
+       "U+": "0024",
+       "name": "DOLLAR SIGN",
+       "category": "Sc",
+       "count": 2
+      },
+      {
+       "char": "+",
+       "U+": "002B",
+       "name": "PLUS SIGN",
+       "category": "Sm",
+       "count": 1
+      },
+      {
+       "char": ";",
+       "U+": "003B",
+       "name": "SEMICOLON",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "&",
+       "U+": "0026",
+       "name": "AMPERSAND",
+       "category": "Po",
+       "count": 1
+      },
+      {
+       "char": "[",
+       "U+": "005B",
+       "name": "LEFT SQUARE BRACKET",
+       "category": "Ps",
+       "count": 1
+      },
+      {
+       "char": "]",
+       "U+": "005D",
+       "name": "RIGHT SQUARE BRACKET",
+       "category": "Pe",
+       "count": 1
+      },
+      {
+       "char": "°",
+       "U+": "00B0",
+       "name": "DEGREE SIGN",
+       "category": "So",
+       "count": 1
+      }
+     ]
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "nonspace_chars": 139,
+     "digits_in_text": 4,
+     "dropped_raw_total": 6,
+     "dropped_raw_letters_marks_digits": 1,
+     "lines_losing_letters_marks_digits_raw": 1,
+     "latin_letters_spoken_by_espeak_fallback": 0,
+     "lines_with_latin_runs": 0,
+     "dropped_after_prenormalize_total": 4,
+     "dropped_after_prenormalize_letters_marks_digits": 0,
+     "missing_raw": [
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 2
+      },
+      {
+       "char": "2",
+       "U+": "0032",
+       "name": "DIGIT TWO",
+       "category": "Nd",
+       "count": 1
+      }
+     ],
+     "missing_after_prenormalize": [
+      {
+       "char": ".",
+       "U+": "002E",
+       "name": "FULL STOP",
+       "category": "Po",
+       "count": 3
+      },
+      {
+       "char": ",",
+       "U+": "002C",
+       "name": "COMMA",
+       "category": "Po",
+       "count": 1
+      }
+     ]
+    }
+   }
+  }
+ },
+ "piper": {
+  "ne_NP-chitwan-medium": {
+   "espeak_voice": "ne",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 190988,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 444,
+      "ne": 444
+     },
+     "lines_with_language_switch": 277
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 19853,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 17,
+      "ne": 17
+     },
+     "lines_with_language_switch": 10
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 245,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "ne_NP-google-x_low": {
+   "espeak_voice": "ne",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 191287,
+     "missing_phonemes_total": 5549,
+     "missing_phonemes": [
+      {
+       "phoneme": "ʰ",
+       "U+": "02B0",
+       "count": 5092
+      },
+      {
+       "phoneme": "̃",
+       "U+": "0303",
+       "count": 457
+      }
+     ],
+     "language_switch_flags": {
+      "en": 444,
+      "ne": 444
+     },
+     "lines_with_language_switch": 277
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 19866,
+     "missing_phonemes_total": 570,
+     "missing_phonemes": [
+      {
+       "phoneme": "ʰ",
+       "U+": "02B0",
+       "count": 539
+      },
+      {
+       "phoneme": "̃",
+       "U+": "0303",
+       "count": 31
+      }
+     ],
+     "language_switch_flags": {
+      "en": 17,
+      "ne": 17
+     },
+     "lines_with_language_switch": 10
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 245,
+     "missing_phonemes_total": 8,
+     "missing_phonemes": [
+      {
+       "phoneme": "ʰ",
+       "U+": "02B0",
+       "count": 7
+      },
+      {
+       "phoneme": "̃",
+       "U+": "0303",
+       "count": 1
+      }
+     ],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "ur_PK-fasih-medium": {
+   "espeak_voice": "ur",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 188693,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 89,
+      "ur": 89
+     },
+     "lines_with_language_switch": 69
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 19762,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 11,
+      "ur": 11
+     },
+     "lines_with_language_switch": 8
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 253,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "af_ZA-google-medium": {
+   "espeak_voice": "af",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 152128,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "af": 143,
+      "en": 142,
+      "fr": 1
+     },
+     "lines_with_language_switch": 118
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 16399,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "af": 51,
+      "en": 50,
+      "fr": 1
+     },
+     "lines_with_language_switch": 37
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 193,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "sw_CD-lanfrica-medium": {
+   "espeak_voice": "sw",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 155898,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 11,
+      "sw": 11
+     },
+     "lines_with_language_switch": 11
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 16829,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 3,
+      "sw": 3
+     },
+     "lines_with_language_switch": 3
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 198,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "fr_FR-siwis-medium": {
+   "espeak_voice": "fr",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 144354,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 223,
+      "fr": 223
+     },
+     "lines_with_language_switch": 164
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 14846,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 49,
+      "fr": 49
+     },
+     "lines_with_language_switch": 36
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 170,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "fr_FR-siwis-low": {
+   "espeak_voice": "fr",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 144419,
+     "missing_phonemes_total": 6550,
+     "missing_phonemes": [
+      {
+       "phoneme": "̃",
+       "U+": "0303",
+       "count": 6550
+      }
+     ],
+     "language_switch_flags": {
+      "en": 223,
+      "fr": 223
+     },
+     "lines_with_language_switch": 164
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 14863,
+     "missing_phonemes_total": 618,
+     "missing_phonemes": [
+      {
+       "phoneme": "̃",
+       "U+": "0303",
+       "count": 618
+      }
+     ],
+     "language_switch_flags": {
+      "en": 49,
+      "fr": 49
+     },
+     "lines_with_language_switch": 36
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 170,
+     "missing_phonemes_total": 10,
+     "missing_phonemes": [
+      {
+       "phoneme": "̃",
+       "U+": "0303",
+       "count": 10
+      }
+     ],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "si_LK-google-medium": {
+   "espeak_voice": "si",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 189473,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 97,
+      "si": 97
+     },
+     "lines_with_language_switch": 75
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 19231,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 26,
+      "si": 26
+     },
+     "lines_with_language_switch": 17
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 240,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "vi_VN-vais1000-medium": {
+   "espeak_voice": "vi",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 189525,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 843,
+      "vi": 843
+     },
+     "lines_with_language_switch": 449
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 19055,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {
+      "en": 145,
+      "vi": 145
+     },
+     "lines_with_language_switch": 76
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 246,
+     "missing_phonemes_total": 0,
+     "missing_phonemes": [],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  },
+  "vi_VN-25hours_single-low": {
+   "espeak_voice": "vi",
+   "phoneme_type": "espeak",
+   "espeak_voice_available": true,
+   "espeak_data": "/usr/local/lib/python3.11/site-packages/piper_tts/espeak-ng-data",
+   "texts": {
+    "flores_dev_refs": {
+     "lines": 997,
+     "phonemes": 189790,
+     "missing_phonemes_total": 19015,
+     "missing_phonemes": [
+      {
+       "phoneme": "2",
+       "U+": "0032",
+       "count": 5391
+      },
+      {
+       "phoneme": "6",
+       "U+": "0036",
+       "count": 5126
+      },
+      {
+       "phoneme": "̪",
+       "U+": "032A",
+       "count": 3695
+      },
+      {
+       "phoneme": "4",
+       "U+": "0034",
+       "count": 3100
+      },
+      {
+       "phoneme": "5",
+       "U+": "0035",
+       "count": 1352
+      },
+      {
+       "phoneme": "7",
+       "U+": "0037",
+       "count": 200
+      },
+      {
+       "phoneme": "1",
+       "U+": "0031",
+       "count": 151
+      }
+     ],
+     "language_switch_flags": {
+      "en": 843,
+      "vi": 843
+     },
+     "lines_with_language_switch": 449
+    },
+    "nllb_int8_flores_dev_first100": {
+     "lines": 100,
+     "phonemes": 19108,
+     "missing_phonemes_total": 1801,
+     "missing_phonemes": [
+      {
+       "phoneme": "2",
+       "U+": "0032",
+       "count": 494
+      },
+      {
+       "phoneme": "6",
+       "U+": "0036",
+       "count": 465
+      },
+      {
+       "phoneme": "̪",
+       "U+": "032A",
+       "count": 339
+      },
+      {
+       "phoneme": "4",
+       "U+": "0034",
+       "count": 305
+      },
+      {
+       "phoneme": "5",
+       "U+": "0035",
+       "count": 139
+      },
+      {
+       "phoneme": "7",
+       "U+": "0037",
+       "count": 42
+      },
+      {
+       "phoneme": "1",
+       "U+": "0031",
+       "count": 17
+      }
+     ],
+     "language_switch_flags": {
+      "en": 145,
+      "vi": 145
+     },
+     "lines_with_language_switch": 76
+    },
+    "nllb_int8_test_sentences": {
+     "lines": 3,
+     "phonemes": 246,
+     "missing_phonemes_total": 25,
+     "missing_phonemes": [
+      {
+       "phoneme": "2",
+       "U+": "0032",
+       "count": 9
+      },
+      {
+       "phoneme": "4",
+       "U+": "0034",
+       "count": 5
+      },
+      {
+       "phoneme": "6",
+       "U+": "0036",
+       "count": 5
+      },
+      {
+       "phoneme": "̪",
+       "U+": "032A",
+       "count": 4
+      },
+      {
+       "phoneme": "5",
+       "U+": "0035",
+       "count": 1
+      },
+      {
+       "phoneme": "1",
+       "U+": "0031",
+       "count": 1
+      }
+     ],
+     "language_switch_flags": {},
+     "lines_with_language_switch": 0
+    }
+   }
+  }
+ },
+ "espeak_cli": {
+  "npi_Deva": {
+   "voice": "ne",
+   "available": true
+  },
+  "dzo_Tibt": {
+   "voice": null,
+   "available": false
+  },
+  "urd_Arab": {
+   "voice": "ur",
+   "available": true
+  },
+  "afr_Latn": {
+   "voice": "af",
+   "available": true
+  },
+  "swh_Latn": {
+   "voice": "sw",
+   "available": true
+  },
+  "fra_Latn": {
+   "voice": "fr-fr",
+   "available": true
+  },
+  "zsm_Latn": {
+   "voice": "ms",
+   "available": true
+  },
+  "mya_Mymr": {
+   "voice": "my",
+   "available": true
+  },
+  "sin_Sinh": {
+   "voice": "si",
+   "available": true
+  },
+  "vie_Latn": {
+   "voice": "vi",
+   "available": true
+  }
+ }
+}

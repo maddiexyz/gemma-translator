@@ -1,0 +1,186 @@
+{
+ "what": "Cited facts used by bench/build_report.py. Every number in the report text comes from this file or from a results file; each fact names its source. 'kind': research = published source re-checked by a verifier; derived = arithmetic on cited inputs; report = edge_s2st/REPORT.md.",
+ "speech_expansion": {
+  "kind": "research",
+  "source": "research/SYNTHESIS.md 'Target speech expansion' (FLEURS median target/English speech-duration ratios)",
+  "ratios": {
+   "swh_Latn": 1.53,
+   "mya_Mymr": 1.47,
+   "zsm_Latn": 1.25,
+   "npi_Deva": 1.19,
+   "fra_Latn": 1.15,
+   "urd_Arab": 1.14,
+   "vie_Latn": 1.13
+  },
+  "speech_duty": 0.865,
+  "speech_duty_source": "research/SYNTHESIS.md 'TTS keep-up speed-up': S = 4.5 s speech, P = 0.7 s pause -> S/(S+P)",
+  "default_ratio": 1.0,
+  "default_note": "dz, af, si: no FLEURS ratio (not in FLEURS, or bimodal); a node must at least keep pace with the source (RTF <= about 1.0)"
+ },
+ "ap_clients": {
+  "kind": "research",
+  "source": "research/net_audio.md sec. 1.3 (Qiita 2026-04-29, RaspAP FAQ, RaspAP #462)",
+  "pi5_default_fw": 8,
+  "pi5_minimal_fw": 19,
+  "note": "no official Raspberry Pi or Infineon number found"
+ },
+ "mcast_to_unicast": {
+  "kind": "research",
+  "source": "research/net_audio.md sec. 1.6 (brcmfmac source, nl80211)",
+  "pi5_onboard_supported": false
+ },
+ "wifi_multicast": {
+  "kind": "research",
+  "source": "RFC 9119 sec. 3.1 (via research/net_audio.md sec. 2.1)",
+  "loss_note": "no ACKs for multicast; a loss rate of 5% or more is not uncommon; sent at the lowest basic rate; held until the next DTIM beacon if any station is in power save",
+  "dtim_worst_ms": 204.8,
+  "dtim_basis": "hostapd defaults beacon_int 100 TU x 1.024 ms x dtim_period 2 (derived)"
+ },
+ "cubie_a7z": {
+  "kind": "research",
+  "source": "research/voice_replacement/vr_target-board.md (Radxa product brief rev 1.3, docs.radxa.com, LinuxLinks, sbc-bench)",
+  "soc": "Allwinner A733",
+  "big_cores": 2,
+  "big_core": "Cortex-A76 up to 2.0 GHz",
+  "little_cores": 6,
+  "little_core": "Cortex-A55",
+  "ram_options_gb": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "ram_type": "LPDDR4/4x",
+  "npu_tops_int8": 3,
+  "wifi": "Quectel FCU760K, Wi-Fi 6 + BT 5.4, 2.4/5 GHz, 1x1, USB 2.0",
+  "audio": "no 3.5 mm jack or onboard codec; I2S0 on the 40-pin header (no documented overlay); USB-C; Micro HDMI",
+  "power_rating": "5 V via USB-C, rated 5V/1A",
+  "power_measured_w": {
+   "idle": 2.9,
+   "idle_headless": 2.2,
+   "full_cpu": 5.4
+  },
+  "kernels": "Radxa Debian 11 BSP 5.15; Armbian vendor 6.6.98 (Debian 13 / Ubuntu 26.04 minimal)",
+  "availability": "guaranteed until at least September 2034 (Radxa)",
+  "a76_vs_pi5_core": [
+   1.29,
+   1.33
+  ],
+  "a76_vs_pi5_basis": "sbc-bench 7-zip single thread, Cubie A7S (A733, LPDDR5) vs Pi 5 at 2.4 GHz"
+ },
+ "pi5": {
+  "kind": "research",
+  "source": "research/pi5_hw.md",
+  "cores": "4x Cortex-A76 @2.4 GHz",
+  "ram_options_gb": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "dram_bw_datasheet_gbs": 17.07,
+  "power_w": {
+   "idle": [
+    2.4,
+    3.3
+   ],
+   "stress": [
+    8.5,
+    9.8
+   ],
+   "inference": [
+    10.5,
+    13.9
+   ]
+  },
+  "supply": "5 V / 5 A USB-PD",
+  "throttle_c": [
+   80,
+   85
+  ],
+  "throttle_source": "research/pi5_hw.md (RPi docs: Arm cores throttled progressively between 80 and 85 C)"
+ },
+ "pi_zero2w": {
+  "kind": "research",
+  "source": "Raspberry Pi product information (via earlier session research)",
+  "cores": "4x Cortex-A53 @1.0 GHz",
+  "ram_mb": 512,
+  "radio": "CYW43436, 2.4 GHz only",
+  "audio": "no analogue audio jack"
+ },
+ "radxa_zero3w": {
+  "kind": "unverified",
+  "source": "not re-checked in this session",
+  "cores": "4x Cortex-A55 (RK3566)",
+  "note": "backup candidate; specs to be verified"
+ },
+ "jetson": {
+  "kind": "report",
+  "source": "REPORT.md sec. 1 and 6",
+  "floor_p50_s": 0.42,
+  "floor_p90_s": 0.69,
+  "bandwidth_gbs": 102,
+  "ruled_out_because": "hub size constraint (project decision)"
+ },
+ "pi5_hub_projection": {
+  "kind": "report",
+  "source": "REPORT.md sec. 1 (trace-driven projection, ratio 2.36-3.88)",
+  "median_text_latency_s": [
+   2.5,
+   4.1
+  ],
+  "p90_text_latency_s": [
+   3.7,
+   6.6
+  ],
+  "all10_p50_s": [
+   2.7,
+   4.6
+  ],
+  "all10_p90_s": [
+   4.1,
+   7.2
+  ]
+ },
+ "licences": {
+  "nllb": {
+   "model": "NLLB-200 (600M distilled, used for translation)",
+   "licence": "CC-BY-NC-4.0",
+   "source": "REPORT.md sec. 8"
+  },
+  "mms": {
+   "model": "MMS-TTS voices for dz, ms, my",
+   "licence": "CC-BY-NC-4.0",
+   "source": "tts/MANIFEST.json; huggingface.co/facebook/mms-tts-*"
+  },
+  "nemotron": {
+   "model": "NVIDIA Nemotron Speech Streaming EN 0.6B (ASR)",
+   "licence": "NVIDIA Open Model License",
+   "source": "REPORT.md sec. 8"
+  },
+  "piper": {
+   "model": "Piper engine (OHF-Voice/piper1-gpl, Python package piper-tts)",
+   "licence": "GPL-3.0 (engine code; voices carry their own licences)",
+   "source": "research/voice_replacement/vr_training-route.md (piper1-gpl LICENSING.md)"
+  },
+  "espeak": {
+   "model": "eSpeak NG",
+   "licence": "GPL-3.0",
+   "source": "research/voice_replacement/vr_espeak-fallback.md (GitHub API)"
+  },
+  "onnxruntime": {
+   "model": "ONNX Runtime",
+   "licence": "MIT",
+   "source": "unverified in this session"
+  }
+ },
+ "voices_needing_data": {
+  "kind": "research",
+  "source": "VOICE_PLAN.md",
+  "my": "OpenSLR-80, 4.11 h, 20 female speakers, CC BY-SA 4.0 -> multi-speaker Piper fine-tune",
+  "ms": "3.01 h single speaker (Malaya-Speech News), CC BY 4.0 'for research purposes' -> needs written permission, or commission a recording",
+  "dz": "no open single-speaker data; institution-held corpora; text-only until a voice exists"
+ }
+}

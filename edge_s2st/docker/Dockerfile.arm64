@@ -1,0 +1,64 @@
+# syntax=docker/dockerfile:1
+# edge-s2st:arm64 = the device RUNTIME for the Raspberry Pi 5 instruction set (linux/arm64,
+# Cortex-A76). No torch / transformers / ctranslate2 / onnx: models are exported and quantized on
+# the x86 dev image (edge-s2st:dev) and only executed here. It holds what the run-time modules
+# import: s2st/mt_nllb_ort2.py + mt_nllb_ort3.py (onnxruntime, sentencepiece, numpy), s2st/tts.py
+# (onnxruntime, piper-tts, espeak-ng CLI, soxr), s2st/asr.py (sherpa-onnx, onnxruntime,
+# moonshine-voice), server/ (aiohttp, numpy, soxr, psutil, libopus via ctypes, openssl CLI for the
+# optional self-signed https certificate), s2st/device.py (sounddevice + PortAudio for the ALSA mic
+# input, soundfile for wav input).
+# Python package versions are pinned to the ones in edge-s2st:dev / edge-s2st:asr (pip freeze of
+# 2026-12-16) so x86 and arm64 runs differ only in CPU kernels. --only-binary=:all: proves every
+# package ships an aarch64 wheel (nothing is compiled).
+#
+# Build (Git Bash, repo root; Docker Desktop's QEMU binfmt runs the arm64 RUN steps):
+#   docker buildx build --platform linux/arm64 -f edge_s2st/docker/Dockerfile.arm64 \
+#       -t edge-s2st:arm64 --load edge_s2st/docker
+# Run under emulation with exactly the Pi 5 feature set (fp asimd ... asimddp; no SVE/i8mm/bf16):
+#   MSYS_NO_PATHCONV=1 docker run --rm --platform linux/arm64 -e QEMU_CPU=cortex-a76 ... edge-s2st:arm64
+# (QEMU's default CPU is "max": SVE2, i8mm, bf16, SME2 ... which would send ONNX Runtime down kernel
+# paths a Pi 5 never takes. QEMU_CPU is also set below as the image default; a real arm64 host
+# ignores it.) Timings under QEMU are meaningless.
+
+# python:3.11-slim (3.11.18-slim-trixie, Debian 13) index digest as of 2026-12-16; the linux/arm64/v8
+# manifest is sha256:0c62af2243181e03e0725d7e69b09e5509fdf843d7d84d88b53b4617945ab02a.
+ARG BASE=python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+FROM ${BASE}
+
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    QEMU_CPU=cortex-a76
+
+# espeak-ng: espeak voices + English for Latin-script runs inside MMS (dzo/mya) audio
+# libsndfile1: soundfile fallback; libopus0: server Opus encoder (ctypes); libportaudio2: sounddevice
+# libgomp1: OpenMP runtime some wheels link against; openssl: server's optional https cert
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        espeak-ng libsndfile1 libopus0 libportaudio2 libgomp1 ca-certificates openssl procps \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --only-binary=:all: \
+        onnxruntime==1.32.0 flatbuffers==26.12.11 packaging==26.4 protobuf==7.37.0 \
+        sherpa-onnx==2.0.4 sherpa-onnx-core==2.0.4 \
+        sentencepiece==0.2.3 numpy==2.4.6 \
+        soundfile==0.14.0 cffi==2.1.1 pycparser==3.12 typing_extensions==4.16.0 \
+        soxr==1.2.0 \
+        aiohttp==3.14.5 aiohappyeyeballs==2.7.1 aiosignal==1.4.0 attrs==26.1.0 frozenlist==1.8.0 \
+        multidict==7.3.0 propcache==0.5.4 yarl==1.25.1 idna==3.22 \
+        piper-tts==1.9.2 pathvalidate==3.3.1 \
+        psutil==7.2.2 \
+        moonshine-voice==0.1.6 sounddevice==0.5.6 requests==2.34.2 tqdm==4.70.2 filelock==4.2.4 \
+        platformdirs==4.15.1 google-crc32c==1.9.1 certifi==2026.11.20 charset-normalizer==3.5.3 \
+        urllib3==2.8.1 \
+    && pip check \
+    && mkdir -p /opt/edge-s2st && pip freeze > /opt/edge-s2st/pip-freeze.txt
+
+# import smoke test (runs under QEMU during the build) + the version record kept in the image
+RUN python -c "import onnxruntime, sherpa_onnx, sentencepiece, numpy, soundfile, soxr, aiohttp, psutil, \
+sounddevice, piper_tts.voice, moonshine_voice.transcriber, ctypes.util; \
+print('onnxruntime', onnxruntime.__version__, onnxruntime.get_available_providers()); \
+print('sherpa_onnx', sherpa_onnx.__version__); print('libopus', ctypes.util.find_library('opus'))" \
+    && espeak-ng --version && openssl version \
+    && (uname -m; espeak-ng --version; openssl version; dpkg-query -W espeak-ng libespeak-ng1 libsndfile1 \
+        libopus0 libportaudio2 libgomp1 openssl) > /opt/edge-s2st/system-versions.txt
+
+WORKDIR /work
+CMD ["python", "-c", "print('edge-s2st arm64 runtime image')"]

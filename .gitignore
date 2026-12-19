@@ -23,3 +23,6 @@ server.log
 *.ogg
 *.flac
 coverage/
+
+# hub-and-node demo: per-run logs (sim/run_demo.sh)
+edge_s2st/results/sim/demo/

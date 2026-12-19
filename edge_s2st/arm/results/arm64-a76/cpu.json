@@ -1,0 +1,202 @@
+{
+ "tag": "arm64-a76",
+ "machine": "aarch64",
+ "QEMU_CPU": "cortex-a76",
+ "python": "3.11.18",
+ "onnxruntime": "1.32.0",
+ "cpuinfo_processors": 16,
+ "sched_affinity_cpus": 16,
+ "cpuinfo_first": {
+  "model name": "ARMv8 Processor rev 1 (v8l)",
+  "Features": "fp asimd aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp",
+  "CPU implementer": "0x41",
+  "CPU architecture": "8",
+  "CPU variant": "0x4",
+  "CPU part": "0xd0b",
+  "CPU revision": "1"
+ },
+ "hwcap": {
+  "AT_HWCAP": "0x119ffb",
+  "AT_HWCAP2": "0x0",
+  "decoded": [
+   "fp",
+   "asimd",
+   "aes",
+   "pmull",
+   "sha1",
+   "sha2",
+   "crc32",
+   "atomics",
+   "fphp",
+   "asimdhp",
+   "cpuid",
+   "asimdrdm",
+   "lrcpc",
+   "dcpop",
+   "asimddp"
+  ],
+  "decoded_equals_cpuinfo_features": true
+ },
+ "vs_pi5": {
+  "pi5_features": [
+   "fp",
+   "asimd",
+   "evtstrm",
+   "aes",
+   "pmull",
+   "sha1",
+   "sha2",
+   "crc32",
+   "atomics",
+   "fphp",
+   "asimdhp",
+   "cpuid",
+   "asimdrdm",
+   "lrcpc",
+   "dcpop",
+   "asimddp"
+  ],
+  "missing_vs_pi5": [
+   "evtstrm"
+  ],
+  "extra_vs_pi5": [],
+  "midr_matches_pi5_a76_r4p1": true,
+  "has": {
+   "asimddp": true,
+   "fphp": true,
+   "asimdhp": true,
+   "i8mm": false,
+   "bf16": false,
+   "sve": false,
+   "sve2": false,
+   "sme": false,
+   "sme2": false,
+   "asimdfhm": false
+  }
+ },
+ "onnxruntime_py": {
+  "version": "1.32.0",
+  "providers": [
+   "AzureExecutionProvider",
+   "CPUExecutionProvider"
+  ],
+  "device": "CPU",
+  "build_info": "ORT Build Info: git-branch=HEAD, git-commit-id=fab30a4, fp8-kv-cache=1, build type=Release",
+  "ep_devices": [
+   {
+    "ep_name": "CPUExecutionProvider",
+    "ep_vendor": "Microsoft",
+    "ep_metadata": {
+     "version": "1.32.0"
+    },
+    "ep_options": {},
+    "device": {
+     "type": "OrtHardwareDeviceType.CPU",
+     "vendor": "ARM",
+     "vendor_id": 5045,
+     "device_id": 0,
+     "metadata": {}
+    }
+   }
+  ]
+ },
+ "ort_verbose_session": {
+  "model": "/data/models/asr/sherpa-onnx-streaming-zipformer-en-20M-2023-02-17/joiner-epoch-99-avg-1.int8.onnx",
+  "returncode": 0,
+  "log_lines": 201,
+  "warning_or_error_lines": [],
+  "cpuinfo_init_failed_warning": false,
+  "cpu_related_lines": [
+   "2026-12-16 15:23:22.232667636 [I:onnxruntime:, inference_session.cc:778 TraceSessionOptions] Session Options {  execution_mode:0 execution_order:DEFAULT enable_profiling:0 optimized_model_filepath:\"\" enable_mem_pattern:1 enable_mem_reuse:1 enable_cpu_mem_arena:1 profile_file_prefix:onnxruntime_profile_ session_logid: session_log_severity_level:0 session_log_verbosity_level:1 max_num_graph_transformation_steps:10 graph_optimization_level:4 intra_op_param:OrtThreadPoolParams { thread_pool_size: 2 auto_set_affinity: 0 allow_spinning: 1 spin_duration_us: -1 spin_backoff_max: 1 dynamic_block_base_: 0 stack_size: 0 affinity_str:  set_denormal_as_zero: 0 } inter_op_param:OrtThreadPoolParams { thread_pool_size: 0 auto_set_affinity: 0 allow_spinning: 1 spin_duration_us: -1 spin_backoff_max: 1 dynamic_block_base_: 0 stack_size: 0 affinity_str:  set_denormal_as_zero: 0 } use_per_session_threads:1 thread_pool_allow_spinning:1 use_deterministic_compute:0 ep_selection_policy:0 config_options: {  } }",
+   "2026-12-16 15:23:22.358813752 [I:onnxruntime:Default, bfc_arena.cc:28 BFCArena] Creating BFCArena for Cpu with following configs: initial_chunk_size_bytes: 1048576 max_dead_bytes_per_chunk: 134217728 initial_growth_chunk_size_bytes: 2097152 max_power_of_two_extend_bytes: 1073741824 memory limit: 18446744073709551615 arena_extend_strategy: 0",
+   "2026-12-16 15:23:23.158509563 [V:onnxruntime:, graph_transformer_mgr.cc:55 ApplyTransformers] Applying graph transformer TransposeOptimizer_CPUExecutionProvider on step 1.",
+   "2026-12-16 15:23:23.160607388 [I:onnxruntime:, graph_transformer.cc:15 Apply] GraphTransformer TransposeOptimizer_CPUExecutionProvider modified: 0 with status: OK",
+   "2026-12-16 15:23:23.218390384 [V:onnxruntime:, graph_transformer_mgr.cc:49 ApplyTransformers] Skipping graph transformer TransposeOptimizer_CPUExecutionProvider on step 2 because it should only apply once.",
+   "2026-12-16 15:23:23.232708911 [V:onnxruntime:, graph_transformer_mgr.cc:55 ApplyTransformers] Applying graph transformer FuseFp16InitializerToFp32NodeTransformer on step 1.",
+   "2026-12-16 15:23:23.233334448 [I:onnxruntime:, graph_transformer.cc:15 Apply] GraphTransformer FuseFp16InitializerToFp32NodeTransformer modified: 0 with status: OK",
+   "2026-12-16 15:23:23.238409931 [V:onnxruntime:, session_state.cc:1601 VerifyEachNodeIsAssignedToAnEp]  All nodes placed on [CPUExecutionProvider]. Number of nodes: 3",
+   "2026-12-16 15:23:23.273918095 [I:onnxruntime:Default, bfc_arena.cc:281 Reserve] Reserving memory in BFCArena for Cpu size: 4",
+   "2026-12-16 15:23:23.275534436 [I:onnxruntime:Default, bfc_arena.cc:281 Reserve] Reserving memory in BFCArena for Cpu size: 1",
+   "2026-12-16 15:23:23.282418940 [I:onnxruntime:Default, bfc_arena.cc:281 Reserve] Reserving memory in BFCArena for Cpu size: 264192"
+  ],
+  "full_log": "/data/arm_check/arm64-a76/ort_verbose_session.log"
+ },
+ "bundled_ort_versions": {
+  "moonshine_voice.libs/libonnxruntime-ab8c4363.so.1": "1.23.2",
+  "moonshine_voice/libmoonshine.so": "1.23.2",
+  "sherpa_onnx/lib/_sherpa_onnx.cpython-311-aarch64-linux-gnu.so": "1.28.2",
+  "sherpa_onnx/lib/libonnxruntime.so": "1.28.2",
+  "sherpa_onnx/lib/libsherpa-onnx-c-api.so": "1.28.2",
+  "sherpa_onnx/lib/libsherpa-onnx-cxx-api.so": "1.28.2"
+ },
+ "bundled_libs_without_ort_api": [
+  "sherpa_onnx.libs/libasound-eeac1cd9.so.2.0.0"
+ ],
+ "ort_binary_kernel_strings": {
+  "moonshine_voice.libs/libonnxruntime-ab8c4363.so.1": {
+   "kleidiai": 0,
+   "neon_dotprod": 0,
+   "neon_i8mm": 0,
+   "sme2": 0,
+   "qsi8d32p4x4_qai4c32p4x4_8x4_neon_dotprod": 0,
+   "qai8dxp4x4_qsi4c32p4x4_16x4_neon_dotprod": 0,
+   "Failed to initialize PyTorch cpuinfo": 1
+  },
+  "moonshine_voice/libmoonshine.so": {
+   "kleidiai": 0,
+   "neon_dotprod": 0,
+   "neon_i8mm": 0,
+   "sme2": 0,
+   "qsi8d32p4x4_qai4c32p4x4_8x4_neon_dotprod": 0,
+   "qai8dxp4x4_qsi4c32p4x4_16x4_neon_dotprod": 0,
+   "Failed to initialize PyTorch cpuinfo": 0
+  },
+  "onnxruntime/capi/libonnxruntime.so.1.32.0": {
+   "kleidiai": 3,
+   "neon_dotprod": 6,
+   "neon_i8mm": 2,
+   "sme2": 11,
+   "qsi8d32p4x4_qai4c32p4x4_8x4_neon_dotprod": 1,
+   "qai8dxp4x4_qsi4c32p4x4_16x4_neon_dotprod": 1,
+   "Failed to initialize PyTorch cpuinfo": 1
+  },
+  "onnxruntime/capi/onnxruntime_pybind11_state.cpython-311-aarch64-linux-gnu.so": {
+   "kleidiai": 3,
+   "neon_dotprod": 6,
+   "neon_i8mm": 2,
+   "sme2": 11,
+   "qsi8d32p4x4_qai4c32p4x4_8x4_neon_dotprod": 1,
+   "qai8dxp4x4_qsi4c32p4x4_16x4_neon_dotprod": 1,
+   "Failed to initialize PyTorch cpuinfo": 1
+  },
+  "sherpa_onnx/lib/libonnxruntime.so": {
+   "kleidiai": 3,
+   "neon_dotprod": 49,
+   "neon_i8mm": 17,
+   "sme2": 75,
+   "qsi8d32p4x4_qai4c32p4x4_8x4_neon_dotprod": 0,
+   "qai8dxp4x4_qsi4c32p4x4_16x4_neon_dotprod": 16,
+   "Failed to initialize PyTorch cpuinfo": 1
+  }
+ },
+ "sherpa_debug": {
+  "returncode": 0,
+  "log_lines": 47,
+  "cpu_related_lines": [],
+  "full_log": "/data/arm_check/arm64-a76/sherpa_debug.log"
+ },
+ "versions": {
+  "numpy": "2.4.6",
+  "sherpa_onnx": "2.0.4",
+  "sentencepiece": "0.2.3",
+  "soundfile": "0.14.0",
+  "soxr": "1.2.0",
+  "aiohttp": "3.14.5",
+  "psutil": "7.2.2",
+  "moonshine_voice": "0.1.6",
+  "sounddevice": "0.5.6",
+  "piper-tts": "1.9.2",
+  "moonshine-voice": "0.1.6",
+  "espeak-ng": "eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/aarch64-linux-gnu/espeak-ng-data"
+ }
+}

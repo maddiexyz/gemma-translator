@@ -1,0 +1,3998 @@
+{
+ "model_root": "/data/models/tts",
+ "generated_utc": "2026-12-16T14:06:38+00:00",
+ "notes": [
+  "sha256/size of every file as stored under model_root; Piper originals also match voices.json md5 and the Hugging Face LFS sha256",
+  "piper:<voice> runs <voice>.enc.onnx + <voice>.dec.onnx made by tts/prepare_piper.py (seeded-noise inputs, split at the decoder input); the original .onnx is kept for provenance",
+  "mms:<iso> = fp32, mms:<iso>-int8 = int8 encoder+decoder, mms:<iso>-int8dec = fp32 encoder + int8 decoder (tools/export_mms_onnx.py)",
+  "licences: Piper per MODEL_CARD (field 'license'); MMS cc-by-nc-4.0 (non-commercial)"
+ ],
+ "tools": {
+  "piper_tts": "1.9.2",
+  "onnxruntime": "1.32.0",
+  "onnx": "1.23.2",
+  "torch": "2.15.0+cpu",
+  "transformers": "4.57.6",
+  "huggingface_hub": "0.36.2",
+  "numpy": "2.4.6",
+  "espeak-ng (CLI)": "eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data"
+ },
+ "piper_repo": {
+  "repo": "rhasspy/piper-voices",
+  "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+  "voices_json_sha256": "f6548ec48a6e5e88c42d1179f228f66442ae07e330a86295dcb08355243155b7",
+  "fetched_utc": "2026-12-16T13:59:59+00:00"
+ },
+ "voices": {
+  "piper:ne_NP-chitwan-medium": {
+   "engine": "piper",
+   "lang": "npi_Deva",
+   "voice_key": "ne_NP-chitwan-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "ne_NP",
+    "family": "ne",
+    "region": "NP",
+    "name_native": "नेपाली",
+    "name_english": "Nepali",
+    "country_english": "Nepal"
+   },
+   "quality": "medium",
+   "num_speakers": 1,
+   "speaker_id_map": {},
+   "files": {
+    "ne_NP-chitwan-medium.onnx": {
+     "hf_path": "ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx",
+     "local": "npi_Deva/ne_NP-chitwan-medium.onnx",
+     "size": 63221984,
+     "sha256": "093c497b0cbe9385bb3af2f2cf3fbc400fe1e07803b2ab43e369c49991ba7e82",
+     "md5": "be7be4a128aa3d0f12514dd31cd0742b",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "title": "Retrain voices from the rdh and hifi_tts_92 bases",
+      "date": "2026-11-09T16:22:09+00:00"
+     }
+    },
+    "ne_NP-chitwan-medium.onnx.json": {
+     "hf_path": "ne/ne_NP/chitwan/medium/ne_NP-chitwan-medium.onnx.json",
+     "local": "npi_Deva/ne_NP-chitwan-medium.onnx.json",
+     "size": 6224,
+     "sha256": "809d4d4b8656e85d9cb3aa48c716f3459e2c585609a22918558f2367e627e7b3",
+     "md5": "b9fb6655d52a3318b10d75b522af9167",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "0ca208afc2a2ee102b1e961e72e0a7e4907be3d0",
+      "title": "Add phoneme_counts to 47 retrained voice configs",
+      "date": "2026-11-17T18:59:11+00:00"
+     }
+    },
+    "ne_NP-chitwan-medium.MODEL_CARD": {
+     "hf_path": "ne/ne_NP/chitwan/medium/MODEL_CARD",
+     "local": "npi_Deva/ne_NP-chitwan-medium.MODEL_CARD",
+     "size": 419,
+     "sha256": "dbc908356b71858b89020de9aa81e5f35456f9d8ecdc417ced4712e27b708bb7",
+     "md5": "7f71408f30425b6adf29aef3103a5872",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "title": "Retrain voices from the rdh and hifi_tts_92 bases",
+      "date": "2026-11-09T16:22:09+00:00"
+     }
+    }
+   },
+   "sample_rate": 22050,
+   "espeak_voice": "ne",
+   "phoneme_type": "espeak",
+   "piper_version": "1.5.0",
+   "inference": {
+    "noise_scale": 0.5,
+    "length_scale": 1.0,
+    "noise_w": 0.333
+   },
+   "num_symbols": 256,
+   "default_speaker_id": 0,
+   "license": "CC0",
+   "dataset_url": "https://github.com/OHF-Voice/voice-datasets",
+   "runtime_files": {
+    "ne_NP-chitwan-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "9eaf8c9a3447f0491fe1849a9cb11e801d597821be58b2977978fbcc9e3c873d"
+    },
+    "ne_NP-chitwan-medium.dec.onnx": {
+     "size": 6670257,
+     "sha256": "caf14ba28b7ed1c38783436030b03a405056d63d252778534a8d663436e6c877"
+    }
+   },
+   "prepare": {
+    "lang": "npi_Deva",
+    "source_onnx_sha256": "093c497b0cbe9385bb3af2f2cf3fbc400fe1e07803b2ab43e369c49991ba7e82",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 138,
+     "chars": 73,
+     "phoneme_ids": 231,
+     "noise_off_full_vs_split": {
+      "len_full": 93184,
+      "len_split": 93184,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 4.284,
+     "chunked_vs_whole_max_abs_diff": 5.289912223815918e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.034873844344956606
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9985022985966684
+     }
+    },
+    {
+     "flores_dev_idx": 283,
+     "chars": 91,
+     "phoneme_ids": 293,
+     "noise_off_full_vs_split": {
+      "len_full": 113920,
+      "len_split": 113920,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.178,
+     "chunked_vs_whole_max_abs_diff": 3.948807716369629e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": -0.06635554497134102
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9987279533363245
+     }
+    },
+    {
+     "flores_dev_idx": 987,
+     "chars": 107,
+     "phoneme_ids": 315,
+     "noise_off_full_vs_split": {
+      "len_full": 122880,
+      "len_split": 122880,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.828,
+     "chunked_vs_whole_max_abs_diff": 5.923211574554443e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.21061046015622206
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9985259571944728
+     }
+    }
+   ]
+  },
+  "piper:ne_NP-chitwan-medium-int8": {
+   "engine": "piper",
+   "lang": "npi_Deva",
+   "voice_key": "ne_NP-chitwan-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "CC0",
+   "espeak_voice": "ne",
+   "num_speakers": 1,
+   "precision": "int8",
+   "runtime_files": {
+    "ne_NP-chitwan-medium.enc.int8.onnx": {
+     "size": 14922873,
+     "sha256": "2b26fce5d1e8c261e763edf02a471d6f24a55c10365187b519f36d8ec8789fd5"
+    },
+    "ne_NP-chitwan-medium.dec.int8.onnx": {
+     "size": 3730752,
+     "sha256": "3dcabc2e25e02b6c71c82e7b4607fb64f36275c5ccd221653fc4794b4c0381fe"
+    }
+   },
+   "derived_from": "piper:ne_NP-chitwan-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:ne_NP-chitwan-medium-int8dec": {
+   "engine": "piper",
+   "lang": "npi_Deva",
+   "voice_key": "ne_NP-chitwan-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "CC0",
+   "espeak_voice": "ne",
+   "num_speakers": 1,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "ne_NP-chitwan-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "9eaf8c9a3447f0491fe1849a9cb11e801d597821be58b2977978fbcc9e3c873d"
+    },
+    "ne_NP-chitwan-medium.dec.int8.onnx": {
+     "size": 3730752,
+     "sha256": "3dcabc2e25e02b6c71c82e7b4607fb64f36275c5ccd221653fc4794b4c0381fe"
+    }
+   },
+   "derived_from": "piper:ne_NP-chitwan-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:ne_NP-google-x_low": {
+   "engine": "piper",
+   "lang": "npi_Deva",
+   "voice_key": "ne_NP-google-x_low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "ne_NP",
+    "family": "ne",
+    "region": "NP",
+    "name_native": "नेपाली",
+    "name_english": "Nepali",
+    "country_english": "Nepal"
+   },
+   "quality": "x_low",
+   "num_speakers": 18,
+   "speaker_id_map": {
+    "0546": 0,
+    "3614": 1,
+    "2099": 2,
+    "3960": 3,
+    "6834": 4,
+    "7957": 5,
+    "6329": 6,
+    "9407": 7,
+    "6587": 8,
+    "0258": 9,
+    "2139": 10,
+    "5687": 11,
+    "0283": 12,
+    "3997": 13,
+    "3154": 14,
+    "0883": 15,
+    "2027": 16,
+    "0649": 17
+   },
+   "files": {
+    "ne_NP-google-x_low.onnx": {
+     "hf_path": "ne/ne_NP/google/x_low/ne_NP-google-x_low.onnx",
+     "local": "npi_Deva/ne_NP-google-x_low.onnx",
+     "size": 27693157,
+     "sha256": "283431c1f89be9b13a40f885da818b23ac13f6ca536e2a0a414c970d3b13f0f2",
+     "md5": "b11030daccc781a7db64c9413197ca8a",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "61d1e90eb3a3de03b6a768f907096aeaa15a6248",
+      "title": "Fix ne_NP",
+      "date": "2023-06-27T17:07:48+00:00"
+     }
+    },
+    "ne_NP-google-x_low.onnx.json": {
+     "hf_path": "ne/ne_NP/google/x_low/ne_NP-google-x_low.onnx.json",
+     "local": "npi_Deva/ne_NP-google-x_low.onnx.json",
+     "size": 4449,
+     "sha256": "4013cdd2fc2bea03a2e9a3e5618ee14f61928cee8a0bc7a50a2a16e56de2fdb6",
+     "md5": "c6856d6ad593dc459bd50204e9b29b1c",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "9f800697ad9dfc9533f9e6191d04da0ecdd204f5",
+      "title": "Add native names",
+      "date": "2023-09-23T16:45:39+00:00"
+     }
+    },
+    "ne_NP-google-x_low.MODEL_CARD": {
+     "hf_path": "ne/ne_NP/google/x_low/MODEL_CARD",
+     "local": "npi_Deva/ne_NP-google-x_low.MODEL_CARD",
+     "size": 244,
+     "sha256": "3dad407f45e6002d50495db69582b630fae222699eb36c2e7a9cf39edf3ae6f0",
+     "md5": "70914e596d5de29edda9e714603887d6",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "9f967d15e9ccdf43078586d1476ee70f314401bd",
+      "title": "Fix model cards",
+      "date": "2026-07-31T15:55:59+00:00"
+     }
+    }
+   },
+   "sample_rate": 16000,
+   "espeak_voice": "ne",
+   "phoneme_type": "espeak",
+   "piper_version": "0.2.0",
+   "inference": {
+    "noise_scale": 0.667,
+    "length_scale": 1,
+    "noise_w": 0.8
+   },
+   "num_symbols": 130,
+   "default_speaker_id": 0,
+   "license": "CC-BY-SA-4.0 International",
+   "dataset_url": "http://www.openslr.org/43/",
+   "runtime_files": {
+    "ne_NP-google-x_low.enc.onnx": {
+     "size": 21234892,
+     "sha256": "c5d8b98283630763f1b62dfbe0b565eb31c19fe9cda44dd155e239d51a89b77f"
+    },
+    "ne_NP-google-x_low.dec.onnx": {
+     "size": 6545125,
+     "sha256": "bbb575dbb37e7d39b4a7924c53100689809181992d00fc1ab65eaee2b9515862"
+    }
+   },
+   "prepare": {
+    "lang": "npi_Deva",
+    "source_onnx_sha256": "283431c1f89be9b13a40f885da818b23ac13f6ca536e2a0a414c970d3b13f0f2",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 138,
+     "chars": 73,
+     "phoneme_ids": 221,
+     "noise_off_full_vs_split": {
+      "len_full": 76544,
+      "len_split": 76544,
+      "corr": 0.9999999999999999,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.552,
+     "chunked_vs_whole_max_abs_diff": 7.227063179016113e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.29138799721070546
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9974357583095684
+     }
+    },
+    {
+     "flores_dev_idx": 283,
+     "chars": 91,
+     "phoneme_ids": 287,
+     "noise_off_full_vs_split": {
+      "len_full": 92928,
+      "len_split": 92928,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 6.656,
+     "chunked_vs_whole_max_abs_diff": 1.1771917343139648e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.018135135152474967
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9978394010438985
+     }
+    },
+    {
+     "flores_dev_idx": 987,
+     "chars": 107,
+     "phoneme_ids": 301,
+     "noise_off_full_vs_split": {
+      "len_full": 105728,
+      "len_split": 105728,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 7.392,
+     "chunked_vs_whole_max_abs_diff": 9.203795343637466e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.00711443982356598
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9978441160274452
+     }
+    }
+   ]
+  },
+  "piper:ne_NP-google-x_low-int8": {
+   "engine": "piper",
+   "lang": "npi_Deva",
+   "voice_key": "ne_NP-google-x_low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 16000,
+   "license": "CC-BY-SA-4.0 International",
+   "espeak_voice": "ne",
+   "num_speakers": 18,
+   "precision": "int8",
+   "runtime_files": {
+    "ne_NP-google-x_low.enc.int8.onnx": {
+     "size": 6050934,
+     "sha256": "de280c58b1384db12a89b631865f417731190b3edbe2f78896b2d659fe4bbbed"
+    },
+    "ne_NP-google-x_low.dec.int8.onnx": {
+     "size": 3702258,
+     "sha256": "9bc21c9618de458a4f6bebd6c7d5da34d84e7c76be832a852c99724fc436a0d8"
+    }
+   },
+   "derived_from": "piper:ne_NP-google-x_low",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:ne_NP-google-x_low-int8dec": {
+   "engine": "piper",
+   "lang": "npi_Deva",
+   "voice_key": "ne_NP-google-x_low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 16000,
+   "license": "CC-BY-SA-4.0 International",
+   "espeak_voice": "ne",
+   "num_speakers": 18,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "ne_NP-google-x_low.enc.onnx": {
+     "size": 21234892,
+     "sha256": "c5d8b98283630763f1b62dfbe0b565eb31c19fe9cda44dd155e239d51a89b77f"
+    },
+    "ne_NP-google-x_low.dec.int8.onnx": {
+     "size": 3702258,
+     "sha256": "9bc21c9618de458a4f6bebd6c7d5da34d84e7c76be832a852c99724fc436a0d8"
+    }
+   },
+   "derived_from": "piper:ne_NP-google-x_low",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:ur_PK-fasih-medium": {
+   "engine": "piper",
+   "lang": "urd_Arab",
+   "voice_key": "ur_PK-fasih-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "ur_PK",
+    "family": "ur",
+    "region": "PK",
+    "name_native": "اردو",
+    "name_english": "Urdu",
+    "country_english": "Pakistan"
+   },
+   "quality": "medium",
+   "num_speakers": 1,
+   "speaker_id_map": {},
+   "files": {
+    "ur_PK-fasih-medium.onnx": {
+     "hf_path": "ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx",
+     "local": "urd_Arab/ur_PK-fasih-medium.onnx",
+     "size": 64832023,
+     "sha256": "dd90575d8729222b1a90b3fc7137118588f7e3c89c41e4b88dfc8e4194313522",
+     "md5": "f32ec2c6ebcc6bd1752cab0b932859c7",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "b4e358ffcb232591bf73a540e70f7de528e4174a",
+      "title": "Update Urdu voice Fasih to v2 (ur_PK male, medium) (#112)",
+      "date": "2026-10-30T14:27:17+00:00"
+     }
+    },
+    "ur_PK-fasih-medium.onnx.json": {
+     "hf_path": "ur/ur_PK/fasih/medium/ur_PK-fasih-medium.onnx.json",
+     "local": "urd_Arab/ur_PK-fasih-medium.onnx.json",
+     "size": 3237,
+     "sha256": "05709bd87f1b619e4d359a7d731246d09686dc11c3adce23b09ea9faa4fd4a62",
+     "md5": "0cc49a3a9f342ea849b62766e9017f7a",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "b4e358ffcb232591bf73a540e70f7de528e4174a",
+      "title": "Update Urdu voice Fasih to v2 (ur_PK male, medium) (#112)",
+      "date": "2026-10-30T14:27:17+00:00"
+     }
+    },
+    "ur_PK-fasih-medium.MODEL_CARD": {
+     "hf_path": "ur/ur_PK/fasih/medium/MODEL_CARD",
+     "local": "urd_Arab/ur_PK-fasih-medium.MODEL_CARD",
+     "size": 3739,
+     "sha256": "566fe43bd32599cb26f691f2e6e52705020e692a1b76b963f058adb1fa248151",
+     "md5": "7b349e7a4b2730c7f644d051e5cbcf89",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "b4e358ffcb232591bf73a540e70f7de528e4174a",
+      "title": "Update Urdu voice Fasih to v2 (ur_PK male, medium) (#112)",
+      "date": "2026-10-30T14:27:17+00:00"
+     }
+    }
+   },
+   "sample_rate": 22050,
+   "espeak_voice": "ur",
+   "phoneme_type": "espeak",
+   "piper_version": "1.5.0",
+   "inference": {
+    "noise_scale": 0.667,
+    "length_scale": 1.0,
+    "noise_w": 0.8
+   },
+   "num_symbols": 256,
+   "default_speaker_id": 0,
+   "license": "mit (card front matter); MIT (card License section)",
+   "dataset_url": null,
+   "runtime_files": {
+    "ur_PK-fasih-medium.enc.onnx": {
+     "size": 58032959,
+     "sha256": "f85377a2750fbe96ced0c685c002f814a8a07c2c01f0006a202a83afd83d0ff3"
+    },
+    "ur_PK-fasih-medium.dec.onnx": {
+     "size": 6738952,
+     "sha256": "61b0ece22ea811be7bb6b3cce8dc44d8fa4ce1f328a1e3898b01d23983dd7c4f"
+    }
+   },
+   "prepare": {
+    "lang": "urd_Arab",
+    "source_onnx_sha256": "dd90575d8729222b1a90b3fc7137118588f7e3c89c41e4b88dfc8e4194313522",
+    "replaced_random_nodes": {
+     "noise_dp": "node_randn",
+     "noise_z": "node_randn_like"
+    },
+    "latent_tensor": "mul_3917",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "after ORT basic constant folding",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 260,
+     "chars": 77,
+     "phoneme_ids": 231,
+     "noise_off_full_vs_split": {
+      "len_full": 81920,
+      "len_split": 81920,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 4.679,
+     "chunked_vs_whole_max_abs_diff": 2.5853514671325684e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.278697016310442
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.999035803859883
+     }
+    },
+    {
+     "flores_dev_idx": 564,
+     "chars": 95,
+     "phoneme_ids": 293,
+     "noise_off_full_vs_split": {
+      "len_full": 111616,
+      "len_split": 111616,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.933,
+     "chunked_vs_whole_max_abs_diff": 3.2782554626464844e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": -0.03848946870239697
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9988710742902401
+     }
+    },
+    {
+     "flores_dev_idx": 200,
+     "chars": 110,
+     "phoneme_ids": 341,
+     "noise_off_full_vs_split": {
+      "len_full": 127488,
+      "len_split": 127488,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 6.803,
+     "chunked_vs_whole_max_abs_diff": 4.76837158203125e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.2682519526108078
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9990583175024226
+     }
+    }
+   ]
+  },
+  "piper:ur_PK-fasih-medium-int8": {
+   "engine": "piper",
+   "lang": "urd_Arab",
+   "voice_key": "ur_PK-fasih-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "mit (card front matter); MIT (card License section)",
+   "espeak_voice": "ur",
+   "num_speakers": 1,
+   "precision": "int8",
+   "runtime_files": {
+    "ur_PK-fasih-medium.enc.int8.onnx": {
+     "size": 14461273,
+     "sha256": "2d958d6563d351a7ac5c25e87cb28302a66cbbd99441f5047510375258db16af"
+    },
+    "ur_PK-fasih-medium.dec.int8.onnx": {
+     "size": 3765344,
+     "sha256": "9c75e2adedee07398c73a4ac284f4bbb49f77c9dd48d90f1892d81a1f4c49dcf"
+    }
+   },
+   "derived_from": "piper:ur_PK-fasih-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "after ORT basic constant folding",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:ur_PK-fasih-medium-int8dec": {
+   "engine": "piper",
+   "lang": "urd_Arab",
+   "voice_key": "ur_PK-fasih-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "mit (card front matter); MIT (card License section)",
+   "espeak_voice": "ur",
+   "num_speakers": 1,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "ur_PK-fasih-medium.enc.onnx": {
+     "size": 58032959,
+     "sha256": "f85377a2750fbe96ced0c685c002f814a8a07c2c01f0006a202a83afd83d0ff3"
+    },
+    "ur_PK-fasih-medium.dec.int8.onnx": {
+     "size": 3765344,
+     "sha256": "9c75e2adedee07398c73a4ac284f4bbb49f77c9dd48d90f1892d81a1f4c49dcf"
+    }
+   },
+   "derived_from": "piper:ur_PK-fasih-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "after ORT basic constant folding",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:af_ZA-google-medium": {
+   "engine": "piper",
+   "lang": "afr_Latn",
+   "voice_key": "af_ZA-google-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "af_ZA",
+    "family": "af",
+    "region": "ZA",
+    "name_native": "Afrikaans",
+    "name_english": "Afrikaans",
+    "country_english": "South Africa"
+   },
+   "quality": "medium",
+   "num_speakers": 9,
+   "speaker_id_map": {
+    "afr_7214": 0,
+    "afr_8148": 1,
+    "afr_7130": 2,
+    "afr_1919": 3,
+    "afr_8963": 4,
+    "afr_2418": 5,
+    "afr_6590": 6,
+    "afr_8924": 7,
+    "afr_0184": 8
+   },
+   "files": {
+    "af_ZA-google-medium.onnx": {
+     "hf_path": "af/af_ZA/google/medium/af_ZA-google-medium.onnx",
+     "local": "afr_Latn/af_ZA-google-medium.onnx",
+     "size": 76768179,
+     "sha256": "ba17e4a57f2f4a9da5947bc0066c461d2684a36d4085faf63c434ae8ce8ff795",
+     "md5": "d2dd59884ce2469bbcd0c218170ec4dc",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+      "title": "Add af_ZA, gu_IN, kn_IN, ta_IN google and ar_JO clartts voices (medium)",
+      "date": "2026-11-28T01:32:34+00:00"
+     }
+    },
+    "af_ZA-google-medium.onnx.json": {
+     "hf_path": "af/af_ZA/google/medium/af_ZA-google-medium.onnx.json",
+     "local": "afr_Latn/af_ZA-google-medium.onnx.json",
+     "size": 6605,
+     "sha256": "afa86761f3c6738bea27e20fa8174df0ce1f021b5a8d3504d9358880b1f53155",
+     "md5": "c3643afe0a15ae006569e2d482629f9c",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+      "title": "Add af_ZA, gu_IN, kn_IN, ta_IN google and ar_JO clartts voices (medium)",
+      "date": "2026-11-28T01:32:34+00:00"
+     }
+    },
+    "af_ZA-google-medium.MODEL_CARD": {
+     "hf_path": "af/af_ZA/google/medium/MODEL_CARD",
+     "local": "afr_Latn/af_ZA-google-medium.MODEL_CARD",
+     "size": 566,
+     "sha256": "a9823fd99c1326b821e94fe4e0c50e4de3b631e5f07bc5550eee5193cbea492e",
+     "md5": "1244386d01403d121b3bc5d24fea06ac",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "613b6e5ad36ddca4e70e171957291483dc244d9f",
+      "title": "Add af_ZA, gu_IN, kn_IN, ta_IN google and ar_JO clartts voices (medium)",
+      "date": "2026-11-28T01:32:34+00:00"
+     }
+    }
+   },
+   "sample_rate": 22050,
+   "espeak_voice": "af",
+   "phoneme_type": "espeak",
+   "piper_version": "1.5.0",
+   "inference": {
+    "noise_scale": 0.5,
+    "length_scale": 1.0,
+    "noise_w": 0.333
+   },
+   "num_symbols": 256,
+   "default_speaker_id": 0,
+   "license": "Attribution-ShareAlike 4.0 International",
+   "dataset_url": "https://openslr.org/32/",
+   "runtime_files": {
+    "af_ZA-google-medium.enc.onnx": {
+     "size": 69573260,
+     "sha256": "4f3677046dc519009f1c75fa0beb734c537e6bc0a85b84f15a55bef7abdf40d1"
+    },
+    "af_ZA-google-medium.dec.onnx": {
+     "size": 7214825,
+     "sha256": "1d9e8bf8941d2bdc484df23aef3a0f7b639553e801f40474cbbf9cc7c3e64c81"
+    }
+   },
+   "prepare": {
+    "lang": "afr_Latn",
+    "source_onnx_sha256": "ba17e4a57f2f4a9da5947bc0066c461d2684a36d4085faf63c434ae8ce8ff795",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 5,
+     "chars": 80,
+     "phoneme_ids": 203,
+     "noise_off_full_vs_split": {
+      "len_full": 123904,
+      "len_split": 123904,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.608,
+     "chunked_vs_whole_max_abs_diff": 5.066394805908203e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.18144032792919387
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9972930628585887
+     }
+    },
+    {
+     "flores_dev_idx": 833,
+     "chars": 102,
+     "phoneme_ids": 221,
+     "noise_off_full_vs_split": {
+      "len_full": 125696,
+      "len_split": 125696,
+      "corr": 0.9999999999999999,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.712,
+     "chunked_vs_whole_max_abs_diff": 7.450580596923828e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.07320483707220682
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9977685520089363
+     }
+    },
+    {
+     "flores_dev_idx": 994,
+     "chars": 117,
+     "phoneme_ids": 263,
+     "noise_off_full_vs_split": {
+      "len_full": 149504,
+      "len_split": 149504,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 6.803,
+     "chunked_vs_whole_max_abs_diff": 7.301568984985352e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.025787894024799488
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.996941313449267
+     }
+    }
+   ]
+  },
+  "piper:af_ZA-google-medium-int8": {
+   "engine": "piper",
+   "lang": "afr_Latn",
+   "voice_key": "af_ZA-google-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "Attribution-ShareAlike 4.0 International",
+   "espeak_voice": "af",
+   "num_speakers": 9,
+   "precision": "int8",
+   "runtime_files": {
+    "af_ZA-google-medium.enc.int8.onnx": {
+     "size": 18203976,
+     "sha256": "def959d3b7ad69509641ff2178d6822078d930d3f56154a1e86c8fb1be7fb2e5"
+    },
+    "af_ZA-google-medium.dec.int8.onnx": {
+     "size": 3869685,
+     "sha256": "79d7022e74add916c70976247fe65c12f7719e91399e1df310c4054d106efaa2"
+    }
+   },
+   "derived_from": "piper:af_ZA-google-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:af_ZA-google-medium-int8dec": {
+   "engine": "piper",
+   "lang": "afr_Latn",
+   "voice_key": "af_ZA-google-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "Attribution-ShareAlike 4.0 International",
+   "espeak_voice": "af",
+   "num_speakers": 9,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "af_ZA-google-medium.enc.onnx": {
+     "size": 69573260,
+     "sha256": "4f3677046dc519009f1c75fa0beb734c537e6bc0a85b84f15a55bef7abdf40d1"
+    },
+    "af_ZA-google-medium.dec.int8.onnx": {
+     "size": 3869685,
+     "sha256": "79d7022e74add916c70976247fe65c12f7719e91399e1df310c4054d106efaa2"
+    }
+   },
+   "derived_from": "piper:af_ZA-google-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:sw_CD-lanfrica-medium": {
+   "engine": "piper",
+   "lang": "swh_Latn",
+   "voice_key": "sw_CD-lanfrica-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "sw_CD",
+    "family": "sw",
+    "region": "CD",
+    "name_native": "Kiswahili",
+    "name_english": "Swahili",
+    "country_english": "Democratic Republic of the Congo"
+   },
+   "quality": "medium",
+   "num_speakers": 1,
+   "speaker_id_map": {},
+   "files": {
+    "sw_CD-lanfrica-medium.onnx": {
+     "hf_path": "sw/sw_CD/lanfrica/medium/sw_CD-lanfrica-medium.onnx",
+     "local": "swh_Latn/sw_CD-lanfrica-medium.onnx",
+     "size": 63221984,
+     "sha256": "24c66f055c046d9c6ca550178aecfec016259a5b9c64d4c56724efeeea4b2ed5",
+     "md5": "3f8db3b5b896c3a95045043a5b3e5bca",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "ae9d8352b73c1b1750748843e753a504b00e05b0",
+      "title": "Retrain anna, lili, ryan, lanfrica, berta, alex and flemishguy",
+      "date": "2026-11-11T17:01:40+00:00"
+     }
+    },
+    "sw_CD-lanfrica-medium.onnx.json": {
+     "hf_path": "sw/sw_CD/lanfrica/medium/sw_CD-lanfrica-medium.onnx.json",
+     "local": "swh_Latn/sw_CD-lanfrica-medium.onnx.json",
+     "size": 6135,
+     "sha256": "ca83a8372a7ad5873de00ba3bc7c69110507355407a5faf3e192f5969fb174ad",
+     "md5": "6ab3a1e1cdeb64c0c519633a6a4371d1",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "0ca208afc2a2ee102b1e961e72e0a7e4907be3d0",
+      "title": "Add phoneme_counts to 47 retrained voice configs",
+      "date": "2026-11-17T18:59:11+00:00"
+     }
+    },
+    "sw_CD-lanfrica-medium.MODEL_CARD": {
+     "hf_path": "sw/sw_CD/lanfrica/medium/MODEL_CARD",
+     "local": "swh_Latn/sw_CD-lanfrica-medium.MODEL_CARD",
+     "size": 457,
+     "sha256": "4fa8b4d86cb86f45c9c33b46c2b8da76270140675a526f2136d2080bcac55820",
+     "md5": "00847bceb9eea888dea42943cda6780b",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "ae9d8352b73c1b1750748843e753a504b00e05b0",
+      "title": "Retrain anna, lili, ryan, lanfrica, berta, alex and flemishguy",
+      "date": "2026-11-11T17:01:40+00:00"
+     }
+    }
+   },
+   "sample_rate": 22050,
+   "espeak_voice": "sw",
+   "phoneme_type": "espeak",
+   "piper_version": "1.5.0",
+   "inference": {
+    "noise_scale": 0.5,
+    "length_scale": 1.0,
+    "noise_w": 0.333
+   },
+   "num_symbols": 256,
+   "default_speaker_id": 0,
+   "license": "See URL",
+   "dataset_url": "https://lanfrica.com/record/kiswahili-tts-dataset",
+   "runtime_files": {
+    "sw_CD-lanfrica-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "249120021f85b4968729c5c406a8cfd9f057ed2d5b7b2eb3242761b7cdb581b5"
+    },
+    "sw_CD-lanfrica-medium.dec.onnx": {
+     "size": 6670257,
+     "sha256": "ca656da4710f7c40569cda6ac69c184d9e6c7ee1740405c976e8337edd99b44d"
+    }
+   },
+   "prepare": {
+    "lang": "swh_Latn",
+    "source_onnx_sha256": "24c66f055c046d9c6ca550178aecfec016259a5b9c64d4c56724efeeea4b2ed5",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 990,
+     "chars": 79,
+     "phoneme_ids": 183,
+     "noise_off_full_vs_split": {
+      "len_full": 102400,
+      "len_split": 102400,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 4.667,
+     "chunked_vs_whole_max_abs_diff": 9.5367431640625e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.24929305297567783
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9939607784009679
+     }
+    },
+    {
+     "flores_dev_idx": 155,
+     "chars": 100,
+     "phoneme_ids": 225,
+     "noise_off_full_vs_split": {
+      "len_full": 116736,
+      "len_split": 116736,
+      "corr": 0.9999999999999999,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.375,
+     "chunked_vs_whole_max_abs_diff": 1.2069940567016602e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": -0.0029449565023386515
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9947703855546491
+     }
+    },
+    {
+     "flores_dev_idx": 811,
+     "chars": 114,
+     "phoneme_ids": 261,
+     "noise_off_full_vs_split": {
+      "len_full": 155648,
+      "len_split": 155648,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 7.012,
+     "chunked_vs_whole_max_abs_diff": 1.3485550880432129e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.1534940657139178
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9946111773689008
+     }
+    }
+   ]
+  },
+  "piper:sw_CD-lanfrica-medium-int8": {
+   "engine": "piper",
+   "lang": "swh_Latn",
+   "voice_key": "sw_CD-lanfrica-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "See URL",
+   "espeak_voice": "sw",
+   "num_speakers": 1,
+   "precision": "int8",
+   "runtime_files": {
+    "sw_CD-lanfrica-medium.enc.int8.onnx": {
+     "size": 14922864,
+     "sha256": "952f46232b21df10d163f7b5c13e2c4fc44023206b6ef6c122281a8e09ba9396"
+    },
+    "sw_CD-lanfrica-medium.dec.int8.onnx": {
+     "size": 3730749,
+     "sha256": "052b1880db70449b85f405c1d721f18569572d1564c9c2358487f04aacbad884"
+    }
+   },
+   "derived_from": "piper:sw_CD-lanfrica-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:sw_CD-lanfrica-medium-int8dec": {
+   "engine": "piper",
+   "lang": "swh_Latn",
+   "voice_key": "sw_CD-lanfrica-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "See URL",
+   "espeak_voice": "sw",
+   "num_speakers": 1,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "sw_CD-lanfrica-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "249120021f85b4968729c5c406a8cfd9f057ed2d5b7b2eb3242761b7cdb581b5"
+    },
+    "sw_CD-lanfrica-medium.dec.int8.onnx": {
+     "size": 3730749,
+     "sha256": "052b1880db70449b85f405c1d721f18569572d1564c9c2358487f04aacbad884"
+    }
+   },
+   "derived_from": "piper:sw_CD-lanfrica-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:fr_FR-siwis-medium": {
+   "engine": "piper",
+   "lang": "fra_Latn",
+   "voice_key": "fr_FR-siwis-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "fr_FR",
+    "family": "fr",
+    "region": "FR",
+    "name_native": "Français",
+    "name_english": "French",
+    "country_english": "France"
+   },
+   "quality": "medium",
+   "num_speakers": 1,
+   "speaker_id_map": {},
+   "files": {
+    "fr_FR-siwis-medium.onnx": {
+     "hf_path": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx",
+     "local": "fra_Latn/fr_FR-siwis-medium.onnx",
+     "size": 63221984,
+     "sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+     "md5": "bb8456dcd54ce8143ee62c19bf2d4b41",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "title": "Retrain voices from the rdh and hifi_tts_92 bases",
+      "date": "2026-11-09T16:22:09+00:00"
+     }
+    },
+    "fr_FR-siwis-medium.onnx.json": {
+     "hf_path": "fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json",
+     "local": "fra_Latn/fr_FR-siwis-medium.onnx.json",
+     "size": 6369,
+     "sha256": "3b3efdbcdcae930c40d8255527170ec5c87bf05e510b67f53d75fd028df40f43",
+     "md5": "9b6d1fac88510aa90c0cfc5a74e224fe",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "0ca208afc2a2ee102b1e961e72e0a7e4907be3d0",
+      "title": "Add phoneme_counts to 47 retrained voice configs",
+      "date": "2026-11-17T18:59:11+00:00"
+     }
+    },
+    "fr_FR-siwis-medium.MODEL_CARD": {
+     "hf_path": "fr/fr_FR/siwis/medium/MODEL_CARD",
+     "local": "fra_Latn/fr_FR-siwis-medium.MODEL_CARD",
+     "size": 502,
+     "sha256": "f75d76ec577b5e7a49a7462883d31ef65383022387818a9a0b75bdaf90b9010c",
+     "md5": "e91cf50daa58d5ef95d1c8fe3caf2099",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "cf910fb59f1d79ab3b625a63993a108751c6c25d",
+      "title": "Retrain voices from the rdh and hifi_tts_92 bases",
+      "date": "2026-11-09T16:22:09+00:00"
+     }
+    }
+   },
+   "sample_rate": 22050,
+   "espeak_voice": "fr",
+   "phoneme_type": "espeak",
+   "piper_version": "1.5.0",
+   "inference": {
+    "noise_scale": 0.5,
+    "length_scale": 1.0,
+    "noise_w": 0.333
+   },
+   "num_symbols": 256,
+   "default_speaker_id": 0,
+   "license": "CC-BY 4.0",
+   "dataset_url": "https://datashare.is.ed.ac.uk/handle/10283/2353",
+   "runtime_files": {
+    "fr_FR-siwis-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "ec7c6414628173e4ef433045ee86c25f7b7371b9082f4e777db78cf7015f1219"
+    },
+    "fr_FR-siwis-medium.dec.onnx": {
+     "size": 6670257,
+     "sha256": "15ec73390d4f24bb650df3ae9a54e2ad92d00c774cebe7bdabe3964ae5a85cf4"
+    }
+   },
+   "prepare": {
+    "lang": "fra_Latn",
+    "source_onnx_sha256": "b1d946fd68d0347155fa59bce0a018924abbef3c1561181db45ca463d83963ef",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 603,
+     "chars": 89,
+     "phoneme_ids": 165,
+     "noise_off_full_vs_split": {
+      "len_full": 121088,
+      "len_split": 121088,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.457,
+     "chunked_vs_whole_max_abs_diff": 5.550682544708252e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.15240625225514687
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9954825604312841
+     }
+    },
+    {
+     "flores_dev_idx": 617,
+     "chars": 114,
+     "phoneme_ids": 217,
+     "noise_off_full_vs_split": {
+      "len_full": 134912,
+      "len_split": 134912,
+      "corr": 0.9999999999999998,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 6.2,
+     "chunked_vs_whole_max_abs_diff": 4.959292709827423e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.15691111103938882
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9976322046246149
+     }
+    },
+    {
+     "flores_dev_idx": 578,
+     "chars": 131,
+     "phoneme_ids": 243,
+     "noise_off_full_vs_split": {
+      "len_full": 133120,
+      "len_split": 133120,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 6.118,
+     "chunked_vs_whole_max_abs_diff": 7.338821887969971e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.41517543225561776
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9957996583261173
+     }
+    }
+   ]
+  },
+  "piper:fr_FR-siwis-medium-int8": {
+   "engine": "piper",
+   "lang": "fra_Latn",
+   "voice_key": "fr_FR-siwis-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "CC-BY 4.0",
+   "espeak_voice": "fr",
+   "num_speakers": 1,
+   "precision": "int8",
+   "runtime_files": {
+    "fr_FR-siwis-medium.enc.int8.onnx": {
+     "size": 14922879,
+     "sha256": "616a81f3a76e31fef0e00437c0912299ded4870f82545642e6691e6f8daa25d7"
+    },
+    "fr_FR-siwis-medium.dec.int8.onnx": {
+     "size": 3730752,
+     "sha256": "6d10cc319e2061a3cfe1469db25329f567e35916511f3ce4d89a58c3eb105580"
+    }
+   },
+   "derived_from": "piper:fr_FR-siwis-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:fr_FR-siwis-medium-int8dec": {
+   "engine": "piper",
+   "lang": "fra_Latn",
+   "voice_key": "fr_FR-siwis-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "CC-BY 4.0",
+   "espeak_voice": "fr",
+   "num_speakers": 1,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "fr_FR-siwis-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "ec7c6414628173e4ef433045ee86c25f7b7371b9082f4e777db78cf7015f1219"
+    },
+    "fr_FR-siwis-medium.dec.int8.onnx": {
+     "size": 3730752,
+     "sha256": "6d10cc319e2061a3cfe1469db25329f567e35916511f3ce4d89a58c3eb105580"
+    }
+   },
+   "derived_from": "piper:fr_FR-siwis-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:fr_FR-siwis-low": {
+   "engine": "piper",
+   "lang": "fra_Latn",
+   "voice_key": "fr_FR-siwis-low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "fr_FR",
+    "family": "fr",
+    "region": "FR",
+    "name_native": "Français",
+    "name_english": "French",
+    "country_english": "France"
+   },
+   "quality": "low",
+   "num_speakers": 1,
+   "speaker_id_map": {},
+   "files": {
+    "fr_FR-siwis-low.onnx": {
+     "hf_path": "fr/fr_FR/siwis/low/fr_FR-siwis-low.onnx",
+     "local": "fra_Latn/fr_FR-siwis-low.onnx",
+     "size": 28130791,
+     "sha256": "a7b7dcaf87229b32af8275cb1a719371234ea677bc0313d2289d5c50ab0ac53d",
+     "md5": "fcb614122005d70f27e4e61e58b4bb56",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "2f8dbe0bb0dde986411632bf014a13cdbe6596e7",
+      "title": "Add v1.0 and v0.2 voices",
+      "date": "2023-06-26T20:26:17+00:00"
+     }
+    },
+    "fr_FR-siwis-low.onnx.json": {
+     "hf_path": "fr/fr_FR/siwis/low/fr_FR-siwis-low.onnx.json",
+     "local": "fra_Latn/fr_FR-siwis-low.onnx.json",
+     "size": 4157,
+     "sha256": "9722527d748c284f6dd7639c4b4e661853d4f7d4514079571f67d6a97a652b69",
+     "md5": "5222111c6eaa632c7ea01a5a8938e5e1",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "9f800697ad9dfc9533f9e6191d04da0ecdd204f5",
+      "title": "Add native names",
+      "date": "2023-09-23T16:45:39+00:00"
+     }
+    },
+    "fr_FR-siwis-low.MODEL_CARD": {
+     "hf_path": "fr/fr_FR/siwis/low/MODEL_CARD",
+     "local": "fra_Latn/fr_FR-siwis-low.MODEL_CARD",
+     "size": 274,
+     "sha256": "ba5175f04dadf9ce2d0e19b9ae2164320f1ada740377166620259e321470d488",
+     "md5": "5d4a6b6e8d4a476e9b415ec0c1f030da",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "2f8dbe0bb0dde986411632bf014a13cdbe6596e7",
+      "title": "Add v1.0 and v0.2 voices",
+      "date": "2023-06-26T20:26:17+00:00"
+     }
+    }
+   },
+   "sample_rate": 16000,
+   "espeak_voice": "fr",
+   "phoneme_type": "espeak",
+   "piper_version": "0.2.0",
+   "inference": {
+    "noise_scale": 0.667,
+    "length_scale": 1,
+    "noise_w": 0.8
+   },
+   "num_symbols": 130,
+   "default_speaker_id": 0,
+   "license": "CC-BY 4.0",
+   "dataset_url": "https://datashare.is.ed.ac.uk/handle/10283/2353",
+   "runtime_files": {
+    "fr_FR-siwis-low.enc.onnx": {
+     "size": 22034030,
+     "sha256": "617fa3e1b45ec80598d329a64abe864b4f559da5b2c3719e04a70d8b033e973b"
+    },
+    "fr_FR-siwis-low.dec.onnx": {
+     "size": 6143154,
+     "sha256": "ce0c235b92e86996a9b4ab73f976781d1acce543a44a2f79a03e778092df2c90"
+    }
+   },
+   "prepare": {
+    "lang": "fra_Latn",
+    "source_onnx_sha256": "a7b7dcaf87229b32af8275cb1a719371234ea677bc0313d2289d5c50ab0ac53d",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 603,
+     "chars": 89,
+     "phoneme_ids": 159,
+     "noise_off_full_vs_split": {
+      "len_full": 83200,
+      "len_split": 83200,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.84,
+     "chunked_vs_whole_max_abs_diff": 1.6540288925170898e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.16175650180222534
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9961922543026
+     }
+    },
+    {
+     "flores_dev_idx": 617,
+     "chars": 114,
+     "phoneme_ids": 211,
+     "noise_off_full_vs_split": {
+      "len_full": 93184,
+      "len_split": 93184,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 6.832,
+     "chunked_vs_whole_max_abs_diff": 1.341104507446289e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.30908434881187474
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9973306751904484
+     }
+    },
+    {
+     "flores_dev_idx": 578,
+     "chars": 131,
+     "phoneme_ids": 221,
+     "noise_off_full_vs_split": {
+      "len_full": 91136,
+      "len_split": 91136,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 6.352,
+     "chunked_vs_whole_max_abs_diff": 7.003545761108398e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.22981245378531132
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9964964351824759
+     }
+    }
+   ]
+  },
+  "piper:fr_FR-siwis-low-int8": {
+   "engine": "piper",
+   "lang": "fra_Latn",
+   "voice_key": "fr_FR-siwis-low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 16000,
+   "license": "CC-BY 4.0",
+   "espeak_voice": "fr",
+   "num_speakers": 1,
+   "precision": "int8",
+   "runtime_files": {
+    "fr_FR-siwis-low.enc.int8.onnx": {
+     "size": 11411125,
+     "sha256": "23dfda83ed7f82d584c5b4e13db229b873fefd96b4eae7b5e11ac76a0b7f877f"
+    },
+    "fr_FR-siwis-low.dec.int8.onnx": {
+     "size": 3665373,
+     "sha256": "72d9f6523ee5c7d55dc01d0b4400e4679749cea2ca4939dfbecca01f364a627f"
+    }
+   },
+   "derived_from": "piper:fr_FR-siwis-low",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:fr_FR-siwis-low-int8dec": {
+   "engine": "piper",
+   "lang": "fra_Latn",
+   "voice_key": "fr_FR-siwis-low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 16000,
+   "license": "CC-BY 4.0",
+   "espeak_voice": "fr",
+   "num_speakers": 1,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "fr_FR-siwis-low.enc.onnx": {
+     "size": 22034030,
+     "sha256": "617fa3e1b45ec80598d329a64abe864b4f559da5b2c3719e04a70d8b033e973b"
+    },
+    "fr_FR-siwis-low.dec.int8.onnx": {
+     "size": 3665373,
+     "sha256": "72d9f6523ee5c7d55dc01d0b4400e4679749cea2ca4939dfbecca01f364a627f"
+    }
+   },
+   "derived_from": "piper:fr_FR-siwis-low",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:si_LK-google-medium": {
+   "engine": "piper",
+   "lang": "sin_Sinh",
+   "voice_key": "si_LK-google-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "si_LK",
+    "family": "si",
+    "region": "LK",
+    "name_native": "සිංහල",
+    "name_english": "Sinhala",
+    "country_english": "Sri Lanka"
+   },
+   "quality": "medium",
+   "num_speakers": 11,
+   "speaker_id_map": {
+    "sin_6314": 0,
+    "sin_5681": 1,
+    "sin_2282": 2,
+    "sin_2241": 3,
+    "sin_4191": 4,
+    "sin_7183": 5,
+    "sin_6897": 6,
+    "sin_9228": 7,
+    "sin_3531": 8,
+    "sin_3688": 9,
+    "sin_4499": 10
+   },
+   "files": {
+    "si_LK-google-medium.onnx": {
+     "hf_path": "si/si_LK/google/medium/si_LK-google-medium.onnx",
+     "local": "sin_Sinh/si_LK-google-medium.onnx",
+     "size": 76772275,
+     "sha256": "dc957b3851683c0f036490bf4cd5e951faa7bc6cf207a539dd9f54427abdd530",
+     "md5": "df473b4141195e0a54bd8251878fb49d",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "7d1912925c997866f80a3948d2122926c87a6058",
+      "title": "Add si_LK google voice and retrained hi_IN rohan (medium)",
+      "date": "2026-11-28T18:46:08+00:00"
+     }
+    },
+    "si_LK-google-medium.onnx.json": {
+     "hf_path": "si/si_LK/google/medium/si_LK-google-medium.onnx.json",
+     "local": "sin_Sinh/si_LK-google-medium.onnx.json",
+     "size": 6396,
+     "sha256": "6f058dca09261ad6619b2724c322c5a5f3aa8f9182e8f7ce0e436baabbfdc33c",
+     "md5": "9a1e063c69eaaefcfed6edd7852014a2",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "7d1912925c997866f80a3948d2122926c87a6058",
+      "title": "Add si_LK google voice and retrained hi_IN rohan (medium)",
+      "date": "2026-11-28T18:46:08+00:00"
+     }
+    },
+    "si_LK-google-medium.MODEL_CARD": {
+     "hf_path": "si/si_LK/google/medium/MODEL_CARD",
+     "local": "sin_Sinh/si_LK-google-medium.MODEL_CARD",
+     "size": 555,
+     "sha256": "a7700ef76e198797b95826600b213e0d84bc9aed3847a6fb23e03a3ed627c40d",
+     "md5": "c98f395738eaad264cd50685ca51d008",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "7d1912925c997866f80a3948d2122926c87a6058",
+      "title": "Add si_LK google voice and retrained hi_IN rohan (medium)",
+      "date": "2026-11-28T18:46:08+00:00"
+     }
+    }
+   },
+   "sample_rate": 22050,
+   "espeak_voice": "si",
+   "phoneme_type": "espeak",
+   "piper_version": "1.5.0",
+   "inference": {
+    "noise_scale": 0.5,
+    "length_scale": 1.0,
+    "noise_w": 0.333
+   },
+   "num_symbols": 256,
+   "default_speaker_id": 0,
+   "license": "Attribution-ShareAlike 4.0 International",
+   "dataset_url": "https://openslr.org/30/",
+   "runtime_files": {
+    "si_LK-google-medium.enc.onnx": {
+     "size": 69577356,
+     "sha256": "0466be93e6622fccbed664b62c1a68784e387a5d850ec5765ad8c19f2cb73d87"
+    },
+    "si_LK-google-medium.dec.onnx": {
+     "size": 7218921,
+     "sha256": "584353d0fdaa960c7f61e3420aae3b1b15fb87b1b933e958e04a6c05cd94208b"
+    }
+   },
+   "prepare": {
+    "lang": "sin_Sinh",
+    "source_onnx_sha256": "dc957b3851683c0f036490bf4cd5e951faa7bc6cf207a539dd9f54427abdd530",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 370,
+     "chars": 77,
+     "phoneme_ids": 201,
+     "noise_off_full_vs_split": {
+      "len_full": 112128,
+      "len_split": 112128,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.108,
+     "chunked_vs_whole_max_abs_diff": 2.7293572202324867e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.3677587773533127
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9987023351606147
+     }
+    },
+    {
+     "flores_dev_idx": 199,
+     "chars": 98,
+     "phoneme_ids": 297,
+     "noise_off_full_vs_split": {
+      "len_full": 158720,
+      "len_split": 158720,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 7.245,
+     "chunked_vs_whole_max_abs_diff": 2.384185791015625e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.07352531185183646
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9985604209526832
+     }
+    },
+    {
+     "flores_dev_idx": 467,
+     "chars": 113,
+     "phoneme_ids": 343,
+     "noise_off_full_vs_split": {
+      "len_full": 182528,
+      "len_split": 182528,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 8.382,
+     "chunked_vs_whole_max_abs_diff": 3.241002559661865e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.07547589547260523
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9985416778814599
+     }
+    }
+   ]
+  },
+  "piper:si_LK-google-medium-int8": {
+   "engine": "piper",
+   "lang": "sin_Sinh",
+   "voice_key": "si_LK-google-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "Attribution-ShareAlike 4.0 International",
+   "espeak_voice": "si",
+   "num_speakers": 11,
+   "precision": "int8",
+   "runtime_files": {
+    "si_LK-google-medium.enc.int8.onnx": {
+     "size": 18205004,
+     "sha256": "187ca21d8964c36dab43524330fca98be688ff0fda992aa8b9db5357e2579f77"
+    },
+    "si_LK-google-medium.dec.int8.onnx": {
+     "size": 3870712,
+     "sha256": "d443fbf77a6ba31e67c5481493980cab0d8424b40d24c3fad62fb0841f0285e6"
+    }
+   },
+   "derived_from": "piper:si_LK-google-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:si_LK-google-medium-int8dec": {
+   "engine": "piper",
+   "lang": "sin_Sinh",
+   "voice_key": "si_LK-google-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "Attribution-ShareAlike 4.0 International",
+   "espeak_voice": "si",
+   "num_speakers": 11,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "si_LK-google-medium.enc.onnx": {
+     "size": 69577356,
+     "sha256": "0466be93e6622fccbed664b62c1a68784e387a5d850ec5765ad8c19f2cb73d87"
+    },
+    "si_LK-google-medium.dec.int8.onnx": {
+     "size": 3870712,
+     "sha256": "d443fbf77a6ba31e67c5481493980cab0d8424b40d24c3fad62fb0841f0285e6"
+    }
+   },
+   "derived_from": "piper:si_LK-google-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:vi_VN-vais1000-medium": {
+   "engine": "piper",
+   "lang": "vie_Latn",
+   "voice_key": "vi_VN-vais1000-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "vi_VN",
+    "family": "vi",
+    "region": "VN",
+    "name_native": "Tiếng Việt",
+    "name_english": "Vietnamese",
+    "country_english": "Vietnam"
+   },
+   "quality": "medium",
+   "num_speakers": 1,
+   "speaker_id_map": {},
+   "files": {
+    "vi_VN-vais1000-medium.onnx": {
+     "hf_path": "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx",
+     "local": "vie_Latn/vi_VN-vais1000-medium.onnx",
+     "size": 63221984,
+     "sha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+     "md5": "8a5a85614964fd22ff77694a99048d12",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "e929968c3761f1c281875787685a745863db838d",
+      "title": "Regenerate en_US sam, vi_VN vais1000 and en_GB aru (rdh / hifi_tts_92 retrains)",
+      "date": "2026-11-20T18:10:04+00:00"
+     }
+    },
+    "vi_VN-vais1000-medium.onnx.json": {
+     "hf_path": "vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx.json",
+     "local": "vie_Latn/vi_VN-vais1000-medium.onnx.json",
+     "size": 6197,
+     "sha256": "19240ab1eb13e5eb9c7dd00f9d1de5db08ff88d591c5008cbd24f1a25f51e13a",
+     "md5": "e134ef2bd72ef0a316de9b7285c52c93",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "e929968c3761f1c281875787685a745863db838d",
+      "title": "Regenerate en_US sam, vi_VN vais1000 and en_GB aru (rdh / hifi_tts_92 retrains)",
+      "date": "2026-11-20T18:10:04+00:00"
+     }
+    },
+    "vi_VN-vais1000-medium.MODEL_CARD": {
+     "hf_path": "vi/vi_VN/vais1000/medium/MODEL_CARD",
+     "local": "vie_Latn/vi_VN-vais1000-medium.MODEL_CARD",
+     "size": 538,
+     "sha256": "30ddb0c918c28fea1af865c7b2e0b23b77a938734e5db8e667dc50b3b80e9993",
+     "md5": "db73fe4d58cec34fb65cd05a2869f1b0",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "e929968c3761f1c281875787685a745863db838d",
+      "title": "Regenerate en_US sam, vi_VN vais1000 and en_GB aru (rdh / hifi_tts_92 retrains)",
+      "date": "2026-11-20T18:10:04+00:00"
+     }
+    }
+   },
+   "sample_rate": 22050,
+   "espeak_voice": "vi",
+   "phoneme_type": "espeak",
+   "piper_version": "1.5.0",
+   "inference": {
+    "noise_scale": 0.5,
+    "length_scale": 1.0,
+    "noise_w": 0.333
+   },
+   "num_symbols": 256,
+   "default_speaker_id": 0,
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "dataset_url": "https://ieee-dataport.org/documents/vais-1000-vietnamese-speech-synthesis-corpus",
+   "runtime_files": {
+    "vi_VN-vais1000-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "ce15577375737c2524de1b0696fde1b36537d4e8161235ee073aefa3fb2cc48c"
+    },
+    "vi_VN-vais1000-medium.dec.onnx": {
+     "size": 6670257,
+     "sha256": "79ebdebbb1ab6c805f445158a1283088828189e539936e97541f0e24dea3d79a"
+    }
+   },
+   "prepare": {
+    "lang": "vie_Latn",
+    "source_onnx_sha256": "0567643f67b8329a46b3f0b549befc58e1e7e21ef558677768068d23a41d8471",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 447,
+     "chars": 79,
+     "phoneme_ids": 301,
+     "noise_off_full_vs_split": {
+      "len_full": 111360,
+      "len_split": 111360,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.213,
+     "chunked_vs_whole_max_abs_diff": 6.854534149169922e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.4321129284705746
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9977009402171236
+     }
+    },
+    {
+     "flores_dev_idx": 790,
+     "chars": 100,
+     "phoneme_ids": 259,
+     "noise_off_full_vs_split": {
+      "len_full": 98816,
+      "len_split": 98816,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 4.528,
+     "chunked_vs_whole_max_abs_diff": 9.909272193908691e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.3213450058104941
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9983690346458501
+     }
+    },
+    {
+     "flores_dev_idx": 645,
+     "chars": 116,
+     "phoneme_ids": 305,
+     "noise_off_full_vs_split": {
+      "len_full": 103680,
+      "len_split": 103680,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 4.737,
+     "chunked_vs_whole_max_abs_diff": 6.258487701416016e-07,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.10289978783814215
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9983693111098396
+     }
+    }
+   ]
+  },
+  "piper:vi_VN-vais1000-medium-int8": {
+   "engine": "piper",
+   "lang": "vie_Latn",
+   "voice_key": "vi_VN-vais1000-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "espeak_voice": "vi",
+   "num_speakers": 1,
+   "precision": "int8",
+   "runtime_files": {
+    "vi_VN-vais1000-medium.enc.int8.onnx": {
+     "size": 14922876,
+     "sha256": "eb6371527a86f79abae21e34fceac3f8d782af0164cb865c6445b2a4be991a05"
+    },
+    "vi_VN-vais1000-medium.dec.int8.onnx": {
+     "size": 3730754,
+     "sha256": "3be34f3a5b6ef21e655c16ee00923b14e00f0978eafa22ef75472023d6a0f725"
+    }
+   },
+   "derived_from": "piper:vi_VN-vais1000-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:vi_VN-vais1000-medium-int8dec": {
+   "engine": "piper",
+   "lang": "vie_Latn",
+   "voice_key": "vi_VN-vais1000-medium",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 22050,
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "espeak_voice": "vi",
+   "num_speakers": 1,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "vi_VN-vais1000-medium.enc.onnx": {
+     "size": 56552802,
+     "sha256": "ce15577375737c2524de1b0696fde1b36537d4e8161235ee073aefa3fb2cc48c"
+    },
+    "vi_VN-vais1000-medium.dec.int8.onnx": {
+     "size": 3730754,
+     "sha256": "3be34f3a5b6ef21e655c16ee00923b14e00f0978eafa22ef75472023d6a0f725"
+    }
+   },
+   "derived_from": "piper:vi_VN-vais1000-medium",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:vi_VN-25hours_single-low": {
+   "engine": "piper",
+   "lang": "vie_Latn",
+   "voice_key": "vi_VN-25hours_single-low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "language": {
+    "code": "vi_VN",
+    "family": "vi",
+    "region": "VN",
+    "name_native": "Tiếng Việt",
+    "name_english": "Vietnamese",
+    "country_english": "Vietnam"
+   },
+   "quality": "low",
+   "num_speakers": 1,
+   "speaker_id_map": {},
+   "files": {
+    "vi_VN-25hours_single-low.onnx": {
+     "hf_path": "vi/vi_VN/25hours_single/low/vi_VN-25hours_single-low.onnx",
+     "local": "vie_Latn/vi_VN-25hours_single-low.onnx",
+     "size": 63104526,
+     "sha256": "266945c4a80cb3301450c8ba6fcf6ba3542c56cf952a08a8ff3d2d4ff0ab5609",
+     "md5": "54ff8fb35b0084336377ddd10717e1fa",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": true,
+     "last_commit": {
+      "oid": "2f8dbe0bb0dde986411632bf014a13cdbe6596e7",
+      "title": "Add v1.0 and v0.2 voices",
+      "date": "2023-06-26T20:26:17+00:00"
+     }
+    },
+    "vi_VN-25hours_single-low.onnx.json": {
+     "hf_path": "vi/vi_VN/25hours_single/low/vi_VN-25hours_single-low.onnx.json",
+     "local": "vie_Latn/vi_VN-25hours_single-low.onnx.json",
+     "size": 4176,
+     "sha256": "344b5849f5bc585031a63b9cc75f96e2c469f3d98879d8d3acbc2fce6d470064",
+     "md5": "d626bc458e9eb1a12650709bfc89d4a2",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "9f800697ad9dfc9533f9e6191d04da0ecdd204f5",
+      "title": "Add native names",
+      "date": "2023-09-23T16:45:39+00:00"
+     }
+    },
+    "vi_VN-25hours_single-low.MODEL_CARD": {
+     "hf_path": "vi/vi_VN/25hours_single/low/MODEL_CARD",
+     "local": "vie_Latn/vi_VN-25hours_single-low.MODEL_CARD",
+     "size": 343,
+     "sha256": "ff9abd90c4f33fb318ce2bfa97fa94abe36683216fe8f091c552e6d71ab4ec16",
+     "md5": "25eb4744418cd7b8da0a9096dcfa6e61",
+     "md5_matches_voices_json": true,
+     "sha256_matches_hf_lfs": null,
+     "last_commit": {
+      "oid": "2f8dbe0bb0dde986411632bf014a13cdbe6596e7",
+      "title": "Add v1.0 and v0.2 voices",
+      "date": "2023-06-26T20:26:17+00:00"
+     }
+    }
+   },
+   "sample_rate": 16000,
+   "espeak_voice": "vi",
+   "phoneme_type": "espeak",
+   "piper_version": "0.2.0",
+   "inference": {
+    "noise_scale": 0.667,
+    "length_scale": 1,
+    "noise_w": 0.8
+   },
+   "num_symbols": 130,
+   "default_speaker_id": 0,
+   "license": "Unknown",
+   "dataset_url": "https://github.com/TensorSpeech/TensorFlowASR/blob/main/README.md#vietnamese",
+   "runtime_files": {
+    "vi_VN-25hours_single-low.enc.onnx": {
+     "size": 56485026,
+     "sha256": "315995be2d106bcf887dccf60bdda4c9fea0d83f180f93569803ea1cf12c002d"
+    },
+    "vi_VN-25hours_single-low.dec.onnx": {
+     "size": 6670256,
+     "sha256": "6bdd4043d7dec4c490de76bbeebe496fce8be6333ac2622e1a86ac23f2ec7461"
+    }
+   },
+   "prepare": {
+    "lang": "vie_Latn",
+    "source_onnx_sha256": "266945c4a80cb3301450c8ba6fcf6ba3542c56cf952a08a8ff3d2d4ff0ab5609",
+    "replaced_random_nodes": {
+     "noise_dp": "/dp/RandomNormalLike",
+     "noise_z": "/RandomNormalLike"
+    },
+    "latent_tensor": "/Mul_7_output_0",
+    "seed_used_in_checks": 1234,
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "extra_options": {
+      "MatMulConstBOnly": true
+     },
+     "how": {
+      "enc": "direct",
+      "dec": "direct"
+     }
+    }
+   },
+   "prepare_checks": [
+    {
+     "flores_dev_idx": 447,
+     "chars": 79,
+     "phoneme_ids": 275,
+     "noise_off_full_vs_split": {
+      "len_full": 108800,
+      "len_split": 108800,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 7.824,
+     "chunked_vs_whole_max_abs_diff": 1.5348196029663086e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.35340598218409197
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9952636532601958
+     }
+    },
+    {
+     "flores_dev_idx": 790,
+     "chars": 100,
+     "phoneme_ids": 229,
+     "noise_off_full_vs_split": {
+      "len_full": 77568,
+      "len_split": 77568,
+      "corr": 1.0,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 5.584,
+     "chunked_vs_whole_max_abs_diff": 1.475214958190918e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.16405697333968708
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.996300294459354
+     }
+    },
+    {
+     "flores_dev_idx": 645,
+     "chars": 116,
+     "phoneme_ids": 271,
+     "noise_off_full_vs_split": {
+      "len_full": 95488,
+      "len_split": 95488,
+      "corr": 0.9999999999999999,
+      "max_abs_diff": 0.0
+     },
+     "seeded_repeat_identical": true,
+     "seeded_audio_s": 7.248,
+     "chunked_vs_whole_max_abs_diff": 2.3096799850463867e-06,
+     "int8_vs_fp32_noise_off": {
+      "same_len": false,
+      "corr": 0.14836620319319058
+     },
+     "int8dec_vs_fp32_noise_off": {
+      "same_len": true,
+      "corr": 0.9951611439573198
+     }
+    }
+   ]
+  },
+  "piper:vi_VN-25hours_single-low-int8": {
+   "engine": "piper",
+   "lang": "vie_Latn",
+   "voice_key": "vi_VN-25hours_single-low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 16000,
+   "license": "Unknown",
+   "espeak_voice": "vi",
+   "num_speakers": 1,
+   "precision": "int8",
+   "runtime_files": {
+    "vi_VN-25hours_single-low.enc.int8.onnx": {
+     "size": 14927682,
+     "sha256": "10a23a7dc30e4dfa769e3b0d6671f64a963b681848dad1ab44c06141a8f83456"
+    },
+    "vi_VN-25hours_single-low.dec.int8.onnx": {
+     "size": 3730749,
+     "sha256": "b3601144381ebc7b0861ab3cdee175f1cc10108f86f3decf70f3d535993717fb"
+    }
+   },
+   "derived_from": "piper:vi_VN-25hours_single-low",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "piper:vi_VN-25hours_single-low-int8dec": {
+   "engine": "piper",
+   "lang": "vie_Latn",
+   "voice_key": "vi_VN-25hours_single-low",
+   "repo": "rhasspy/piper-voices",
+   "revision": "58a8b9408e89ae616f72cdef2df05ebce43aa58d",
+   "sample_rate": 16000,
+   "license": "Unknown",
+   "espeak_voice": "vi",
+   "num_speakers": 1,
+   "precision": "int8dec (fp32 encoder + int8 decoder)",
+   "runtime_files": {
+    "vi_VN-25hours_single-low.enc.onnx": {
+     "size": 56485026,
+     "sha256": "315995be2d106bcf887dccf60bdda4c9fea0d83f180f93569803ea1cf12c002d"
+    },
+    "vi_VN-25hours_single-low.dec.int8.onnx": {
+     "size": 3730749,
+     "sha256": "b3601144381ebc7b0861ab3cdee175f1cc10108f86f3decf70f3d535993717fb"
+    }
+   },
+   "derived_from": "piper:vi_VN-25hours_single-low",
+   "quantization": {
+    "weight_type": "QUInt8",
+    "per_channel": false,
+    "reduce_range": false,
+    "extra_options": {
+     "MatMulConstBOnly": true
+    },
+    "how": {
+     "enc": "direct",
+     "dec": "direct"
+    }
+   }
+  },
+  "mms:dzo": {
+   "engine": "mms",
+   "lang": "dzo_Tibt",
+   "iso": "dzo",
+   "variant": "fp32",
+   "repo": "facebook/mms-tts-dzo",
+   "revision": "27340b656f4a4477091aee1da3b999f37aa179dc",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 745,
+     "sha256": "0f5691606280d815c0cf9e850700e804d153ad2d6379bd1d8f95b7e5e4b01877",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9867801d40a720918b73aa977f987ff961a32cd82ef18a96bab8ea62518cc916",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 49,
+     "sha256": "63112498ee16782157bf3fd9fef68319cd9392188d294d1bfadd2a7900fc777e",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3981,
+     "sha256": "f208e68a58c1c429ea0280d643af0125fa0f7179132436513123374927420244",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145242872,
+     "sha256": "4863781e6130df309d1ea1d9ff1de4c6fcbb5834a030ce54386f14e70929e992",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "dzo_Tibt/mms-dzo",
+   "runtime_files": {
+    "enc.onnx": {
+     "size": 56707197,
+     "sha256": "e780cb168e8d8bc6b5f5024b6d4b88da6760f624cbbe3376628f60d0ef6d60f3"
+    },
+    "dec.onnx": {
+     "size": 57357969,
+     "sha256": "db7a4fa9037ad7e765d7f1c6807298f26793248f5b39325bbc92cdb4473d48ad"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 745,
+     "sha256": "0f5691606280d815c0cf9e850700e804d153ad2d6379bd1d8f95b7e5e4b01877"
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9867801d40a720918b73aa977f987ff961a32cd82ef18a96bab8ea62518cc916"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66"
+    }
+   },
+   "export": {
+    "lang": "dzo_Tibt",
+    "source_repo": "facebook/mms-tts-dzo",
+    "source_revision": "27340b656f4a4477091aee1da3b999f37aa179dc",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6303744,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:dzo-int8": {
+   "engine": "mms",
+   "lang": "dzo_Tibt",
+   "iso": "dzo",
+   "variant": "int8",
+   "repo": "facebook/mms-tts-dzo",
+   "revision": "27340b656f4a4477091aee1da3b999f37aa179dc",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 745,
+     "sha256": "0f5691606280d815c0cf9e850700e804d153ad2d6379bd1d8f95b7e5e4b01877",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9867801d40a720918b73aa977f987ff961a32cd82ef18a96bab8ea62518cc916",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 49,
+     "sha256": "63112498ee16782157bf3fd9fef68319cd9392188d294d1bfadd2a7900fc777e",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3981,
+     "sha256": "f208e68a58c1c429ea0280d643af0125fa0f7179132436513123374927420244",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145242872,
+     "sha256": "4863781e6130df309d1ea1d9ff1de4c6fcbb5834a030ce54386f14e70929e992",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "dzo_Tibt/mms-dzo",
+   "runtime_files": {
+    "enc.int8.onnx": {
+     "size": 15564456,
+     "sha256": "5314268396ed76bdec581661ef4b86a6584c3c212501bd873bd97e57bd6ff054"
+    },
+    "dec.int8.onnx": {
+     "size": 22529273,
+     "sha256": "d4c884a46526b3fdc840592a2aa06c1b41051fc4023030e0cfab9cfbed0d664d"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 745,
+     "sha256": "0f5691606280d815c0cf9e850700e804d153ad2d6379bd1d8f95b7e5e4b01877"
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9867801d40a720918b73aa977f987ff961a32cd82ef18a96bab8ea62518cc916"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66"
+    }
+   },
+   "export": {
+    "lang": "dzo_Tibt",
+    "source_repo": "facebook/mms-tts-dzo",
+    "source_revision": "27340b656f4a4477091aee1da3b999f37aa179dc",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6303744,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:dzo-int8dec": {
+   "engine": "mms",
+   "lang": "dzo_Tibt",
+   "iso": "dzo",
+   "variant": "int8dec",
+   "repo": "facebook/mms-tts-dzo",
+   "revision": "27340b656f4a4477091aee1da3b999f37aa179dc",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 745,
+     "sha256": "0f5691606280d815c0cf9e850700e804d153ad2d6379bd1d8f95b7e5e4b01877",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9867801d40a720918b73aa977f987ff961a32cd82ef18a96bab8ea62518cc916",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 49,
+     "sha256": "63112498ee16782157bf3fd9fef68319cd9392188d294d1bfadd2a7900fc777e",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3981,
+     "sha256": "f208e68a58c1c429ea0280d643af0125fa0f7179132436513123374927420244",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145242872,
+     "sha256": "4863781e6130df309d1ea1d9ff1de4c6fcbb5834a030ce54386f14e70929e992",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "dzo_Tibt/mms-dzo",
+   "runtime_files": {
+    "enc.onnx": {
+     "size": 56707197,
+     "sha256": "e780cb168e8d8bc6b5f5024b6d4b88da6760f624cbbe3376628f60d0ef6d60f3"
+    },
+    "dec.int8.onnx": {
+     "size": 22529273,
+     "sha256": "d4c884a46526b3fdc840592a2aa06c1b41051fc4023030e0cfab9cfbed0d664d"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 745,
+     "sha256": "0f5691606280d815c0cf9e850700e804d153ad2d6379bd1d8f95b7e5e4b01877"
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9867801d40a720918b73aa977f987ff961a32cd82ef18a96bab8ea62518cc916"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "67fc1825dd729d7c90de1a56eff72eaa0c51cae0d3f5d7b7fa0d8bb250d81a66"
+    }
+   },
+   "export": {
+    "lang": "dzo_Tibt",
+    "source_repo": "facebook/mms-tts-dzo",
+    "source_revision": "27340b656f4a4477091aee1da3b999f37aa179dc",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6303744,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:mya": {
+   "engine": "mms",
+   "lang": "mya_Mymr",
+   "iso": "mya",
+   "variant": "fp32",
+   "repo": "facebook/mms-tts-mya",
+   "revision": "052c6e19334199051a5353c73e7e0b8085490749",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "18af78c8001db803ac26c4e1adacf5a202871612da51a8008a17cc66370f8414",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 730,
+     "sha256": "d0db370acd93ca5e4aca050eaa4c006a353330d07c7eadca28f9fbaddb33ab0c",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9b47cb1e09d0214692c37e30d5a2eb085009ab441a8e0215db7b6912171a9424",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 49,
+     "sha256": "90096575a619a440e98185d437f81bd3046330901e10f67de5528332e856a827",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3978,
+     "sha256": "6d16bdee70e2bc5042af22ea1ba28b0919c1a47286fc27b80a92ed1e87fd83ea",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145242104,
+     "sha256": "d9b03f68cf28ae122cbbe799684e2714a4c7ca701149c15dd23fa4fb8d4b738d",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "mya_Mymr/mms-mya",
+   "runtime_files": {
+    "enc.onnx": {
+     "size": 56706429,
+     "sha256": "ed270f52477b079ab4cd83b77c71551e2df0ed6dfcd3974180cea6b6ff432dd1"
+    },
+    "dec.onnx": {
+     "size": 57357969,
+     "sha256": "5624a2809b48ee11f17fb7d435fff8b022bd34c9dca52817551760e8a13ee2ed"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 730,
+     "sha256": "d0db370acd93ca5e4aca050eaa4c006a353330d07c7eadca28f9fbaddb33ab0c"
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9b47cb1e09d0214692c37e30d5a2eb085009ab441a8e0215db7b6912171a9424"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "18af78c8001db803ac26c4e1adacf5a202871612da51a8008a17cc66370f8414"
+    }
+   },
+   "export": {
+    "lang": "mya_Mymr",
+    "source_repo": "facebook/mms-tts-mya",
+    "source_revision": "052c6e19334199051a5353c73e7e0b8085490749",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6303552,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:mya-int8": {
+   "engine": "mms",
+   "lang": "mya_Mymr",
+   "iso": "mya",
+   "variant": "int8",
+   "repo": "facebook/mms-tts-mya",
+   "revision": "052c6e19334199051a5353c73e7e0b8085490749",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "18af78c8001db803ac26c4e1adacf5a202871612da51a8008a17cc66370f8414",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 730,
+     "sha256": "d0db370acd93ca5e4aca050eaa4c006a353330d07c7eadca28f9fbaddb33ab0c",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9b47cb1e09d0214692c37e30d5a2eb085009ab441a8e0215db7b6912171a9424",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 49,
+     "sha256": "90096575a619a440e98185d437f81bd3046330901e10f67de5528332e856a827",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3978,
+     "sha256": "6d16bdee70e2bc5042af22ea1ba28b0919c1a47286fc27b80a92ed1e87fd83ea",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145242104,
+     "sha256": "d9b03f68cf28ae122cbbe799684e2714a4c7ca701149c15dd23fa4fb8d4b738d",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "mya_Mymr/mms-mya",
+   "runtime_files": {
+    "enc.int8.onnx": {
+     "size": 15564249,
+     "sha256": "59b351558f1a9fa76b6936a9771cffdae5dd2e19d41f39ce6ce3de2100701cf4"
+    },
+    "dec.int8.onnx": {
+     "size": 22529266,
+     "sha256": "eaf84de575e9c60a2a0487eba262bdca1b1daafbabc5e841d3345eb2a27d5a8a"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 730,
+     "sha256": "d0db370acd93ca5e4aca050eaa4c006a353330d07c7eadca28f9fbaddb33ab0c"
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9b47cb1e09d0214692c37e30d5a2eb085009ab441a8e0215db7b6912171a9424"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "18af78c8001db803ac26c4e1adacf5a202871612da51a8008a17cc66370f8414"
+    }
+   },
+   "export": {
+    "lang": "mya_Mymr",
+    "source_repo": "facebook/mms-tts-mya",
+    "source_revision": "052c6e19334199051a5353c73e7e0b8085490749",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6303552,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:mya-int8dec": {
+   "engine": "mms",
+   "lang": "mya_Mymr",
+   "iso": "mya",
+   "variant": "int8dec",
+   "repo": "facebook/mms-tts-mya",
+   "revision": "052c6e19334199051a5353c73e7e0b8085490749",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "18af78c8001db803ac26c4e1adacf5a202871612da51a8008a17cc66370f8414",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 730,
+     "sha256": "d0db370acd93ca5e4aca050eaa4c006a353330d07c7eadca28f9fbaddb33ab0c",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9b47cb1e09d0214692c37e30d5a2eb085009ab441a8e0215db7b6912171a9424",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 49,
+     "sha256": "90096575a619a440e98185d437f81bd3046330901e10f67de5528332e856a827",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3978,
+     "sha256": "6d16bdee70e2bc5042af22ea1ba28b0919c1a47286fc27b80a92ed1e87fd83ea",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145242104,
+     "sha256": "d9b03f68cf28ae122cbbe799684e2714a4c7ca701149c15dd23fa4fb8d4b738d",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "mya_Mymr/mms-mya",
+   "runtime_files": {
+    "enc.onnx": {
+     "size": 56706429,
+     "sha256": "ed270f52477b079ab4cd83b77c71551e2df0ed6dfcd3974180cea6b6ff432dd1"
+    },
+    "dec.int8.onnx": {
+     "size": 22529266,
+     "sha256": "eaf84de575e9c60a2a0487eba262bdca1b1daafbabc5e841d3345eb2a27d5a8a"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 730,
+     "sha256": "d0db370acd93ca5e4aca050eaa4c006a353330d07c7eadca28f9fbaddb33ab0c"
+    },
+    "tokenizer_config.json": {
+     "size": 289,
+     "sha256": "9b47cb1e09d0214692c37e30d5a2eb085009ab441a8e0215db7b6912171a9424"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "18af78c8001db803ac26c4e1adacf5a202871612da51a8008a17cc66370f8414"
+    }
+   },
+   "export": {
+    "lang": "mya_Mymr",
+    "source_repo": "facebook/mms-tts-mya",
+    "source_revision": "052c6e19334199051a5353c73e7e0b8085490749",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6303552,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:zlm": {
+   "engine": "mms",
+   "lang": "zsm_Latn",
+   "iso": "zlm",
+   "variant": "fp32",
+   "repo": "facebook/mms-tts-zlm",
+   "revision": "5a6309e9f695f23e922cf12595e229259ec827d4",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "336d47b61b0b20c0a29bd76b7e25ac423b48bce4483c37f50308140df2626567",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 369,
+     "sha256": "e73258d315b0c334bee0e86ff40a4e35186795b8785c153ba4bb6b1229d90236",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 287,
+     "sha256": "1e897da979eb78d4de9a822eb9bc3f1e2a7a917c344618e6fc1aa22a03f76057",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 47,
+     "sha256": "aeffa19a8db0792363d428f212c20b5da1db871cd2b9e4dcdcc6b39fef5171d4",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3972,
+     "sha256": "bba87dd95e80176db38d8c54388d8560b78120d1c3aa00b06d4ef6d7cd2804a6",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145224440,
+     "sha256": "5eddf5564e5201f8cc599c480b42ee72059566a4ec5e308cf982a446cbfd0672",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "zsm_Latn/mms-zlm",
+   "runtime_files": {
+    "enc.onnx": {
+     "size": 56688765,
+     "sha256": "00a8e22e8ddcdb40824641061f0028ac32438743c00dfc07f950350b50ecaaef"
+    },
+    "dec.onnx": {
+     "size": 57357969,
+     "sha256": "047301bf36ce656c0866d2279f313c0fe4229ed8e5fa177acde89984f81db6d6"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 369,
+     "sha256": "e73258d315b0c334bee0e86ff40a4e35186795b8785c153ba4bb6b1229d90236"
+    },
+    "tokenizer_config.json": {
+     "size": 287,
+     "sha256": "1e897da979eb78d4de9a822eb9bc3f1e2a7a917c344618e6fc1aa22a03f76057"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "336d47b61b0b20c0a29bd76b7e25ac423b48bce4483c37f50308140df2626567"
+    }
+   },
+   "export": {
+    "lang": "zsm_Latn",
+    "source_repo": "facebook/mms-tts-zlm",
+    "source_revision": "5a6309e9f695f23e922cf12595e229259ec827d4",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6299136,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:zlm-int8": {
+   "engine": "mms",
+   "lang": "zsm_Latn",
+   "iso": "zlm",
+   "variant": "int8",
+   "repo": "facebook/mms-tts-zlm",
+   "revision": "5a6309e9f695f23e922cf12595e229259ec827d4",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "336d47b61b0b20c0a29bd76b7e25ac423b48bce4483c37f50308140df2626567",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 369,
+     "sha256": "e73258d315b0c334bee0e86ff40a4e35186795b8785c153ba4bb6b1229d90236",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 287,
+     "sha256": "1e897da979eb78d4de9a822eb9bc3f1e2a7a917c344618e6fc1aa22a03f76057",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 47,
+     "sha256": "aeffa19a8db0792363d428f212c20b5da1db871cd2b9e4dcdcc6b39fef5171d4",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3972,
+     "sha256": "bba87dd95e80176db38d8c54388d8560b78120d1c3aa00b06d4ef6d7cd2804a6",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145224440,
+     "sha256": "5eddf5564e5201f8cc599c480b42ee72059566a4ec5e308cf982a446cbfd0672",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "zsm_Latn/mms-zlm",
+   "runtime_files": {
+    "enc.int8.onnx": {
+     "size": 15559850,
+     "sha256": "393b46c430086be812793fa8cebc9153e99b917393b4163162d19a59dd66cad2"
+    },
+    "dec.int8.onnx": {
+     "size": 22529263,
+     "sha256": "2527fe26430f705d25687b4c0ee50309fc47cd5488b9f413468d6ffa122c15e3"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 369,
+     "sha256": "e73258d315b0c334bee0e86ff40a4e35186795b8785c153ba4bb6b1229d90236"
+    },
+    "tokenizer_config.json": {
+     "size": 287,
+     "sha256": "1e897da979eb78d4de9a822eb9bc3f1e2a7a917c344618e6fc1aa22a03f76057"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "336d47b61b0b20c0a29bd76b7e25ac423b48bce4483c37f50308140df2626567"
+    }
+   },
+   "export": {
+    "lang": "zsm_Latn",
+    "source_repo": "facebook/mms-tts-zlm",
+    "source_revision": "5a6309e9f695f23e922cf12595e229259ec827d4",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6299136,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  },
+  "mms:zlm-int8dec": {
+   "engine": "mms",
+   "lang": "zsm_Latn",
+   "iso": "zlm",
+   "variant": "int8dec",
+   "repo": "facebook/mms-tts-zlm",
+   "revision": "5a6309e9f695f23e922cf12595e229259ec827d4",
+   "license": "cc-by-nc-4.0",
+   "sample_rate": 16000,
+   "is_uroman": false,
+   "source_files": {
+    "config.json": {
+     "size": 1641,
+     "sha256": "336d47b61b0b20c0a29bd76b7e25ac423b48bce4483c37f50308140df2626567",
+     "sha256_matches_hf_lfs": null
+    },
+    "vocab.json": {
+     "size": 369,
+     "sha256": "e73258d315b0c334bee0e86ff40a4e35186795b8785c153ba4bb6b1229d90236",
+     "sha256_matches_hf_lfs": null
+    },
+    "tokenizer_config.json": {
+     "size": 287,
+     "sha256": "1e897da979eb78d4de9a822eb9bc3f1e2a7a917c344618e6fc1aa22a03f76057",
+     "sha256_matches_hf_lfs": null
+    },
+    "special_tokens_map.json": {
+     "size": 47,
+     "sha256": "aeffa19a8db0792363d428f212c20b5da1db871cd2b9e4dcdcc6b39fef5171d4",
+     "sha256_matches_hf_lfs": null
+    },
+    "README.md": {
+     "size": 3972,
+     "sha256": "bba87dd95e80176db38d8c54388d8560b78120d1c3aa00b06d4ef6d7cd2804a6",
+     "sha256_matches_hf_lfs": null
+    },
+    "model.safetensors": {
+     "size": 145224440,
+     "sha256": "5eddf5564e5201f8cc599c480b42ee72059566a4ec5e308cf982a446cbfd0672",
+     "sha256_matches_hf_lfs": true
+    }
+   },
+   "dir": "zsm_Latn/mms-zlm",
+   "runtime_files": {
+    "enc.onnx": {
+     "size": 56688765,
+     "sha256": "00a8e22e8ddcdb40824641061f0028ac32438743c00dfc07f950350b50ecaaef"
+    },
+    "dec.int8.onnx": {
+     "size": 22529263,
+     "sha256": "2527fe26430f705d25687b4c0ee50309fc47cd5488b9f413468d6ffa122c15e3"
+    }
+   },
+   "frontend_files": {
+    "vocab.json": {
+     "size": 369,
+     "sha256": "e73258d315b0c334bee0e86ff40a4e35186795b8785c153ba4bb6b1229d90236"
+    },
+    "tokenizer_config.json": {
+     "size": 287,
+     "sha256": "1e897da979eb78d4de9a822eb9bc3f1e2a7a917c344618e6fc1aa22a03f76057"
+    },
+    "config.json": {
+     "size": 1641,
+     "sha256": "336d47b61b0b20c0a29bd76b7e25ac423b48bce4483c37f50308140df2626567"
+    }
+   },
+   "export": {
+    "lang": "zsm_Latn",
+    "source_repo": "facebook/mms-tts-zlm",
+    "source_revision": "5a6309e9f695f23e922cf12595e229259ec827d4",
+    "opset": 17,
+    "weight_norm_folded": 64,
+    "torch": "2.15.0+cpu",
+    "exporter": "torch.onnx.export(dynamo=False)",
+    "quantization": {
+     "weight_type": "QUInt8",
+     "per_channel": false,
+     "reduce_range": false,
+     "op_types_to_quantize": "default (all of IntegerOpsRegistry)",
+     "extra_options": {
+      "MatMulConstBOnly": true
+     }
+    },
+    "noise_seed_for_verification": 1234,
+    "params": {
+     "text_encoder": 6299136,
+     "duration_predictor": 1317168,
+     "flow": 7090560,
+     "decoder": 14327424
+    }
+   }
+  }
+ },
+ "mms_verification": {
+  "dzo": {
+   "tokenizer_check": {
+    "sentences": 997,
+    "mismatches": 0,
+    "first_mismatches": []
+   },
+   "cases": [
+    {
+     "flores_dev_idx": 328,
+     "chars": 95,
+     "tokens": 173,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 304,
+       "frames_onnx": 304,
+       "same_frames": true,
+       "wave_corr": 0.9999999999547245,
+       "max_abs_diff": 8.225440979003906e-06,
+       "snr_db": 100.43100891241679,
+       "logspec_corr_overlap": 0.9999999974586178
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 304,
+       "frames_onnx": 321,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.3937351604734496,
+       "token_durations_equal_frac": 0.8554913294797688
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 304,
+       "frames_onnx": 304,
+       "same_frames": true,
+       "wave_corr": 0.9939059299400871,
+       "max_abs_diff": 0.06891555897891521,
+       "snr_db": 19.052988670520584,
+       "logspec_corr_overlap": 0.8052433080275672
+      },
+      "audio_seconds": 4.864
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 363,
+       "frames_onnx": 363,
+       "same_frames": true,
+       "wave_corr": 0.9999999999214298,
+       "max_abs_diff": 1.2606382369995117e-05,
+       "snr_db": 98.03644414382747,
+       "logspec_corr_overlap": 0.9999999975999279
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 363,
+       "frames_onnx": 364,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.5673395064625613,
+       "token_durations_equal_frac": 0.861271676300578
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 363,
+       "frames_onnx": 363,
+       "same_frames": true,
+       "wave_corr": 0.9949667162141399,
+       "max_abs_diff": 0.08516247756779194,
+       "snr_db": 19.897987111429178,
+       "logspec_corr_overlap": 0.8829188801378968
+      },
+      "audio_seconds": 5.808
+     },
+     "deterministic_repeat": true
+    },
+    {
+     "flores_dev_idx": 535,
+     "chars": 120,
+     "tokens": 238,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 570,
+       "frames_onnx": 570,
+       "same_frames": true,
+       "wave_corr": 0.9999999997972109,
+       "max_abs_diff": 2.5996938347816467e-05,
+       "snr_db": 93.91899735824062,
+       "logspec_corr_overlap": 0.9999999972632746
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 570,
+       "frames_onnx": 604,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.24435127109671353,
+       "token_durations_equal_frac": 0.8613445378151261
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 570,
+       "frames_onnx": 570,
+       "same_frames": true,
+       "wave_corr": 0.9942597182962557,
+       "max_abs_diff": 0.08718490600585938,
+       "snr_db": 19.335667579328206,
+       "logspec_corr_overlap": 0.7998670417371692
+      },
+      "audio_seconds": 9.12
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 623,
+       "frames_onnx": 623,
+       "same_frames": true,
+       "wave_corr": 0.9999999998168154,
+       "max_abs_diff": 2.2120773792266846e-05,
+       "snr_db": 94.360754087691,
+       "logspec_corr_overlap": 0.9999999973766097
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 623,
+       "frames_onnx": 650,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.4277187344338774,
+       "token_durations_equal_frac": 0.8613445378151261
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 623,
+       "frames_onnx": 623,
+       "same_frames": true,
+       "wave_corr": 0.9917231955306424,
+       "max_abs_diff": 0.10779545269906521,
+       "snr_db": 17.762766517953526,
+       "logspec_corr_overlap": 0.853315264307494
+      },
+      "audio_seconds": 9.968
+     },
+     "deterministic_repeat": true
+    },
+    {
+     "flores_dev_idx": 886,
+     "chars": 135,
+     "tokens": 269,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 473,
+       "frames_onnx": 473,
+       "same_frames": true,
+       "wave_corr": 0.9999999998567438,
+       "max_abs_diff": 1.7035752534866333e-05,
+       "snr_db": 95.42855372347037,
+       "logspec_corr_overlap": 0.999999997399432
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 473,
+       "frames_onnx": 502,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.34196348476799115,
+       "token_durations_equal_frac": 0.9144981412639405
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 473,
+       "frames_onnx": 473,
+       "same_frames": true,
+       "wave_corr": 0.9893005648340318,
+       "max_abs_diff": 0.13721691817045212,
+       "snr_db": 16.65226717651673,
+       "logspec_corr_overlap": 0.8390963318640189
+      },
+      "audio_seconds": 7.568
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 562,
+       "frames_onnx": 562,
+       "same_frames": true,
+       "wave_corr": 0.9999999998563623,
+       "max_abs_diff": 2.790801227092743e-05,
+       "snr_db": 95.41702545565572,
+       "logspec_corr_overlap": 0.9999999954744637
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 562,
+       "frames_onnx": 595,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.29146349745979266,
+       "token_durations_equal_frac": 0.8921933085501859
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 562,
+       "frames_onnx": 562,
+       "same_frames": true,
+       "wave_corr": 0.9938389902342972,
+       "max_abs_diff": 0.07161608524620533,
+       "snr_db": 19.029729084405105,
+       "logspec_corr_overlap": 0.8077597406527462
+      },
+      "audio_seconds": 8.992
+     },
+     "deterministic_repeat": true
+    }
+   ]
+  },
+  "mya": {
+   "tokenizer_check": {
+    "sentences": 997,
+    "mismatches": 0,
+    "first_mismatches": []
+   },
+   "cases": [
+    {
+     "flores_dev_idx": 529,
+     "chars": 92,
+     "tokens": 182,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 505,
+       "frames_onnx": 505,
+       "same_frames": true,
+       "wave_corr": 0.9999999999604194,
+       "max_abs_diff": 1.1037103831768036e-05,
+       "snr_db": 101.01441129145257,
+       "logspec_corr_overlap": 0.9999999984234601
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 505,
+       "frames_onnx": 491,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.5620942983046578,
+       "token_durations_equal_frac": 0.8681318681318682
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 505,
+       "frames_onnx": 505,
+       "same_frames": true,
+       "wave_corr": 0.9952894118046985,
+       "max_abs_diff": 0.09470870811492205,
+       "snr_db": 20.249776298136048,
+       "logspec_corr_overlap": 0.9207631244283365
+      },
+      "audio_seconds": 8.08
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 493,
+       "frames_onnx": 493,
+       "same_frames": true,
+       "wave_corr": 0.99999999994909,
+       "max_abs_diff": 9.566545486450195e-06,
+       "snr_db": 99.92145503199254,
+       "logspec_corr_overlap": 0.999999998102631
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 493,
+       "frames_onnx": 484,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.6133967581034109,
+       "token_durations_equal_frac": 0.8461538461538461
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 493,
+       "frames_onnx": 493,
+       "same_frames": true,
+       "wave_corr": 0.9963834112564323,
+       "max_abs_diff": 0.06776621798053384,
+       "snr_db": 21.386103458568954,
+       "logspec_corr_overlap": 0.9202498063352044
+      },
+      "audio_seconds": 7.888
+     },
+     "deterministic_repeat": true
+    },
+    {
+     "flores_dev_idx": 857,
+     "chars": 116,
+     "tokens": 226,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 609,
+       "frames_onnx": 609,
+       "same_frames": true,
+       "wave_corr": 0.9999999999014612,
+       "max_abs_diff": 1.5385448932647705e-05,
+       "snr_db": 97.05357859018252,
+       "logspec_corr_overlap": 0.9999999988390916
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 609,
+       "frames_onnx": 590,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.39816370083007585,
+       "token_durations_equal_frac": 0.8805309734513275
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 609,
+       "frames_onnx": 609,
+       "same_frames": true,
+       "wave_corr": 0.9940945919311728,
+       "max_abs_diff": 0.09471060056239367,
+       "snr_db": 19.285021928858864,
+       "logspec_corr_overlap": 0.8453095554890043
+      },
+      "audio_seconds": 9.744
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 580,
+       "frames_onnx": 580,
+       "same_frames": true,
+       "wave_corr": 0.999999999911115,
+       "max_abs_diff": 1.6383826732635498e-05,
+       "snr_db": 97.50121052084648,
+       "logspec_corr_overlap": 0.9999999979052405
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 580,
+       "frames_onnx": 574,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.6743730496023751,
+       "token_durations_equal_frac": 0.9070796460176991
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 580,
+       "frames_onnx": 580,
+       "same_frames": true,
+       "wave_corr": 0.991067460988236,
+       "max_abs_diff": 0.10816551372408867,
+       "snr_db": 17.49124279363095,
+       "logspec_corr_overlap": 0.8690581758590518
+      },
+      "audio_seconds": 9.28
+     },
+     "deterministic_repeat": true
+    },
+    {
+     "flores_dev_idx": 641,
+     "chars": 136,
+     "tokens": 234,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 509,
+       "frames_onnx": 509,
+       "same_frames": true,
+       "wave_corr": 0.9999999999462582,
+       "max_abs_diff": 1.2956559658050537e-05,
+       "snr_db": 99.686033296899,
+       "logspec_corr_overlap": 0.9999999991585655
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 509,
+       "frames_onnx": 500,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.4196914063205222,
+       "token_durations_equal_frac": 0.9017094017094017
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 509,
+       "frames_onnx": 509,
+       "same_frames": true,
+       "wave_corr": 0.9949725059777057,
+       "max_abs_diff": 0.06776583008468151,
+       "snr_db": 19.978000331521283,
+       "logspec_corr_overlap": 0.8748597305091408
+      },
+      "audio_seconds": 8.144
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 525,
+       "frames_onnx": 525,
+       "same_frames": true,
+       "wave_corr": 0.9999999998920204,
+       "max_abs_diff": 2.1867454051971436e-05,
+       "snr_db": 96.656141180124,
+       "logspec_corr_overlap": 0.9999999986644283
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 525,
+       "frames_onnx": 521,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.7687543702414079,
+       "token_durations_equal_frac": 0.9444444444444444
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 525,
+       "frames_onnx": 525,
+       "same_frames": true,
+       "wave_corr": 0.9931642458519149,
+       "max_abs_diff": 0.12585109658539295,
+       "snr_db": 18.644934108999664,
+       "logspec_corr_overlap": 0.8843314257011013
+      },
+      "audio_seconds": 8.4
+     },
+     "deterministic_repeat": true
+    }
+   ]
+  },
+  "zlm": {
+   "tokenizer_check": {
+    "sentences": 997,
+    "mismatches": 0,
+    "first_mismatches": []
+   },
+   "cases": [
+    {
+     "flores_dev_idx": 606,
+     "chars": 84,
+     "tokens": 165,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 485,
+       "frames_onnx": 485,
+       "same_frames": true,
+       "wave_corr": 0.9999999998869675,
+       "max_abs_diff": 5.550682544708252e-05,
+       "snr_db": 96.45755264634992,
+       "logspec_corr_overlap": 0.9999999988832329
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 485,
+       "frames_onnx": 427,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.8240782912869837,
+       "token_durations_equal_frac": 0.9393939393939394
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 485,
+       "frames_onnx": 485,
+       "same_frames": true,
+       "wave_corr": 0.9980737544501055,
+       "max_abs_diff": 0.18332184571772814,
+       "snr_db": 24.14248736412768,
+       "logspec_corr_overlap": 0.9133559029085163
+      },
+      "audio_seconds": 7.76
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 530,
+       "frames_onnx": 530,
+       "same_frames": true,
+       "wave_corr": 0.9999999996103788,
+       "max_abs_diff": 0.00011944770812988281,
+       "snr_db": 91.08112755471743,
+       "logspec_corr_overlap": 0.9999999988673082
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 530,
+       "frames_onnx": 454,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.8585355896799373,
+       "token_durations_equal_frac": 0.9272727272727272
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 530,
+       "frames_onnx": 530,
+       "same_frames": true,
+       "wave_corr": 0.9972441784419791,
+       "max_abs_diff": 0.22601615637540817,
+       "snr_db": 22.585658456476644,
+       "logspec_corr_overlap": 0.9190142989037737
+      },
+      "audio_seconds": 8.48
+     },
+     "deterministic_repeat": true
+    },
+    {
+     "flores_dev_idx": 555,
+     "chars": 106,
+     "tokens": 211,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 444,
+       "frames_onnx": 444,
+       "same_frames": true,
+       "wave_corr": 0.9999999998645188,
+       "max_abs_diff": 5.456805229187012e-05,
+       "snr_db": 95.67063123529947,
+       "logspec_corr_overlap": 0.9999999970441189
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 444,
+       "frames_onnx": 469,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.5265508039663863,
+       "token_durations_equal_frac": 0.919431279620853
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 444,
+       "frames_onnx": 444,
+       "same_frames": true,
+       "wave_corr": 0.997732622998441,
+       "max_abs_diff": 0.25106265395879745,
+       "snr_db": 23.426856776670427,
+       "logspec_corr_overlap": 0.9211310973725845
+      },
+      "audio_seconds": 7.104
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 437,
+       "frames_onnx": 437,
+       "same_frames": true,
+       "wave_corr": 0.9999999998151863,
+       "max_abs_diff": 8.011609315872192e-05,
+       "snr_db": 94.32185782472699,
+       "logspec_corr_overlap": 0.9999999961286627
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 437,
+       "frames_onnx": 469,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.44268976295292095,
+       "token_durations_equal_frac": 0.943127962085308
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 437,
+       "frames_onnx": 437,
+       "same_frames": true,
+       "wave_corr": 0.9933622693955778,
+       "max_abs_diff": 0.6628267765045166,
+       "snr_db": 18.783377957768312,
+       "logspec_corr_overlap": 0.9307411356044565
+      },
+      "audio_seconds": 6.992
+     },
+     "deterministic_repeat": true
+    },
+    {
+     "flores_dev_idx": 751,
+     "chars": 125,
+     "tokens": 249,
+     "token_ids_equal_hf": true,
+     "noise_off": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 478,
+       "frames_onnx": 478,
+       "same_frames": true,
+       "wave_corr": 0.9999999998399866,
+       "max_abs_diff": 6.0949474573135376e-05,
+       "snr_db": 94.94814536201459,
+       "logspec_corr_overlap": 0.99999999532424
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 478,
+       "frames_onnx": 473,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.7114634702174194,
+       "token_durations_equal_frac": 0.9397590361445783
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 478,
+       "frames_onnx": 478,
+       "same_frames": true,
+       "wave_corr": 0.9982346718678695,
+       "max_abs_diff": 0.15674610249698162,
+       "snr_db": 24.51344975210407,
+       "logspec_corr_overlap": 0.9307488123135687
+      },
+      "audio_seconds": 7.648
+     },
+     "seeded_noise": {
+      "onnx_fp32_vs_torch": {
+       "frames_ref": 495,
+       "frames_onnx": 495,
+       "same_frames": true,
+       "wave_corr": 0.9999999990982326,
+       "max_abs_diff": 0.0002555251121520996,
+       "snr_db": 87.43870125719666,
+       "logspec_corr_overlap": 0.9999999858580129
+      },
+      "onnx_int8_vs_onnx_fp32": {
+       "frames_ref": 495,
+       "frames_onnx": 496,
+       "same_frames": false,
+       "logspec_corr_overlap": 0.816259029018147,
+       "token_durations_equal_frac": 0.9236947791164659
+      },
+      "onnx_int8dec_vs_onnx_fp32": {
+       "frames_ref": 495,
+       "frames_onnx": 495,
+       "same_frames": true,
+       "wave_corr": 0.9976706893124216,
+       "max_abs_diff": 0.28276316198753193,
+       "snr_db": 23.32010513216121,
+       "logspec_corr_overlap": 0.9215033268274426
+      },
+      "audio_seconds": 7.92
+     },
+     "deterministic_repeat": true
+    }
+   ]
+  }
+ },
+ "espeak": {
+  "cli_version": "eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/x86_64-linux-gnu/espeak-ng-data",
+  "voices": {
+   "npi_Deva": {
+    "voice": "ne",
+    "available": true
+   },
+   "urd_Arab": {
+    "voice": "ur",
+    "available": true
+   },
+   "afr_Latn": {
+    "voice": "af",
+    "available": true
+   },
+   "swh_Latn": {
+    "voice": "sw",
+    "available": true
+   },
+   "fra_Latn": {
+    "voice": "fr-fr",
+    "available": true
+   },
+   "zsm_Latn": {
+    "voice": "ms",
+    "available": true
+   },
+   "mya_Mymr": {
+    "voice": "my",
+    "available": true
+   },
+   "sin_Sinh": {
+    "voice": "si",
+    "available": true
+   },
+   "vie_Latn": {
+    "voice": "vi",
+    "available": true
+   },
+   "dzo_Tibt": {
+    "voice": null,
+    "available": false
+   }
+  },
+  "license": "GPL-3.0-or-later (espeak-ng)"
+ }
+}

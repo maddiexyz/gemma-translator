@@ -1,0 +1,282 @@
+{
+ "what": "board benchmark texts",
+ "mt": "NLLBMultiORT3 nllb600m-v3k3x .int8 greedy + postprocess",
+ "en": {
+  "short": [
+   "Please sit down, the meeting will start soon.",
+   "The doctor will see you in ten minutes.",
+   "Thank you for waiting so patiently.",
+   "Our next speaker comes from the health ministry.",
+   "Lunch will be served in the main hall."
+  ],
+  "medium": [
+   "The water committee met last week to decide which villages should receive the new pumps before the rainy season.",
+   "Children who finish primary school should be able to read, write and solve simple problems with numbers.",
+   "If you have any questions about the vaccination programme, please speak to one of the nurses after this session.",
+   "The road to the district hospital will be closed for repairs until the end of next month.",
+   "Farmers in the valley have started using new seeds that need less water and grow faster."
+  ],
+  "long": [
+   "When the morning session ends and everyone has returned from the short break, the speaker will explain how the new water project will bring clean drinking water to the villages in the hills, why the local farmers were asked to help plan it, and what each family should do to keep the pumps working during the long dry season.",
+   "Before we close today's meeting, I would like to thank the volunteers who travelled from the mountain villages, the teachers who prepared the materials for the children, and the health workers who stayed late every evening to make sure that every family in the district received the information they needed about the new clinic."
+  ],
+  "warm": [
+   "Thank you all for coming today."
+  ]
+ },
+ "en_words": {
+  "short": [
+   8,
+   8,
+   6,
+   8,
+   8
+  ],
+  "medium": [
+   19,
+   17,
+   19,
+   17,
+   16
+  ],
+  "long": [
+   59,
+   54
+  ],
+  "warm": [
+   6
+  ]
+ },
+ "hyp": {
+  "npi_Deva": {
+   "short": [
+    "कृपया बस्नुहोस्, बैठक चाँडै सुरु हुनेछ।",
+    "डाक्टरले १० मिनेटमा भेट्नेछन्।",
+    "धैर्यपूर्वक प्रतीक्षा गर्नु भएकोमा धन्यवाद।",
+    "हाम्रो अर्को वक्ता स्वास्थ्य मन्त्रालयबाट आउँछ।",
+    "मुख्य हलमा लंचको सेवा गरिनेछ।"
+   ],
+   "medium": [
+    "गत हप्ता पानी समिति बैठक बसेर वर्षायामअघि कुन गाउँलेले नयाँ पम्प पाउने निर्णय गरेको थियो ।",
+    "प्राथमिक विद्यालयको पढाइ पूरा गर्ने बालबालिकाले पढ्न, लेख्न र संख्याको साथ सरल समस्याहरू समाधान गर्न सक्षम हुनुपर्दछ।",
+    "यदि तपाईंसँग खोप कार्यक्रमको बारेमा कुनै प्रश्न छ भने, कृपया यस सत्र पछि एक नर्ससँग कुरा गर्नुहोस्।",
+    "जिल्ला अस्पतालसम्मको सडक आगामी महिनाको अन्त्यसम्म मर्मतका लागि बन्द गरिनेछ ।",
+    "उपत्यकाका किसानहरूले नयाँ बीउ प्रयोग गर्न थालेका छन् जसलाई कम पानीको आवश्यकता छ र छिटो बढ्छ।"
+   ],
+   "long": [
+    "जब बिहानको सत्र समाप्त हुन्छ र सबैजना छोटो ब्रेकबाट फर्किएपछि वक्ताले कसरी नयाँ पानी परियोजनाले पहाडका गाउँहरूमा स्वच्छ पिउने पानी ल्याउने, किन स्थानीय किसानहरूलाई यसको योजना बनाउन सहयोग गर्न भनिएको थियो, र प्रत्येक परिवारले लामो सुक्खा मौसममा पम्पहरू काम गर्नका लागि के गर्नुपर्छ भन्ने कुरा व्याख्या गर्नेछन्।",
+    "आजको बैठकको समापन गर्नुअघि म पहाडी गाउँबाट आएका स्वयंसेवकहरूलाई, बच्चाहरूको लागि सामग्री तयार गर्ने शिक्षकहरूलाई र हरेक साँझ ढिलोसम्म बसेका स्वास्थ्यकर्मीहरूलाई धन्यवाद दिन चाहन्छु ताकि जिल्लाका हरेक परिवारले नयाँ क्लिनिकको बारेमा आवश्यक जानकारी प्राप्त गर्न सकून्।"
+   ],
+   "warm": [
+    "आज आएर सबैलाई धन्यवाद ।"
+   ]
+  },
+  "dzo_Tibt": {
+   "short": [
+    "བཞུགས་དགོ་ ཁྱོད་ཀྱིས་གྲོས་འཛོམས་འདི་མགྱོགས་པར་འབད་ནི་ཨིན།",
+    "དྲུང་འཚོ་གིས་ དུས་ཡུན་སྐར་མ་༡༠ དེ་ཅིག་གི་ཤུལ་ལས་ ཁྱོད་དང་འཕྱད་འོང་།",
+    "བཟོད་པ་བསྒོམས་ཏེ་སྒུག་སྡོད་མི་ལུ་ བཀའ་དྲིན་ཆེ་ཟེར་ཞུ་ནི་ཨིན།",
+    "ང་བཅས་ཀྱི་ཤུལ་ལས་ གསུང་བཤད་གནང་མི་ འགོ་དཔོན་འདི་ གསོ་བའི་ལྷན་ཁག་ལས་ཨིན།",
+    "ཁ་ཟས་འདི་ ཟ་ཁང་མིག་གཙོ་བོ་ནང་ལུ་ གྲོ་ཟ་འབད་འོང་།"
+   ],
+   "medium": [
+    "ཆུ་ཚོགས་ཆུང་གིས་ འདས་པའི་བདུན་ཕྲག་ནང་ གྲོས་ཐག་བཅད་དེ་ གྲོང་གསེབ་ཚུ་ནང་ ཆརཔ་མ་རྐྱབ་པའི་ཧེ་མ་ ཆུ་སྣུམ་གསརཔ་ཚུ་ཐོབ་དགོ་པའི་ གྲོས་ཐག་བཅད་ནུག",
+    "སློབ་རིམ་གོང་མའི་སློབ་གྲྭ་མཇུག་བསྡུ་མི་ ཨ་ལོ་ཚུ་གིས་ ཨང་གྲངས་ཀྱི་ཐོག་ལས་ དཀའ་ངལ་དུམ་གྲ་ཅིག་ལྷབ་ཚུགས་ནི་དང་འབྲི་ཚུགས་ནི་དང་ སེལ་ཚུགས་དགོ།",
+    "ཁྱོད་ཀྱིས་བརྟག་དཔྱད་ལས་རིམ་ལུ་བརྟེན་དྲི་བ་ཡོད་པ་ཅིན་ སྨན་གཡོགམོ་ཚུ་གི་གྲལ་ལས་ གཅིག་ལུ་ སྨན་བཅོས་འབད་བའི་ཤུལ་ལས་ དྲི་བ་ཞུ་དགོ།",
+    "རྫོང་ཁག་སྨན་ཁང་གི་ལམ་དེ་ སྤྱི་ཟླ་༡ པའི་མཇུག་ཚུན་ཚོད་ སེལ་ནིའི་དོན་ལུ་ སྒོ་བསྡམས་བཞག་ནི་ཨིན་མས།",
+    "ལུང་གཤོང་ནང་ སོ་ནམ་པ་ཚུ་གིས་ སོན་གསརཔ་ཚུ་ ལག་ལེན་འཐབ་ནི་འགོ་བཙུགས་ཅི་ འདི་ཚུ་ ཆུ་ཉུང་སུ་སྦེ་ དགོས་མཁོ་དང་ འདི་ཚུ་མགྱོགས་དྲགས་སྦེ་ ཡར་རྒྱས་འགྱོ་དོ་ཡོདཔ་ཨིན།"
+   ],
+   "long": [
+    "དྲོ་པའི་ཚོགས་ཆེན་མཇུག་བསྡུ་ཞིནམ་ལས་ མི་ག་ར་གིས་ དུས་ཡུན་ཐུང་ཀུ་ཅིག་ལས་ ལོག་འོང་པའི་ཤུལ་ལས་ གྲོས་སྟོན་པ་གིས་ ཆུ་གི་ལཱ་གསརཔ་གིས་ རི་བརྒྱུད་གཡུས་ཚན་ཚུ་ནང་ འཐུང་ཆུ་གཙང་ཏོག་ཏོ་ ག་དེ་སྦེ་ འབག་འོང་ག་དང་ ས་གནས་ཀྱི་ སོ་ནམ་པ་ཚུ་ལུ་ གྲོས་འཆར་བཟོ་ནི་ལུ་ གྲོགས་རམ་འབད་དགོཔ་ ག་ཅི་འབད་ཡོདཔ་ཨིན་ན་ དེ་ལས་ ཁྱིམ་ཚང་རེ་གིས་ ཆུ་སྣུམ་ཚུ་ སྐམ་ས་རིང་ལུ་ ལཱ་འབད་བཅུག་ནིའི་དོན་ལུ་ ག་ཅི་འབད་དགོཔ་ཨིན་ན་ གསལ་སྟོན་འབད་འོང་།",
+    "ད་རེས་ཀྱི་ཞལ་འཛོམས་འདི་ མཇུག་བསྡུ་བའི་ཧེ་མ་ ང་གིས་ རི་བརྒྱུད་གཡུས་ཚན་ཚུ་ནང་ལས་འོང་མི་ དང་འདོད་ཅན་གྱི་མི་ཚུ་ལུ་ དྲིན་ཆེ་ཟེར་ཞུ་ནི་ཨིན་ སློབ་སྟོན་ཚུ་གིས་ ཨ་ལོ་ཚུ་གི་དོན་ལུ་ འདྲ་ཕབ་དང་ གསོ་བའི་ལས་བྱེདཔ་ཚུ་གིས་ ནུབ་མོ་རེ་ལུ་ དུས་ཡུན་རིངམ་སྦེ་སྡོད་མི་དེ་ཡང་ རྫོང་ཁག་གི་བཟའ་ཚང་ག་ར་གིས་ སྨན་ཁང་གསརཔ་གི་སྐོར་ལས་ ཁོང་གི་དོན་ལུ་དགོ་པའི་ བརྡ་དོན་ཚུ་ཐོབ་ཡོདཔ་ལས་ བལྟ་བ་འབད་ནིའི་དོན་ལུ་ཨིན།"
+   ],
+   "warm": [
+    "ཁྱེད་ག་ར་ལུ་ ད་རིས་འོང་མི་ལུ་ བཀའ་དྲིན་ཆེ་ཟེར་ཞུ་ནི་ཨིན།"
+   ]
+  },
+  "urd_Arab": {
+   "short": [
+    "براہ مہربانی بیٹھ جاؤ، اجلاس جلد ہی شروع ہو جائے گا.",
+    "ڈاکٹر دس منٹ میں آپ سے ملیں گے.",
+    "صبر سے انتظار کرنے کا شکریہ۔",
+    "ہماری اگلی تقریر صحت کی وزارت سے ہے۔",
+    "مرکزی ہال میں دوپہر کا کھانا کھایا جائے گا۔"
+   ],
+   "medium": [
+    "پانی کی کمیٹی کا اجلاس گزشتہ ہفتے ہوا تھا تاکہ فیصلہ کیا جائے کہ بارشوں کے موسم سے پہلے نئے پمپ کس گاؤں کو ملیں گے۔",
+    "پرائمری اسکول مکمل کرنے والے بچوں کو اعداد و شمار کے ساتھ سادہ مسائل کو پڑھنے، لکھنے اور حل کرنے کے قابل ہونا چاہئے۔",
+    "اگر آپ کو ویکسینیشن پروگرام کے بارے میں کوئی سوال ہے تو، براہ کرم اس سیشن کے بعد کسی نرس سے بات کریں.",
+    "ضلعی ہسپتال کی سڑک اگلے مہینے کے آخر تک مرمت کے لیے بند رہے گی۔",
+    "وادی میں کسانوں نے نئے بیجوں کا استعمال شروع کیا ہے جن کو کم پانی کی ضرورت ہے اور وہ تیزی سے بڑھتے ہیں۔"
+   ],
+   "long": [
+    "جب صبح کا اجلاس ختم ہو جائے گا اور سبھی لوگ مختصر وقفے سے واپس آ چکے ہوں گے تو اسپیکر بتائے گا کہ نئے پانی کے منصوبے سے پہاڑیوں کے دیہات میں پینے کا صاف پانی کیسے ملے گا، مقامی کسانوں سے اس منصوبے کی منصوبہ بندی میں مدد کے لیے کیوں کہا گیا تھا، اور ہر خاندان کو یہ بتانے کی ضرورت ہے کہ طویل خشک موسم کے دوران پمپوں کو کام کرنے میں کیا مدد ملتی ہے۔",
+    "آج کی میٹنگ کے اختتام سے پہلے میں پہاڑوں کے دیہات سے سفر کرنے والے رضاکاروں کا شکریہ ادا کرنا چاہوں گا، اساتذہ جنہوں نے بچوں کے لئے مواد تیار کیا، اور صحت کے کارکن جو ہر شام دیر تک ٹھہرے تاکہ ضلع کے ہر خاندان کو نئی کلینک کے بارے میں ان کی ضرورت کی معلومات مل سکیں۔"
+   ],
+   "warm": [
+    "آج آنے کے لئے سب کا شکریہ."
+   ]
+  },
+  "afr_Latn": {
+   "short": [
+    "Sit asseblief neer, die vergadering sal binnekort begin.",
+    "Die dokter sal jou oor tien minute sien.",
+    "Dankie dat jy so geduldig wag.",
+    "Ons volgende spreker kom van die gesondheidsministerie.",
+    "Lunch sal in die hoofsaal bedien word."
+   ],
+   "medium": [
+    "Die waterkomitee het verlede week vergader om te besluit watter dorpe die nuwe pompe voor die reënseisoen moet ontvang.",
+    "Kinders wat die laerskool voltooi, moet in staat wees om eenvoudige probleme met getalle te lees, te skryf en op te los.",
+    "As jy enige vrae oor die entstofprogram het, moet jy asseblief na hierdie sessie met een van die verpleegsters praat.",
+    "Die pad na die distriks hospitaal sal tot einde volgende maand gesluit wees vir herstelwerk.",
+    "Boere in die vallei het nuwe saad gebruik wat minder water benodig en vinniger groei."
+   ],
+   "long": [
+    "Wanneer die oggend sessie eindig en almal van die kort breek af teruggekeer het, sal die spreker verduidelik hoe die nuwe waterprojek skoon drinkwater na die dorpe in die heuwels sal bring, waarom die plaaslike boere gevra is om dit te help beplan, en wat elke gesin moet doen om die pompe gedurende die lang droë seisoen aan die werk te hou.",
+    "Voordat ons die vergadering van vandag sluit, wil ek die vrywilligers bedank wat van die bergdorpe gereis het, die onderwysers wat die materiaal vir die kinders voorberei het, en die gesondheidswerkers wat elke aand laat gebly het om seker te maak dat elke gesin in die distrik die inligting ontvang wat hulle nodig het oor die nuwe kliniek."
+   ],
+   "warm": [
+    "Dankie dat julle almal vandag gekom het."
+   ]
+  },
+  "swh_Latn": {
+   "short": [
+    "Tafazali kaa chini, mkutano utaanza hivi karibuni.",
+    "Daktari atakuona katika dakika kumi.",
+    "Asanteni kwa kusubiri kwa subira.",
+    "Msemaji wetu wa pili atoka katika wizara ya afya.",
+    "Mlo wa mchana utatumika katika ukumbi mkuu."
+   ],
+   "medium": [
+    "Kamati ya maji ilifanya mkutano wiki iliyopita kuamua ni vijiji gani vinavyopaswa kupokea pampu mpya kabla ya msimu wa mvua.",
+    "Watoto ambao wamemaliza shule ya msingi wanapaswa kuwa na uwezo wa kusoma, kuandika na kutatua matatizo rahisi kwa kutumia namba.",
+    "Ikiwa una maswali yoyote kuhusu mpango wa chanjo, tafuta mmoja wa wauguzi baada ya kikao hiki.",
+    "Barabara ya hospitali ya wilaya itafungwa kwa ajili ya ukarabati hadi mwisho wa mwezi ujao.",
+    "Wakulima katika bonde hilo wameanza kutumia mbegu mpya ambazo zinahitaji maji kidogo na kukua haraka."
+   ],
+   "long": [
+    "Wakati kikao cha asubuhi kitakapoisha na kila mtu amerudi kutoka mapumziko mafupi, msemaji ataelezea jinsi mradi mpya wa maji utakavyoleta maji safi ya kunywa kwa vijiji vya vilima, kwa nini wakulima wa eneo hilo waliombwa kusaidia kupanga, na kila familia inapaswa kufanya nini ili kuweka pampu zikizidi kufanya kazi wakati wa msimu wa ukame mrefu.",
+    "Kabla ya kumaliza mkutano wa leo, ningependa kuwashukuru wajitoleaji waliosafiri kutoka vijiji vya mlima, walimu walioandaa vifaa kwa ajili ya watoto, na wafanyakazi wa afya ambao walikaa hadi usiku wa manane kila jioni ili kuhakikisha kwamba kila familia katika wilaya hiyo walipokea habari walizohitaji kuhusu kliniki mpya."
+   ],
+   "warm": [
+    "Asanteni wote kwa kuja leo."
+   ]
+  },
+  "fra_Latn": {
+   "short": [
+    "S'il vous plait, assisez-vous, la réunion va bientôt commencer.",
+    "Le docteur vous verra dans dix minutes.",
+    "Merci d'avoir attendu avec patience.",
+    "Notre prochain orateur vient du ministère de la Santé.",
+    "Le déjeuner sera servi dans la salle principale."
+   ],
+   "medium": [
+    "Le comité de l'eau s'est réuni la semaine dernière pour décider quels villages devraient recevoir les nouvelles pompes avant la saison des pluies.",
+    "Les enfants qui terminent l'école primaire doivent être capables de lire, d'écrire et de résoudre des problèmes simples avec les chiffres.",
+    "Si vous avez des questions sur le programme de vaccination, veuillez parler à l'une des infirmières après cette séance.",
+    "La route de l'hôpital du district sera fermée pour réparation jusqu'à la fin du mois prochain.",
+    "Les agriculteurs de la vallée ont commencé à utiliser de nouvelles graines qui ont besoin de moins d'eau et qui poussent plus vite."
+   ],
+   "long": [
+    "Lorsque la session du matin se terminera et que tout le monde sera rentré de la courte pause, l'orateur expliquera comment le nouveau projet d'eau apportera de l'eau potable propre aux villages des collines, pourquoi les agriculteurs locaux ont été invités à aider à la planifier et ce que chaque famille devrait faire pour maintenir les pompes en marche pendant la longue saison sèche.",
+    "Avant de clore la réunion d'aujourd'hui, je tiens à remercier les bénévoles qui ont voyagé des villages de montagne, les enseignants qui ont préparé les matériaux pour les enfants et les travailleurs de la santé qui sont restés tard tous les soirs pour s'assurer que chaque famille du district reçut les informations dont elle avait besoin sur la nouvelle clinique."
+   ],
+   "warm": [
+    "Merci de venir."
+   ]
+  },
+  "zsm_Latn": {
+   "short": [
+    "Sila duduk, mesyuarat akan bermula tidak lama lagi.",
+    "Doktor akan jumpa awak dalam 10 minit.",
+    "Terima kasih kerana menunggu dengan bersabar.",
+    "Pembicara seterusnya dari kementerian kesihatan.",
+    "Makan tengahari akan disajikan di dewan utama."
+   ],
+   "medium": [
+    "Jawatankuasa air bertemu minggu lalu untuk memutuskan kampung mana yang harus menerima pam baru sebelum musim hujan.",
+    "Kanak-kanak yang tamat sekolah rendah harus dapat membaca, menulis dan menyelesaikan masalah sederhana dengan nombor.",
+    "Jika anda mempunyai sebarang soalan mengenai program suntikan, sila bercakap dengan salah seorang jururawat selepas sesi ini.",
+    "Jalan ke hospital daerah akan ditutup untuk pembaikan sehingga akhir bulan depan.",
+    "Petani di lembah ini mula menggunakan buluh baru yang memerlukan lebih sedikit air dan tumbuh lebih cepat."
+   ],
+   "long": [
+    "Apabila sesi pagi berakhir dan semua orang telah kembali dari rehat singkat, pembicara akan menerangkan bagaimana projek air baru akan membawa air minum bersih ke kampung-kampung di bukit, mengapa petani tempatan diminta untuk membantu merancangnya, dan apa yang harus dilakukan oleh setiap keluarga untuk memastikan pompa berfungsi semasa musim kemarau yang panjang.",
+    "Sebelum kita menamatkan mesyuarat hari ini, saya ingin mengucapkan terima kasih kepada sukarelawan yang datang dari kampung-kampung gunung, guru yang menyediakan bahan untuk kanak-kanak, dan pekerja kesihatan yang tinggal lewat setiap malam untuk memastikan setiap keluarga di daerah menerima maklumat yang mereka perlukan mengenai klinik baru."
+   ],
+   "warm": [
+    "Terima kasih semua kerana datang hari ini."
+   ]
+  },
+  "mya_Mymr": {
+   "short": [
+    "ထိုင်ပါဦး၊ အစည်းအဝေး မကြာခင် စတင်မှာပါ။",
+    "ဆရာဝန်က ၁၀ မိနစ်အတွင်းမှာ တွေ့မှာပါ။",
+    "စိတ်ရှည်စွာ စောင့်ပေးတာ ကျေးဇူးပါ။",
+    "နောက်ပြောသူက ကျန်းမာရေးဝန်ကြီးဌာနကပါ။",
+    "နေ့လည်စာကို အဓိကခန်းမမှာ စားသုံးကြမှာပါ။"
+   ],
+   "medium": [
+    "ရေကော်မတီက မိုးရာသီမတိုင်မီ ဘယ်ရွာတွေက ရေပိုက်တွေ ရယူသင့်လဲဆိုတာကို ဆုံးဖြတ်ဖို့ ပြီးခဲ့တဲ့ သီတင်းပတ်က အစည်းအဝေးကျင်းပခဲ့ပါတယ်။",
+    "အခြေခံပညာကို ပြီးဆုံးသွားတဲ့ ကလေးတွေဟာ စာဖတ်၊ ရေးသား၊ ကိန်းဂဏန်းတွေနဲ့ ရိုးစင်းတဲ့ ပြဿနာတွေကို ဖြေရှင်းနိုင်သင့်ပါတယ်။",
+    "ကာကွယ်ဆေးထိုးခြင်း အစီအစဉ်နဲ့ ပတ်သက်ပြီး မေးခွန်းရှိရင် ဒီအစည်းအဝေးပြီးနောက် သူနာပြုတစ်ဦးနဲ့ စကားပြောပါ။",
+    "နောင်လကုန်အထိ ပြင်ဆင်ရန်အတွက် မြို့နယ်ဆေးရုံသို့ သွားတဲ့လမ်းကို ပိတ်ထားသွားမှာ ဖြစ်ပါတယ်။",
+    "ကမ်းခြေက လယ်သမားတွေဟာ ရေနည်းနည်းနဲ့ ပိုမြန်မြန် ကြီးထွားတဲ့ မျိုးစေ့သစ်တွေကို သုံးလာကြတယ်။"
+   ],
+   "long": [
+    "မနက်ခင်းအစည်းအဝေး ပြီးဆုံးပြီး လူတိုင်း အနားယူပြီး ပြန်လာတဲ့အခါ ဟောပြောသူက ရေစီမံကိန်းသစ်က တောင်ကုန်းက ကျေးရွာတွေကို သောက်သုံးရေသန့်ကို ဘယ်လို ဆောင်ရွက်ပေးမလဲ၊ ဒေသခံလယ်သမားတွေကို ဘာကြောင့် စီမံကိန်းကို ကူညီဖို့ တောင်းဆိုခဲ့သလဲ၊ ရေငွေ့ခြောက်ရာသီရှည်အတွင်းမှာ ပလပ်စတစ်တွေ အလုပ်လုပ်နေအောင် မိသားစုတိုင်း ဘာလုပ်သင့်သလဲဆိုတာ ရှင်းပြမှာပါ။",
+    "ဒီနေ့ အစည်းအဝေးကို မပြီးခင် တောင်ကွာတွေကနေ ခရီးထွက်လာခဲ့တဲ့ စေတနာ့ဝန်ထမ်းတွေ၊ ကလေးတွေအတွက် ပစ္စည်းတွေ ပြင်ဆင်တဲ့ ဆရာတွေ၊ ညတိုင်း ညနေအချိန်အထိ နေရပ်နေတဲ့ ကျန်းမာရေးဝန်ထမ်းတွေကို ကျေးဇူးတင်ချင်ပါတယ်။"
+   ],
+   "warm": [
+    "ဒီနေ့ လာတာ အားလုံးကို ကျေးဇူးတင်ပါတယ်။"
+   ]
+  },
+  "sin_Sinh": {
+   "short": [
+    "කරුණාකරලා වාඩිවෙන්න, රැස්වීම ඉක්මනින්ම පටන් ගනීවි.",
+    "විනාඩි 10කින් ඩොක්ටර් ඔයාව හම්බවෙයි.",
+    "ඔයා මෙච්චර ඉවසීමෙන් බලන් ඉන්න එක ගැන ස්තූතියි.",
+    "අපේ ඊළඟ කථිකයා සෞඛ්‍ය අමාත්‍යාංශයෙන්.",
+    "දිවා ආහාරය ප්‍රධාන ශාලාවේදී ලබා දෙනු ඇත."
+   ],
+   "medium": [
+    "ජල කමිටුව පසුගිය සතියේ රැස්වීම් පැවැත්වූ අතර වර්ෂා වසන්තයට පෙර නව පොම්ප ලබා ගත යුතු ගම්මාන තීරණය කළේය.",
+    "ප්‍රාථමික පාසලෙන් නිමවන දරුවන්ට අංක සමග සරල ගැටලු කියවීමට, ලිවීමට සහ විසඳීමට හැකි විය යුතුය.",
+    "එන්නත් කිරීමේ වැඩසටහන ගැන ඔබට කිසියම් ප්‍රශ්නයක් ඇත්නම්, මෙම සැසියෙන් පසු හෙදියන්ගෙන් කෙනෙකු සමඟ කතා කරන්න.",
+    "ප්‍රාදේශීය රෝහලට යන පාර ලබන මාසය අවසන් වන තෙක් අලුත්වැඩියා කිරීම සඳහා වසා දමයි.",
+    "වැලි වල ගොවීන් ආරම්භ කළේ වතුර අඩු කරන සහ වේගයෙන් වර්ධනය වන නව බීජ භාවිතා කිරීමයි."
+   ],
+   "long": [
+    "උදෑසන සැසිය අවසන් වූ විට සහ සැවොම කෙටි විවේකයකින් ආපසු පැමිණි විට, කථානායකවරයා පැහැදිලි කරනු ඇත නව ජල ව්‍යාපෘතිය කඳුකර ගම්මාන වෙත පිරිසිදු පානීය ජලය ගෙන ඒමට හැකි වන්නේ කෙසේද, එය සැලසුම් කිරීමට ප්‍රාදේශීය ගොවීන්ගෙන් උදව් කරන ලෙස ඉල්ලා සිටින්නේ ඇයි සහ දිගු වියළි සමයේදී පොම්ප ක්‍රියාත්මක කිරීමට එක් එක් පවුල කුමක් කළ යුතුද යන්න.",
+    "අද රැස්වීම අවසන් කිරීමට පෙර, කඳුකර ගම්මාන වලින් පැමිණි ස්වේච්ඡා සේවකයින්ට, දරුවන්ට ද්‍රව්‍ය සකස් කළ ගුරුවරුන්ට සහ සෑම සවසකම ප්‍රාන්තයේ සෑම පවුලකටම අවශ්‍ය තොරතුරු ලබා ගැනීමට ප්‍රාන්තයේ රැඳී සිටි සෞඛ්‍ය සේවකයින්ට මම ස්තූතිවන්ත වෙමි."
+   ],
+   "warm": [
+    "අද ආවට ස්තූතියි."
+   ]
+  },
+  "vie_Latn": {
+   "short": [
+    "Xin hãy ngồi xuống, cuộc họp sẽ bắt đầu sớm.",
+    "Bác sĩ sẽ gặp anh trong 10 phút nữa.",
+    "Cảm ơn anh đã kiên nhẫn chờ đợi.",
+    "Người phát biểu tiếp theo của chúng tôi đến từ Bộ Y tế.",
+    "Bữa trưa sẽ được phục vụ trong phòng chính."
+   ],
+   "medium": [
+    "Ủy ban nước đã họp tuần trước để quyết định những ngôi làng nào nên nhận được các máy bơm mới trước mùa mưa.",
+    "Trẻ em tốt nghiệp tiểu học nên có khả năng đọc, viết và giải quyết các vấn đề đơn giản bằng số.",
+    "Nếu bạn có bất kỳ câu hỏi nào về chương trình tiêm chủng, vui lòng nói chuyện với một trong những y tá sau buổi họp này.",
+    "Con đường đến bệnh viện huyện sẽ bị đóng cửa để sửa chữa cho đến cuối tháng tới.",
+    "Các nông dân ở thung lũng đã bắt đầu sử dụng hạt giống mới mà cần ít nước hơn và phát triển nhanh hơn."
+   ],
+   "long": [
+    "Khi buổi họp buổi sáng kết thúc và mọi người trở về từ nghỉ ngắn, người nói sẽ giải thích dự án nước mới sẽ mang lại nước uống sạch cho các ngôi làng ở các ngọn đồi, tại sao nông dân địa phương được yêu cầu giúp lập kế hoạch, và mỗi gia đình nên làm gì để giữ cho các máy bơm hoạt động trong mùa khô dài.",
+    "Trước khi kết thúc cuộc họp hôm nay, tôi muốn cảm ơn những tình nguyện viên đã đi từ những ngôi làng núi, các giáo viên đã chuẩn bị các tài liệu cho trẻ em, và các nhân viên y tế đã ở lại muộn mỗi buổi tối để đảm bảo rằng mọi gia đình trong quận nhận được thông tin họ cần về phòng khám mới."
+   ],
+   "warm": [
+    "Cảm ơn mọi người đã đến hôm nay."
+   ]
+  }
+ }
+}

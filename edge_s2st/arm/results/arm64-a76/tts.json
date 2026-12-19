@@ -1,0 +1,756 @@
+{
+ "tag": "arm64-a76",
+ "machine": "aarch64",
+ "QEMU_CPU": "cortex-a76",
+ "python": "3.11.18",
+ "onnxruntime": "1.32.0",
+ "threads": 4,
+ "text_source": "/data/tts_samples/translations.json hyp[lang][0] (NLLB int8 on x86 of: 'Good morning, and welcome to the conference.')",
+ "voices": [
+  {
+   "lang": "npi_Deva",
+   "voice": "piper:ne_NP-chitwan-medium",
+   "variants": [
+    "primary"
+   ],
+   "text": "शुभ प्रभात, र सम्मेलनमा स्वागत छ।",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 51200,
+   "seconds": 2.322,
+   "peak": 0.95,
+   "rms": 0.15704,
+   "nonsilent_frac": 0.716,
+   "engine": "piper",
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "piper:ne_NP-chitwan-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_ne_NP-chitwan-medium.wav"
+  },
+  {
+   "lang": "dzo_Tibt",
+   "voice": "mms:dzo",
+   "variants": [
+    "primary"
+   ],
+   "text": "དྲོ་པ་བདེ་ལེགས། གྲོས་འཛོམས་ནང་སྐུ་གཟུགས་བཟང་པོ་",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 57088,
+   "seconds": 3.568,
+   "peak": 0.95,
+   "rms": 0.16916,
+   "nonsilent_frac": 0.612,
+   "engine": "mms",
+   "info": {
+    "lang": "dzo_Tibt",
+    "voice": "mms:dzo",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    "།": 1
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/mms_dzo.wav"
+  },
+  {
+   "lang": "urd_Arab",
+   "voice": "piper:ur_PK-fasih-medium",
+   "variants": [
+    "primary",
+    "fast"
+   ],
+   "text": "صبح بخیر، اور کانفرنس میں خوش آمدید.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 47360,
+   "seconds": 2.1478,
+   "peak": 0.95,
+   "rms": 0.17557,
+   "nonsilent_frac": 0.804,
+   "engine": "piper",
+   "info": {
+    "lang": "urd_Arab",
+    "voice": "piper:ur_PK-fasih-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_ur_PK-fasih-medium.wav"
+  },
+  {
+   "lang": "afr_Latn",
+   "voice": "piper:af_ZA-google-medium",
+   "variants": [
+    "primary",
+    "fast"
+   ],
+   "text": "Goeie môre, en welkom by die konferensie.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 60928,
+   "seconds": 2.7632,
+   "peak": 0.95,
+   "rms": 0.17725,
+   "nonsilent_frac": 0.768,
+   "engine": "piper",
+   "info": {
+    "lang": "afr_Latn",
+    "voice": "piper:af_ZA-google-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    },
+    "speaker_id": 0
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_af_ZA-google-medium.wav"
+  },
+  {
+   "lang": "swh_Latn",
+   "voice": "piper:sw_CD-lanfrica-medium",
+   "variants": [
+    "primary",
+    "fast"
+   ],
+   "text": "Habari za asubuhi, na kuwakaribisha kwenye mkutano.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 70656,
+   "seconds": 3.2044,
+   "peak": 0.95,
+   "rms": 0.12774,
+   "nonsilent_frac": 0.75,
+   "engine": "piper",
+   "info": {
+    "lang": "swh_Latn",
+    "voice": "piper:sw_CD-lanfrica-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_sw_CD-lanfrica-medium.wav"
+  },
+  {
+   "lang": "fra_Latn",
+   "voice": "piper:fr_FR-siwis-medium",
+   "variants": [
+    "primary"
+   ],
+   "text": "Bonjour, et bienvenue à la conférence.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 58880,
+   "seconds": 2.6703,
+   "peak": 0.95,
+   "rms": 0.18103,
+   "nonsilent_frac": 0.782,
+   "engine": "piper",
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "piper:fr_FR-siwis-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_fr_FR-siwis-medium.wav"
+  },
+  {
+   "lang": "zsm_Latn",
+   "voice": "mms:zlm",
+   "variants": [
+    "primary"
+   ],
+   "text": "Selamat pagi, dan selamat datang ke persidangan.",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 55296,
+   "seconds": 3.456,
+   "peak": 0.95,
+   "rms": 0.18982,
+   "nonsilent_frac": 0.703,
+   "engine": "mms",
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "mms:zlm",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    ".": 1,
+    ",": 1
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/mms_zlm.wav"
+  },
+  {
+   "lang": "mya_Mymr",
+   "voice": "mms:mya",
+   "variants": [
+    "primary"
+   ],
+   "text": "မနက်ခင်းကောင်းမွန်ပြီး ညီလာခံကို ကြိုဆိုပါတယ်။",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 68352,
+   "seconds": 4.272,
+   "peak": 0.95,
+   "rms": 0.24086,
+   "nonsilent_frac": 0.746,
+   "engine": "mms",
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "mms:mya",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    "။": 1
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/mms_mya.wav"
+  },
+  {
+   "lang": "sin_Sinh",
+   "voice": "piper:si_LK-google-medium",
+   "variants": [
+    "primary",
+    "fast"
+   ],
+   "text": "සුබ උදෑසනක්, සහ සම්මේලනයට සාදරයෙන් පිළිගනිමු.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 80640,
+   "seconds": 3.6571,
+   "peak": 0.95,
+   "rms": 0.22381,
+   "nonsilent_frac": 0.846,
+   "engine": "piper",
+   "info": {
+    "lang": "sin_Sinh",
+    "voice": "piper:si_LK-google-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    },
+    "speaker_id": 0
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_si_LK-google-medium.wav"
+  },
+  {
+   "lang": "vie_Latn",
+   "voice": "piper:vi_VN-vais1000-medium",
+   "variants": [
+    "primary"
+   ],
+   "text": "Chào buổi sáng, và chào đón hội nghị.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 41472,
+   "seconds": 1.8808,
+   "peak": 0.95,
+   "rms": 0.18081,
+   "nonsilent_frac": 0.851,
+   "engine": "piper",
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "piper:vi_VN-vais1000-medium",
+    "engine": "piper",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.5,
+     "length_scale": 1.0,
+     "noise_w": 0.333
+    }
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_vi_VN-vais1000-medium.wav"
+  },
+  {
+   "lang": "npi_Deva",
+   "voice": "piper:ne_NP-google-x_low",
+   "variants": [
+    "fast"
+   ],
+   "text": "शुभ प्रभात, र सम्मेलनमा स्वागत छ।",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 34816,
+   "seconds": 2.176,
+   "peak": 0.95,
+   "rms": 0.17425,
+   "nonsilent_frac": 0.954,
+   "engine": "piper",
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "piper:ne_NP-google-x_low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    },
+    "speaker_id": 0
+   },
+   "missing_symbols": {
+    "ʰ": 3
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_ne_NP-google-x_low.wav"
+  },
+  {
+   "lang": "dzo_Tibt",
+   "voice": "mms:dzo-int8dec",
+   "variants": [
+    "fast"
+   ],
+   "text": "དྲོ་པ་བདེ་ལེགས། གྲོས་འཛོམས་ནང་སྐུ་གཟུགས་བཟང་པོ་",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 57088,
+   "seconds": 3.568,
+   "peak": 0.95,
+   "rms": 0.16945,
+   "nonsilent_frac": 0.618,
+   "engine": "mms",
+   "info": {
+    "lang": "dzo_Tibt",
+    "voice": "mms:dzo-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    "།": 1
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/mms_dzo-int8dec.wav"
+  },
+  {
+   "lang": "fra_Latn",
+   "voice": "piper:fr_FR-siwis-low",
+   "variants": [
+    "fast"
+   ],
+   "text": "Bonjour, et bienvenue à la conférence.",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 38912,
+   "seconds": 2.432,
+   "peak": 0.95,
+   "rms": 0.13427,
+   "nonsilent_frac": 0.826,
+   "engine": "piper",
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "piper:fr_FR-siwis-low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    "̃": 4
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_fr_FR-siwis-low.wav"
+  },
+  {
+   "lang": "zsm_Latn",
+   "voice": "mms:zlm-int8dec",
+   "variants": [
+    "fast"
+   ],
+   "text": "Selamat pagi, dan selamat datang ke persidangan.",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 55296,
+   "seconds": 3.456,
+   "peak": 0.95,
+   "rms": 0.18948,
+   "nonsilent_frac": 0.698,
+   "engine": "mms",
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "mms:zlm-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    ".": 1,
+    ",": 1
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/mms_zlm-int8dec.wav"
+  },
+  {
+   "lang": "mya_Mymr",
+   "voice": "mms:mya-int8dec",
+   "variants": [
+    "fast"
+   ],
+   "text": "မနက်ခင်းကောင်းမွန်ပြီး ညီလာခံကို ကြိုဆိုပါတယ်။",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 68352,
+   "seconds": 4.272,
+   "peak": 0.95,
+   "rms": 0.23704,
+   "nonsilent_frac": 0.746,
+   "engine": "mms",
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "mms:mya-int8dec",
+    "engine": "mms",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    "။": 1
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/mms_mya-int8dec.wav"
+  },
+  {
+   "lang": "vie_Latn",
+   "voice": "piper:vi_VN-25hours_single-low",
+   "variants": [
+    "fast"
+   ],
+   "text": "Chào buổi sáng, và chào đón hội nghị.",
+   "ok": true,
+   "sample_rate": 16000,
+   "samples": 41216,
+   "seconds": 2.576,
+   "peak": 0.95,
+   "rms": 0.15195,
+   "nonsilent_frac": 0.727,
+   "engine": "piper",
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "piper:vi_VN-25hours_single-low",
+    "engine": "piper",
+    "sample_rate": 16000,
+    "threads": 4,
+    "seeded_noise": true,
+    "scales": {
+     "noise_scale": 0.667,
+     "length_scale": 1.0,
+     "noise_w": 0.8
+    }
+   },
+   "missing_symbols": {
+    "2": 3,
+    "4": 1,
+    "6": 2
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/piper_vi_VN-25hours_single-low.wav"
+  },
+  {
+   "lang": "npi_Deva",
+   "voice": "espeak:ne",
+   "variants": [
+    "espeak"
+   ],
+   "text": "शुभ प्रभात, र सम्मेलनमा स्वागत छ।",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 60466,
+   "seconds": 2.7422,
+   "peak": 0.6324,
+   "rms": 0.08928,
+   "nonsilent_frac": 0.774,
+   "engine": "espeak",
+   "info": {
+    "lang": "npi_Deva",
+    "voice": "espeak:ne",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_ne.wav"
+  },
+  {
+   "lang": "urd_Arab",
+   "voice": "espeak:ur",
+   "variants": [
+    "espeak"
+   ],
+   "text": "صبح بخیر، اور کانفرنس میں خوش آمدید.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 68247,
+   "seconds": 3.0951,
+   "peak": 0.7556,
+   "rms": 0.09177,
+   "nonsilent_frac": 0.799,
+   "engine": "espeak",
+   "info": {
+    "lang": "urd_Arab",
+    "voice": "espeak:ur",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_ur.wav"
+  },
+  {
+   "lang": "afr_Latn",
+   "voice": "espeak:af",
+   "variants": [
+    "espeak"
+   ],
+   "text": "Goeie môre, en welkom by die konferensie.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 60032,
+   "seconds": 2.7225,
+   "peak": 0.8264,
+   "rms": 0.08954,
+   "nonsilent_frac": 0.801,
+   "engine": "espeak",
+   "info": {
+    "lang": "afr_Latn",
+    "voice": "espeak:af",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_af.wav"
+  },
+  {
+   "lang": "swh_Latn",
+   "voice": "espeak:sw",
+   "variants": [
+    "espeak"
+   ],
+   "text": "Habari za asubuhi, na kuwakaribisha kwenye mkutano.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 92647,
+   "seconds": 4.2017,
+   "peak": 0.7014,
+   "rms": 0.09485,
+   "nonsilent_frac": 0.8,
+   "engine": "espeak",
+   "info": {
+    "lang": "swh_Latn",
+    "voice": "espeak:sw",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_sw.wav"
+  },
+  {
+   "lang": "fra_Latn",
+   "voice": "espeak:fr-fr",
+   "variants": [
+    "espeak"
+   ],
+   "text": "Bonjour, et bienvenue à la conférence.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 47214,
+   "seconds": 2.1412,
+   "peak": 0.5367,
+   "rms": 0.06932,
+   "nonsilent_frac": 0.757,
+   "engine": "espeak",
+   "info": {
+    "lang": "fra_Latn",
+    "voice": "espeak:fr-fr",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_fr-fr.wav"
+  },
+  {
+   "lang": "zsm_Latn",
+   "voice": "espeak:ms",
+   "variants": [
+    "espeak"
+   ],
+   "text": "Selamat pagi, dan selamat datang ke persidangan.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 72744,
+   "seconds": 3.299,
+   "peak": 0.6842,
+   "rms": 0.08517,
+   "nonsilent_frac": 0.774,
+   "engine": "espeak",
+   "info": {
+    "lang": "zsm_Latn",
+    "voice": "espeak:ms",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_ms.wav"
+  },
+  {
+   "lang": "mya_Mymr",
+   "voice": "espeak:my",
+   "variants": [
+    "espeak"
+   ],
+   "text": "မနက်ခင်းကောင်းမွန်ပြီး ညီလာခံကို ကြိုဆိုပါတယ်။",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 62978,
+   "seconds": 2.8561,
+   "peak": 0.7843,
+   "rms": 0.10005,
+   "nonsilent_frac": 0.754,
+   "engine": "espeak",
+   "info": {
+    "lang": "mya_Mymr",
+    "voice": "espeak:my",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_my.wav"
+  },
+  {
+   "lang": "sin_Sinh",
+   "voice": "espeak:si",
+   "variants": [
+    "espeak"
+   ],
+   "text": "සුබ උදෑසනක්, සහ සම්මේලනයට සාදරයෙන් පිළිගනිමු.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 84337,
+   "seconds": 3.8248,
+   "peak": 0.7324,
+   "rms": 0.09184,
+   "nonsilent_frac": 0.848,
+   "engine": "espeak",
+   "info": {
+    "lang": "sin_Sinh",
+    "voice": "espeak:si",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_si.wav"
+  },
+  {
+   "lang": "vie_Latn",
+   "voice": "espeak:vi",
+   "variants": [
+    "espeak"
+   ],
+   "text": "Chào buổi sáng, và chào đón hội nghị.",
+   "ok": true,
+   "sample_rate": 22050,
+   "samples": 53830,
+   "seconds": 2.4413,
+   "peak": 0.9982,
+   "rms": 0.1114,
+   "nonsilent_frac": 0.738,
+   "engine": "espeak",
+   "info": {
+    "lang": "vie_Latn",
+    "voice": "espeak:vi",
+    "engine": "espeak",
+    "sample_rate": 22050,
+    "threads": 4,
+    "seeded_noise": true
+   },
+   "wav": "/data/arm_check/arm64-a76/tts/espeak_vi.wav"
+  }
+ ],
+ "n_ok": 25,
+ "n": 25
+}

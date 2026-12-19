@@ -1,0 +1,25 @@
+{
+ "asr": "nemotron-560",
+ "asr_threads": 2,
+ "asr_cpus": [
+  0,
+  2
+ ],
+ "mt_dir": "/data/models/nllb600m-v3k3x",
+ "mt_variant": ".int8",
+ "mt_threads": 2,
+ "mt_cpus": [
+  4,
+  6
+ ],
+ "mt_spin": false,
+ "tts": null,
+ "tts_cpus": null,
+ "seg_sentence": true,
+ "seg_pause_s": null,
+ "seg_clause_min": 8,
+ "seg_max_words": 24,
+ "seg_vad_s": 0.3,
+ "vad_model": "/data/models/vad/silero_vad.onnx",
+ "asr_endpoint_s": 1.2
+}

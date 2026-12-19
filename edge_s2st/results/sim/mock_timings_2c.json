@@ -1,0 +1,266 @@
+{
+ "mms:dzo": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.06779,
+  "first_audio": {
+   "a": 0.28079,
+   "b": 0.01987
+  },
+  "synth_wall": {
+   "a": 0.20838,
+   "b": 0.4853
+  }
+ },
+ "mms:dzo-int8dec": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.06779,
+  "first_audio": {
+   "a": 0.22519,
+   "b": 0.01939
+  },
+  "synth_wall": {
+   "a": 0.16389,
+   "b": 0.37913
+  }
+ },
+ "mms:mya": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.09523,
+  "first_audio": {
+   "a": 0.29138,
+   "b": 0.01638
+  },
+  "synth_wall": {
+   "a": 0.28602,
+   "b": 0.47771
+  }
+ },
+ "mms:mya-int8dec": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.09523,
+  "first_audio": {
+   "a": 0.22647,
+   "b": 0.01639
+  },
+  "synth_wall": {
+   "a": 0.17279,
+   "b": 0.37794
+  }
+ },
+ "mms:zlm": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.06243,
+  "first_audio": {
+   "a": 0.2676,
+   "b": 0.02221
+  },
+  "synth_wall": {
+   "a": 0.16095,
+   "b": 0.49065
+  }
+ },
+ "mms:zlm-int8dec": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.06243,
+  "first_audio": {
+   "a": 0.21364,
+   "b": 0.02183
+  },
+  "synth_wall": {
+   "a": 0.22331,
+   "b": 0.38012
+  }
+ },
+ "piper:af_ZA-google-medium": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.05385,
+  "first_audio": {
+   "a": 0.02432,
+   "b": 0.02865
+  },
+  "synth_wall": {
+   "a": 0.02378,
+   "b": 0.09241
+  }
+ },
+ "piper:fr_FR-siwis-medium": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.0475,
+  "first_audio": {
+   "a": 0.02123,
+   "b": 0.028
+  },
+  "synth_wall": {
+   "a": 0.01891,
+   "b": 0.09127
+  }
+ },
+ "piper:ne_NP-chitwan-medium": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.05259,
+  "first_audio": {
+   "a": -0.01262,
+   "b": 0.04464
+  },
+  "synth_wall": {
+   "a": -0.00711,
+   "b": 0.10679
+  }
+ },
+ "piper:si_LK-google-medium": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.07065,
+  "first_audio": {
+   "a": 0.00808,
+   "b": 0.0315
+  },
+  "synth_wall": {
+   "a": 0.00465,
+   "b": 0.09417
+  }
+ },
+ "piper:sw_CD-lanfrica-medium": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.05939,
+  "first_audio": {
+   "a": 0.00339,
+   "b": 0.03053
+  },
+  "synth_wall": {
+   "a": -0.00942,
+   "b": 0.09399
+  }
+ },
+ "piper:ur_PK-fasih-medium": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.05604,
+  "first_audio": {
+   "a": -0.00712,
+   "b": 0.04252
+  },
+  "synth_wall": {
+   "a": 0.00592,
+   "b": 0.10534
+  }
+ },
+ "piper:vi_VN-vais1000-medium": {
+  "source": "stream_default.jsonl sd_cap1400_2c grow128",
+  "audio_s_per_char": 0.04604,
+  "first_audio": {
+   "a": 0.01809,
+   "b": 0.03933
+  },
+  "synth_wall": {
+   "a": 0.0115,
+   "b": 0.10347
+  }
+ },
+ "espeak:ne": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.07813,
+  "first_audio": {
+   "a": 0.0427,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00335
+  }
+ },
+ "espeak:ur": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.07753,
+  "first_audio": {
+   "a": 0.04,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00346
+  }
+ },
+ "espeak:af": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.06706,
+  "first_audio": {
+   "a": 0.0316,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00332
+  }
+ },
+ "espeak:sw": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.0832,
+  "first_audio": {
+   "a": 0.0384,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00311
+  }
+ },
+ "espeak:fr-fr": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.05125,
+  "first_audio": {
+   "a": 0.028,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00368
+  }
+ },
+ "espeak:ms": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.07146,
+  "first_audio": {
+   "a": 0.0356,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00315
+  }
+ },
+ "espeak:my": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.08742,
+  "first_audio": {
+   "a": 0.0355,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00267
+  }
+ },
+ "espeak:si": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.08098,
+  "first_audio": {
+   "a": 0.0411,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00348
+  }
+ },
+ "espeak:vi": {
+  "source": "tts_speed.json (1 thread)",
+  "audio_s_per_char": 0.0596,
+  "first_audio": {
+   "a": 0.0286,
+   "b": 0.0
+  },
+  "synth_wall": {
+   "a": 0.0,
+   "b": 0.00376
+  }
+ }
+}

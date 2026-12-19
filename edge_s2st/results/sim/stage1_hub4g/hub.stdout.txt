@@ -1,0 +1,2 @@
+READY {"input": "wav:/data/eval/streams/fleurs80/stream.wav", "net": "mcast", "ip": "172.30.0.10"}
+DONE

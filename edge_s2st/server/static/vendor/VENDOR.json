@@ -1,0 +1,20 @@
+{
+  "opus-decoder.min.js": {
+    "package": "opus-decoder",
+    "version": "0.7.12",
+    "source": "https://registry.npmjs.org/opus-decoder/-/opus-decoder-0.7.12.tgz (file package/dist/opus-decoder.min.js, unmodified)",
+    "tarball_sha1": "4409abe858b4778ee08f32e1173df3313bebbbb0",
+    "tarball_sha1_matches_npm_dist_shasum": true,
+    "tarball_sha256": "da533b53ee80a0c98c58f2ea9e37221c21025145f0b0037def38ae1a31c3d5dc",
+    "tarball_integrity": "sha512-6zpHFDi/MhYvMwyYiuJPqJ2lcRkfm7wHblSvT3lUtx/kLvHkunoe/rhTn1dLKxqVGLeQj3gQi7CnR0N2p3RuOg==",
+    "file_sha256": "68a08546a23df78bc837808af82af5a7550899ed5e17e281826dc2b3320dccdf",
+    "size_bytes": 87663,
+    "license": "MIT (package.json); bundled libopus: BSD-3-Clause-style, see COPYING-libopus.txt",
+    "repository": "https://github.com/eshaz/wasm-audio-decoders (src/opus-decoder), HEAD 5db1ecd6c3725e568f5b669355f766fe82410c2d on 2026-12-16",
+    "fetched": "2026-12-16"
+  },
+  "COPYING-libopus.txt": {
+    "source": "https://raw.githubusercontent.com/xiph/opus/main/COPYING (xiph/opus HEAD 4e56a2e244036a11f341c2b72739f4840ee91f88 on 2026-12-16)",
+    "file_sha256": "01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551"
+  }
+}

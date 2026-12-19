@@ -1,0 +1,233 @@
+{
+ "events": "results/e2e/proxy_clause_mt3.events.jsonl",
+ "r": [
+  2.36,
+  3.88
+ ],
+ "asr_rtf": [
+  0.35,
+  0.72
+ ],
+ "chunk_s": 0.56,
+ "mt_scale": 1.171,
+ "proxy_asr_lag_p50_s": 0.325,
+ "replay": {
+  "per_lang": {
+   "afr_Latn": {
+    "p50": 1.486,
+    "p90": 1.848,
+    "share_under_1s": 0.125,
+    "n": 80
+   },
+   "dzo_Tibt": {
+    "p50": 1.536,
+    "p90": 1.987,
+    "share_under_1s": 0.087,
+    "n": 80
+   },
+   "fra_Latn": {
+    "p50": 1.477,
+    "p90": 1.913,
+    "share_under_1s": 0.113,
+    "n": 80
+   },
+   "mya_Mymr": {
+    "p50": 1.511,
+    "p90": 1.902,
+    "share_under_1s": 0.087,
+    "n": 80
+   },
+   "npi_Deva": {
+    "p50": 1.458,
+    "p90": 1.88,
+    "share_under_1s": 0.125,
+    "n": 80
+   },
+   "sin_Sinh": {
+    "p50": 1.543,
+    "p90": 2.004,
+    "share_under_1s": 0.075,
+    "n": 80
+   },
+   "swh_Latn": {
+    "p50": 1.428,
+    "p90": 1.802,
+    "share_under_1s": 0.113,
+    "n": 80
+   },
+   "urd_Arab": {
+    "p50": 1.476,
+    "p90": 1.948,
+    "share_under_1s": 0.075,
+    "n": 80
+   },
+   "vie_Latn": {
+    "p50": 1.478,
+    "p90": 1.846,
+    "share_under_1s": 0.1,
+    "n": 80
+   },
+   "zsm_Latn": {
+    "p50": 1.383,
+    "p90": 1.74,
+    "share_under_1s": 0.15,
+    "n": 80
+   }
+  },
+  "all_langs_p50": 1.475,
+  "all_langs_p90": 1.911,
+  "all10_p50": 1.608,
+  "all10_p90": 2.11,
+  "share_under_1s": 0.105,
+  "share_under_2s": 0.938,
+  "mt_busy_share": 0.125,
+  "mt_queue_wait_p90": 0.0,
+  "mt_queue_wait_max": 1.15
+ },
+ "pi5_low": {
+  "per_lang": {
+   "afr_Latn": {
+    "p50": 2.508,
+    "p90": 3.346,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "dzo_Tibt": {
+    "p50": 2.684,
+    "p90": 4.082,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "fra_Latn": {
+    "p50": 2.537,
+    "p90": 3.764,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "mya_Mymr": {
+    "p50": 2.549,
+    "p90": 3.989,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "npi_Deva": {
+    "p50": 2.387,
+    "p90": 3.498,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "sin_Sinh": {
+    "p50": 2.604,
+    "p90": 4.094,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "swh_Latn": {
+    "p50": 2.411,
+    "p90": 3.348,
+    "share_under_1s": 0.013,
+    "n": 80
+   },
+   "urd_Arab": {
+    "p50": 2.556,
+    "p90": 3.698,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "vie_Latn": {
+    "p50": 2.477,
+    "p90": 3.365,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "zsm_Latn": {
+    "p50": 2.234,
+    "p90": 3.131,
+    "share_under_1s": 0.0,
+    "n": 80
+   }
+  },
+  "all_langs_p50": 2.494,
+  "all_langs_p90": 3.7,
+  "all10_p50": 2.745,
+  "all10_p90": 4.145,
+  "share_under_1s": 0.001,
+  "share_under_2s": 0.195,
+  "mt_busy_share": 0.344,
+  "mt_queue_wait_p90": 0.623,
+  "mt_queue_wait_max": 4.21
+ },
+ "pi5_high": {
+  "per_lang": {
+   "afr_Latn": {
+    "p50": 4.107,
+    "p90": 6.397,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "dzo_Tibt": {
+    "p50": 4.354,
+    "p90": 6.627,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "fra_Latn": {
+    "p50": 4.153,
+    "p90": 6.335,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "mya_Mymr": {
+    "p50": 4.356,
+    "p90": 6.569,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "npi_Deva": {
+    "p50": 4.047,
+    "p90": 6.368,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "sin_Sinh": {
+    "p50": 4.381,
+    "p90": 7.22,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "swh_Latn": {
+    "p50": 4.008,
+    "p90": 6.374,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "urd_Arab": {
+    "p50": 4.217,
+    "p90": 6.798,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "vie_Latn": {
+    "p50": 4.053,
+    "p90": 6.279,
+    "share_under_1s": 0.0,
+    "n": 80
+   },
+   "zsm_Latn": {
+    "p50": 3.651,
+    "p90": 6.104,
+    "share_under_1s": 0.0,
+    "n": 80
+   }
+  },
+  "all_langs_p50": 4.118,
+  "all_langs_p90": 6.566,
+  "all10_p50": 4.603,
+  "all10_p90": 7.22,
+  "share_under_1s": 0.0,
+  "share_under_2s": 0.007,
+  "mt_busy_share": 0.564,
+  "mt_queue_wait_p90": 2.401,
+  "mt_queue_wait_max": 7.244
+ }
+}

@@ -1,0 +1,24 @@
+# edge_s2st development / measurement image (x86-64 proxy; the same file builds for linux/arm64).
+# Holds conversion tools (torch CPU, transformers), runtimes (CTranslate2, ONNX Runtime,
+# sherpa-onnx, piper), scoring (sacrebleu, jiwer) and espeak-ng. Models and data live in the
+# docker volume "edge-s2st" mounted at /data, never in the image.
+FROM python:3.11-slim
+
+ENV PIP_NO_CACHE_DIR=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
+    HF_HOME=/data/hf HOME=/data
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        espeak-ng libsndfile1 libgomp1 ca-certificates curl git procps time \
+    && rm -rf /var/lib/apt/lists/*
+
+# torch CPU wheel (only needed for model conversion/export, not at run time on the device)
+RUN pip install --index-url https://download.pytorch.org/whl/cpu torch
+
+RUN pip install "transformers>=4.44,<5" sentencepiece protobuf accelerate \
+        ctranslate2 onnxruntime onnx onnxscript \
+        sacrebleu numpy soundfile soxr \
+        sherpa-onnx piper-tts \
+        aiohttp jiwer whisper_normalizer huggingface_hub pandas pyarrow psutil
+
+WORKDIR /work
+CMD ["python", "-c", "print('edge-s2st dev image')"]

@@ -1,0 +1,347 @@
+{
+ "method": "Count the multiply-accumulates (MACs) each neural voice needs per second of audio, from the\nreal graphs: one run of enc.onnx -> dec.onnx with ORT node profiling (graph optimizations off, so\nnode types stay standard ONNX) gives every node's input/output shapes; MACs are summed for\nConv / ConvInteger (prod(Y) * Cin/g * k), ConvTranspose (prod(X) * Cout/g * k) and\nMatMul / MatMulInteger / Gemm (prod(Y) * K). Profiler timings are ignored (this is not a speed\nmeasurement). Elementwise ops are not counted.",
+ "peaks_from": "research/pi5_hw.md 1.5",
+ "pi5_fp32_mac_per_s_per_core": 19200000000.0,
+ "pi5_int8_mac_per_s_per_core_1_or_2_sdot_per_cycle": [
+  38400000000.0,
+  76800000000.0
+ ],
+ "voices": {
+  "piper:ne_NP-chitwan-medium": {
+   "lang": "npi_Deva",
+   "sample_rate": 22050,
+   "tokens": 697,
+   "frames": 1048,
+   "audio_s": 12.167,
+   "enc_macs": 15799023744,
+   "dec_macs": 21030828032,
+   "dec_macs_per_frame": 20067584,
+   "macs_per_audio_s": 3026964425,
+   "dec_share": 0.571,
+   "enc_ops": {
+    "Conv": 12162222720,
+    "MatMul": 3636801024
+   },
+   "dec_ops": {
+    "Conv": 21025193984,
+    "ConvTranspose": 5634048
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1577
+  },
+  "mms:dzo": {
+   "lang": "dzo_Tibt",
+   "sample_rate": 16000,
+   "tokens": 391,
+   "frames": 809,
+   "audio_s": 12.944,
+   "enc_macs": 9218961408,
+   "dec_macs": 241110891008,
+   "dec_macs_per_frame": 298035712,
+   "macs_per_audio_s": 19339450897,
+   "dec_share": 0.9632,
+   "enc_ops": {
+    "Conv": 8041682304,
+    "MatMul": 1177279104
+   },
+   "dec_ops": {
+    "Conv": 241095565312,
+    "ConvTranspose": 15325696
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 1.0073
+  },
+  "piper:ur_PK-fasih-medium": {
+   "lang": "urd_Arab",
+   "sample_rate": 22050,
+   "tokens": 583,
+   "frames": 959,
+   "audio_s": 11.134,
+   "enc_macs": 13318936320,
+   "dec_macs": 19244813056,
+   "dec_macs_per_frame": 20067584,
+   "macs_per_audio_s": 2924720875,
+   "dec_share": 0.591,
+   "enc_ops": {
+    "Conv": 10756273536,
+    "MatMul": 2562662784
+   },
+   "dec_ops": {
+    "Conv": 19239657472,
+    "ConvTranspose": 5155584
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1523
+  },
+  "piper:af_ZA-google-medium": {
+   "lang": "afr_Latn",
+   "sample_rate": 22050,
+   "tokens": 421,
+   "frames": 928,
+   "audio_s": 10.774,
+   "enc_macs": 10811485824,
+   "dec_macs": 18622849024,
+   "dec_macs_per_frame": 20067725,
+   "macs_per_audio_s": 2731963410,
+   "dec_share": 0.6327,
+   "enc_ops": {
+    "Conv": 9437341824,
+    "MatMul": 1374144000
+   },
+   "dec_ops": {
+    "Conv": 18617860096,
+    "ConvTranspose": 4988928
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1423
+  },
+  "piper:sw_CD-lanfrica-medium": {
+   "lang": "swh_Latn",
+   "sample_rate": 22050,
+   "tokens": 431,
+   "frames": 982,
+   "audio_s": 11.401,
+   "enc_macs": 11329887360,
+   "dec_macs": 19706367488,
+   "dec_macs_per_frame": 20067584,
+   "macs_per_audio_s": 2722240244,
+   "dec_share": 0.6349,
+   "enc_ops": {
+    "Conv": 9884375424,
+    "MatMul": 1445511936
+   },
+   "dec_ops": {
+    "Conv": 19701088256,
+    "ConvTranspose": 5279232
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1418
+  },
+  "piper:fr_FR-siwis-medium": {
+   "lang": "fra_Latn",
+   "sample_rate": 22050,
+   "tokens": 333,
+   "frames": 733,
+   "audio_s": 8.51,
+   "enc_macs": 8314306560,
+   "dec_macs": 14709539072,
+   "dec_macs_per_frame": 20067584,
+   "macs_per_audio_s": 2705468730,
+   "dec_share": 0.6389,
+   "enc_ops": {
+    "Conv": 7454878848,
+    "MatMul": 859427712
+   },
+   "dec_ops": {
+    "Conv": 14705598464,
+    "ConvTranspose": 3940608
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1409
+  },
+  "mms:zlm": {
+   "lang": "zsm_Latn",
+   "sample_rate": 16000,
+   "tokens": 393,
+   "frames": 782,
+   "audio_s": 12.512,
+   "enc_macs": 9047083392,
+   "dec_macs": 233063926784,
+   "dec_macs_per_frame": 298035712,
+   "macs_per_audio_s": 19350304522,
+   "dec_share": 0.9626,
+   "enc_ops": {
+    "Conv": 7862424192,
+    "MatMul": 1184659200
+   },
+   "dec_ops": {
+    "Conv": 233049112576,
+    "ConvTranspose": 14814208
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 1.0078
+  },
+  "mms:mya": {
+   "lang": "mya_Mymr",
+   "sample_rate": 16000,
+   "tokens": 370,
+   "frames": 925,
+   "audio_s": 14.8,
+   "enc_macs": 9815170560,
+   "dec_macs": 275683033600,
+   "dec_macs_per_frame": 298035712,
+   "macs_per_audio_s": 19290419200,
+   "dec_share": 0.9656,
+   "enc_ops": {
+    "Conv": 8738346240,
+    "MatMul": 1076824320
+   },
+   "dec_ops": {
+    "Conv": 275665510400,
+    "ConvTranspose": 17523200
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 1.0047
+  },
+  "piper:si_LK-google-medium": {
+   "lang": "sin_Sinh",
+   "sample_rate": 22050,
+   "tokens": 581,
+   "frames": 1190,
+   "audio_s": 13.816,
+   "enc_macs": 14978272128,
+   "dec_macs": 23880556032,
+   "dec_macs_per_frame": 20067694,
+   "macs_per_audio_s": 2812621983,
+   "dec_share": 0.6145,
+   "enc_ops": {
+    "Conv": 12380895360,
+    "MatMul": 2597376768
+   },
+   "dec_ops": {
+    "Conv": 23874158592,
+    "ConvTranspose": 6397440
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1465
+  },
+  "piper:vi_VN-vais1000-medium": {
+   "lang": "vie_Latn",
+   "sample_rate": 22050,
+   "tokens": 467,
+   "frames": 695,
+   "audio_s": 8.069,
+   "enc_macs": 9729067776,
+   "dec_macs": 13946970880,
+   "dec_macs_per_frame": 20067584,
+   "macs_per_audio_s": 2934221293,
+   "dec_share": 0.5891,
+   "enc_ops": {
+    "Conv": 8098079616,
+    "MatMul": 1630988160
+   },
+   "dec_ops": {
+    "Conv": 13943234560,
+    "ConvTranspose": 3736320
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1528
+  },
+  "piper:ne_NP-google-x_low": {
+   "lang": "npi_Deva",
+   "sample_rate": 16000,
+   "tokens": 677,
+   "frames": 1089,
+   "audio_s": 17.424,
+   "enc_macs": 4809542400,
+   "dec_macs": 21666387200,
+   "dec_macs_per_frame": 19895672,
+   "macs_per_audio_s": 1519509275,
+   "dec_share": 0.8183,
+   "enc_ops": {
+    "Conv": 3084784704,
+    "MatMul": 1724757696
+   },
+   "dec_ops": {
+    "Conv": 21660532736,
+    "ConvTranspose": 5854464
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.0791
+  },
+  "mms:dzo-int8dec": {
+   "lang": "dzo_Tibt",
+   "sample_rate": 16000,
+   "tokens": 391,
+   "frames": 809,
+   "audio_s": 12.944,
+   "enc_macs": 9218961408,
+   "dec_macs": 241110891008,
+   "dec_macs_per_frame": 298035712,
+   "macs_per_audio_s": 19339450897,
+   "dec_share": 0.9632,
+   "enc_ops": {
+    "Conv": 8041682304,
+    "MatMul": 1177279104
+   },
+   "dec_ops": {
+    "ConvInteger": 241095565312,
+    "ConvTranspose": 15325696
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 1.0073
+  },
+  "piper:fr_FR-siwis-low": {
+   "lang": "fra_Latn",
+   "sample_rate": 16000,
+   "tokens": 327,
+   "frames": 570,
+   "audio_s": 9.12,
+   "enc_macs": 1972019520,
+   "dec_macs": 11340464640,
+   "dec_macs_per_frame": 19895552,
+   "macs_per_audio_s": 1459702211,
+   "dec_share": 0.8519,
+   "enc_ops": {
+    "Conv": 1567062720,
+    "MatMul": 404956800
+   },
+   "dec_ops": {
+    "Conv": 11337400320,
+    "ConvTranspose": 3064320
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.076
+  },
+  "mms:zlm-int8dec": {
+   "lang": "zsm_Latn",
+   "sample_rate": 16000,
+   "tokens": 393,
+   "frames": 782,
+   "audio_s": 12.512,
+   "enc_macs": 9047083392,
+   "dec_macs": 233063926784,
+   "dec_macs_per_frame": 298035712,
+   "macs_per_audio_s": 19350304522,
+   "dec_share": 0.9626,
+   "enc_ops": {
+    "Conv": 7862424192,
+    "MatMul": 1184659200
+   },
+   "dec_ops": {
+    "ConvInteger": 233049112576,
+    "ConvTranspose": 14814208
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 1.0078
+  },
+  "mms:mya-int8dec": {
+   "lang": "mya_Mymr",
+   "sample_rate": 16000,
+   "tokens": 370,
+   "frames": 925,
+   "audio_s": 14.8,
+   "enc_macs": 9815170560,
+   "dec_macs": 275683033600,
+   "dec_macs_per_frame": 298035712,
+   "macs_per_audio_s": 19290419200,
+   "dec_share": 0.9656,
+   "enc_ops": {
+    "Conv": 8738346240,
+    "MatMul": 1076824320
+   },
+   "dec_ops": {
+    "ConvInteger": 275665510400,
+    "ConvTranspose": 17523200
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 1.0047
+  },
+  "piper:vi_VN-25hours_single-low": {
+   "lang": "vie_Latn",
+   "sample_rate": 16000,
+   "tokens": 443,
+   "frames": 650,
+   "audio_s": 10.4,
+   "enc_macs": 9082227840,
+   "dec_macs": 13043929600,
+   "dec_macs_per_frame": 20067584,
+   "macs_per_audio_s": 2127515138,
+   "dec_share": 0.5895,
+   "enc_ops": {
+    "Conv": 7616202624,
+    "MatMul": 1466025216
+   },
+   "dec_ops": {
+    "Conv": 13040435200,
+    "ConvTranspose": 3494400
+   },
+   "floor_core_s_per_audio_s_fp32_peak": 0.1108
+  }
+ }
+}

@@ -1,0 +1,48 @@
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+attrs==26.1.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+filelock==4.2.4
+flatbuffers==26.12.11
+frozenlist==1.8.0
+google-crc32c==1.9.1
+idna==3.22
+moonshine-voice==0.1.6
+multidict==7.3.0
+numpy==2.4.6
+onnxruntime==1.32.0
+packaging==26.4
+pathvalidate==3.3.1
+piper-tts==1.9.2
+platformdirs==4.15.1
+propcache==0.5.4
+protobuf==7.37.0
+psutil==7.2.2
+pycparser==3.12
+requests==2.34.2
+sentencepiece==0.2.3
+sherpa-onnx-core==2.0.4
+sherpa_onnx==2.0.4
+sounddevice==0.5.6
+soundfile==0.14.0
+soxr==1.2.0
+tqdm==4.70.2
+typing_extensions==4.16.0
+urllib3==2.8.1
+yarl==1.25.1
+--- system
+aarch64
+eSpeak NG text-to-speech: 1.52.0  Data at: /usr/lib/aarch64-linux-gnu/espeak-ng-data
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+espeak-ng	1.52.0+dfsg-5
+libespeak-ng1:arm64	1.52.0+dfsg-5
+libgomp1:arm64	14.2.0-19
+libopus0:arm64	1.5.2-2
+libportaudio2:arm64	19.6.0-1.2+b3
+libsndfile1:arm64	1.2.2-2+deb13u1
+openssl	3.5.10-1~deb13u1
+Python 3.11.18
+13.8

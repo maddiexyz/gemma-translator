@@ -1,0 +1,367 @@
+{
+ "sentences": [
+  {
+   "i": 0,
+   "pairs": {
+    "int8 vs int8_basic": {
+     "corr": 0.9993398908290837,
+     "rel_rms": 0.03632898243433158,
+     "max_abs": 0.9168329238891602,
+     "bitwise_identical": false
+    },
+    "int8 vs int8_eps7": {
+     "corr": 0.9993398908290837,
+     "rel_rms": 0.03632898243433158,
+     "max_abs": 0.9168329238891602,
+     "bitwise_identical": false
+    },
+    "int8 vs fp32": {
+     "corr": 0.9994633338755297,
+     "rel_rms": 0.032757369760026196,
+     "max_abs": 1.027111679315567,
+     "bitwise_identical": false
+    },
+    "int8 vs x86_functional_run": {
+     "corr": 0.9999999999999999,
+     "rel_rms": 0.0,
+     "max_abs": 0.0,
+     "bitwise_identical": true
+    },
+    "int8 vs arm64": {
+     "corr": 0.9993069044568021,
+     "rel_rms": 0.03722723796377617,
+     "max_abs": 1.1482011079788208,
+     "bitwise_identical": false
+    },
+    "int8_basic vs int8_eps7": {
+     "corr": 1.0,
+     "rel_rms": 0.0,
+     "max_abs": 0.0,
+     "bitwise_identical": true
+    },
+    "int8_basic vs fp32": {
+     "corr": 0.999474334340389,
+     "rel_rms": 0.03242526891395345,
+     "max_abs": 0.8786044120788574,
+     "bitwise_identical": false
+    },
+    "int8_basic vs x86_functional_run": {
+     "corr": 0.9993398908290837,
+     "rel_rms": 0.03634936701665922,
+     "max_abs": 0.9168329238891602,
+     "bitwise_identical": false
+    },
+    "int8_basic vs arm64": {
+     "corr": 0.9993313851415772,
+     "rel_rms": 0.03657396588562888,
+     "max_abs": 1.0208520889282227,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs fp32": {
+     "corr": 0.999474334340389,
+     "rel_rms": 0.03242526891395345,
+     "max_abs": 0.8786044120788574,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs x86_functional_run": {
+     "corr": 0.9993398908290837,
+     "rel_rms": 0.03634936701665922,
+     "max_abs": 0.9168329238891602,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs arm64": {
+     "corr": 0.9993313851415772,
+     "rel_rms": 0.03657396588562888,
+     "max_abs": 1.0208520889282227,
+     "bitwise_identical": false
+    },
+    "fp32 vs x86_functional_run": {
+     "corr": 0.9994633338755298,
+     "rel_rms": 0.03277394320986915,
+     "max_abs": 1.027111679315567,
+     "bitwise_identical": false
+    },
+    "fp32 vs arm64": {
+     "corr": 0.9995095211243288,
+     "rel_rms": 0.03132422213439358,
+     "max_abs": 0.8452490270137787,
+     "bitwise_identical": false
+    },
+    "x86_functional_run vs arm64": {
+     "corr": 0.9993069044568021,
+     "rel_rms": 0.03722723796377617,
+     "max_abs": 1.1482011079788208,
+     "bitwise_identical": false
+    }
+   }
+  },
+  {
+   "i": 1,
+   "pairs": {
+    "int8 vs int8_basic": {
+     "corr": 0.9994979125472986,
+     "rel_rms": 0.03169977555620188,
+     "max_abs": 0.8631887435913086,
+     "bitwise_identical": false
+    },
+    "int8 vs int8_eps7": {
+     "corr": 0.9994979125466911,
+     "rel_rms": 0.031699768710564444,
+     "max_abs": 0.8631868362426758,
+     "bitwise_identical": false
+    },
+    "int8 vs fp32": {
+     "corr": 0.9994316033765477,
+     "rel_rms": 0.033724878723222405,
+     "max_abs": 1.2251645028591156,
+     "bitwise_identical": false
+    },
+    "int8 vs x86_functional_run": {
+     "corr": 0.9999999999999999,
+     "rel_rms": 0.0,
+     "max_abs": 0.0,
+     "bitwise_identical": true
+    },
+    "int8 vs arm64": {
+     "corr": 0.999326544945254,
+     "rel_rms": 0.0367091714457197,
+     "max_abs": 1.0021919012069702,
+     "bitwise_identical": false
+    },
+    "int8_basic vs int8_eps7": {
+     "corr": 0.999999999999998,
+     "rel_rms": 2.2786340609192462e-07,
+     "max_abs": 1.1444091796875e-05,
+     "bitwise_identical": false
+    },
+    "int8_basic vs fp32": {
+     "corr": 0.9994394127548673,
+     "rel_rms": 0.033482527303941835,
+     "max_abs": 0.9619646221399307,
+     "bitwise_identical": false
+    },
+    "int8_basic vs x86_functional_run": {
+     "corr": 0.9994979125472985,
+     "rel_rms": 0.03168474126072219,
+     "max_abs": 0.8631887435913086,
+     "bitwise_identical": false
+    },
+    "int8_basic vs arm64": {
+     "corr": 0.9993471249468381,
+     "rel_rms": 0.03613354151376606,
+     "max_abs": 0.8961837291717529,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs fp32": {
+     "corr": 0.9994394127507893,
+     "rel_rms": 0.033482530526954844,
+     "max_abs": 0.9619646295905113,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs x86_functional_run": {
+     "corr": 0.999497912546691,
+     "rel_rms": 0.031684741475795836,
+     "max_abs": 0.8631868362426758,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs arm64": {
+     "corr": 0.9993471249452512,
+     "rel_rms": 0.03613354500091913,
+     "max_abs": 0.8961846828460693,
+     "bitwise_identical": false
+    },
+    "fp32 vs x86_functional_run": {
+     "corr": 0.9994316033765478,
+     "rel_rms": 0.033712066978306574,
+     "max_abs": 1.2251645028591156,
+     "bitwise_identical": false
+    },
+    "fp32 vs arm64": {
+     "corr": 0.9995217665854318,
+     "rel_rms": 0.03092679234753176,
+     "max_abs": 0.9590840339660645,
+     "bitwise_identical": false
+    },
+    "x86_functional_run vs arm64": {
+     "corr": 0.999326544945254,
+     "rel_rms": 0.0367091714457197,
+     "max_abs": 1.0021919012069702,
+     "bitwise_identical": false
+    }
+   }
+  },
+  {
+   "i": 2,
+   "pairs": {
+    "int8 vs int8_basic": {
+     "corr": 0.999999999999999,
+     "rel_rms": 2.4532094950957653e-07,
+     "max_abs": 1.1444091796875e-05,
+     "bitwise_identical": false
+    },
+    "int8 vs int8_eps7": {
+     "corr": 1.0,
+     "rel_rms": 0.0,
+     "max_abs": 0.0,
+     "bitwise_identical": true
+    },
+    "int8 vs fp32": {
+     "corr": 0.999232365494082,
+     "rel_rms": 0.039198537659050875,
+     "max_abs": 1.0996177196502686,
+     "bitwise_identical": false
+    },
+    "int8 vs x86_functional_run": {
+     "corr": 1.0,
+     "rel_rms": 0.0,
+     "max_abs": 0.0,
+     "bitwise_identical": true
+    },
+    "int8 vs arm64": {
+     "corr": 0.9995421916038397,
+     "rel_rms": 0.030266495414283712,
+     "max_abs": 0.832486093044281,
+     "bitwise_identical": false
+    },
+    "int8_basic vs int8_eps7": {
+     "corr": 0.999999999999999,
+     "rel_rms": 2.4532100838885057e-07,
+     "max_abs": 1.1444091796875e-05,
+     "bitwise_identical": false
+    },
+    "int8_basic vs fp32": {
+     "corr": 0.9992323654928418,
+     "rel_rms": 0.03919854602658337,
+     "max_abs": 1.0996167659759521,
+     "bitwise_identical": false
+    },
+    "int8_basic vs x86_functional_run": {
+     "corr": 0.999999999999999,
+     "rel_rms": 2.4532100838885057e-07,
+     "max_abs": 1.1444091796875e-05,
+     "bitwise_identical": false
+    },
+    "int8_basic vs arm64": {
+     "corr": 0.9995421916036692,
+     "rel_rms": 0.03026650183671685,
+     "max_abs": 0.8324857354164124,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs fp32": {
+     "corr": 0.999232365494082,
+     "rel_rms": 0.039198537659050875,
+     "max_abs": 1.0996177196502686,
+     "bitwise_identical": false
+    },
+    "int8_eps7 vs x86_functional_run": {
+     "corr": 1.0,
+     "rel_rms": 0.0,
+     "max_abs": 0.0,
+     "bitwise_identical": true
+    },
+    "int8_eps7 vs arm64": {
+     "corr": 0.9995421916038397,
+     "rel_rms": 0.030266495414283712,
+     "max_abs": 0.832486093044281,
+     "bitwise_identical": false
+    },
+    "fp32 vs x86_functional_run": {
+     "corr": 0.9992323654940819,
+     "rel_rms": 0.039175312093003824,
+     "max_abs": 1.0996177196502686,
+     "bitwise_identical": false
+    },
+    "fp32 vs arm64": {
+     "corr": 0.9992304560817037,
+     "rel_rms": 0.039227157207068895,
+     "max_abs": 0.9912245273590088,
+     "bitwise_identical": false
+    },
+    "x86_functional_run vs arm64": {
+     "corr": 0.9995421916038397,
+     "rel_rms": 0.030266495414283712,
+     "max_abs": 0.832486093044281,
+     "bitwise_identical": false
+    }
+   }
+  }
+ ],
+ "note": "corr / rel_rms over all 24 cross K/V arrays of the sentence",
+ "summary": {
+  "int8 vs int8_basic": {
+   "corr_min": 0.9993398908290837,
+   "rel_rms_max": 0.03632898243433158,
+   "bitwise_identical_all": false
+  },
+  "int8 vs int8_eps7": {
+   "corr_min": 0.9993398908290837,
+   "rel_rms_max": 0.03632898243433158,
+   "bitwise_identical_all": false
+  },
+  "int8 vs fp32": {
+   "corr_min": 0.999232365494082,
+   "rel_rms_max": 0.039198537659050875,
+   "bitwise_identical_all": false
+  },
+  "int8 vs x86_functional_run": {
+   "corr_min": 0.9999999999999999,
+   "rel_rms_max": 0.0,
+   "bitwise_identical_all": true
+  },
+  "int8 vs arm64": {
+   "corr_min": 0.9993069044568021,
+   "rel_rms_max": 0.03722723796377617,
+   "bitwise_identical_all": false
+  },
+  "int8_basic vs int8_eps7": {
+   "corr_min": 0.999999999999998,
+   "rel_rms_max": 2.4532100838885057e-07,
+   "bitwise_identical_all": false
+  },
+  "int8_basic vs fp32": {
+   "corr_min": 0.9992323654928418,
+   "rel_rms_max": 0.03919854602658337,
+   "bitwise_identical_all": false
+  },
+  "int8_basic vs x86_functional_run": {
+   "corr_min": 0.9993398908290837,
+   "rel_rms_max": 0.03634936701665922,
+   "bitwise_identical_all": false
+  },
+  "int8_basic vs arm64": {
+   "corr_min": 0.9993313851415772,
+   "rel_rms_max": 0.03657396588562888,
+   "bitwise_identical_all": false
+  },
+  "int8_eps7 vs fp32": {
+   "corr_min": 0.999232365494082,
+   "rel_rms_max": 0.039198537659050875,
+   "bitwise_identical_all": false
+  },
+  "int8_eps7 vs x86_functional_run": {
+   "corr_min": 0.9993398908290837,
+   "rel_rms_max": 0.03634936701665922,
+   "bitwise_identical_all": false
+  },
+  "int8_eps7 vs arm64": {
+   "corr_min": 0.9993313851415772,
+   "rel_rms_max": 0.03657396588562888,
+   "bitwise_identical_all": false
+  },
+  "fp32 vs x86_functional_run": {
+   "corr_min": 0.9992323654940819,
+   "rel_rms_max": 0.039175312093003824,
+   "bitwise_identical_all": false
+  },
+  "fp32 vs arm64": {
+   "corr_min": 0.9992304560817037,
+   "rel_rms_max": 0.039227157207068895,
+   "bitwise_identical_all": false
+  },
+  "x86_functional_run vs arm64": {
+   "corr_min": 0.9993069044568021,
+   "rel_rms_max": 0.03722723796377617,
+   "bitwise_identical_all": false
+  }
+ }
+}

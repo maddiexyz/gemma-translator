@@ -1,0 +1,89 @@
+:root {
+  --bg: #0f1216; --panel: #171b21; --text: #eef1f4; --muted: #9aa4b1; --line: #29303a;
+  --accent: #6d95ff; --accent-text: #0b1020; --live: #ff6b6b; --ok: #6fcf73; --warn: #f0b24a;
+  --cap: 1.6rem;                 /* caption size, changed by A-/A+ (stored per phone) */
+  color-scheme: dark light;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f6f7f9; --panel: #ffffff; --text: #15191e; --muted: #5d6673; --line: #dfe3e8;
+          --accent: #2457d6; --accent-text: #ffffff; --live: #c62828; --ok: #2e7d32; --warn: #a15c00; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text);
+       font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+       display: flex; flex-direction: column; overscroll-behavior: none; }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line);
+         border-radius: 12px; padding: 10px 14px; cursor: pointer; touch-action: manipulation; }
+button:disabled { opacity: .45; cursor: default; }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.hidden { display: none !important; }
+
+/* top bar */
+#bar { display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+       padding-top: max(8px, env(safe-area-inset-top)); border-bottom: 1px solid var(--line); background: var(--panel); }
+#langBtn { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; padding: 6px 12px; min-width: 0; }
+#langBtn .native { font-size: 1.15rem; font-weight: 600; }
+#langBtn small { color: var(--muted); font-size: .75rem; }
+#status { flex: 1; min-width: 0; font-size: .85rem; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+#statusText { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+.dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); }
+.dot.live { background: var(--live); animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+
+/* captions */
+#captions { flex: 1; overflow-y: auto; padding: 12px 14px 24px; display: flex; flex-direction: column; gap: 14px;
+            -webkit-overflow-scrolling: touch; }
+#captions .empty { margin: auto; text-align: center; color: var(--muted); max-width: 26rem; }
+.cap { font-size: calc(var(--cap) * .72); color: var(--muted); }
+.cap:last-child, .cap.current { font-size: var(--cap); color: var(--text); }
+.cap .tr { line-height: 1.35; overflow-wrap: anywhere; }
+.cap.partial .tr { opacity: .72; }
+.cap.partial .tr .unstable { font-style: italic; opacity: .8; }
+.cap .src { font-size: .62em; color: var(--muted); margin-top: 4px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.cap .src:empty { display: none; }
+#jump { position: fixed; right: 14px; bottom: calc(86px + env(safe-area-inset-bottom)); z-index: 5;
+        background: var(--accent); color: var(--accent-text); border: none; border-radius: 999px; padding: 8px 14px; }
+
+/* per-script typography (fonts.css provides the families; local() wins when the phone has them) */
+[lang|="ne"] { font-family: "Noto Sans Devanagari", system-ui, sans-serif; line-height: 1.6; }
+[lang|="dz"] { font-family: "Noto Serif Tibetan", "Jomolhari", "Microsoft Himalaya", serif; line-height: 1.9; }
+[lang|="ur"] { font-family: "Noto Nastaliq Urdu", "Noto Sans Arabic", serif; line-height: 2.4; }
+[lang|="my"] { font-family: "Noto Sans Myanmar", "Myanmar Text", sans-serif; line-height: 1.9; }
+[lang|="si"] { font-family: "Noto Sans Sinhala", "Sinhala Sangam MN", sans-serif; line-height: 1.7; }
+.cap .tr[lang|="ne"], .cap .tr[lang|="dz"], .cap .tr[lang|="ur"], .cap .tr[lang|="my"], .cap .tr[lang|="si"] { font-synthesis: none; }
+
+/* controls */
+#controls { display: flex; gap: 8px; padding: 8px 10px; padding-bottom: max(8px, env(safe-area-inset-bottom));
+            border-top: 1px solid var(--line); background: var(--panel); overflow-x: auto; }
+#controls button { flex: none; display: flex; align-items: center; gap: 6px; }
+#controls .grow { flex: 1; }
+#controls svg { width: 18px; height: 18px; fill: currentColor; }
+
+/* language picker */
+#picker { position: fixed; inset: 0; z-index: 20; background: var(--bg); overflow-y: auto;
+          padding: max(16px, env(safe-area-inset-top)) 14px 24px; }
+#picker h1 { font-size: 1.25rem; margin: 4px 0 4px; }
+#picker p { color: var(--muted); margin: 0 0 14px; font-size: .9rem; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+#grid button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; text-align: start; min-height: 74px; }
+#grid .native { font-size: 1.35rem; line-height: 1.5; }
+#grid .native[lang|="ne"] { font-family: "S2ST Native Devanagari", "Noto Sans Devanagari", sans-serif; }
+#grid .native[lang|="dz"] { font-family: "S2ST Native Tibetan", "Noto Serif Tibetan", serif; }
+#grid .native[lang|="ur"] { font-family: "S2ST Native Urdu", "Noto Nastaliq Urdu", serif; line-height: 1.9; }
+#grid .native[lang|="my"] { font-family: "S2ST Native Myanmar", "Noto Sans Myanmar", sans-serif; }
+#grid .native[lang|="si"] { font-family: "S2ST Native Sinhala", "Noto Sans Sinhala", sans-serif; }
+#grid small { color: var(--muted); }
+#grid button[aria-pressed="true"] small { color: inherit; }
+
+/* start overlay and hints */
+#start { position: fixed; inset: 0; z-index: 15; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 14px; background: rgba(0,0,0,.55); padding: 24px; text-align: center; }
+#start button { font-size: 1.3rem; padding: 18px 30px; border-radius: 16px; }
+#start p { color: #fff; max-width: 24rem; margin: 0; }
+#hint { position: fixed; left: 10px; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom)); z-index: 6;
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+        font-size: .9rem; box-shadow: 0 6px 20px rgba(0,0,0,.25); }

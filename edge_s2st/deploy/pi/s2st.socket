@@ -1,0 +1,15 @@
+# OPTIONAL alternative to AmbientCapabilities in s2st.service: systemd binds port 80 (as root)
+# and hands the listening socket to s2st.service, which serves it (server/app.py reads
+# LISTEN_FDS). The service then needs no capability at all.
+#   sudo install -m 0644 s2st.socket /etc/systemd/system/ && sudo systemctl daemon-reload
+#   sudo systemctl enable --now s2st.socket && sudo systemctl restart s2st.service
+[Unit]
+Description=Edge S2ST web port 80 (socket activation)
+
+[Socket]
+ListenStream=80
+NoDelay=true
+Backlog=512
+
+[Install]
+WantedBy=sockets.target
