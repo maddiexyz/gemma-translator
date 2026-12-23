@@ -1,7 +1,9 @@
 # TTS stage: what is built, what was verified, what limits it
 
 Date: 2026-12-16. All numbers below come from the files named next to them. No speed was measured;
-`bench/tts_speed.py` is ready for the serialized measurement phase.
+`bench/tts_speed.py` is ready for the serialized measurement phase. Written for the earlier
+single-box design (see HISTORY.md); in the hub-and-node design each node runs one of these voices
+and the hub runs none.
 
 ## Files
 
@@ -50,7 +52,7 @@ No extra packages were needed beyond `edge-s2st:dev`.
   - The RandomNormalLike ops of the Piper graphs were replaced by slices of two input buffers. MMS was exported that way.
   - `noise_buffers(seed, C, n)` makes seeded standard-normal buffers whose prefix does not depend on `n`.
   - Result: same text + seed gives the same audio.
-- Streaming: `synth_stream` decodes `z` in 32-frame windows with 16 frames of overlap.
+- Streaming: `synth_stream` decodes `z` in growing windows (32 frames first, then 64, then 128; `STREAM_FIRST` / `STREAM_CHUNK` / `STREAM_GROW`) with 16 frames of overlap. This is the node's default (NODE_MEMORY.md, 2026-12-18 update); it was fixed 32-frame windows when this file was written.
 - Text frontends:
   - Piper uses piper-tts 1.9.2's phonemizer (bundled espeak-ng).
   - MMS uses `MMSFrontend`, an exact port of transformers' VitsTokenizer. In MMS the blank (id 0) is a real character that is also a special token: `་` for dzo, `်` for mya, `y` for zlm.
@@ -129,22 +131,23 @@ MACs are counted from graph node shapes for the first benchmark sentence. Elemen
 | ne_NP-google-x_low / fr_FR-siwis-low (16k) | 1.52 / 1.46 | 82-85% | 0.079 / 0.076 |
 | vi_VN-25hours_single-low (16k, medium net) | 2.13 | 59% | 0.111 |
 
-- **All-PRIMARY, 10 languages speaking continuously:** 77.8 GMAC per second (19.9 Piper + 58.0 MMS).
+- **Earlier single-box design (one Pi 5 voicing all 10 languages):** all-PRIMARY, 10 languages speaking continuously, is 77.8 GMAC per second (19.9 Piper + 58.0 MMS).
   - The Pi 5 CPU's FP32 peak is 76.8 GMAC/s (4 cores x 19.2).
-  - So fp32 MMS + Piper for 10 continuous streams needs about 101% of the CPU's theoretical peak, before ASR and MT. At real kernel efficiency it is several times over. **This is impossible on-device.**
-- **The three MMS voices alone** need 3.0 cores at 100% FP32 efficiency, because the HiFi-GAN-V1 decoder (512 channels) is about 300 M MAC per 16 ms frame.
+  - So fp32 MMS + Piper for 10 continuous streams needs about 101% of the CPU's theoretical peak, before ASR and MT. At real kernel efficiency it is several times over, so it is impossible on one Pi.
+  - This is why the current design keeps the hub text-only and gives each listener a node that runs a single voice (about 2.7–3.0 GMAC per audio second for Piper medium, about 19.3 for MMS).
+- **Each MMS voice** needs about 1.0 Pi 5 core (A76 at 2.4 GHz, 19.2 GMAC/s FP32 peak) at 100% FP32 efficiency (3.0 cores for all three on one box, as in the single-box design), because the HiFi-GAN-V1 decoder (512 channels) is about 300 M MAC per 16 ms frame. On a node this is at or above one core's peak; see VOICE_PLAN.md.
 - **If the MMS decoders run int8 SDOT:**
   - 18.6 G of each voice's 19.3 GMAC/s are decoder MACs.
   - At 38.4-76.8 GMAC/s per core int8 peak (1 or 2 SDOT per cycle; unverified on the A76), the floor is 0.24-0.48 core each plus about 0.04 for the fp32 encoder.
   - Measured ORT ConvInteger efficiency on ARM is unknown until the benchmark runs.
 - **Levers, in order:**
-  1. Phone-side TTS for languages the phones can speak (the Pi sends text only).
+  1. Text-only transport. Done since: the hub sends text only (`s2st/net.py`) and each listener's node synthesizes its own language (`sim/node.py`), so no board runs more than one voice. (This lever was first written as phone-side TTS.)
   2. Replace MMS with Piper-architecture voices for dz/my/ms: about 7x fewer MACs (19.3 vs 2.7-3.0 G per audio-s); needs training data.
   3. int8 decoders.
   4. 16 kHz Piper voices: about 0.5x a medium voice.
 
 ## Open items for the measurement phase
 
-- Run `bench/tts_speed.py` on pinned cores (Pi 5, or the x86 proxy) for `primary,fast,espeak` and `all`.
+- Run `bench/board_bench.sh <board>` on a candidate node board (for example the Cubie A7Z on its two A76 cores, 1 and 2 threads) to measure every voice; `bench/tts_speed.py` remains for quick per-voice checks on pinned cores.
 - Compare fp32, int8 and int8dec per voice on ARM.
-- Check the TTFA gain of `synth_stream` (chunk and overlap are parameters).
+- Check the TTFA gain of `synth_stream` (chunk and overlap are parameters). Done on the PC since: NODE_MEMORY.md (2026-12-18 update); still to be measured on a board.

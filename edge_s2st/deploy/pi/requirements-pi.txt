@@ -1,4 +1,4 @@
-# Device runtime (Raspberry Pi OS 64-bit, aarch64). Same versions as the edge-s2st:dev image the
+# Hub runtime (Raspberry Pi OS 64-bit, aarch64). Same versions as the edge-s2st:dev image the
 # models and benchmarks were built with. Checked on PyPI on 2026-12-16: every package below has a
 # manylinux aarch64 wheel for CPython 3.11 (Bookworm) and 3.13 (Trixie; soxr via its cp312-abi3
 # wheel, piper-tts via cp39-abi3, soundfile / sherpa-onnx-core via py3-none wheels).
@@ -10,9 +10,9 @@ numpy==2.4.6               # BSD-3-Clause
 soundfile==0.14.0          # BSD-3-Clause (needs libsndfile1 from apt)
 soxr==1.2.0                # LGPL-2.1-or-later
 aiohttp==3.14.5            # Apache-2.0
-piper-tts==1.9.2           # GPL-3.0-or-later
-psutil==7.2.2              # BSD-3-Clause (status page CPU / memory figures)
-sounddevice==0.5.6         # MIT; USB-microphone capture for s2st.device --input alsa (needs libportaudio2)
-# Optional: uvloop==0.24.0 (MIT; aarch64 wheels for cp311/cp313). If installed, the broadcast
-# server runs its event loop on it automatically (S2ST_UVLOOP=auto); the server's integration
+piper-tts==1.9.2           # GPL-3.0-or-later; voices run on the node boards, the hub does not use it
+psutil==7.2.2              # BSD-3-Clause (demo web app status page CPU / memory figures)
+sounddevice==0.5.6         # MIT; USB-microphone capture for s2st.hub --input alsa (needs libportaudio2)
+# Optional: uvloop==0.24.0 (MIT; aarch64 wheels for cp311/cp313). If installed, the optional demo
+# web app runs its event loop on it automatically (S2ST_UVLOOP=auto); the server's integration
 # tests and the slow-listener test pass with it. Not installed by default.

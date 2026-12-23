@@ -1,10 +1,13 @@
-"""Collect exactly the model files the device loads into one tarball for the Raspberry Pi
-(no torch / transformers / export tools are needed on the device).
+"""Collect the model files of the earlier single-box device (s2st.device; see HISTORY.md)
+into one tarball: ASR, MT, VAD and every voice (no torch / transformers / export tools are needed
+on the board). In the hub-and-node design the hub needs only nllb/, asr/ and vad/, and each node
+only its language's tts/<lang>/ folder. Split hub and node packaging is not implemented yet.
 
     python tools/package_models.py --mt /data/models/nllb600m-v3k3x --mt_variant .int8 \
         --asr nemotron-560 --out /data/dist/s2st-models.tar      (all voices under /data/models/tts)
 
-Layout inside the tar (extract to /data/models on the Pi, the layout install.sh and the code expect):
+Layout inside the tar (extract to /data/models on the board). NLLB lands in nllb/, so set mt_dir to
+/data/models/nllb in deploy/pi/pi5_config.json, which defaults to /data/models/nllb600m-v3k3x:
   nllb/       encode<v>.onnx(+.data) step<v>.onnx(+.data) embed_f16.npy pos_f32.npy keep_ids.json
               vocab.json sentencepiece.bpe.model meta.json
   asr/<dir>/  the sherpa-onnx export of the chosen model (MODELS[name]["dir"])

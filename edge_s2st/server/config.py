@@ -10,7 +10,8 @@ STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 @dataclass
 class ServerConfig:
     host: str = "0.0.0.0"
-    port: int = 8080                    # 80 on the device (systemd grants CAP_NET_BIND_SERVICE)
+    port: int = 8080                    # demo: hub 8080, nodes 8081+ (sim/run_demo.sh); the legacy
+                                        # single-box s2st.service used 80 (CAP_NET_BIND_SERVICE)
     name: str = "Live translation"
     static_dir: str = STATIC_DIR
     # audio on the wire
@@ -30,7 +31,7 @@ class ServerConfig:
     close_bytes: int = 4 * 1024 * 1024  # queued bytes above this -> disconnect
     close_age_s: float = 30.0           # oldest queued message older than this -> disconnect
     stall_close_s: float = 20.0         # socket made no progress for this long -> disconnect
-    heartbeat_s: float = 20.0           # WebSocket ping interval (dead phones are dropped)
+    heartbeat_s: float = 20.0           # WebSocket ping interval (dead clients are dropped)
     max_clients: int = 300
     history: int = 8                    # finals replayed to a newly joined listener
     # access
@@ -41,7 +42,8 @@ class ServerConfig:
     tls_cert: str = ""
     tls_key: str = ""
     cert_dir: str = "/var/lib/s2st/certs"
-    # captive-portal behaviour for the device hotspot
+    # captive-portal behaviour for a device hotspot (earlier single-box design, where phones joined
+    # the device's hotspot; off by default and in the hub/node demo)
     captive: str = "off"                # off | portal (redirect foreign hosts) | quiet (answer OS probes)
     portal_host: str = "10.42.0.1"
     extra_hosts: str = ""               # comma list of extra host names served without redirect

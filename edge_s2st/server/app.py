@@ -1,7 +1,10 @@
-"""The device's broadcast server: an aiohttp application the pipeline embeds in-process.
+"""The demo web app: an aiohttp application embedded in-process by s2st.hub (--web-port: /speak,
+text-only captions, /demo) and by each sim/node.py (--web: the listener page for that node's
+language, with its locally synthesized audio). The earlier single-box s2st.device embedded it as
+the product (see HISTORY.md).
 
     from server import BroadcastServer
-    srv = BroadcastServer(port=80).start()          # own event-loop thread; returns at READY
+    srv = BroadcastServer(port=8080).start()        # own event-loop thread; returns at READY
     srv.publish_en(seg, "hello every", final=False, t_src_end=t_end)
     srv.publish_text("fra_Latn", seg, "Bonjour à tous", final=True, t_src_end=t_end)
     if "fra_Latn" in srv.audio_demand():
@@ -10,12 +13,15 @@
     srv.stop()
 
 Routes
-  GET  /                 listener page (language picker, live captions, audio, phone voice)
+  GET  /                 listener page (language picker, live captions, browser voice; audio when
+                         this server publishes it: a node or server.demo_publisher, never the hub;
+                         on a node, picking a language switches the node)
   GET  /status           status page (HTML); /status.json or /api/status for JSON (?clients=1)
   GET  /speak            speaker page (browser microphone; needs https or localhost)
   GET  /api/info         channels, codecs, speak availability
   WS   /ws/listen        listener protocol, see server/protocol.py
-  WS   /ws/speak         s16le mono 16 kHz PCM -> the pipeline's speak sink (one speaker, code)
+  WS   /ws/speak         s16le mono 16 kHz PCM -> the pipeline's speak sink (one speaker, code;
+                         the hub's --input speak)
   GET  /static/...       web app, bundled fonts, vendored Opus decoder
 """
 import asyncio
@@ -132,6 +138,8 @@ class BroadcastServer:
         return self.hub.audio_demand()
 
     def listener_counts(self):
+        """{channel id: listeners connected now}; sim/node.py --web polls it to follow the page's
+        language pick."""
         return self.hub.listener_counts()
 
     def on_demand_change(self, callback):

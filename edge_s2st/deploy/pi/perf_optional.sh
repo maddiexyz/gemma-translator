@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# OPTIONAL, DEVICE-ONLY performance settings for the Raspberry Pi 5 that runs edge S2ST.
+# OPTIONAL, DEVICE-ONLY performance settings for the Raspberry Pi 5 that runs the edge S2ST hub.
 # NEVER run this on a development PC or laptop. It refuses to run unless the board reports
 # "Raspberry Pi 5" and you pass --i-am-on-the-pi. Nothing here is needed for correct operation.
 #

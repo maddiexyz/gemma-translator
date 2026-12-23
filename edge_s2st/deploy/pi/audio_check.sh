@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Microphone check for the device: lists ALSA capture devices, records a short test in the
+# Microphone check for the hub: lists ALSA capture devices, records a short test in the
 # pipeline's input format (16 kHz, mono, signed 16-bit) and prints its level.
+# The hub itself opens the microphone through PortAudio (sounddevice), by a substring of the
+# PortAudio name or its index, not by the ALSA name used here.
 # usage: ./audio_check.sh [ALSA_DEVICE] [SECONDS]
 #        ./audio_check.sh plughw:CARD=Device,DEV=0 5
 # "plughw:" lets ALSA convert rate/channels when the microphone cannot do 16 kHz mono natively.
@@ -35,4 +37,5 @@ else:
     print("level looks usable")
 EOF
 echo "Listen to it (needs an output device): aplay $OUT"
-echo "Use this device name in /etc/default/s2st: S2ST_AUDIO_DEVICE=$DEV"
+echo "For the hub, set S2ST_AUDIO_DEVICE in /etc/default/s2st to a substring of the PortAudio"
+echo "input name (e.g. USB) or its index, as listed by: /opt/s2st/venv/bin/python -m sounddevice"

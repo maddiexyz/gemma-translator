@@ -1,4 +1,7 @@
-"""Headless listener swarm for the broadcast server (server/protocol.py, version 1).
+"""Headless listener swarm for the web-page server (server/protocol.py, version 1). It was written for
+the earlier single-box design (see HISTORY.md), where server/ was the product serving many phones.
+In the hub-and-node design server/ is only the demo stand-in for hardware, and the hub-to-node text
+path (s2st/net.py, UDP multicast) is tested by sim/run_net.sh instead.
 
 N asyncio WebSocket listeners over chosen channels. For every text event and audio frame it
 records the receive time, computes delivery latency (receive - t_emit, corrected by a ping/pong
@@ -15,12 +18,12 @@ Optional stress: --slow K listeners read slowly with a small socket receive buff
 server's slow-client protection act), --churn F of the listeners toggle audio off/on mid-run.
 
 This is a functional test tool. Latency numbers it prints from a development machine are NOT
-device performance numbers.
+board performance numbers.
 
 usage (server from server/demo_publisher.py):
   python bench/listen_client.py --url ws://127.0.0.1:8088 --listeners 50 --langs all \
       --audio-frac 0.7 --codecs opus,ulaw,pcm --src-frac 0.2 --until-notice --timeout 300 \
-      --out results/server/listen_50.json
+      --out /tmp/listen_50.json
 """
 import argparse
 import asyncio

@@ -5,17 +5,21 @@ i7-11800H host, WSL2 kernel 6.6.87.2) with `QEMU_CPU=cortex-a76`. These are func
 does it load, does it run, and does it produce the same output as x86? **No timings.** Wall
 times under QEMU say nothing about a Pi 5.
 
+These checks were run for the earlier single-box design, where one Pi ran ASR, MT and every voice
+(see HISTORY.md). The results still hold for the hub-and-node design: the hub (Pi 5) runs ASR and
+MT, and the nodes, also Cortex-A76 boards (for example the Cubie A7Z), run the voices.
+
 ## Verdict
 
 | check | result |
 |---|---|
 | `edge-s2st:arm64` builds for linux/arm64 from wheels only (`--only-binary=:all:`, `pip check` clean) | PASS. 35 Python packages and 0 missing aarch64 wheels |
 | The emulated CPU has the Pi 5 ISA | PASS. Same `Features` line as a Pi 5 except `evtstrm` (a kernel timer feature, not an instruction). MIDR 0x41/0xd0b r4p1 = Cortex-A76 r4p1, the Pi 5 core. No SVE, i8mm, bf16 or SME |
-| (a) NLLB int8 MT: 3 FLORES dev sentences x 10 languages | PASS. All 30 outputs produced. **13/30 token-identical to x86, 17 differ.** A same-platform x86 control differs just as much (10/30 identical), so the differences come from dynamic int8 quantization, not from the port. Extra: the engine the device actually uses (NLLBMultiORT3 on nllb600m-v3t) runs on arm64 in both `.int8` and `.int4`, and on arm64 its int8 output is token-identical to the ORT2 run (30/30) |
-| (b) TTS: all 16 PRIMARY/FAST voices, plus the 9 espeak-ng voices | PASS, 25/25. Every voice gives the same sample count as x86. fp32 voices match x86 at SNR 88.7–98.8 dB. int8-decoder MMS voices match at 37.3–44.4 dB, the same as an x86 1e-7 perturbation control. espeak-ng output is bit-identical |
+| (a) NLLB int8 MT: 3 FLORES dev sentences x 10 languages | PASS. All 30 outputs produced. **13/30 token-identical to x86, 17 differ.** A same-platform x86 control differs just as much (10/30 identical), so the differences come from dynamic int8 quantization, not from the port. Extra: the engine the hub uses (NLLBMultiORT3; nllb600m-v3t at the time of this check, since replaced by v3k3x, section 5) runs on arm64 in both `.int8` and `.int4`, and on arm64 its int8 output is token-identical to the ORT2 run (30/30) |
+| (b) TTS: all 16 PRIMARY/FAST voices, plus the 9 espeak-ng voices | PASS, 25/25. Every voice gives the same sample count as x86. fp32 voices match x86 at SNR 88.7–98.8 dB. int8-decoder MMS voices match at 37.3–44.4 dB, the same as an x86 1e-7 perturbation control. espeak-ng output is bit-identical. In the hub-and-node design the voices run on the node boards (also Cortex-A76 with DotProd), so this check applies to the nodes, not the Pi hub |
 | (c) ASR: all 11 models decode one FLEURS clip | PASS, 11/11. **All 11 transcripts are character-identical to x86.** 5 word emission times moved by one or two 80 ms encoder frames, in 3 models |
 | (d) What the runtimes detect | ONNX Runtime 1.32.0: vendor "ARM", DotProd yes, i8mm/SVE/SME no, cpuinfo initialised without warnings. By the v1.32.0 source this selects the UDOT/SDOT int8 GEMMs and KleidiAI `neon_dotprod` int4 kernels. Switching QEMU to cortex-a72 (no DotProd) changes the int4 output but leaves the int8 output bit-identical. sherpa-onnx bundles its own ORT 1.28.2, and moonshine-voice its own 1.23.2 |
-| Extra: server tests and runtime imports on arm64 | PASS. 16 tests OK, 3 skipped (uvloop is optional). Every `s2st.*` and `server.*` runtime module imports. libopus 1.5.2 and PortAudio V19.6.0 load |
+| Extra: server tests and runtime imports on arm64 | PASS. 16 tests OK, 3 skipped (uvloop is optional). Every module checked imports (`s2st.device`, pipeline, MT, TTS, ASR, `server.*`). The hub and node entry points (`s2st.hub`, `s2st.net`, `sim/node.py`) were added later and are not in this check. libopus 1.5.2 and PortAudio V19.6.0 load |
 
 ## 1. The image
 
@@ -39,13 +43,13 @@ arm64 host ignores it) and records `pip freeze` and the system package versions 
 
 **Missing aarch64 wheels: none.** PyPI was checked on 2026-12-16 for every pinned version, and the
 build installs with `--only-binary=:all:`. Not in the image, but they also have cp311 aarch64
-wheels: ctranslate2 4.9.3 (only for the unused `s2st/mt_nllb_ct2.py`) and uvloop 0.24.0
+wheels: ctranslate2 4.9.3 (only for `s2st/mt_nllb_ct2.py`, unused and since removed) and uvloop 0.24.0
 (optional for the server).
 
-**Gap in deploy/pi** (not my path, report only): `requirements-pi.txt` and `install.sh` lack
-`sounddevice` and apt `libportaudio2`. `s2st/device.py --input alsa` imports `sounddevice`
-(`run_alsa`). They also lack `moonshine-voice` (only needed for the moonshine-* ASR models). The
-arm64 image has all three.
+**Gap in deploy/pi** (at the time of this check; partly fixed since): `requirements-pi.txt` and
+`install.sh` lacked `sounddevice` and apt `libportaudio2`. Both have since been added. They are
+needed by `run_alsa` in `s2st/device.py`, which `s2st.hub --input alsa` also uses. `moonshine-voice`
+is still absent (only needed for the moonshine-* ASR models). The arm64 image has all three.
 
 ## 2. The emulated CPU (`results/arm64-a76/cpu.json`)
 
@@ -110,7 +114,7 @@ sherpa prints model metadata and config only (`/data/arm_check/arm64-a76/sherpa_
 CPU information and no cpuinfo warning. moonshine-voice 0.1.6 bundles ONNX Runtime **1.23.2**
 (`moonshine_voice.libs/libonnxruntime-*.so.1`). That library contains none of the strings
 "kleidiai", "neon_dotprod", "neon_i8mm" or "sme2".
-So the three ORT builds in the device image are 1.32.0, 1.28.2 and 1.23.2, each with its own
+So the three ORT builds in the arm64 image are 1.32.0, 1.28.2 and 1.23.2, each with its own
 kernels.
 
 ## 4. Kernel paths under different QEMU CPU models (`results/kernels_compare.json`)
@@ -208,8 +212,9 @@ statistically (chrF over many sentences), not token by token. Repetition-guard s
 `</s>` stops happen in individual sentences on either platform.
 
 **Update, 2026-12-17: the shipped default is now `nllb600m-v3k3x`**: 67,796-token near-miss vocabulary
-plus per-segment source-copy rows, an extra `xw` step input and a Concat. It is packaged as
-`/data/models/nllb` for `pi5_config.json`. It was checked the same way, int8 only:
+plus per-segment source-copy rows, an extra `xw` step input and a Concat. It was packaged as
+`/data/models/nllb` for the single-box `deploy/pi/pi5_config.json` of the time; the hub configs
+(`sim/hub_pi5.json`, `deploy/pi/pi5_config.json`) now load `/data/models/nllb600m-v3k3x`. It was checked the same way, int8 only:
 `results/*/mt_ort3_nllb600m-v3k3x_int8.json` and
 `results/compare_x86_vs_arm64-a76_mt_ort3_nllb600m-v3k3x_int8.json`.
 - Run on arm64-a76: all 30 outputs produced, the `xw` path works, and source ids are identical.
@@ -217,8 +222,8 @@ plus per-segment source-copy rows, an extra `xw` step input and a Concat. It is 
 - Best-logit abs diff on the common prefix: median 0.098, max 0.79.
 - Log: `logs/arm_ort3_v3k3x.log`.
 
-**The engine the device ran before that change** (`s2st/device.py` → `NLLBMultiORT3`,
-`deploy/pi/pi5_config.json` → `nllb600m-v3t` at the time) was checked the same way. It uses the format-3
+**The MT engine before that change** (`NLLBMultiORT3` from `s2st/device.py` `factories()`, which
+the hub also uses; `deploy/pi/pi5_config.json` → `nllb600m-v3t` at the time) was checked the same way. It uses the format-3
 step graph with fused MultiHeadAttention and a 39,075-token output set. The encoder graph is the
 same as v2. Runs: `--mt-engine ort3 --mt-dir /data/models/nllb600m-v3t`, results
 `results/*/mt_ort3_nllb600m-v3t_int{8,4}.json` and `results/compare_x86_vs_arm64-a76_mt_ort3_*.json`.
@@ -293,7 +298,7 @@ word errors on it in the sanity run. Reference: "Remember that even though music
 stages may have finished, there may be sections of the festival that will keep playing music
 until late into the night." (29 words).
 
-Feeding is as in bench/asr_eval.py: 0.5 s zeros, then the clip, then 1.0 s zeros, in 100 ms
+Feeding is as in bench/asr_eval.py (since removed): 0.5 s zeros, then the clip, then 1.0 s zeros, in 100 ms
 pieces, then `finish()`. `StreamingASR(name, threads=4)`, no AGC. Each model ran in its own
 process.
 
@@ -344,7 +349,8 @@ kernels check saves optimized graphs to count their op types.
 
 ### Extra: server tests and runtime imports on arm64 (`results/server_tests_arm64.log`)
 
-In edge-s2st:arm64 with QEMU_CPU=cortex-a76, every runtime module imports:
+In edge-s2st:arm64 with QEMU_CPU=cortex-a76, every runtime module of the time imports (the hub and
+node entry points `s2st.hub`, `s2st.net` and `sim/node.py` came later and are not in this list):
 `s2st.device`, `s2st.pipeline`, `s2st.mt_nllb_ort2`, `s2st.mt_nllb_ort3`, `s2st.tts`,
 `s2st.asr`, `s2st.segmenter`, `s2st.postproc`, `server`, `server.demo_publisher`,
 `server.codecs` and `sounddevice`. Versions found:
@@ -353,7 +359,9 @@ In edge-s2st:arm64 with QEMU_CPU=cortex-a76, every runtime module imports:
 
 `python -m unittest server.tests.test_units server.tests.test_integration` ran 19 tests:
 - **16 OK**, covering mu-law vs audioop, the Opus round trip, frame alignment across codecs,
-  protocol headers, HTTP routes, captive portal, and publishing exactly as the pipeline does.
+  protocol headers, HTTP routes, captive portal, and the `BroadcastServer` publisher API as the
+  earlier single-box pipeline drove it (the demo web pages now use the same server). The hub's
+  multicast transport (`s2st.net`) is not tested here.
 - 3 skipped, because uvloop is optional and not installed.
 
 ## 8. Rebuild and rerun
@@ -366,7 +374,7 @@ edge_s2st/arm/run_checks.sh x86       # reference on x86 (edge-s2st:asr)
 edge_s2st/arm/run_checks.sh a76       # arm64, QEMU_CPU=cortex-a76: cpu, mt, tts, kernels, asr (11 models, one process each)
 edge_s2st/arm/run_checks.sh a72       # arm64, QEMU_CPU=cortex-a72: cpu, kernels (no DotProd)
 edge_s2st/arm/run_checks.sh max       # arm64, QEMU_CPU=max: cpu, kernels (SVE/i8mm/SME2)
-edge_s2st/arm/run_checks.sh ort3      # device MT engine (NLLBMultiORT3, nllb600m-v3t .int8/.int4) on x86 and arm64-a76
+edge_s2st/arm/run_checks.sh ort3      # the hub's MT engine as of this check (NLLBMultiORT3, nllb600m-v3t .int8/.int4) on x86 and arm64-a76
 edge_s2st/arm/run_checks.sh server    # arm64-a76: runtime imports + server unit/integration tests
 edge_s2st/arm/run_checks.sh controls  # x86: int8 sensitivity controls (mt_numerics.py, ORT_ENABLE_BASIC MT run)
 edge_s2st/arm/run_checks.sh compare   # arm/compare.py diffs -> results/compare_*.json, results/kernels_compare.json
@@ -375,7 +383,7 @@ edge_s2st/arm/run_checks.sh compare   # arm/compare.py diffs -> results/compare_
 MSYS_NO_PATHCONV=1 docker run --rm --platform linux/arm64 -e QEMU_CPU=cortex-a76 --cpus=6 --memory=6g \
   -v edge-s2st:/data -v gemma-data:/gd:ro -v "D:/gemma-translator/edge_s2st:/work" -w /work edge-s2st:arm64 \
   python arm/functional_check.py --tag arm64-a76 --checks asr --asr-models nemotron-560
-# Device MT engine (NLLBMultiORT3 + nllb600m-v3t), same container options, tag x86 or arm64-a76:
+# The hub's MT engine as of this check (NLLBMultiORT3 + nllb600m-v3t), same container options, tag x86 or arm64-a76:
 #   python arm/functional_check.py --tag arm64-a76 --checks mt --mt-engine ort3 --mt-dir /data/models/nllb600m-v3t --mt-variant .int8   (or .int4)
 #   python arm/compare.py --a x86 --b arm64-a76 --mt-name mt_ort3_nllb600m-v3t_int8 --checks mt
 # Server tests + runtime imports on arm64 (no volumes needed):
@@ -400,11 +408,11 @@ verbose logs are in `/data/arm_check/<tag>/` on the edge-s2st volume.
   against each other. Measure quality statistically on many sentences, not by matching x86
   tokens. Single sentences can end differently: loop guard on one platform, early `</s>` on the
   other.
-- **Three different ONNX Runtime builds in one device image:**
-  - 1.32.0 (Python wheel: MT, TTS, Nemotron INT4)
+- **Three different ONNX Runtime builds in the one arm64 image** (hub and nodes use the same image):
+  - 1.32.0 (Python wheel: MT on the hub, the voices on the nodes, and the optional nemotron-int4 ASR model)
   - 1.28.2 (inside sherpa-onnx 2.0.4: every sherpa ASR model, and the pipeline's Silero VAD,
-    which `s2st/pipeline.py` loads through `sherpa_onnx.VoiceActivityDetector`)
-  - 1.23.2 (inside moonshine-voice 0.1.6)
+    which `s2st/pipeline.py` loads through `sherpa_onnx.VoiceActivityDetector`; both on the hub)
+  - 1.23.2 (inside moonshine-voice 0.1.6; only for the moonshine-* ASR models)
 
   Each picks its kernels independently. Each is configured through its own interface:
   - 1.32.0: `onnxruntime.SessionOptions`.
@@ -419,10 +427,10 @@ verbose logs are in `/data/arm_check/<tag>/` on the edge-s2st volume.
 - `evtstrm` is missing under QEMU. It is the kernel's timer event stream, not an instruction-set
   feature, and no kernel selection reads it.
 - **Not covered here:**
-  - real Pi 5 hardware;
+  - real Pi 5 or node hardware;
   - ALSA capture through sounddevice: the module imports and loads PortAudio, but there is no
     microphone in the container;
-  - the end-to-end `s2st.device` pipeline on arm64: only its imports are checked;
-  - Wi-Fi and the hotspot.
-- **deploy/pi gaps** (section 1): `sounddevice`, `libportaudio2` and `moonshine-voice` are missing
-  from the Pi installer.
+  - the end-to-end hub (`s2st.hub`) and node (`sim/node.py`) on arm64;
+  - multicast over real Wi-Fi, and the hotspot.
+- **deploy/pi gap** (section 1): `moonshine-voice` is still missing from the Pi installer
+  (`sounddevice` and `libportaudio2` have since been added).

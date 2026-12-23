@@ -16,8 +16,9 @@ killed and whether it swapped.
 
 Whole mode: the full text goes through the voice backend in one call (Voice._sentence), with no
 sentence splitting by us; Piper's own phonemizer may still split it (recorded as `utterances`).
-Stream mode: backend.chunks(..., chunk=32, overlap=16), the device's streaming path: the encoder
-runs on the whole utterance, then the decoder runs in 32-frame windows.
+Stream mode: backend.chunks(..., chunk=32, overlap=16), the node's streaming path with fixed 32-frame
+windows (the node default is now 32 -> 64 -> 128, mode grow128 via --modes): the encoder runs on
+the whole utterance, then the decoder runs in windows.
 
 All numbers are from the x86 proxy (i7-11800H, boost on, not clock-matched). It is faster than
 any candidate node, so times here are lower bounds for a Pi-class board; memory is x86 memory,
@@ -114,7 +115,7 @@ def make_texts():
 STREAM_MODES = {"stream": (32, 32, False), "s32": (32, 32, False), "jump128": (32, 128, False),
                 "grow128": (32, 128, True)}
 # compute-slowdown factors for the playback-stall projection: 1 = this PC (measured timeline);
-# 2.36 / 3.88 = the report's Pi 5 core range; 4.66 = 3.88 x 2.4/2.0 GHz (an A76 at 2.0 GHz, assumed)
+# 2.36 / 3.88 = the Pi 5 core range from the single-box study (HISTORY.md); 4.66 = 3.88 x 2.4/2.0 GHz (an A76 at 2.0 GHz, assumed)
 STALL_K = (1.0, 2.36, 3.88, 4.66)
 
 

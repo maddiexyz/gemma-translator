@@ -1,7 +1,9 @@
 # ASR stage: models, interface, sanity check (2026-12-16)
 
-Streaming English ASR for the edge speech translator. Nothing here is a speed measurement:
-timing runs happen later, serialized on pinned cores, with `bench/asr_eval.py`.
+Streaming English ASR for the edge speech translator. In the hub-and-node design ASR runs only on the
+hub. Nothing here is a speed measurement: timing runs happened later, serialized on pinned cores, with
+`bench/asr_eval.py` (removed on 2026-12-19; the results that still describe the hub are in HISTORY.md,
+"Speech recognition").
 
 ## Files
 
@@ -12,7 +14,7 @@ timing runs happen later, serialized on pinned cores, with `bench/asr_eval.py`.
 | `asr/MANIFEST.json` | per model: asset, URL, upload date, tarball sha256 + GitHub digest check, every file's size and sha256, upstream model and licence, ONNX metadata/inputs/ops, vocabulary facts, and a `settings` block (chunk, lookahead, latency, punctuation/casing, streaming kind) |
 | `asr/svarah300_ids.json` | the fixed 300-clip Svarah subset (seed 20261216, from `/gd/bench/svarah/sample.jsonl`, sha256 recorded) |
 | `asr/sanity/sanity_<model>[_agc].json` | the 20-utterance functional check (hypotheses, references, WER) |
-| `bench/asr_eval.py` | evaluation harness (written and smoke-tested; not run for numbers) |
+| `bench/asr_eval.py` | evaluation harness (written and smoke-tested at the time; since removed) |
 | `docker/Dockerfile.asr` | image `edge-s2st:asr` = `edge-s2st:dev` + `moonshine-voice==0.1.6` + `lbzip2`/`bzip2` |
 
 Extra packages, image `edge-s2st:asr` (built 2026-12-16): pip `moonshine-voice 0.1.6`, plus its dependencies
@@ -101,7 +103,7 @@ metadata says "Only the CTC branch is exported" and names the same NGC 80 ms che
    - `s2st.asr.AGC` (causal, boost-only, +30 dB max, 10 ms blocks) fixes it (table below).
    - In the sanity set, AGC also lowered the FLEURS errors of Moonshine and of the Nemotron exports,
      which looked level-robust.
-   - The benchmark should report FLEURS with and without `--agc`, and the device should have AGC or
+   - The benchmark should report FLEURS with and without `--agc`, and the hub should have AGC or
      enough mic gain.
 9. **Zipformer-20M drops the first word or two of many FLEURS/Svarah utterances.**
    - This also happens through the raw sherpa API (whole-file decode, int8 and fp32), so it is the model.
@@ -181,7 +183,10 @@ asr.chunk_s, asr.lookahead_s, asr.algo_latency_s, asr.has_punct, asr.cased, asr.
   - moonshine: `update_s`, `vad_threshold`, `word_timestamps`, `options`
   - all: `agc=True` or a dict of `AGC` kwargs
 
-## Evaluation harness (`bench/asr_eval.py`)
+## Evaluation harness (`bench/asr_eval.py`, since removed)
+
+Kept as a record of what the harness did. The script was removed on 2026-12-19, so the commands below
+no longer run on this branch.
 
 - **One model per process; datasets:** `--dataset fleurs` (647) and `svarah300`; `--sanity`; `--n N`
   for smoke tests.
@@ -223,8 +228,8 @@ MSYS_NO_PATHCONV=1 docker run --rm --name es2-asr-eval --cpuset-cpus=0-3 --memor
 
 ## Open items
 
-- Nothing has been timed. RTF, CPU-s per audio-s and emission latency on Pi-class cores are all open.
-  The serialized timing phase measures them.
+- At the time of writing nothing had been timed. The later proxy timings are in HISTORY.md ("Speech
+  recognition"); RTF, CPU-s per audio-s and emission latency on real Pi-class cores are still open.
 - parakeet-unified: time it once. If the 38-73x buffered recompute shows up as expected, drop it from
   the edge candidates.
 - Candidate tricks, not done:

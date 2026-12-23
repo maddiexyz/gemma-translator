@@ -34,8 +34,9 @@ Defaults rule1_s=2.4, rule2_s=0.8 (sherpa's default is 1.2), rule3_s=20.
   "Trailing silence" = decoded audio since the last non-blank token (sherpa counts trailing
   blank frames; the nemotron-int4 adapter implements the same rule). Encoder/decoder state is
   KEPT across endpoints (sherpa: keep_encoder_states=1): on Svarah a fresh state per segment
-  dropped short words (hub_nemotron/ASR_EVALUATION.md). Moonshine segments with its own VAD
-  (a completed line -> final); rule3 maps to its vad_max_segment_duration.
+  dropped short words (hub_nemotron/ASR_EVALUATION.md, an earlier prototype no longer in the
+  repo). Moonshine segments with its own VAD (a completed line -> final); rule3 maps to its
+  vad_max_segment_duration.
 
 Input level: agc=True puts a causal boost-only AGC (class AGC) in front of any model. Off by
 default. FLEURS en_us is very quiet and two exports (fastconformer-480, zipformer-20m) lose most
@@ -45,9 +46,10 @@ Runtimes and their python deps (imported lazily):
   sherpa   sherpa_onnx (OnlineRecognizer; NeMo cache-aware transducers, Zipformer). ORT
            intra-op spin-waiting is turned off by default (spin=False) through sherpa's
            'cpu:<config file>' provider string, so idle ASR threads do not burn the cores that
-           MT/TTS share; spin=True restores ORT's default.
+           MT (and, in the single-box s2st.device layout, TTS) share; spin=True restores ORT's
+           default.
   int4     onnxruntime (incumbent Nemotron INT4 export, loop adapted from
-           hub_nemotron/hub/nemotron.py, which is left untouched); spin=False likewise.
+           hub_nemotron/hub/nemotron.py of the earlier prototype); spin=False likewise.
   moonshine moonshine_voice 0.1.6 (pip; bundles its own ORT). Thread count: threads=1 sets
            MOONSHINE_ORT_SINGLE_THREAD=1; any other value leaves ORT's default (all cores it
            sees) because the library has no thread option on Linux (core/ort-utils/ort-utils.cpp).

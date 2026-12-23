@@ -1,5 +1,5 @@
 {
- "what": "Cited facts used by bench/build_report.py. Every number in the report text comes from this file or from a results file; each fact names its source. 'kind': research = published source re-checked by a verifier; derived = arithmetic on cited inputs; report = edge_s2st/REPORT.md.",
+ "what": "Cited facts used by bench/build_report.py. Every number in the report text comes from this file or from a results file; each fact names its source. 'kind': research = published source re-checked by a verifier; derived = arithmetic on cited inputs; history = edge_s2st/HISTORY.md (results of the earlier single-box study that still describe the hub).",
  "speech_expansion": {
   "kind": "research",
   "source": "research/SYNTHESIS.md 'Target speech expansion' (FLEURS median target/English speech-duration ratios)",
@@ -117,16 +117,16 @@
   "note": "backup candidate; specs to be verified"
  },
  "jetson": {
-  "kind": "report",
-  "source": "REPORT.md sec. 1 and 6",
+  "kind": "history",
+  "source": "HISTORY.md, 'Faster hub boards that were considered'",
   "floor_p50_s": 0.42,
   "floor_p90_s": 0.69,
   "bandwidth_gbs": 102,
   "ruled_out_because": "hub size constraint (project decision)"
  },
  "pi5_hub_projection": {
-  "kind": "report",
-  "source": "REPORT.md sec. 1 (trace-driven projection, ratio 2.36-3.88)",
+  "kind": "history",
+  "source": "HISTORY.md, 'Projected text latency of a Pi 5 hub' (trace-driven projection, ratio 2.36-3.88)",
   "median_text_latency_s": [
    2.5,
    4.1
@@ -148,7 +148,7 @@
   "nllb": {
    "model": "NLLB-200 (600M distilled, used for translation)",
    "licence": "CC-BY-NC-4.0",
-   "source": "REPORT.md sec. 8"
+   "source": "research/mt_langs.md"
   },
   "mms": {
    "model": "MMS-TTS voices for dz, ms, my",
@@ -158,7 +158,7 @@
   "nemotron": {
    "model": "NVIDIA Nemotron Speech Streaming EN 0.6B (ASR)",
    "licence": "NVIDIA Open Model License",
-   "source": "REPORT.md sec. 8"
+   "source": "research/asr_edge.md"
   },
   "piper": {
    "model": "Piper engine (OHF-Voice/piper1-gpl, Python package piper-tts)",

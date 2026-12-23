@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
-# Create or update the device's own Wi-Fi access point with NetworkManager
+# Create or update the hub's own Wi-Fi access point (the node boards join it) with NetworkManager
 # (Raspberry Pi OS Bookworm/Trixie). Run as root:  sudo ./hotspot.sh --country XX [options]
 #
 #   --ssid NAME          network name (default S2ST-Translate)
 #   --password PASS      WPA2-PSK passphrase, 8..63 characters (required unless --open)
-#   --open               no password (anyone in range can join and listen)
+#   --open               no password (anyone in range can join and receive the text)
 #   --country XX         ISO 3166-1 alpha-2 regulatory domain, e.g. IN, BT, NP, GB, US (required)
 #   --band 5|2.4         5 GHz (default) or 2.4 GHz, see "Band" below
 #   --channel N          default 36 on 5 GHz (non-DFS), 6 on 2.4 GHz
 #   --ifname IF          radio interface (default wlan0 = onboard; e.g. wlan1 for a USB adapter)
 #   --address A/P        AP address (default 10.42.0.1/24; NetworkManager "shared" = DHCP + DNS)
-#   --no-captive-dns     do not make every host name resolve to the device
-#   --rto-min MS         device-side TCP tweak: route option rto_min on the AP subnet, e.g. 20
-#                        (Linux default minimum RTO is 200 ms; a lost Wi-Fi segment then stalls
-#                        audio for >= 200 ms + 2 x RTT). Off by default.
-#   --no-pmf             disable 802.11w PMF (only if a phone fails to associate)
+#   --no-captive-dns     do not make every host name resolve to the hub (only phones opening the
+#                        demo web page use it; node boards do not)
+#   --rto-min MS         TCP tweak for the optional demo web app only: route option rto_min on
+#                        the AP subnet, e.g. 20 (Linux default minimum RTO is 200 ms). Hub->node
+#                        text is UDP with its own repeats and repair. Off by default.
+#   --no-pmf             disable 802.11w PMF (only if a station fails to associate)
 #   --minimal-fw         onboard CYW43455 only: switch to the "minimal" firmware, see below
-#   --qr                 print the Wi-Fi join QR code and the URL QR code in the terminal
+#   --qr                 print the Wi-Fi join QR code and the URL QR code (the URL is the demo
+#                        web page on port 80; it exists only with s2st.hub --web-port 80)
 #   --status             show the current state; --down  stop the access point
 #
 # Facts behind the choices (sources in edge_s2st/research/net_audio.md, .verify.md):
@@ -24,13 +26,14 @@
 #     more than 8 with the default firmware (measured on a Pi 5, Qiita 2026-04-29). The
 #     "minimal" firmware is expected to allow up to 19 (RaspAP FAQ; not measured on a Pi 5) and
 #     removes 802.11k/v/r, DFS radar, ACS and swdiv. hostapd/NM settings do not raise the limit.
-#     For ~50 listeners use an AP-class radio: USB MT7612U (mt76x2u driver: 128 station slots),
+#     For ~50 node boards (one per listener) use an AP-class radio: USB MT7612U (mt76x2u driver: 128 station slots),
 #     or an external MT7981/MT7986 router (mt7915 family, ~522 slots) cabled to the Pi.
 #     MT7921AU/MT7925U adapters allow at most 13 stations; Intel cards do not do 5 GHz AP mode.
 #   * Band: both bands share the same firmware client limit. 5 GHz: less interference, use a
 #     non-DFS channel 36-48 (the minimal firmware has no DFS/ACS). 2.4 GHz: longer range and
-#     every phone supports it, but crowded. Delivery is per-listener unicast either way (phone
-#     browsers cannot receive multicast).
+#     every station supports it, but crowded. Delivery to the nodes is UDP multicast, one group
+#     per language (s2st/net.py), with repeats and unicast repair; s2st.hub --net-mode ucast is
+#     the fallback if multicast does not reach the nodes.
 #   * Run the onboard radio as AP only: AP + client concurrency must share one channel and has
 #     a firmware-crash report on Trixie (raspberrypi/linux #7092).
 set -euo pipefail
@@ -112,9 +115,10 @@ fi
 # ---------------------------------------------------------------- captive-portal DNS
 # NetworkManager starts dnsmasq for "shared" connections with --conf-dir pointing here, but only
 # if the directory exists (checked in NM 1.42.4 / 1.52.0 sources). Every A query is answered
-# with the device address, so http://anything/ and the phones' connectivity probes reach the
-# web server, which redirects them to the listener page (S2ST_CAPTIVE=portal) or answers them
+# with the hub address, so http://anything/ and the phones' connectivity probes reach the demo
+# web app (if it runs), which redirects them to its page (S2ST_CAPTIVE=portal) or answers them
 # (S2ST_CAPTIVE=quiet). HTTPS probes get a refused connection (nothing listens on 443).
+# Node boards do not need this (--no-captive-dns).
 mkdir -p /etc/NetworkManager/dnsmasq-shared.d
 CONF=/etc/NetworkManager/dnsmasq-shared.d/s2st-captive.conf
 if [ "$CAPTIVE" = 1 ]; then
@@ -132,8 +136,8 @@ if [ -n "$RTO" ]; then
   NET="$(python3 -c "import ipaddress,sys; print(ipaddress.ip_interface(sys.argv[1]).network)" "$ADDR")"
   cat > "$DISP" <<EOF
 #!/bin/sh
-# written by edge_s2st deploy/pi/hotspot.sh: lower TCP's minimum retransmission timeout towards
-# the listeners (default 200 ms) so a lost segment stalls the audio less.
+# written by edge_s2st deploy/pi/hotspot.sh: lower TCP's minimum retransmission timeout on the
+# AP subnet (default 200 ms). Affects only TCP (the demo web app); node text is UDP.
 [ "\$1" = "$IFNAME" ] && [ "\$2" = "up" ] || exit 0
 ip route replace $NET dev $IFNAME proto kernel scope link src $IP rto_min ${RTO}ms
 EOF
@@ -153,7 +157,7 @@ nmcli connection modify "$CON" \
   802-11-wireless.mode ap 802-11-wireless.band "$NMBAND" 802-11-wireless.channel "$CHANNEL" \
   802-11-wireless.powersave 2 \
   ipv4.method shared ipv4.addresses "$ADDR" ipv6.method disabled
-# listeners never need to reach each other; NetworkManager >= 1.28 property (enforcement by the
+# stations never need to reach each other; NetworkManager >= 1.28 property (enforcement by the
 # radio driver was not verified)
 nmcli connection modify "$CON" 802-11-wireless.ap-isolation 1 2>/dev/null \
   || echo "note: this NetworkManager has no ap-isolation property" >&2
@@ -172,11 +176,11 @@ nmcli connection up "$CON"
 URL="http://$IP/"
 echo
 echo "Access point '$SSID' on $IFNAME, ${BAND} GHz channel $CHANNEL, country $COUNTRY"
-echo "Listener page: $URL   (status: ${URL}status)"
+echo "Hub address: $IP (node boards join this network; a web page exists only with s2st.hub --web-port)"
 DRV="$(basename "$(readlink -f "/sys/class/net/$IFNAME/device/driver" 2>/dev/null)" 2>/dev/null || true)"
 case "$DRV" in
-  brcmfmac) echo "Radio: onboard CYW43455 (brcmfmac). Expect about 8 phones with the default firmware"
-            echo "(about 19 expected with --minimal-fw). For more listeners add an AP-class radio." ;;
+  brcmfmac) echo "Radio: onboard CYW43455 (brcmfmac). Expect about 8 stations (node boards) with the"
+            echo "default firmware (about 19 expected with --minimal-fw). For more add an AP-class radio." ;;
   "") ;;
   *) echo "Radio driver: $DRV" ;;
 esac
@@ -187,6 +191,6 @@ if [ "$QR" = 1 ] && command -v qrencode >/dev/null; then
   qrencode -o /var/lib/s2st/qr-wifi.png -s 10 "$W"
   qrencode -o /var/lib/s2st/qr-url.png -s 10 "$URL"
   echo "1) join the Wi-Fi:"; qrencode -t ansiutf8 "$W"
-  echo "2) open the page:";  qrencode -t ansiutf8 "$URL"
+  echo "2) open the demo page (only with s2st.hub --web-port 80):";  qrencode -t ansiutf8 "$URL"
   echo "PNG copies: /var/lib/s2st/qr-wifi.png /var/lib/s2st/qr-url.png (print them)"
 fi

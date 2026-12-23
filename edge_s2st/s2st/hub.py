@@ -115,7 +115,8 @@ def start_web(port, demo_nodes, speaker_code, input_kind="speak"):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--input", default=os.environ.get("S2ST_INPUT", "alsa"))
+    ap.add_argument("--input", default=os.environ.get("S2ST_INPUT") or (    # same rule as s2st.device
+        "alsa:" + os.environ["S2ST_AUDIO_DEVICE"] if os.environ.get("S2ST_AUDIO_DEVICE") else "alsa"))
     ap.add_argument("--config", default=os.environ.get("S2ST_CONFIG"))
     ap.add_argument("--log", default=os.environ.get("S2ST_LOG"))
     ap.add_argument("--loops", type=int, default=1, help="wav input: play the file this many times")

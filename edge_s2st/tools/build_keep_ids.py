@@ -1,7 +1,7 @@
 """Build the trimmed OUTPUT vocabulary (keep_ids.json) for NLLB multi-target decoding.
 
 Kept = special tokens + the 11 language tokens
-     + every token NLLB-600M (CT2 int8, greedy) generates when translating a held-out English
+     + every token NLLB-600M (int8, greedy; engine below) generates when translating a held-out English
        corpus into each target (WikiText-103 validation sentences + FLORES *dev* sentences that
        are not FLEURS test sentences)
      + every token of the FLORES dev references of those same sentences
@@ -10,7 +10,8 @@ Kept = special tokens + the 11 language tokens
 Never used: FLORES devtest (quality evaluation) and any FLEURS test sentence (end-to-end eval).
 
 usage: python build_keep_ids.py HF_DIR ORT2_DIR OUT_JSON [--n_wiki 1500] [--workers 4] [--threads 3]
-(generation uses the device engine NLLBMultiORT2 int8 with the loop guard: all 10 targets per call)
+(generation uses the ONNX Runtime engine NLLBMultiORT2 int8, the same family as the hub's
+NLLBMultiORT3, with the loop guard: all 10 targets per call)
 """
 import argparse
 import json

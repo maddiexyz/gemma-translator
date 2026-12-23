@@ -1,74 +1,101 @@
-# Measuring on a real Raspberry Pi 5
+# Measuring the hub on a real Raspberry Pi 5
 
-Every speed number in `REPORT.md` comes from an x86 proxy (Intel i7-11800H, 4 pinned cores, boost
-on) or is a projection. These commands produce the real Pi 5 numbers with the same scripts, so the
-projections can be checked. They take about 2 hours.
+Every hub number in `SIM_REPORT.md` is SIMULATED (Docker containers on an x86 PC) or PROJECTED (PC
+numbers scaled by a stated factor range). These steps produce the first MEASURED hub numbers with
+the same scripts, plus node-board and multicast measurements, so the projections can be checked.
+They follow `SIM_REPORT.md` section 8 ("What to measure next on real boards").
 
 ## 0. Setup
 
-- Use a Pi 5 (8 or 16 GB) with the official Active Cooler and a 5 V / 5 A supply. Without cooling the
-  CPU throttles to 1.5 GHz within a minute of load, and every number below becomes meaningless.
-- Install with `install.sh`, extract the models (`tools/package_models.py` output) to
-  `/data/models`, and stop the service so nothing else runs:
-  `sudo systemctl stop s2st`.
+- Use a Pi 5 (8 GB) with the official Active Cooler and a 5 V / 5 A supply. Without cooling the
+  CPU soft-throttles within 30 s of a 4-core load, and the numbers become meaningless.
+- Install with `install.sh` (README.md). The hub needs the same models under `/data/models` as the
+  simulation: `nllb600m-v3k3x`, the `nemotron-560` ASR folder and `vad/silero_vad.onnx`.
+- Copy the English test stream from the development machine's `edge-s2st` volume:
+  `/data/eval/streams/fleurs80/stream.wav` (80 FLEURS sentences, 15.7 min, built by
+  `eval/build_fleurs_stream.py`).
+- Stop the service so nothing else runs: `sudo systemctl stop s2st`.
 - Record the conditions:
   `vcgencmd measure_clock arm; vcgencmd measure_temp; vcgencmd get_throttled; cat /proc/cpuinfo | grep Features | head -1`
   - `get_throttled` must be `0x0` before and after every run.
 - Use the stock clock (2.4 GHz). The optional overclock in `perf_optional.sh` is a separate
   experiment. Report it separately and never mix it with stock numbers.
 
-All commands run from `/opt/s2st/app` with the venv: `source /opt/s2st/venv/bin/activate`.
-The model and data locations are the same as on the build machine: models in `/data/models`, and
-the FLORES/FLEURS files in `/data/eval` (copy them from the build machine's `edge-s2st` volume).
+Run the commands from a writable copy of the project (for example `~/edge_s2st`, the copy used
+for the install; `/opt/s2st/app` is read-only and has no `results/`), with the venv:
+`source /opt/s2st/venv/bin/activate`.
 
-## 1. Memory bandwidth and int8 matmul ceilings (the roofline inputs)
-
-```bash
-gcc -O3 -mcpu=cortex-a76 -fopenmp -DSTREAM_ARRAY_SIZE=50000000 -DNTIMES=20 stream.c -o stream   # stream.c from cs.virginia.edu
-OMP_NUM_THREADS=4 ./stream | grep -E "Copy|Triad";  OMP_NUM_THREADS=1 ./stream | grep -E "Copy|Triad"
-python bench/proxy_gemm.py results/pi5/gemm_t4.json --threads 4
-python bench/proxy_gemm.py results/pi5/gemm_t2.json --threads 2
-```
-
-## 2. Translation, all 10 languages per call (the decisive number)
+## 1. Hub, real time (SIM_REPORT.md section 8, step 2)
 
 ```bash
-for th in 4 3 2; do
-  python bench/mt_speed.py ort3 /data/models/nllb results/pi5/mt_k3x_t$th.json --variant .int8 --threads $th --spin 1
-done
-python bench/mt_speed.py ort3 /data/models/nllb results/pi5/mt_k3x_t2_nospin.json --variant .int8 --threads 2 --spin 0
+mkdir -p results/sim/pi5_hub
+python -m s2st.hub --input wav:/data/eval/streams/fleurs80/stream.wav \
+    --config sim/hub_pi5_board.json --log results/sim/pi5_hub/hub.events.jsonl
+python sim/analyze_run.py results/sim/pi5_hub --config '{"label":"measured","hub_mem":"pi5-8gb"}'
 ```
 
-Compare `ms_per_step` with the projection in REPORT.md: 78-100 ms per step at 4 threads, and a floor
-of 22.5-27.3 ms. If you also packaged the int4 variant, time it as well. On the A76, int4 MatMulNBits
-runs through KleidiAI's dot-product kernels, so it may behave differently from x86, where int8 was
-faster.
+- `sim/hub_pi5_board.json` holds the simulation's hub settings pinned to the Pi's cores (ASR on
+  0-1, MT on 2-3). `deploy/pi/pi5_config.json`, which the service uses, has the same settings.
+- The hub plays the file in real time and multicasts the text; no node is needed for this run.
+- `analyze_run.py` writes `results/sim/pi5_hub/summary.json` and adds a row to
+  `results/sim/table_hub.jsonl`. After `python bench/build_report.py`, the row appears in
+  `SIM_REPORT.md` section 3.1 and in the summary as MEASURED, next to the projected Pi 5 latency in
+  section 3.3.
+- The `ev="res"` lines in the event log give the hub's memory (RSS) and CPU per stage on arm64,
+  which the simulation could not measure.
 
-Quality on ARM: dynamic int8 is not bit-identical across machines (see arm/NOTES.md). To check it,
-run `python eval/flores_multi.py /data/models/nllb results/pi5/flores_k3x.json --workers 1 --threads 4 --n 200`
-and compare with `eval/compare_quality.py`. This takes about 1 hour on the Pi.
+## 2. Node boards (SIM_REPORT.md section 8, steps 1, 3, 7 and 8)
 
-## 3. Speech recognition and voices
+On each node candidate, from a copy of the project with numpy, onnxruntime, piper-tts, soundfile,
+espeak-ng and the voices under `/data/models/tts`:
 
 ```bash
-python bench/asr_eval.py --model nemotron-560 --dataset svarah300 --threads 2 --agc --out results/pi5
-python bench/asr_eval.py --model nemotron-560 --dataset fleurs --n 200 --threads 2 --agc --out results/pi5
-python bench/tts_speed.py --voices primary,fast,espeak --threads 1 --sentences 10 --out results/pi5/tts_speed.json
+lscpu                                                                  # which CPU numbers are the A76 cores?
+bash bench/board_bench.sh cubie-a7z-1gb --cpus 6,7 --threads 1 2       # Radxa Cubie A7Z
+bash bench/board_bench.sh pi5-8gb --threads 1 2 4                      # Pi 5 as a node reference
+python bench/build_report.py                                          # picks up every results/boards/*.json
 ```
 
-## 4. End to end, real time (15.7 min of speech)
+- It runs the per-voice tests, a trace-driven node run, a 30-minute thermal soak and records the
+  system info (`--parts sys,voice,node,soak` chooses among them). It writes `results/boards/<board-name>.json` and resumes if re-run.
+- The voice part also runs eSpeak NG Burmese on the 13 texts in `results/boards/bench_texts.json`
+  (it aborted on 3 of 13 in the x86 container).
+- It never changes clocks, governors or power settings.
 
-```bash
-python -m s2st.device --input wav:/data/eval/streams/fleurs80/stream.wav \
-    --config deploy/pi/pi5_config.json --log results/pi5/e2e.events.jsonl --no-server
-python eval/e2e_score.py results/pi5/e2e.events.jsonl /data/eval/streams/fleurs80/stream.json results/pi5/e2e.score.json
-```
+## 3. Wi-Fi multicast with real nodes (SIM_REPORT.md section 8, steps 4 and 5)
 
-Run this a second time with the broadcast server enabled (omit `--no-server`) and 8-50 phones or
-`bench/listen_client.py` listeners connected through the access point. That adds the Wi-Fi delivery
-time, and the onboard radio's limit of 8 clients.
+1. Bring up the Pi 5 access point (README.md section 3). Check that `ip route get 239.192.10.15`
+   names the AP interface.
+2. Start 3 or more nodes on boards joined to that access point, each with its own log name:
 
-## 5. What to send back
+   ```bash
+   python sim/node.py --lang swh_Latn --hub 10.42.0.1 --log node_a.jsonl
+   ```
 
-The `results/pi5/` folder plus the `vcgencmd` lines. Every REPORT.md projection has a matching
-measurement among these.
+3. Run the hub on the test stream into a new directory:
+
+   ```bash
+   mkdir -p results/sim/pi5_net
+   HUB_IP=10.42.0.1 python -m s2st.hub --input wav:/data/eval/streams/fleurs80/stream.wav \
+       --config sim/hub_pi5_board.json --log results/sim/pi5_net/hub.events.jsonl
+   ```
+
+4. Stop the nodes, copy their `node_*.jsonl` logs into `results/sim/pi5_net/`, then:
+
+   ```bash
+   python sim/analyze_run.py results/sim/pi5_net --config '{"label":"measured","hub_mem":"pi5-8gb"}' --no-table
+   ```
+
+   `--no-table` keeps step 1 as the only measured hub row. Per-node loss, NACK repairs and
+   delivery delay are in `results/sim/pi5_net/summary.json`; compare them with `SIM_REPORT.md`
+   section 3.10. Delivery delays compare the hub's send time with the node's receive time, so they
+   only mean something if the clocks of hub and nodes are synchronized.
+5. Repeat with the hub's `--net-mode ucast` and the nodes' `--net-mode ucast --hub 10.42.0.1`.
+6. Access-point client count: join 9, then 20 stations to the Pi 5 access point (stock firmware,
+   then `hotspot.sh --minimal-fw`), one past each reported limit, and check with
+   `sudo ./hotspot.sh --status`.
+
+## 4. What to send back
+
+`results/sim/pi5_hub/`, `results/sim/pi5_net/`, `results/sim/table_hub.jsonl`, every
+`results/boards/<board-name>.json`, and the `vcgencmd` lines.

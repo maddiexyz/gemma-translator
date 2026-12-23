@@ -1,0 +1,2 @@
+READY {"input": "wav:/home/admin/s2st/data/eval/streams/fleurs80/stream.wav", "net": "mcast", "ip": "192.168.0.105"}
+DONE

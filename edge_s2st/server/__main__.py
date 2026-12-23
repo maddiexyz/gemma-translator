@@ -1,4 +1,4 @@
-"""Standalone broadcast server without a publisher (serves the web app; nothing is published).
+"""Standalone web app without a publisher (serves the web app; nothing is published).
 
     python -m server --port 8080            # see --help for every ServerConfig flag
 For synthetic captions and audio use:  python -m server.demo_publisher

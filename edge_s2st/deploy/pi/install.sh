@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Install the edge S2ST device software on Raspberry Pi OS 64-bit (Bookworm 12 or Trixie 13),
-# Raspberry Pi 5. Run on the Pi as root:   sudo ./install.sh [options]
+# Install the edge S2ST hub software (s2st.hub: ASR + NLLB + text multicast to the node boards)
+# on Raspberry Pi OS 64-bit (Bookworm 12 or Trixie 13), Raspberry Pi 5. Untested on hardware.
+# Run on the Pi as root:   sudo ./install.sh [options]
 #
 #   1. apt packages (Python venv, libsndfile, libopus, espeak-ng, ALSA tools, NetworkManager bits)
 #   2. system user "s2st" (in group "audio"), app copy in $PREFIX/app, venv in $PREFIX/venv
 #   3. Python wheels from requirements-pi.txt, binary wheels only (nothing compiles on the Pi)
 #   4. models into $DATA/models: copied from a directory / rsync source (--models-from) that was
 #      built on the development machine, and/or fetched on the Pi with the project's fetch
-#      scripts (--fetch asr,tts,eval; needs internet once)
+#      scripts (--fetch asr,tts,eval; needs internet once). The hub needs no TTS voices.
 #   5. /etc/default/s2st (settings) and the systemd unit s2st.service (enabled, started)
 # The Wi-Fi access point is a separate step: sudo ./hotspot.sh --help
 #
@@ -85,10 +86,12 @@ esac
 if [ "$APT" = 1 ]; then
   say "apt packages"
   run apt-get update
-  # libopus0: Opus encoding for listeners (server/codecs.py, ctypes); libsndfile1: soundfile;
-  # espeak-ng: phonemizer data for eSpeak-based voices; alsa-utils: arecord/alsamixer for the
-  # USB microphone (libportaudio2: sounddevice capture in s2st.device); network-manager + dnsmasq-base: the access point (hotspot.sh); iw/rfkill:
-  # radio checks; qrencode: join QR codes; openssl: optional HTTPS for the speaker page.
+  # libportaudio2: USB-microphone capture for s2st.hub --input alsa (run_alsa in s2st/device.py);
+  # alsa-utils: arecord/alsamixer for the microphone; libsndfile1: soundfile; network-manager +
+  # dnsmasq-base: the access point (hotspot.sh); iw/rfkill: radio checks; qrencode: join QR codes;
+  # openssl: optional HTTPS for the demo speaker page. libopus0 (Opus for the web app,
+  # server/codecs.py; the import check below also loads it) and espeak-ng (eSpeak voices) are needs
+  # of the earlier single-box design; the hub sends text only and its voices run on the node boards.
   run env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     python3 python3-venv python3-pip ca-certificates curl rsync jq \
     libopus0 libsndfile1 libgomp1 espeak-ng alsa-utils libportaudio2 \
@@ -186,7 +189,8 @@ say "done"
 cat <<EOF
 Next:
   sudo $HERE/hotspot.sh --country XX --ssid S2ST --password 'at-least-8-chars'   # the Wi-Fi network
-  journalctl -u s2st -f                       # logs (the speaker code is printed at start)
-  http://10.42.0.1/          listener page       http://10.42.0.1/status   status page
-Settings live in /etc/default/s2st (the default runs the synthetic demo publisher).
+  journalctl -u s2st -f                       # logs: READY {input, net, ip} once the models are loaded
+Settings live in /etc/default/s2st (S2ST_MODULE=s2st.hub, HUB_IP=10.42.0.1).
+Node boards join the access point and the hub's multicast groups (python sim/node.py --lang ...).
+A web page exists only when the hub runs with --web-port (demo stand-in for the hardware).
 EOF

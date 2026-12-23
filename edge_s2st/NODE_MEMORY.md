@@ -1,11 +1,11 @@
 # Node memory-cap test: can one language's voice run on a small board?
 
 Date: 2026-12-17/18. Branch `edge-s2st`, uncommitted.
-Question: in the planned hub-and-node design, each node loads one language's voice. How much memory does that need, and does it fit a Zero 2 W (about 380 MB usable), a 1 GB board (about 600 MB) or a 2 GB board (about 1.4 GB)? The usable-memory figures are the brief's assumptions for what is left after the operating system. They were not measured.
+Question: in the hub-and-node design, each node loads one language's voice. How much memory does that need, and does it fit a Zero 2 W (about 380 MB usable), a 1 GB board (about 600 MB) or a 2 GB board (about 1.4 GB)? The usable-memory figures are the brief's assumptions for what is left after the operating system. They were not measured.
 
 **Labels.** [M] means measured on the x86 PC in this test. [P] means projected. [D] means derived arithmetic.
 
-**This PC is faster than any candidate node.** The PC is an i7-11800H with boost on, not clock-matched. One of its cores is projected to be 2.36–3.88× faster than a Pi 5 core (report §6). It is roughly 23–37× faster than a Zero 2 W core [P]. Every time and RTF below is therefore a best case for a node. Memory is x86 memory. On arm64 it should be similar but not identical, and it was not measured. Measuring under QEMU would inflate resident memory, so that was not attempted.
+**This PC is faster than any candidate node.** The PC is an i7-11800H with boost on, not clock-matched. One of its cores is projected to be 2.36–3.88× faster than a Pi 5 core (HISTORY.md, from the earlier single-box study). It is roughly 23–37× faster than a Zero 2 W core [P]. Every time and RTF below is therefore a best case for a node. Memory is x86 memory. On arm64 it should be similar but not identical, and it was not measured. Measuring under QEMU would inflate resident memory, so that was not attempted.
 
 ## Answer
 
@@ -45,10 +45,10 @@ Question: in the planned hub-and-node design, each node loads one language's voi
   - English source: a single 59-word sentence and an 8-word clause, plus a 6-word warm-up clause;
   - translated with the shipped NLLB model (v3k3x int8) and post-processed;
   - every translation stayed one sentence: 304–395 characters for the long one, 15.7–31.4 s of speech [M].
-  - The hub's segmenter currently caps segments at 24 words (`deploy/pi/pi5_config.json`), so the long sentence is worse than anything the hub would send today.
+  - The hub's segmenter currently caps segments at 24 words (`seg_max_words` in `sim/hub_pi5.json`), so the long sentence is worse than anything the hub would send today.
 - **Modes:**
   - *whole*: the voice synthesizes the full text in one call;
-  - *streamed*: the device's streaming path (`backend.chunks`), with 32-frame decoder windows and 16 frames of overlap (one frame is 256 samples). The window test also ran 64 and 128 frames.
+  - *streamed*: the node's streaming path (`backend.chunks`, as called by `sim/node.py`), here with fixed 32-frame decoder windows and 16 frames of overlap (one frame is 256 samples). The window test also ran 64 and 128 frames.
 - **One fresh process per run, in four steps:**
   1. Import the code (30.4–30.9 MB resident).
   2. Load the voice (load peak 139–198 MB).
@@ -190,7 +190,7 @@ Run `bench/node_mem.py sweep` unchanged on the board, without the Docker caps, t
 
 ## Update 2026-12-18: the new streaming default
 
-The default in `s2st/tts.py` is now a 32-frame first window, then 64, then 128-frame windows (`STREAM_FIRST`, `STREAM_CHUNK`, `STREAM_GROW`). The device pipeline picks it up automatically.
+The default in `s2st/tts.py` is now a 32-frame first window, then 64, then 128-frame windows (`STREAM_FIRST`, `STREAM_CHUNK`, `STREAM_GROW`). The node (`sim/node.py`, `--stream grow128` by default) picks it up automatically.
 
 **What was run.** `bench/run_stream_default.sh` ran four modes back to back per voice and text, on 1 core and on 2 cores at a 1400 MB cap, then the two new modes at 380 MB on 1 core: 260 runs [M, x86 PC].
 - *one-pass*: the whole utterance in one call.

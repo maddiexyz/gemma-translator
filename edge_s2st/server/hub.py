@@ -1,4 +1,5 @@
-"""Broadcast hub: channel state, subscribers, fan-out and slow-client protection.
+"""Web-app fan-out (not the translation hub s2st/hub.py): channel state, WebSocket subscribers,
+fan-out and slow-client protection.
 
 Threading model
   * Everything that touches clients or channel state runs on the server's event-loop thread.

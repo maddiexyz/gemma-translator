@@ -1,4 +1,8 @@
-"""edge_s2st broadcast server: live captions + speech to phone browsers over the device's Wi-Fi.
+"""edge_s2st web app, used by the demo as a stand-in for the hardware: live captions (and speech,
+on a node) to browsers. s2st.hub embeds it for the /speak microphone page, text-only captions and
+/demo (the hub never synthesizes); each sim/node.py --web embeds it as the listener page that stands
+in for that node's screen, speaker and language knob. It was the product of the earlier single-box
+design (s2st.device, see HISTORY.md).
 
 Public API (see server/app.py for the full docstrings, server/protocol.py for the wire format):
     BroadcastServer(cfg=None, **ServerConfig fields)
@@ -10,6 +14,7 @@ Public API (see server/app.py for the full docstrings, server/protocol.py for th
         .publish_notice(code, text=None, langs=None, **extra)
         .set_live(bool) / .set_stats(dict)
         .audio_demand() -> frozenset of channel ids with an audio subscriber
+        .listener_counts() -> {channel id: connected listeners} (a node follows its page's pick)
         .on_demand_change(callback) / .set_speak_sink(on_audio, on_state=None)
     ServerConfig, CHANNELS, TARGETS, Ring
 """

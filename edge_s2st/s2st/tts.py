@@ -1,4 +1,6 @@
-"""TTS stage of the edge speech-to-speech translator: one Voice per target language.
+"""TTS stage of the edge speech-to-speech translator: one Voice per target language. Each node
+(sim/node.py) builds one Voice for the language it plays; the hub never synthesizes. (The earlier
+single-box s2st.device ran one Voice per listened-to language in-process, see HISTORY.md.)
 
     from s2st.tts import Voice, PRIMARY, FAST
     v = Voice("npi_Deva")                    # primary voice, 1 intra-op thread

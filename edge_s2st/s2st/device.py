@@ -1,11 +1,14 @@
-"""Device entry point: broadcast server + pipeline + audio input. This is what s2st.service runs
-on the Raspberry Pi (S2ST_MODULE=s2st.device) and what the end-to-end tests run on the proxy.
+"""Earlier single-box entry point (see HISTORY.md): one process runs the web app, the whole pipeline
+(ASR, MT and every voice) and the audio input, and serves captions + audio to browsers. Superseded
+by s2st.hub (hub: ASR + MT, text multicast) and sim/node.py (nodes: one voice each). main() still runs;
+s2st.hub reuses this module's factories(), load_config() and run_alsa().
+deploy/pi now runs s2st.hub (S2ST_MODULE=s2st.hub in deploy/pi/s2st.env).
 
     python -m s2st.device --input alsa[:DEVICE] | speak | wav:PATH  [--config cfg.json]
                           [--port 8080] [--log events.jsonl] [--no-server] [--fast]
 
 --input alsa     USB microphone through sounddevice/PortAudio (resampled to 16 kHz if needed)
---input speak    the browser speaker page (/ws/speak) streams 16 kHz PCM from a phone
+--input speak    the browser speaker page (/ws/speak) streams 16 kHz PCM from a browser
 --input wav:P    a 16 kHz WAV played in real time (tests; --fast drops the pacing)
 --config         JSON overriding s2st.pipeline.Config fields (CPU split, voices, segmenter, ...)
 Environment (systemd /etc/default/s2st): S2ST_INPUT, S2ST_CONFIG, S2ST_PORT, S2ST_LOG.

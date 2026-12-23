@@ -5,7 +5,7 @@
   0,
   1
  ],
- "mt_dir": "/data/models/nllb",
+ "mt_dir": "/data/models/nllb600m-v3k3x",
  "mt_variant": ".int8",
  "mt_threads": 2,
  "mt_cpus": [
@@ -13,32 +13,12 @@
   3
  ],
  "mt_spin": false,
- "tts": {
-  "npi_Deva": "primary",
-  "urd_Arab": "primary",
-  "afr_Latn": "primary",
-  "swh_Latn": "primary",
-  "fra_Latn": "primary",
-  "sin_Sinh": "primary",
-  "vie_Latn": "primary",
-  "dzo_Tibt": "fast",
-  "mya_Mymr": "espeak",
-  "zsm_Latn": "espeak"
- },
- "tts_threads": 1,
- "tts_cpus": [
-  2,
-  3
- ],
- "tts_nice": 5,
- "tts_fast_scale": 0.8,
+ "tts": null,
  "seg_sentence": true,
  "seg_pause_s": null,
  "seg_clause_min": 8,
  "seg_max_words": 24,
  "seg_vad_s": 0.3,
  "vad_model": "/data/models/vad/silero_vad.onnx",
- "asr_endpoint_s": 1.2,
- "tts_max_late_s": 6.0,
- "tts_rate_late_s": 2.5
+ "asr_endpoint_s": 1.2
 }

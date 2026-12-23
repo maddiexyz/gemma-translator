@@ -1,13 +1,15 @@
-"""Run the broadcast server with a synthetic pipeline (no ASR / MT / TTS models needed).
-
-Simulates what the real pipeline publishes, with the same threading shape:
+"""Run the web app with a synthetic pipeline (no ASR / MT / TTS models needed), to exercise the
+pages and the protocol. It simulates what the earlier single-box pipeline (s2st.device: ASR, MT
+and one TTS worker per language in one process, see HISTORY.md) published, with the same threading
+shape. In the hub-and-node design the hub publishes text only and each node synthesizes its own
+language; for that demo use sim/run_demo.sh.
   * "ASR" thread: English words arrive at --wps words/s as partials (publish_en final=False,
     with a stable-prefix hint), then a final with t_src_end = end of the utterance;
   * "MT" thread: after --mt-delay, one partial and one final translation per language;
   * one "TTS" worker per language: synthetic speech-like audio, duration proportional to the
     text, published in chunks with --tts-rtf x chunk duration of simulated synthesis time,
     at 16 kHz or 22.05 kHz depending on the language (both paths get exercised). By default
-    audio is only produced for languages in audio_demand(), like the real pipeline should.
+    audio is only produced for languages in audio_demand(), as s2st.device does.
 Text: aligned FLORES-200 dev sentences (eng_Latn + the 10 targets) when --flores-dir exists, so
 every script (Tibetan, Myanmar, Sinhala, Nastaliq, Devanagari) shows real text; otherwise built-in
 English sentences with "[lang]" placeholders (not translations).

@@ -1,12 +1,15 @@
-"""Audio encoders for the broadcast: PCM s16le, G.711 mu-law and Opus (libopus through ctypes).
+"""Audio encoders for the web app: PCM s16le, G.711 mu-law and Opus (libopus through ctypes).
 
 Each language channel is encoded ONCE per codec that has at least one subscriber, never once per
-listener. Encoding runs in the publishing (TTS worker) thread; libopus, soxr and numpy release
-the GIL while they work.
+listener. Encoding runs in the publishing thread (a node's synthesis loop, or the TTS worker of
+the earlier single-box s2st.device); libopus, soxr and numpy release the GIL while they work.
 
-Why three codecs (airtime, see research/net_audio.md section 2.4): 16 kHz PCM is 256 kbit/s per
+Why three codecs: chosen for the earlier single-box design, which sent audio to every phone over
+the device's Wi-Fi (airtime, research/net_audio.md section 2.4). 16 kHz PCM is 256 kbit/s per
 listener, mu-law halves that with a 256-entry decode table in JS, Opus at 24 kbit/s is ~10x smaller
-than PCM again but needs the WASM decoder (static/vendor/opus-decoder.min.js) on the phone.
+than PCM again but needs the WASM decoder (static/vendor/opus-decoder.min.js) in the browser. In
+the hub-and-node design audio only goes from a node to its own demo listener page; hub-to-node
+traffic is text (s2st/net.py).
 """
 import ctypes
 import ctypes.util

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Functional (not timing) checks of the edge_s2st runtime: x86 reference in edge-s2st:asr
 # (= edge-s2st:dev + moonshine-voice) and linux/arm64 in edge-s2st:arm64 under Docker Desktop's
-# QEMU user-mode emulation with the Raspberry Pi 5 CPU model (QEMU_CPU=cortex-a76).
+# QEMU user-mode emulation with the Raspberry Pi 5 CPU model (QEMU_CPU=cortex-a76). The hub (Pi 5)
+# and the Cortex-A76 node boards share this instruction set.
 #
 # usage (Git Bash): edge_s2st/arm/run_checks.sh build|x86|a76|a72|max|ort3|server|controls|compare|all
 #   build    docker buildx build of docker/Dockerfile.arm64 -> edge-s2st:arm64
@@ -9,8 +10,11 @@
 #   a76      all checks on arm64, QEMU_CPU=cortex-a76 (Pi 5 feature set: ... asimddp, no SVE/i8mm/bf16)
 #   a72      cpu + kernels on arm64, QEMU_CPU=cortex-a72 (ARMv8.0: no DotProd, no FP16 arithmetic)
 #   max      cpu + kernels on arm64, QEMU_CPU=max = QEMU's default model (SVE2, i8mm, bf16, SME2 ...)
-#   ort3     the device's MT engine (NLLBMultiORT3, nllb600m-v3t .int8 and .int4) on x86 and arm64-a76
-#   server   server unit/integration tests + import of every runtime module, arm64-a76
+#   ort3     the hub's MT engine (NLLBMultiORT3) on nllb600m-v3t .int8 and .int4, x86 and arm64-a76
+#            (v3t was the model at the time; the shipped one is now nllb600m-v3k3x, see arm/NOTES.md)
+#   server   server unit/integration tests + import of the runtime modules of the earlier single-box
+#            design (s2st.device, pipeline, MT, TTS, ASR, server.*), arm64-a76; s2st.hub, s2st.net
+#            and sim/node.py are not included
 #   controls same-platform int8 sensitivity controls on x86 (mt_numerics.py, ORT_ENABLE_BASIC MT run)
 #   compare  arm/compare.py: x86 vs arm64-a76 (mt, tts, asr, ort3 mt) and the cross-CPU kernel diff
 # Results: edge_s2st/arm/results/<tag>/*.json; arrays and WAVs: /data/arm_check/<tag>/ (volume).

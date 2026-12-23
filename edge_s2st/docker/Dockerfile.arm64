@@ -1,12 +1,14 @@
 # syntax=docker/dockerfile:1
-# edge-s2st:arm64 = the device RUNTIME for the Raspberry Pi 5 instruction set (linux/arm64,
-# Cortex-A76). No torch / transformers / ctranslate2 / onnx: models are exported and quantized on
-# the x86 dev image (edge-s2st:dev) and only executed here. It holds what the run-time modules
-# import: s2st/mt_nllb_ort2.py + mt_nllb_ort3.py (onnxruntime, sentencepiece, numpy), s2st/tts.py
-# (onnxruntime, piper-tts, espeak-ng CLI, soxr), s2st/asr.py (sherpa-onnx, onnxruntime,
-# moonshine-voice), server/ (aiohttp, numpy, soxr, psutil, libopus via ctypes, openssl CLI for the
-# optional self-signed https certificate), s2st/device.py (sounddevice + PortAudio for the ALSA mic
-# input, soundfile for wav input).
+# edge-s2st:arm64 = the arm64 RUNTIME for the Raspberry Pi 5 instruction set (linux/arm64,
+# Cortex-A76), for the hub (s2st/hub.py: ASR + MT + s2st/net.py) and the nodes (sim/node.py:
+# s2st/tts.py voices), which share that instruction set. No torch / transformers / ctranslate2 /
+# onnx: models are exported and quantized on the x86 dev image (edge-s2st:dev) and only executed
+# here. It holds what the run-time modules import: s2st/mt_nllb_ort2.py + mt_nllb_ort3.py
+# (onnxruntime, sentencepiece, numpy), s2st/tts.py (onnxruntime, piper-tts, espeak-ng CLI, soxr),
+# s2st/asr.py (sherpa-onnx, onnxruntime, moonshine-voice), server/ (the demo web pages: aiohttp,
+# numpy, soxr, psutil, libopus via ctypes, openssl CLI for the optional self-signed https
+# certificate), and run_alsa in s2st/device.py, which s2st/hub.py uses (sounddevice + PortAudio
+# for the ALSA mic input, soundfile for wav input).
 # Python package versions are pinned to the ones in edge-s2st:dev / edge-s2st:asr (pip freeze of
 # 2026-12-16) so x86 and arm64 runs differ only in CPU kernels. --only-binary=:all: proves every
 # package ships an aarch64 wheel (nothing is compiled).

@@ -1,19 +1,24 @@
-"""The device pipeline: audio -> streaming ASR -> segmenter -> NLLB (10 targets, one batch)
--> TTS (only languages someone listens to) -> publisher (Wi-Fi web app).
+"""The hub pipeline: audio -> streaming ASR -> segmenter -> NLLB (10 targets, one batch)
+-> publisher (s2st.hub: s2st.net.HubNet text multicast to the nodes, plus the demo web app).
+s2st.hub sets cfg.tts = None, so the hub never synthesizes; each node does its own speech
+(sim/node.py). The optional TTS stage (cfg.tts) is used only by s2st.device, the earlier
+single-box entry point (see HISTORY.md).
 
 Threads, each pinned to its own cores BEFORE it builds its model (ONNX Runtime pool threads
 inherit the creating thread's affinity):
   asr  consumes 16 kHz audio chunks, emits English words; the Segmenter cuts them into units
   mt   translates each unit into all target languages in one batched call; every language's
        final text is published the moment its batch row finishes (not when the slowest ends)
-  tts  one queue, oldest source segment first. For every item the predicted lateness
+  tts  (single-box s2st.device only; not started when cfg.tts is None, as on the hub)
+       one queue, oldest source segment first. For every item the predicted lateness
          late = (when its audio would start playing) - (when the speaker finished the segment)
        includes both the wait in the queue and the audio still playing for that language; above
        tts_rate_late_s the voice speaks faster, above tts_max_late_s the segment's audio is
        skipped (its text was already published). That bounds every language's audio lag
-       (target speech runs 1.1-1.5x the English duration, so this is needed by design).
+       (target speech runs 1.1-1.5x the English duration, so this is needed by design). In the
+       hub-and-node design a similar skip rule runs on each node (sim/node.py --max-late-s).
 All events go to a JSONL log with wall-clock and audio-clock times for scoring
-(eval/e2e_score.py). The audio clock maps to wall time as wall = t0 + stream_t, valid for paced
+(sim/analyze_run.py). The audio clock maps to wall time as wall = t0 + stream_t, valid for paced
 input (live or a real-time file). Per-CPU /proc/stat counters are logged at start and end so
 per-stage CPU (stages are pinned to distinct cores) includes ONNX Runtime's pool threads.
 """
@@ -48,7 +53,7 @@ class Config:
     mt_cpus: tuple = None                    # e.g. (1, 2)
     mt_spin: bool = True
     mt_partial_every: int = 0                # publish progressive partial text every k steps (0 = off)
-    tts: dict = None                         # {lang: voice variant} for Pi-side voices; None = no TTS
+    tts: dict = None                         # {lang: voice variant}, in-process voices (s2st.device only); None = no TTS (the hub)
     tts_threads: int = 1
     tts_cpus: tuple = None                   # e.g. (3,)
     tts_max_late_s: float = 6.0              # skip a segment's audio if it would start later than this

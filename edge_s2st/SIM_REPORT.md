@@ -8,6 +8,8 @@ Labels used throughout: SIMULATED = measured in Docker containers on the x86 dev
 - Simulated: 2 real hub runs (ASR + segmenter + NLLB, multicast out), 6 real-TTS node runs, 8 scale runs and 14 network-fault runs with replayed hub traffic and mock nodes, and 261 per-voice benchmark cases on the PC board stand-in.
 - Measured on real hardware: 0 board file(s) - none yet; every board number below is simulated or projected.
 - Hub, SIMULATED (4 PC cores, 4g limit): speaker stop to translated text p50 1.45 s, p90 1.97 s, p99 2.95 s over all sentence-language pairs; all 10 languages out by 1.65 s (p50). Peak hub memory 2116 MB resident (2020 MB container peak).
+- Hub, MEASURED on pi5-8gb: speaker stop to translated text p50 1.96 s, p90 3.04 s; all 10 by 2.26 s (p50); peak memory 2088 MB. Board state during the run (957 one-second samples): no under-voltage or throttling; 5 V input at least 4.88 V; 43.3 -> 77.4 °C (peak); PMIC rail power median 3.1 W, max 6.6 W (board, not wall).
+- MT decode step, all 10 languages in one batch, same hub settings: 55.5 ms MEASURED on pi5-8gb against 32.7 ms SIMULATED on the PC (stage1_hub4g): a measured Pi/PC ratio of 1.70, below the 2.36–3.88 range used for the projected Pi 5 cells. This is int8 MT only; the voices (fp32, different kernels) are not measured on a Pi.
 - Hub on a Pi 5, PROJECTED (trace-driven, Pi/PC ratio 2.36–3.88): text latency p50 2.45–4.18 s, p90 3.93–6.99 s; all 10 by 2.82–4.77 s (p50).
 - Node on a Cubie A7Z, PROJECTED from the PC stand-in (factor 2.83–5.17): primary voices pass the keep-up RTF in 7 of 10 languages, are uncertain in 0 and fail in 3 (details in the decision sheet, section 4).
 - Real-TTS nodes, SIMULATED: segments skipped because they would have started more than 6 s late - run stage1_hub4g: Malay (espeak:ms) 8%, Burmese (mms:mya) 32%, Swahili (piper:sw_CD-lanfrica-medium) 8%; run stage2_hub8g: Malay (espeak:ms) 8%, Burmese (mms:mya) 32%, Swahili (piper:sw_CD-lanfrica-medium) 7%. eSpeak synthesises in milliseconds yet still skips: translated speech is longer than the source speech, so part of the backlog is not a compute problem.
@@ -33,12 +35,13 @@ The hub turns microphone audio into text in all ten languages and sends each lan
 ## 3. Metrics
 
 
-### 3.1 Hub per stage - SIMULATED (container, 4 physical PC cores)
+### 3.1 Hub per stage - SIMULATED (container, 4 physical PC cores) and MEASURED (real boards)
 
 | Run | Kind | RAM limit / board | Audio (s) | ASR CPU per audio-s | MT CPU per audio-s | MT time per segment, 10 languages p50–p90 (s) | Commit delay, audio clock p50–p90 (s) | Commit delay, wall p50–p90 (s) | Peak RSS (MB) | Container peak (MB) | Average cores used |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | stage1_hub4g | simulated | 4g | 1888 | 0.704 | 0.238 | 0.78–1.55 | 0.57–0.92 | 0.79–1.14 | 2116 | 2020 | 0.93 |
 | stage2_hub8g | simulated | 8g | 944 | 0.706 | 0.248 | 0.79–1.55 | 0.57–0.92 | 0.78–1.16 | 2054 | 1716 | 0.94 |
+| pi5_hub | measured | pi5-8gb | 944 | 0.754 | 0.462 | 1.34–2.74 | 0.57–0.92 | 0.78–1.14 | 2088 | 0 | 1.21 |
 
 CPU per stage = busy time of the cores the stage is pinned to (ASR cores 0,2; MT cores 4,6). The hub is one process; its RSS includes all models.
 
@@ -65,22 +68,22 @@ Run stage1_hub4g; speaker stop = Silero-VAD end of each FLEURS sentence; n = 160
 *Chart in the HTML version: Hub text latency per language, simulated on the PC*
 
 
-### 3.3 Speaker stop -> text out on a Raspberry Pi 5 - PROJECTED
+### 3.3 Speaker stop -> text out on a Raspberry Pi 5 - PROJECTED and MEASURED
 
-| Language | Replay of the simulated run, p50 (s) | Pi 5 p50 (s) PROJECTED | Pi 5 p90 (s) PROJECTED |
-|---|---|---|---|
-| Nepali | 1.41 | 2.36–3.99 | 3.79–6.73 |
-| Dzongkha | 1.57 | 2.71–4.50 | 4.30–7.37 |
-| Urdu | 1.47 | 2.57–4.28 | 3.98–7.08 |
-| Afrikaans | 1.44 | 2.49–4.13 | 3.60–6.68 |
-| Swahili | 1.40 | 2.33–4.01 | 3.58–6.45 |
-| French | 1.48 | 2.53–4.22 | 3.96–6.86 |
-| Malay | 1.31 | 2.15–3.54 | 3.15–6.30 |
-| Burmese | 1.51 | 2.46–4.29 | 4.10–7.29 |
-| Sinhala | 1.58 | 2.64–4.48 | 4.31–7.59 |
-| Vietnamese | 1.44 | 2.44–4.07 | 3.56–6.61 |
-| All pairs | 1.45 | 2.45–4.18 | 3.93–6.99 |
-| All 10 published | 1.65 | 2.82–4.77 | 4.43–7.76 |
+| Language | Replay of the simulated run, p50 (s) | Pi 5 p50 (s) PROJECTED | Pi 5 p90 (s) PROJECTED | Pi 5 p50 / p90 (s) MEASURED (pi5_hub, pi5-8gb) |
+|---|---|---|---|---|
+| Nepali | 1.41 | 2.36–3.99 | 3.79–6.73 | 1.87 / 2.84 |
+| Dzongkha | 1.57 | 2.71–4.50 | 4.30–7.37 | 2.20 / 3.40 |
+| Urdu | 1.47 | 2.57–4.28 | 3.98–7.08 | 2.01 / 3.01 |
+| Afrikaans | 1.44 | 2.49–4.13 | 3.60–6.68 | 1.99 / 2.91 |
+| Swahili | 1.40 | 2.33–4.01 | 3.58–6.45 | 1.79 / 2.84 |
+| French | 1.48 | 2.53–4.22 | 3.96–6.86 | 2.02 / 3.08 |
+| Malay | 1.31 | 2.15–3.54 | 3.15–6.30 | 1.70 / 2.49 |
+| Burmese | 1.51 | 2.46–4.29 | 4.10–7.29 | 2.03 / 3.11 |
+| Sinhala | 1.58 | 2.64–4.48 | 4.31–7.59 | 2.06 / 3.29 |
+| Vietnamese | 1.44 | 2.44–4.07 | 3.56–6.61 | 1.99 / 2.78 |
+| All pairs | 1.45 | 2.45–4.18 | 3.93–6.99 | 1.96 / 3.04 |
+| All 10 published | 1.65 | 2.82–4.77 | 4.43–7.76 | 2.26 / 3.44 |
 
 analysis/project_e2e.py on the simulated hub run: audio-clock commits are kept, the last ASR chunk costs 0.35–0.72 x 0.56 s, and every MT service time is scaled by the Pi/PC ratio 2.36–3.88 with the FIFO queue re-simulated. Pairs out within 1 s on the Pi 5: 1.0% (fast end) to 0.0% (slow end). The replay column reproduces the simulated run (self-check). Not included: Wi-Fi delivery and memory-bus contention.
 
@@ -480,7 +483,7 @@ Receiver + UI + ALSA = 16.7 MB (section 3.5). Budgets: projected boards use the 
 | Hub | Raspberry Pi 5, 4 GB or more | planned | Peak simulated hub memory 2116 MB rules out 2 GB; projected text latency 2.45–4.18 s p50. CPU 4x Cortex-A76 @2.4 GHz; needs a 5 V / 5 A USB-PD supply. |
 | Node | Radxa Cubie A7Z 1 GB (Allwinner A733) | planned (tentative) | 2x Cortex-A76 up to 2.0 GHz for the voice; projected scorecard above; no 3.5 mm jack or onboard codec; I2S0 on the 40-pin header (no documented overlay); USB-C; Micro HDMI; measured 5.4 W at full CPU against a '5 V via USB-C, rated 5V/1A' rating; guaranteed until at least September 2034 (Radxa). |
 | Node | Raspberry Pi Zero 2 W | ruled out | 4x Cortex-A53 @1.0 GHz, 512 MB: too slow for neural voices (projected column above). |
-| Hub | NVIDIA Jetson Orin class | ruled out | hub size constraint (project decision); its projected text floor was 0.42 s p50 (REPORT.md). |
+| Hub | NVIDIA Jetson Orin class | ruled out | hub size constraint (project decision); its projected text floor was 0.42 s p50 (HISTORY.md). |
 | Node backup | Radxa Zero 3W | backup | 4x Cortex-A55 (RK3566); specs unverified; projection is rough. |
 | Reference | Raspberry Pi 5 2 GB | reference node | Same CPU as the hub; the projected Pi 5 column doubles as a node reference. |
 | Later | Raspberry Pi CM5 | later | Same SoC as the Pi 5, for a custom carrier board. |
@@ -495,7 +498,7 @@ Receiver + UI + ALSA = 16.7 MB (section 3.5). Budgets: projected boards use the 
 | Battery + charger + protection (hub) | hub | undecided | Capacity depends on the hub's measured power on battery: not measured. |
 | Battery + charger + protection (node) | node | undecided | A7Z measured 2.2-5.4 W (research). |
 | 5 V converters | hub, node | undecided | A7Z rated '5 V via USB-C, rated 5V/1A' but measured 5.4 W at full CPU (= 1.08 A at 5 V, above that rating): size the node converter above that, plus the DAC; exact rating undecided. |
-| Microphone input | hub | undecided | USB microphone (s2st.device / s2st.hub --input alsa); gain matters for ASR (REPORT.md caveats). |
+| Microphone input | hub | undecided | USB microphone (s2st.hub --input alsa); gain matters for ASR (HISTORY.md caveats). |
 | External 2.4 GHz access point + antenna | hub | undecided | Onboard Pi 5 radio: about 8 clients (stock firmware), 19 (minimal firmware); no multicast-to-unicast in its driver. |
 | I2S DAC or USB DAC | node | undecided | A7Z has no audio jack; its I2S0 pins have no documented overlay (unverified in software). |
 | Earphones | node | undecided | Wired; Bluetooth later shares the node radio. |
@@ -512,8 +515,8 @@ Receiver + UI + ALSA = 16.7 MB (section 3.5). Budgets: projected boards use the 
 - A733 software maturity: Radxa images ship a 5.15 BSP kernel (Armbian 6.6 vendor kernel exists); no documented I2S overlay; ONNX Runtime thread placement on its 2+6 cores is unmeasured.
 - Voice quality and weight: Dzongkha, Malay and Burmese use MMS (heavy, non-commercial); the lighter-voice plan is in VOICE_PLAN.md (Burmese fine-tune first, Malay after data rights, Dzongkha needs data).
 - Speech length: translated speech is longer than the source in several languages; nodes skip segments even with instant synthesis (section 3.4).
-- Hub RAM: the simulated hub peaks near 2116 MB - a 2 GB Pi 5 is out; 4 GB leaves headroom; arm64 memory unmeasured.
-- Thermal limits: no real board has run the 30-minute soak yet; the container has no temperature sensors.
+- Hub RAM: the simulated hub peaks near 2116 MB, the measured Pi 5 hub at 2088 MB - a 2 GB Pi 5 is out; 4 GB leaves headroom.
+- Thermal limits: the Pi 5 hub without a cooler went from 43.3 to 77.4 °C in a 16-minute run (no throttling; the soft limit starts at 80 °C) and was still warming: longer sessions need a cooler. No node board has run the 30-minute soak yet.
 - eSpeak NG Burmese crashes: 3 of 13 benchmark sentences aborted with a buffer-overflow check (x86 container). Burmese has no working light fallback until this is fixed or avoided (for example by splitting text), or until the Burmese Piper voice in VOICE_PLAN.md exists.
 
 
@@ -521,9 +524,9 @@ Receiver + UI + ALSA = 16.7 MB (section 3.5). Budgets: projected boards use the 
 
 | Component | Licence | What it means here | Source |
 |---|---|---|---|
-| NLLB-200 (600M distilled, used for translation) | CC-BY-NC-4.0 | Non-commercial: internal institute use only; get written approval; attribution required. | REPORT.md sec. 8 |
+| NLLB-200 (600M distilled, used for translation) | CC-BY-NC-4.0 | Non-commercial: internal institute use only; get written approval; attribution required. | research/mt_langs.md |
 | MMS-TTS voices for dz, ms, my | CC-BY-NC-4.0 | Non-commercial, as above. | tts/MANIFEST.json; huggingface.co/facebook/mms-tts-* |
-| NVIDIA Nemotron Speech Streaming EN 0.6B (ASR) | NVIDIA Open Model License | Read the licence terms before distribution. | REPORT.md sec. 8 |
+| NVIDIA Nemotron Speech Streaming EN 0.6B (ASR) | NVIDIA Open Model License | Read the licence terms before distribution. | research/asr_edge.md |
 | Piper engine (OHF-Voice/piper1-gpl, Python package piper-tts) | GPL-3.0 (engine code; voices carry their own licences) | Obligations on distribution (source offer for GPL code shipped on devices). | research/voice_replacement/vr_training-route.md (piper1-gpl LICENSING.md) |
 | eSpeak NG | GPL-3.0 | Obligations on distribution, as above. | research/voice_replacement/vr_espeak-fallback.md (GitHub API) |
 
@@ -547,7 +550,7 @@ Receiver + UI + ALSA = 16.7 MB (section 3.5). Budgets: projected boards use the 
 ## 8. What to measure next on real boards (in order)
 
 1. One Cubie A7Z, per-voice and node tests (replaces every projected node cell): bash bench/board_bench.sh cubie-a7z-1gb --cpus 6,7 --threads 1 2 (check which CPU numbers are the A76 cores with lscpu first).
-2. Pi 5 hub, real time (same models under /data as in the simulation): mkdir -p results/sim/pi5_hub && python -m s2st.hub --input wav:/data/eval/streams/fleurs80/stream.wav --config sim/hub_pi5_board.json --log results/sim/pi5_hub/hub.events.jsonl (the simulation's hub settings, pinned to the Pi's cores 0-1 and 2-3), then python sim/analyze_run.py results/sim/pi5_hub --config '{"label":"measured","hub_mem":"pi5-8gb"}'; the row appears in section 3.1 and the summary as MEASURED, next to the projected Pi 5 latency in section 3.3.
+2. Pi 5 hub, real time: done 2026-12-23 on pi5-8gb (MEASURED rows in sections 1, 3.1 and 3.3; every step in PI_README.md). Still to do: repeat with the official 27 W supply and a cooler, run longer than 16 minutes for thermals, and run from a USB microphone.
 3. eSpeak NG Burmese on the node board: run espeak-ng -v my on the 13 Burmese texts in results/boards/bench_texts.json (the board benchmark does this as part of --parts voice); if it still aborts, try a newer eSpeak NG build or splitting at punctuation.
 4. Wi-Fi multicast with real nodes: hub on the Pi 5 access point, 3+ nodes running python sim/node.py --lang swh_Latn --log node.jsonl; compare loss, repairs and delay with section 3.10.
 5. Access-point client count: join 9, then 20 stations to the Pi 5 AP (stock vs minimal firmware), one past each reported limit.

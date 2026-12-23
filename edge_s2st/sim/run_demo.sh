@@ -5,7 +5,8 @@
 #     language group and synthesizes it; its web page stands in for the device's screen, speaker and
 #     language knob: picking a language there switches the node (new group + that voice; last pick wins).
 #   open http://localhost:8080/demo (speaker + every receiver) or http://localhost:8080/speak (hub only);
-#   phones on the same Wi-Fi open a receiver page (the addresses are printed at the end).
+#   other devices on the same network can open a receiver page (addresses printed at the end); each
+#     page is only the stand-in screen/speaker of that node container, which does the synthesis.
 # Usage: bash sim/run_demo.sh [start|stop|logs]
 #   NODES="swh_Latn fra_Latn mya_Mymr"   starting language of each receiver (1-6 receivers)
 #   INPUT=speak (default, your microphone) | INPUT=wav (a recorded English stream, no microphone)

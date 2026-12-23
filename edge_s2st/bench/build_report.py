@@ -9,6 +9,7 @@ Adding a board = dropping its results/boards/<name>.json in place; it gets its o
 
     python bench/build_report.py
 """
+import datetime
 import glob
 import html
 import json
@@ -46,6 +47,26 @@ NODES = jl(os.path.join(R, "sim", "table_node.jsonl"))
 NET = jl(os.path.join(R, "sim", "table_net.jsonl"))
 PROJ = {os.path.basename(p)[8:-5]: jload(p) for p in sorted(glob.glob(os.path.join(R, "projection", "e2e_sim_*.json")))}
 REST = jload(os.path.join(R, "node", "rest_mem.json"), {})
+
+
+def mt_ms_per_step(tag):
+    """Mean MT decode-step wall time of one hub run (sum of mt_done wall_s / sum of steps), from its event log."""
+    md = [e for e in jl(os.path.join(R, "sim", tag, "hub.events.jsonl")) if e.get("ev") == "mt_done"]
+    steps = sum(e["steps"] for e in md)
+    return 1000 * sum(e["wall_s"] for e in md) / steps if steps else None
+
+
+def board_monitor(tag):
+    """Power and thermal summary of a real-board run (deploy/pi/pi_monitor.py log in the run folder), or None."""
+    m = jl(os.path.join(R, "sim", tag, "monitor.jsonl"))
+    if not m:
+        return None
+    w = [x["pmic_w"] for x in m]
+    return {"n": len(m), "minutes": (m[-1]["t"] - m[0]["t"]) / 60,
+            "bad": sum(1 for x in m if any(fl.endswith("_now") for fl in x["flags"])),
+            "v_min": min(x["ext5v_v"] for x in m), "t0": m[0]["temp_c"], "t_max": max(x["temp_c"] for x in m),
+            "t_end": m[-1]["temp_c"], "w_p50": pct(w, 0.5), "w_max": max(w),
+            "date": datetime.date.fromtimestamp(m[0]["t"]).isoformat()}
 SDS = jload(os.path.join(R, "node", "stream_default_summary.json"), {})
 ESPK_CRASH = jload(os.path.join(R, "node", "espeak_my_crash.json"), {})
 MANIFEST = jload(os.path.join(PROJECT, "tts", "MANIFEST.json"), {})
@@ -389,9 +410,20 @@ def build():
                      f"{f(st1['all10_published_s']['p50'])} s (p50). Peak hub memory {f(st1['rss_mb']['hwm'], 0)} MB resident "
                      f"({f(st1['cgroup_mb']['peak'], 0)} MB container peak).")
     for r in meas_hub:
+        mon = board_monitor(r["tag"])
         items.append(f"Hub, MEASURED on {r.get('hub_mem')}: speaker stop to translated text p50 {f(r['text_latency_all_pairs_s']['p50'])} s, "
                      f"p90 {f(r['text_latency_all_pairs_s']['p90'])} s; all 10 by {f(r['all10_published_s']['p50'])} s (p50); "
-                     f"peak memory {f(r['rss_mb']['hwm'], 0)} MB.")
+                     f"peak memory {f(r['rss_mb']['hwm'], 0)} MB."
+                     + (f" Board state during the run ({mon['n']} one-second samples): "
+                        + ("no under-voltage or throttling" if not mon["bad"] else f"{mon['bad']} samples under-voltage, capped or throttled")
+                        + f"; 5 V input at least {f(mon['v_min'])} V; {f(mon['t0'], 1)} -> {f(mon['t_max'], 1)} °C (peak); "
+                        f"PMIC rail power median {f(mon['w_p50'], 1)} W, max {f(mon['w_max'], 1)} W (board, not wall)." if mon else ""))
+        ms_pi, ms_pc = mt_ms_per_step(r["tag"]), (mt_ms_per_step(st1["tag"]) if st1 else None)
+        if ms_pi and ms_pc:
+            items.append(f"MT decode step, all 10 languages in one batch, same hub settings: {f(ms_pi, 1)} ms MEASURED on {r.get('hub_mem')} "
+                         f"against {f(ms_pc, 1)} ms SIMULATED on the PC ({st1['tag']}): a measured Pi/PC ratio of {f(ms_pi / ms_pc)}"
+                         + (f", below the {f(pj['r'])} range used for the projected Pi 5 cells" if pj and ms_pi / ms_pc < lo(pj['r']) else "")
+                         + ". This is int8 MT only; the voices (fp32, different kernels) are not measured on a Pi.")
     if pj:
         items.append(f"Hub on a Pi 5, PROJECTED (trace-driven, Pi/PC ratio {f(pj['r'])}): text latency p50 "
                      f"{f(pj['pi5_low']['all_langs_p50'])}–{f(pj['pi5_high']['all_langs_p50'])} s, p90 "
@@ -475,7 +507,8 @@ def build():
                          "Speaker stop -> text out, p50 (dot) to p90 (ring) - simulated", ref=1.0, ref_label="1 s"),
               "Hub text latency per language, simulated on the PC")
     if pj:
-        d.h3("3.3 Speaker stop -> text out on a Raspberry Pi 5 - PROJECTED")
+        mh = meas_hub[0] if meas_hub else None
+        d.h3("3.3 Speaker stop -> text out on a Raspberry Pi 5 - PROJECTED" + (" and MEASURED" if mh else ""))
         rows = [[LANG_NAME[L], f(pj["replay"]["per_lang"][L]["p50"]) if isinstance(pj["replay"]["per_lang"], dict) else "—",
                  f([pj["pi5_low"]["per_lang"][L]["p50"], pj["pi5_high"]["per_lang"][L]["p50"]]),
                  f([pj["pi5_low"]["per_lang"][L]["p90"], pj["pi5_high"]["per_lang"][L]["p90"]])] for L in LANGS if L in pj["pi5_low"]["per_lang"]]
@@ -483,8 +516,12 @@ def build():
                      f([pj["pi5_low"]["all_langs_p90"], pj["pi5_high"]["all_langs_p90"]])])
         rows.append(["All 10 published", f(pj["replay"]["all10_p50"]), f([pj["pi5_low"]["all10_p50"], pj["pi5_high"]["all10_p50"]]),
                      f([pj["pi5_low"]["all10_p90"], pj["pi5_high"]["all10_p90"]])])
-        d.table(["Language", "Replay of the simulated run, p50 (s)", ("Pi 5 p50 (s) PROJECTED", "proj"), ("Pi 5 p90 (s) PROJECTED", "proj")],
-                [[r[0], r[1], (r[2], "proj"), (r[3], "proj")] for r in rows],
+        if mh:
+            mvals = [mh["text_latency_s"].get(L) for L in LANGS if L in pj["pi5_low"]["per_lang"]] + [mh["text_latency_all_pairs_s"], mh["all10_published_s"]]
+            mcol = [(f"{f(v['p50'])} / {f(v['p90'])}" if v else "—", "meas") for v in mvals]
+        d.table(["Language", "Replay of the simulated run, p50 (s)", ("Pi 5 p50 (s) PROJECTED", "proj"), ("Pi 5 p90 (s) PROJECTED", "proj")]
+                + ([(f"Pi 5 p50 / p90 (s) MEASURED ({mh['tag']}, {mh.get('hub_mem')})", "meas")] if mh else []),
+                [[r[0], r[1], (r[2], "proj"), (r[3], "proj")] + ([mcol[i]] if mh else []) for i, r in enumerate(rows)],
                 note=f"analysis/project_e2e.py on the simulated hub run: audio-clock commits are kept, the last ASR chunk costs "
                      f"{f(pj['asr_rtf'])} x {pj['chunk_s']} s, and every MT service time is scaled by the Pi/PC ratio {f(pj['r'])} "
                      f"with the FIFO queue re-simulated. Pairs out within 1 s on the Pi 5: {100 * pj['pi5_low']['share_under_1s']:.1f}% (fast end) to {100 * pj['pi5_high']['share_under_1s']:.1f}% (slow end). "
@@ -703,7 +740,7 @@ def build():
         ["Node", "Raspberry Pi Zero 2 W", "ruled out", f"{FACTS.get('pi_zero2w', {}).get('cores')}, {FACTS.get('pi_zero2w', {}).get('ram_mb')} MB: "
          "too slow for neural voices (projected column above)."],
         ["Hub", "NVIDIA Jetson Orin class", "ruled out", f"{FACTS.get('jetson', {}).get('ruled_out_because')}; its projected text floor "
-         f"was {FACTS.get('jetson', {}).get('floor_p50_s')} s p50 (REPORT.md)."],
+         f"was {FACTS.get('jetson', {}).get('floor_p50_s')} s p50 (HISTORY.md)."],
         ["Node backup", "Radxa Zero 3W", "backup", f"{FACTS.get('radxa_zero3w', {}).get('cores')}; specs {FACTS.get('radxa_zero3w', {}).get('kind')}; projection is rough."],
         ["Reference", "Raspberry Pi 5 2 GB", "reference node", "Same CPU as the hub; the projected Pi 5 column doubles as a node reference."],
         ["Later", "Raspberry Pi CM5", "later", "Same SoC as the Pi 5, for a custom carrier board."],
@@ -719,7 +756,7 @@ def build():
         ["Battery + charger + protection (node)", "node", "undecided", f"A7Z measured {fa.get('power_measured_w', {}).get('idle_headless')}-{fa.get('power_measured_w', {}).get('full_cpu')} W (research)."],
         ["5 V converters", "hub, node", "undecided", f"A7Z rated '{fa.get('power_rating')}' but measured {fa.get('power_measured_w', {}).get('full_cpu')} W at full CPU "
          f"(= {fa.get('power_measured_w', {}).get('full_cpu', 0) / 5:.2f} A at 5 V, above that rating): size the node converter above that, plus the DAC; exact rating undecided."],
-        ["Microphone input", "hub", "undecided", "USB microphone (s2st.device / s2st.hub --input alsa); gain matters for ASR (REPORT.md caveats)."],
+        ["Microphone input", "hub", "undecided", "USB microphone (s2st.hub --input alsa); gain matters for ASR (HISTORY.md caveats)."],
         ["External 2.4 GHz access point + antenna", "hub", "undecided", f"Onboard Pi 5 radio: about {ap.get('pi5_default_fw')} clients (stock firmware), "
          f"{ap.get('pi5_minimal_fw')} (minimal firmware); no multicast-to-unicast in its driver."],
         ["I2S DAC or USB DAC", "node", "undecided", "A7Z has no audio jack; its I2S0 pins have no documented overlay (unverified in software)."],
@@ -741,8 +778,14 @@ def build():
           "A733 software maturity: Radxa images ship a 5.15 BSP kernel (Armbian 6.6 vendor kernel exists); no documented I2S overlay; ONNX Runtime thread placement on its 2+6 cores is unmeasured.",
           "Voice quality and weight: Dzongkha, Malay and Burmese use MMS (heavy, non-commercial); the lighter-voice plan is in VOICE_PLAN.md (Burmese fine-tune first, Malay after data rights, Dzongkha needs data).",
           "Speech length: translated speech is longer than the source in several languages; nodes skip segments even with instant synthesis (section 3.4).",
-          f"Hub RAM: the simulated hub peaks near {f(st1['rss_mb']['hwm'], 0) if st1 else '—'} MB - a 2 GB Pi 5 is out; 4 GB leaves headroom; arm64 memory unmeasured.",
-          "Thermal limits: no real board has run the 30-minute soak yet; the container has no temperature sensors."]
+          f"Hub RAM: the simulated hub peaks near {f(st1['rss_mb']['hwm'], 0) if st1 else '—'} MB"
+          + (f", the measured Pi 5 hub at {f(meas_hub[0]['rss_mb']['hwm'], 0)} MB" if meas_hub else "")
+          + " - a 2 GB Pi 5 is out; 4 GB leaves headroom" + ("." if meas_hub else "; arm64 memory unmeasured."),
+          (lambda mon: (f"Thermal limits: the Pi 5 hub without a cooler went from {f(mon['t0'], 1)} to {f(mon['t_max'], 1)} °C in a "
+                        f"{f(mon['minutes'], 0)}-minute run ({'no throttling' if not mon['bad'] else 'throttled'}; the soft limit starts at 80 °C) and was "
+                        "still warming: longer sessions need a cooler. No node board has run the 30-minute soak yet.")
+           if mon else "Thermal limits: no real board has run the 30-minute soak yet; the container has no temperature sensors.")(
+              board_monitor(meas_hub[0]["tag"]) if meas_hub else None)]
          + ([f"eSpeak NG Burmese crashes: {ESPK_CRASH['crashed']} of {ESPK_CRASH['total']} benchmark sentences aborted with a buffer-overflow check "
              "(x86 container). Burmese has no working light fallback until this is fixed or avoided (for example by splitting text), "
              "or until the Burmese Piper voice in VOICE_PLAN.md exists."] if ESPK_CRASH.get("crashed") else []))
@@ -768,6 +811,10 @@ def build():
     d.h2("8. What to measure next on real boards (in order)", "next")
     d.ol(["<b>One Cubie A7Z, per-voice and node tests</b> (replaces every projected node cell): "
           "<code>bash bench/board_bench.sh cubie-a7z-1gb --cpus 6,7 --threads 1 2</code> (check which CPU numbers are the A76 cores with <code>lscpu</code> first).",
+          (lambda mon: f"<b>Pi 5 hub, real time</b>: done {mon['date'] if mon else ''} on {meas_hub[0].get('hub_mem')} (MEASURED rows in sections 1, 3.1 and 3.3; "
+           "every step in PI_README.md). Still to do: repeat with the official 27 W supply and a cooler, run longer than "
+           f"{f(mon['minutes'], 0) if mon else '?'} minutes for thermals, and run from a USB microphone.")(board_monitor(meas_hub[0]["tag"]))
+          if meas_hub else
           "<b>Pi 5 hub, real time</b> (same models under /data as in the simulation): <code>mkdir -p results/sim/pi5_hub && python -m s2st.hub "
           "--input wav:/data/eval/streams/fleurs80/stream.wav --config sim/hub_pi5_board.json --log results/sim/pi5_hub/hub.events.jsonl</code> (the simulation's hub settings, pinned to the Pi's cores 0-1 and 2-3), then "
           "<code>python sim/analyze_run.py results/sim/pi5_hub --config '{\"label\":\"measured\",\"hub_mem\":\"pi5-8gb\"}'</code>; "

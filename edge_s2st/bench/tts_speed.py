@@ -11,13 +11,14 @@ language gets the same text) and report
   load_s              Voice construction time
 
 Each (voice, threads) runs in a fresh worker process so memory and thread pools do not mix.
-A warm-up synthesis (of a different sentence) precedes the timed runs: on the device every
-voice is loaded and warm before speech arrives.
+A warm-up synthesis (of a different sentence) precedes the timed runs: a node loads and warms its
+one voice when its language is selected, before speech arrives.
 
 Do not run this for numbers outside the serialized measurement phase (pinned cores, nothing
-else running). Example (inside edge-s2st:dev, cores pinned by the caller):
-  python bench/tts_speed.py --voices primary,fast,espeak --threads 1 4 --sentences 10
-  python bench/tts_speed.py --voices mms:dzo,mms:dzo-int8,mms:dzo-int8dec --threads 1 4
+else running). Example (inside edge-s2st:dev, cores pinned by the caller; candidate node boards
+have two fast cores, so 1 and 2 threads):
+  python bench/tts_speed.py --voices primary,fast,espeak --threads 1 2 --sentences 10
+  python bench/tts_speed.py --voices mms:dzo,mms:dzo-int8,mms:dzo-int8dec --threads 1 2
   python bench/tts_speed.py --voices piper:ne_NP-chitwan-medium --threads 1 --sentences 1 --out /tmp/x.json  # smoke
 
 Text set: /data/tts_samples/bench_texts.json, made on first use from

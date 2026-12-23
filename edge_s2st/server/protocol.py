@@ -1,6 +1,8 @@
-"""Listener wire protocol, version 1 (server -> phone browsers and bench/listen_client.py).
+"""Listener wire protocol, version 1 (web app -> browser listener pages and bench/listen_client.py).
+In the demo the pages are served by the hub (captions only) and by each node (its language, with
+audio); in the earlier single-box design (HISTORY.md) they were the phones' receivers.
 
-Transport: one WebSocket per listener at  ws://<device>/ws/listen?lang=XX&audio=0|1&codec=LIST&src=0|1
+Transport: one WebSocket per listener at  ws://<hub or node>/ws/listen?lang=XX&audio=0|1&codec=LIST&src=0|1
   lang   channel: 'en' or an NLLB code (fra_Latn, dzo_Tibt, ...); ISO 639-1/3 aliases accepted
   audio  1 = also send this channel's speech audio (default 0: captions only)
   codec  client preference list, e.g. "opus,ulaw,pcm"; the server picks the first it can encode
@@ -26,7 +28,7 @@ Server -> client TEXT messages (UTF-8 JSON objects, field "type"):
                   clients, so gaps in seq are allowed); fseq = per-channel counter of finals,
                   which are never coalesced or dropped: a gap in fseq is a bug.
            t_src_end = epoch seconds at which the source speech covered by this event ended;
-           t_emit    = epoch seconds at which the pipeline published it.
+           t_emit    = epoch seconds at which the pipeline (or node) published it.
   audio    {"type":"audio","on","codec"}                      ack of an audio/codec change
   drop     {"type":"drop","lang","ranges":[[first,last],..],"frames","audio_s"}
            this client was too slow: the listed audio frame seqs were discarded for it only.

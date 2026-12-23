@@ -1,13 +1,13 @@
-"""Broadcast channels: English (the recognised source) plus the 10 NLLB-200 target languages.
+"""Web-app channels: English (the recognised source) plus the 10 NLLB-200 target languages.
 
 Channel ids are the ones the pipeline already uses: 'en' for the ASR text and the NLLB codes of
 s2st.mt_nllb_ort2.TARGETS for the translations. The index of a channel in CHANNELS is what the
 binary audio header carries (1 byte), so the order is part of the wire protocol (version 1).
 
 native  - autonym shown on the language picker
-bcp47   - tag used for the HTML lang attribute and for picking a phone (Web Speech API) voice
+bcp47   - tag used for the HTML lang attribute and for picking a browser (Web Speech API) voice
 dir     - text direction of the script
-font    - bundled font family (server/static/fonts) that renders the script when a phone lacks it
+font    - bundled font family (server/static/fonts) that renders the script when a browser lacks it
 """
 
 CHANNELS = [

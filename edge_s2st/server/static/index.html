@@ -22,12 +22,12 @@
 <button id="jump" class="hidden">Live ↓</button>
 
 <footer id="controls">
-  <button id="audioBtn" aria-pressed="false" title="Hear the translation from the device">
+  <button id="audioBtn" aria-pressed="false" title="Hear the translation spoken by this receiver">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
     <span>Audio</span></button>
-  <button id="voiceBtn" aria-pressed="false" title="Read the captions with this phone's own voice">
+  <button id="voiceBtn" aria-pressed="false" title="Read the captions with this browser's own voice">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 15.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
-    <span>Phone voice</span></button>
+    <span>Browser voice</span></button>
   <button id="srcBtn" aria-pressed="false" title="Also show the English original"><span>EN</span></button>
   <span class="grow"></span>
   <button id="smaller" aria-label="Smaller text">A−</button>
@@ -36,7 +36,7 @@
 
 <section id="picker" class="hidden" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
   <h1 id="pickTitle">Choose your language</h1>
-  <p>Live captions and speech from the speaker, translated on this device.</p>
+  <p>Live captions and speech from the speaker. On a receiver page, picking a language switches that receiver.</p>
   <div id="grid"></div>
 </section>
 
