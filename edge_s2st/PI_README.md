@@ -335,3 +335,48 @@ Per language, p50 ranges from 1.70 s (Malay) to 2.20 s (Dzongkha); see SIM_REPOR
 - 16 minutes only.
 - Input was a WAV file, not a microphone.
 - No nodes were listening, so this measures the hub's compute only, not Wi-Fi delivery.
+
+## 8. Demo: hub on the Pi, one node container on the PC (2026-12-23)
+
+Layout (everyone on the same Wi-Fi, 192.168.0.x):
+
+| Part | Where | Address |
+|---|---|---|
+| Hub: ASR + MT for all 10 languages, web UI | Pi 5, `~/s2st/demo.sh` | `http://192.168.0.105:8080` |
+| Speaker page (the hub's microphone input) | PC browser, through an SSH tunnel to the Pi | `http://localhost:8080/speak` (code 2468), or `/demo` |
+| Node n1: one receiver, Piper voice, starts on French | PC, Docker container `s2s-demo-n1` (2 cores, 600 MB) | `http://192.168.0.100:8081/?lang=fra_Latn` from any device |
+
+Why the tunnel: a browser only opens the microphone on https or on `localhost`. The tunnel makes
+the Pi's page appear at `localhost:8080` on the PC. Other devices can still view the hub's caption page
+at `http://192.168.0.105:8080/`, but they can't be the speaker without https.
+
+Why unicast (`--net-mode ucast`) and not multicast: Docker Desktop on Windows sits behind a NAT
+and does not pass Wi-Fi multicast into a container. In unicast mode the node subscribes to the hub at
+`192.168.0.105:5399` every 2 s, and the hub sends that language's text straight to it.
+
+Fix needed for this (in `s2st/net.py`): the hub used to send unicast from a random port, so the NAT
+dropped the replies. The hub got 30 segments out, and the node received none. Now all hub unicast
+(data, map and repairs) leaves from port 5399, the address the node sent to. Multicast is unchanged.
+After the fix the node received and spoke 3 of 3 French segments from a 20 s test clip.
+
+Steps:
+
+```bash
+# Pi: start the hub (it loads in about 5 s). Logs go to ~/s2st/results/demo/.
+ssh -i ~/.ssh/id_ed25519_pi admin@192.168.0.105 'setsid nohup ~/s2st/demo.sh >/dev/null 2>&1 < /dev/null &'
+# PC: the node container (repo mounted, so the node runs the PC's copy of the code)
+MSYS_NO_PATHCONV=1 docker run -d --name s2s-demo-n1 -p 8081:8081 --cpuset-cpus=8,10 --memory=600m --memory-swap=600m \
+  -v edge-s2st:/data -v "$(pwd -W):/work" -w /work edge-s2st:sim python sim/node.py --lang fra_Latn --threads 2 \
+  --ui none --node-id n1 --hub 192.168.0.105 --net-mode ucast --web 8081 --log results/sim/demo/node_n1.jsonl
+# PC: the tunnel for the speaker page (keep it open)
+ssh -N -i ~/.ssh/id_ed25519_pi -L 127.0.0.1:8080:127.0.0.1:8080 admin@192.168.0.105
+```
+
+Stop: `docker rm -f s2s-demo-n1` on the PC, close the tunnel, and on the Pi `pkill -f "python -m s2st.hub"`
+(demo.sh then stops its monitor).
+
+Caveats:
+- The Pi's and the PC's clocks differ by about 1 s (the node's `t_recv` comes out before the hub's `t_send`).
+  So latencies taken from timestamps on two different machines are wrong by that much. Use only
+  timestamps from one machine.
+- Unicast scales with listeners. Each node gets its own copy, which is fine for a demo; multicast is still the design for many nodes.

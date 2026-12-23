@@ -27,6 +27,8 @@ Reliability:
     skipped (counted as lost) so speech never stalls behind one lost packet.
 ucast mode (fallback when multicast does not work): nodes send `sub` every SUB_EVERY s to the
 hub's repair port; the hub sends every seg/hb by unicast to each live subscriber of that language.
+All unicast from the hub (ucast data, ucast map, repairs) leaves from the repair port, the address the
+node sent to, so it also passes a NAT between them (e.g. a node in a Docker Desktop container).
 """
 import collections
 import json
@@ -181,7 +183,7 @@ class HubNet:
         b = enc(dict(d, t=time.time()))
         for dst in self._dests(lang):
             try:
-                self.tx.sendto(b, dst)
+                (self.tx if self.mode == "mcast" else self.rx).sendto(b, dst)
                 self.stats["dgrams"] += 1
                 self.stats["bytes"] += len(b)
             except OSError as e:
@@ -222,7 +224,7 @@ class HubNet:
                     for l in self.langs:
                         for addr, seen in list(self.subs[l].values()):
                             if now - seen < 3 * SUB_EVERY:
-                                self.tx.sendto(enc(m), addr)
+                                self.rx.sendto(enc(m), addr)
                 nxt_map = now + MAP_EVERY
             if now >= nxt_hb:
                 for l in self.langs:
@@ -254,7 +256,7 @@ class HubNet:
                         self.stats["nack_miss"] += 1
                         continue
                     for d in h[1]:
-                        self.tx.sendto(enc(dict(d, k="rep", t=time.time())), addr)
+                        self.rx.sendto(enc(dict(d, k="rep", t=time.time())), addr)
                         self.stats["repairs"] += 1
             self.cpu["repair"] += time.thread_time() - c0
 
