@@ -1,0 +1,710 @@
+{
+  "bench1_mid_sentence": {
+    "n_sentences": 54,
+    "scores": {
+      "whole_sent": {
+        "npi_Deva": 44.46,
+        "dzo_Tibt": 28.52,
+        "urd_Arab": 40.85,
+        "afr_Latn": 54.78,
+        "swh_Latn": 50.09,
+        "fra_Latn": 55.95,
+        "zsm_Latn": 56.07,
+        "mya_Mymr": 27.09,
+        "sin_Sinh": 33.68,
+        "vie_Latn": 48.94,
+        "mean_all": 44.04,
+        "mean_sov": 34.92,
+        "mean_svo": 53.17
+      },
+      "n0_baseline": {
+        "npi_Deva": 43.64,
+        "dzo_Tibt": 30.87,
+        "urd_Arab": 39.99,
+        "afr_Latn": 56.42,
+        "swh_Latn": 50.75,
+        "fra_Latn": 58.75,
+        "zsm_Latn": 55.37,
+        "mya_Mymr": 28.11,
+        "sin_Sinh": 34.4,
+        "vie_Latn": 49.29,
+        "mean_all": 44.76,
+        "mean_sov": 35.4,
+        "mean_svo": 54.12
+      },
+      "exact_prefill_n1": {
+        "npi_Deva": 44.35,
+        "dzo_Tibt": 30.79,
+        "urd_Arab": 40.05,
+        "afr_Latn": 56.05,
+        "swh_Latn": 51.36,
+        "fra_Latn": 58.03,
+        "zsm_Latn": 55.09,
+        "mya_Mymr": 28.24,
+        "sin_Sinh": 34.86,
+        "vie_Latn": 49.26,
+        "mean_all": 44.81,
+        "mean_sov": 35.66,
+        "mean_svo": 53.96
+      },
+      "cached_kv_n1": {
+        "npi_Deva": 39.39,
+        "dzo_Tibt": 29.03,
+        "urd_Arab": 38.21,
+        "afr_Latn": 53.5,
+        "swh_Latn": 49.05,
+        "fra_Latn": 54.88,
+        "zsm_Latn": 52.58,
+        "mya_Mymr": 26.85,
+        "sin_Sinh": 33.38,
+        "vie_Latn": 46.4,
+        "mean_all": 42.33,
+        "mean_sov": 33.37,
+        "mean_svo": 51.28
+      }
+    },
+    "diag": {
+      "n0_baseline": {
+        "empty_eos": 0,
+        "fallback": 0,
+        "loop": 12,
+        "dup_start": 0,
+        "segs": 1370
+      },
+      "exact_prefill_n1": {
+        "empty_eos": 130,
+        "fallback": 130,
+        "loop": 7,
+        "dup_start": 2,
+        "segs": 830
+      },
+      "cached_kv_n1": {
+        "empty_eos": 469,
+        "fallback": 469,
+        "loop": 7,
+        "dup_start": 0,
+        "segs": 830
+      }
+    }
+  },
+  "bench2_cross_sentence": {
+    "n_sentences": 30,
+    "scores": {
+      "n0_baseline": {
+        "npi_Deva": 48.95,
+        "dzo_Tibt": 30.33,
+        "urd_Arab": 50.81,
+        "afr_Latn": 62.57,
+        "swh_Latn": 61.66,
+        "fra_Latn": 69.45,
+        "zsm_Latn": 64.1,
+        "mya_Mymr": 31.85,
+        "sin_Sinh": 47.35,
+        "vie_Latn": 59.01,
+        "mean_all": 52.61,
+        "mean_sov": 41.86,
+        "mean_svo": 63.36
+      },
+      "exact_prefill_n1": {
+        "npi_Deva": 47.92,
+        "dzo_Tibt": 30.35,
+        "urd_Arab": 49.89,
+        "afr_Latn": 62.74,
+        "swh_Latn": 62.66,
+        "fra_Latn": 68.52,
+        "zsm_Latn": 64.84,
+        "mya_Mymr": 31.31,
+        "sin_Sinh": 44.22,
+        "vie_Latn": 55.78,
+        "mean_all": 51.82,
+        "mean_sov": 40.74,
+        "mean_svo": 62.91
+      },
+      "exact_prefill_n2": {
+        "npi_Deva": 48.2,
+        "dzo_Tibt": 29.63,
+        "urd_Arab": 49.69,
+        "afr_Latn": 63.45,
+        "swh_Latn": 63.33,
+        "fra_Latn": 68.24,
+        "zsm_Latn": 64.6,
+        "mya_Mymr": 32.16,
+        "sin_Sinh": 44.79,
+        "vie_Latn": 55.17,
+        "mean_all": 51.93,
+        "mean_sov": 40.89,
+        "mean_svo": 62.96
+      },
+      "cached_kv_n1": {
+        "npi_Deva": 48.95,
+        "dzo_Tibt": 30.37,
+        "urd_Arab": 48.68,
+        "afr_Latn": 61.1,
+        "swh_Latn": 59.85,
+        "fra_Latn": 69.45,
+        "zsm_Latn": 64.1,
+        "mya_Mymr": 31.8,
+        "sin_Sinh": 47.03,
+        "vie_Latn": 58.96,
+        "mean_all": 52.03,
+        "mean_sov": 41.37,
+        "mean_svo": 62.69
+      }
+    },
+    "diag": {
+      "n0_baseline": {
+        "empty_eos": 0,
+        "fallback": 0,
+        "loop": 4,
+        "dup_start": 0,
+        "segs": 300
+      },
+      "exact_prefill_n1": {
+        "empty_eos": 61,
+        "fallback": 61,
+        "loop": 4,
+        "dup_start": 2,
+        "segs": 290
+      },
+      "exact_prefill_n2": {
+        "empty_eos": 61,
+        "fallback": 61,
+        "loop": 4,
+        "dup_start": 7,
+        "segs": 284
+      },
+      "cached_kv_n1": {
+        "empty_eos": 189,
+        "fallback": 189,
+        "loop": 1,
+        "dup_start": 7,
+        "segs": 197
+      }
+    }
+  },
+  "bench3_diagnostics": [
+    {
+      "name": "mid_sov_committee",
+      "seg1": "The committee that reviewed the budget yesterday",
+      "seg2": "rejected the proposal.",
+      "results": {
+        "npi_Deva": {
+          "seg1": "गत शुक्रबार बजेट समीक्षा गरेको समितिले",
+          "seg2_n0": "प्रस्ताव अस्वीकार गरियो।",
+          "seg2_exact_prefill": "प्रस्ताव अस्वीकार गरेको थियो ।",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "प्रस्ताव अस्वीकार गरेको छ ।",
+          "ck_empty_eos": false
+        },
+        "dzo_Tibt": {
+          "seg1": "ཁ་ཙ་ འཆར་དངུལ་གྱི་དཔྱད་ཡིག་བཀོད་མི་ཚོགས་ཆུང་གིས་",
+          "seg2_n0": "གྲོས་འཆར་འདི་ ཆ་མེད་བཏང་ཡི།",
+          "seg2_exact_prefill": "གྲོས་འཆར་འདི་ ཆ་མེད་བཏང་ཡི།",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "གྲོས་འཆར་འདི་ ཆ་མེད་བཏང་ཡི།",
+          "ck_empty_eos": false
+        },
+        "urd_Arab": {
+          "seg1": "گزشتہ روز بجٹ کا جائزہ لینے والی کمیٹی",
+          "seg2_n0": "اس تجویز کو مسترد کیا.",
+          "seg2_exact_prefill": "نے اس تجویز کو مسترد کر دیا تھا۔",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "نے اس تجویز کو مسترد کر دیا تھا۔",
+          "ck_empty_eos": false
+        },
+        "afr_Latn": {
+          "seg1": "Die komitee wat gister die begroting hersien het, het",
+          "seg2_n0": "die voorstel verwerp het.",
+          "seg2_exact_prefill": "die voorstel verwerp.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "die voorstel verwerp.",
+          "ck_empty_eos": false
+        },
+        "swh_Latn": {
+          "seg1": "Kamati ambayo ilichunguza bajeti jana",
+          "seg2_n0": "alikataa pendekezo hilo.",
+          "seg2_exact_prefill": "iliikataa pendekezo hilo.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "iliikataa pendekezo hilo.",
+          "ck_empty_eos": false
+        },
+        "fra_Latn": {
+          "seg1": "Le comité qui a examiné le budget hier",
+          "seg2_n0": "Il a rejeté la proposition.",
+          "seg2_exact_prefill": "a rejeté la proposition.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "a rejeté la proposition.",
+          "ck_empty_eos": false
+        },
+        "zsm_Latn": {
+          "seg1": "Jawatankuasa yang mengkaji bajet semalam",
+          "seg2_n0": "menolak cadangan itu.",
+          "seg2_exact_prefill": "menolak cadangan itu.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "menolak cadangan itu.",
+          "ck_empty_eos": false
+        },
+        "mya_Mymr": {
+          "seg1": "မနေ့က ဘတ်ဂျက်ကို ပြန်လည်သုံးသပ်ခဲ့တဲ့ ကော်မတီ",
+          "seg2_n0": "အဆိုပြုချက်ကို ပယ်ချလိုက်ပါတယ်။",
+          "seg2_exact_prefill": "က အဆိုကို ပယ်ချခဲ့ပါတယ်။",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "က အဆိုကို ပယ်ချခဲ့ပါတယ်။",
+          "ck_empty_eos": false
+        },
+        "sin_Sinh": {
+          "seg1": "ඊයේ අයවැය සමාලෝචනය කළ කමිටුව",
+          "seg2_n0": "යෝජනාව ප්‍රතික්ෂේප කළා.",
+          "seg2_exact_prefill": "යෝජනාව ප්‍රතික්ෂේප කළා.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "යෝජනාව ප්‍රතික්ෂේප කළා.",
+          "ck_empty_eos": false
+        },
+        "vie_Latn": {
+          "seg1": "Ủy ban xem xét ngân sách hôm qua",
+          "seg2_n0": "đã từ chối đề xuất.",
+          "seg2_exact_prefill": "đã từ chối đề xuất.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "đã từ chối đề xuất.",
+          "ck_empty_eos": false
+        }
+      }
+    },
+    {
+      "name": "mid_sov_doctor",
+      "seg1": "Although the doctor who examined the patient",
+      "seg2": "recommended surgery immediately.",
+      "results": {
+        "npi_Deva": {
+          "seg1": "यद्यपि बिरामीको जाँच गर्ने डाक्टरले",
+          "seg2_n0": "तुरुन्तै शल्यक्रिया सिफारिस गरिएको छ।",
+          "seg2_exact_prefill": "तत्काल शल्यक्रियाको सिफारिस गरे।",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "तत्काल शल्यक्रिया सिफारिस गरे।",
+          "ck_empty_eos": false
+        },
+        "dzo_Tibt": {
+          "seg1": "མ་གཞི་ ནདཔ་དེ་ བརྟག་དཔྱད་འབད་མི་སྨན་པ་གིས་",
+          "seg2_n0": "དེ་འཕྲོ་ལས་ ཨར་པི་ཨར་ཊ",
+          "seg2_exact_prefill": "དེ་འཕྲོ་ལས་ བརྟག་བཅོས་འབད་དགོཔ་སྦེ་ གྲོས་ཐག་ཆོད་ཡོདཔ་ཨིན།",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "དེ་འཕྲོ་ལས་ བརྟག་དཔྱད་འབད་དགོཔ་སྦེ་ སླབ་ཡོདཔ་ཨིན།",
+          "ck_empty_eos": false
+        },
+        "urd_Arab": {
+          "seg1": "اگرچہ ڈاکٹر نے مریض کا معائنہ کیا",
+          "seg2_n0": "فوری طور پر آپریشن کی سفارش کی.",
+          "seg2_exact_prefill": "اور فوری طور پر آپریشن کی سفارش کی.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "تھا",
+          "ck_empty_eos": false
+        },
+        "afr_Latn": {
+          "seg1": "Hoewel die dokter wat die pasiënt ondersoek het",
+          "seg2_n0": "aanbeveel onmiddellike chirurgie.",
+          "seg2_exact_prefill": ", onmiddellik 'n operasie aanbeveel het.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": ", onmiddellik 'n operasie aanbeveel het.",
+          "ck_empty_eos": false
+        },
+        "swh_Latn": {
+          "seg1": "Ingawa daktari ambaye alichunguza mgonjwa",
+          "seg2_n0": "alipendekeza upasuaji mara moja.",
+          "seg2_exact_prefill": "alipendekeza afanyiwe upasuaji mara moja.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "alipendekeza upasuaji mara moja.",
+          "ck_empty_eos": false
+        },
+        "fra_Latn": {
+          "seg1": "Bien que le médecin qui a examiné le patient",
+          "seg2_n0": "une intervention chirurgicale immédiate.",
+          "seg2_exact_prefill": "ait recommandé une intervention chirurgicale immédiate.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "a recommandé une intervention chirurgicale immédiate.",
+          "ck_empty_eos": false
+        },
+        "zsm_Latn": {
+          "seg1": "Walaupun doktor yang memeriksa pesakit",
+          "seg2_n0": "disyorkan untuk menjalani pembedahan segera.",
+          "seg2_exact_prefill": "mengesyorkan pembedahan segera.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "mengesyorkan pembedahan segera.",
+          "ck_empty_eos": false
+        },
+        "mya_Mymr": {
+          "seg1": "ဒါပေမဲ့ လူနာကို စစ်ဆေးတဲ့ ဆရာဝန်က",
+          "seg2_n0": "ချက်ချင်း ခွဲစိတ်ဖို့ အကြံပြုတယ်။",
+          "seg2_exact_prefill": "ချက်ချင်း ခွဲစိတ်ဖို့ အကြံပြုခဲ့တယ်။",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "ချက်ချင်း ခွဲစိတ်ဖို့ အကြံပြုခဲ့တယ်။",
+          "ck_empty_eos": false
+        },
+        "sin_Sinh": {
+          "seg1": "රෝගියා පරීක්ෂා කරපු වෛද්‍යවරයා",
+          "seg2_n0": "වහාම ශල්‍යකර්මයක් කරන්න නිර්දේශ කළා.",
+          "seg2_exact_prefill": "වහාම ශල්‍යකර්මයක් නිර්දේශ කළා.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "වහාම ශල්‍යකර්මයක් නිර්දේශ කළා.",
+          "ck_empty_eos": false
+        },
+        "vie_Latn": {
+          "seg1": "Mặc dù bác sĩ đã kiểm tra bệnh nhân",
+          "seg2_n0": "khuyến cáo phẫu thuật ngay lập tức.",
+          "seg2_exact_prefill": "đã đề nghị phẫu thuật ngay lập tức.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "đã đề nghị phẫu thuật ngay lập tức.",
+          "ck_empty_eos": false
+        }
+      }
+    },
+    {
+      "name": "cross_bank_river",
+      "seg1": "The bank near the river was flooded last night.",
+      "seg2": "The bank will take weeks to repair.",
+      "results": {
+        "npi_Deva": {
+          "seg1": "नदी नजिकको बैंक हिजो राती बाढीले बगाएको थियो।",
+          "seg2_n0": "बैंकले मर्मत गर्न हप्ताहरू लिनेछ।",
+          "seg2_exact_prefill": "बैंकलाई मर्मत गर्न हप्ताहरू लाग्ने छ।",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "बैंकले मर्मत गर्न हप्ताहरू लिनेछ।",
+          "ck_empty_eos": true
+        },
+        "dzo_Tibt": {
+          "seg1": "ཆུ་ཁ་གི་མཐའ་མ་དེ་ ཁ་ཙ་ནུབ་མོ་ ཆུ་གིས་གང་ནུག",
+          "seg2_n0": "དངུལ་ཁང་འདི་ བདུན་ཕྲག་ལེ་ཤ་འགོར་ཏེ་ བཏོན་གཏང་ནི་ཨིན་མས།",
+          "seg2_exact_prefill": "ཆུ་ཁ་དེ་ སེལ་ནི་ལུ་ བདུན་ཕྲག་ལེ་ཤ་འགོར་ནི་ཨིན་མས།",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "དངུལ་ཁང་འདི་ བདུན་ཕྲག་ལེ་ཤ་འགོར་ཏེ་ བཏོན་གཏང་ནི་ཨིན་མས།",
+          "ck_empty_eos": true
+        },
+        "urd_Arab": {
+          "seg1": "دریا کے قریب کے کنارے کل رات سیلاب آیا تھا.",
+          "seg2_n0": "بینک کی مرمت میں ہفتوں لگیں گے۔",
+          "seg2_exact_prefill": "بینک کی مرمت کے لئے ہفتوں لگیں گے.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "بینک کی مرمت میں ہفتوں لگیں گے۔",
+          "ck_empty_eos": true
+        },
+        "afr_Latn": {
+          "seg1": "Die oewer naby die rivier is gisteraand oorstroom.",
+          "seg2_n0": "Die bank sal weke neem om te herstel.",
+          "seg2_exact_prefill": "Die bank sal weke neem om te herstel.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Die bank sal weke neem om te herstel.",
+          "ck_empty_eos": true
+        },
+        "swh_Latn": {
+          "seg1": "Bahari karibu na mto ilifurika usiku wa jana.",
+          "seg2_n0": "Benki itachukua majuma kadhaa kurekebisha.",
+          "seg2_exact_prefill": "Benki itachukua majuma kadhaa kurekebisha.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Benki itachukua majuma kadhaa kurekebisha.",
+          "ck_empty_eos": true
+        },
+        "fra_Latn": {
+          "seg1": "La rive près de la rivière a été inondée hier soir.",
+          "seg2_n0": "La banque prendra des semaines à réparer.",
+          "seg2_exact_prefill": "La banque prendra des semaines à réparer.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "La banque prendra des semaines à réparer.",
+          "ck_empty_eos": true
+        },
+        "zsm_Latn": {
+          "seg1": "Pantai berhampiran sungai banjir semalam.",
+          "seg2_n0": "Bank akan mengambil masa berminggu-minggu untuk membaiki.",
+          "seg2_exact_prefill": "Bank akan mengambil masa berminggu-minggu untuk membaiki.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Bank akan mengambil masa berminggu-minggu untuk membaiki.",
+          "ck_empty_eos": true
+        },
+        "mya_Mymr": {
+          "seg1": "မြစ်အနီးက ကမ်းကမ်းကို မနေ့ညက ရေကြီးခဲ့တယ်။",
+          "seg2_n0": "ဘဏ်ကို ပြင်ဖို့ သီတင်းပတ်တွေ ကြာလိမ့်မယ်။",
+          "seg2_exact_prefill": "ကမ်းကမ်းကို ပြင်ဖို့ သီတင်းပတ်တွေကြာလိမ့်မယ်။",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "ဘဏ်ကို ပြင်ဖို့ သီတင်းပတ်တွေ ကြာလိမ့်မယ်။",
+          "ck_empty_eos": true
+        },
+        "sin_Sinh": {
+          "seg1": "ගඟ අසල තිබුණු වෙරළ ඊයේ රෑ වතුරට යට වුණා.",
+          "seg2_n0": "බැංකුව හදන්න සති ගානක්‍යයි.",
+          "seg2_exact_prefill": "බැංකුව හදන්න සති ගානක්‍යයි.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "බැංකුව හදන්න සති ගානක්‍යයි.",
+          "ck_empty_eos": true
+        },
+        "vie_Latn": {
+          "seg1": "Vịnh gần sông bị ngập nước tối qua.",
+          "seg2_n0": "Ngân hàng sẽ mất vài tuần để sửa chữa.",
+          "seg2_exact_prefill": "Ngân hàng sẽ mất vài tuần để sửa chữa.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Ngân hàng sẽ mất vài tuần để sửa chữa.",
+          "ck_empty_eos": true
+        }
+      }
+    },
+    {
+      "name": "cross_bank_finance",
+      "seg1": "The bank approved our business loan this morning.",
+      "seg2": "The bank will send the contract tomorrow.",
+      "results": {
+        "npi_Deva": {
+          "seg1": "बैंकले आज बिहान हाम्रो व्यापार ऋण अनुमोदन गरेको छ।",
+          "seg2_n0": "बैंकले भोलि सम्झौता पठाउनेछ।",
+          "seg2_exact_prefill": "बैंकले सम्झौता भोलि पठाउनेछ।",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "बैंकले भोलि सम्झौता पठाउनेछ।",
+          "ck_empty_eos": true
+        },
+        "dzo_Tibt": {
+          "seg1": "དངུལ་ཁང་གིས་ ང་བཅས་ཀྱི་ཚོང་འབྲེལ་གྱི་ སྐྱིན་འགྲུལ་དེ་ ད་རིས་དྲོ་པ་ལུ་ ཆ་འཇོག་འབད་ཡོདཔ་ཨིན།",
+          "seg2_n0": "དངུལ་ཁང་གིས་ ཁེ་སང་གི་དོན་ལུ་ ཁེ་སང་གཏང་འོང་",
+          "seg2_exact_prefill": "དངུལ་ཁང་གིས་ གྲོས་ཆོད་དེ་ སང་ཕོད་བཏང་འོང་།",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "དངུལ་ཁང་གིས་ ཁེ་སང་གི་དོན་ལུ་ ཁེ་སང་གཏང་འོང་",
+          "ck_empty_eos": true
+        },
+        "urd_Arab": {
+          "seg1": "بینک نے آج صبح ہمارے کاروباری قرض کو منظور کرلیا۔",
+          "seg2_n0": "بینک کل معاہدہ بھیج دے گا۔",
+          "seg2_exact_prefill": "بینک کل معاہدہ بھیج دے گا۔",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "بینک کل معاہدہ بھیج دے گا۔",
+          "ck_empty_eos": true
+        },
+        "afr_Latn": {
+          "seg1": "Die bank het ons besigheidslening vanoggend goedgekeur.",
+          "seg2_n0": "Die bank sal die kontrak môre stuur.",
+          "seg2_exact_prefill": "Die bank sal die kontrak môre stuur.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Die bank sal die kontrak môre stuur.",
+          "ck_empty_eos": true
+        },
+        "swh_Latn": {
+          "seg1": "Benki iliidhinisha mkopo wetu wa biashara asubuhi hii.",
+          "seg2_n0": "Benki itatuma mkataba kesho.",
+          "seg2_exact_prefill": "Benki itatuma mkataba kesho.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Benki itatuma mkataba kesho.",
+          "ck_empty_eos": true
+        },
+        "fra_Latn": {
+          "seg1": "La banque a approuvé notre prêt d'affaires ce matin.",
+          "seg2_n0": "La banque enverra le contrat, ce sera le lendemain.",
+          "seg2_exact_prefill": "La banque enverra le contrat, ce sera le lendemain.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "La banque enverra le contrat, ce sera le lendemain.",
+          "ck_empty_eos": true
+        },
+        "zsm_Latn": {
+          "seg1": "Bank meluluskan pinjaman perniagaan kami pagi ini.",
+          "seg2_n0": "Bank akan menghantar kontrak esok.",
+          "seg2_exact_prefill": "Bank akan menghantar kontrak esok.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Bank akan menghantar kontrak esok.",
+          "ck_empty_eos": true
+        },
+        "mya_Mymr": {
+          "seg1": "ဘဏ်က ဒီနေ့ မနက်က ကျွန်မတို့ရဲ့ စီးပွားရေး ချေးငွေကို ခွင့်ပြုခဲ့တယ်။",
+          "seg2_n0": "ဘဏ်က စာချုပ်ကို မနက်ဖြန် ပို့ပေးမယ်။",
+          "seg2_exact_prefill": "ဘဏ်က စာချုပ်ကို မနက်ဖြန် ပို့ပေးမယ်။",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "ဘဏ်က စာချုပ်ကို မနက်ဖြန် ပို့ပေးမယ်။",
+          "ck_empty_eos": true
+        },
+        "sin_Sinh": {
+          "seg1": "බැංකුව අද උදේ අපේ ව්‍යාපාර ණය අනුමත කළා.",
+          "seg2_n0": "බැංකුව හෙට කොන්ත්‍රාත්තුව එවනවා.",
+          "seg2_exact_prefill": "බැංකුව හෙට කොන්ත්‍රාත්තුව එවනවා.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "බැංකුව හෙට කොන්ත්‍රාත්තුව එවනවා.",
+          "ck_empty_eos": true
+        },
+        "vie_Latn": {
+          "seg1": "Ngân hàng đã chấp thuận cho vay kinh doanh của chúng tôi sáng nay.",
+          "seg2_n0": "Ngân hàng sẽ gửi hợp đồng vào ngày mai.",
+          "seg2_exact_prefill": "Ngân hàng sẽ gửi hợp đồng vào ngày mai.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Ngân hàng sẽ gửi hợp đồng vào ngày mai.",
+          "ck_empty_eos": true
+        }
+      }
+    },
+    {
+      "name": "cross_spring_season",
+      "seg1": "Spring is my favorite season because the flowers bloom.",
+      "seg2": "Spring always brings warm weather here.",
+      "results": {
+        "npi_Deva": {
+          "seg1": "वसन्त मेरो मनपर्ने मौसम हो किनभने फूलहरू फूल्छन्।",
+          "seg2_n0": "वसन्तले यहाँ सधैं न्यानो मौसम ल्याउँछ।",
+          "seg2_exact_prefill": "वसन्तले यहाँ सधैं न्यानो मौसम ल्याउँछ।",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "वसन्तले यहाँ सधैं न्यानो मौसम ल्याउँछ।",
+          "ck_empty_eos": true
+        },
+        "dzo_Tibt": {
+          "seg1": "གནམ་དགུན་འདི་ ངེ་གི་དོན་ལུ་ དུས་ཚོད་དགའཝ་ཨིན་ ག་ཅི་སྨོ་ཟེར་བ་ཅིན་ མེ་ཏོག་ཚུ་ མེ་ཏོག་བཏགས་ཏེ་འདུག",
+          "seg2_n0": "གནམ་དགུན་འདི་ཨ་རྟག་རང་ གནམ་གཤིས་དྲོ་ཏོག་ཏོ་ཅིག་ཨིན་མས།",
+          "seg2_exact_prefill": "གནམ་དགུན་འདི་ གནམ་གཤིས་ལེགས་ཤོམ་ཅིག་འོང་དོ་ཡོདཔ་ཨིན།",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "གནམ་དགུན་འདི་ཨ་རྟག་རང་ གནམ་གཤིས་དྲོ་ཏོག་ཏོ་ཅིག་ཨིན་མས།",
+          "ck_empty_eos": true
+        },
+        "urd_Arab": {
+          "seg1": "موسم بہار میرا پسندیدہ موسم ہے کیونکہ پھول پھول ہوتے ہیں۔",
+          "seg2_n0": "بہار ہمیشہ یہاں گرم موسم لاتی ہے.",
+          "seg2_exact_prefill": "موسم بہار ہمیشہ یہاں گرم موسم لاتی ہے۔",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "بہار ہمیشہ یہاں گرم موسم لاتی ہے.",
+          "ck_empty_eos": true
+        },
+        "afr_Latn": {
+          "seg1": "Die lente is my gunsteling seisoen omdat die blomme blom.",
+          "seg2_n0": "Die lente bring altyd warm weer hier.",
+          "seg2_exact_prefill": "Die lente bring altyd warm weer hier.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Die lente bring altyd warm weer hier.",
+          "ck_empty_eos": true
+        },
+        "swh_Latn": {
+          "seg1": "Spring ni msimu wangu favorite kwa sababu maua maua.",
+          "seg2_n0": "Spring daima huleta joto hapa.",
+          "seg2_exact_prefill": "Spring daima huleta hali ya hewa ya joto hapa.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Spring daima huleta joto hapa.",
+          "ck_empty_eos": true
+        },
+        "fra_Latn": {
+          "seg1": "Le printemps est ma saison préférée parce que les fleurs fleurissent.",
+          "seg2_n0": "Le printemps apporte toujours du temps chaud ici.",
+          "seg2_exact_prefill": "Le printemps apporte toujours un temps chaud ici.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Le printemps apporte toujours du temps chaud ici.",
+          "ck_empty_eos": true
+        },
+        "zsm_Latn": {
+          "seg1": "Musim bunga adalah musim kegemaran saya kerana bunga mekar.",
+          "seg2_n0": "Musim semi sentiasa membawa cuaca yang hangat ke sini.",
+          "seg2_exact_prefill": "Musim bunga sentiasa membawa cuaca yang hangat di sini.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Musim semi sentiasa membawa cuaca yang hangat ke sini.",
+          "ck_empty_eos": true
+        },
+        "mya_Mymr": {
+          "seg1": "နွေဦးဟာ ကျွန်မ အကြိုက်ဆုံး ရာသီပါ၊ ပန်းတွေ ပေါက်နေလို့ပါ။",
+          "seg2_n0": "နွေဦးဟာ အမြဲတမ်း ဒီကို ပူတဲ့ ရာသီဥတုကို ယူလာပါတယ်။",
+          "seg2_exact_prefill": "နွေဦးဟာ အမြဲတမ်း နွေးထွေးတဲ့ ရာသီဥတုကို ယူလာစေပါတယ်။",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "နွေဦးဟာ အမြဲတမ်း ဒီကို ပူတဲ့ ရာသီဥတုကို ယူလာပါတယ်။",
+          "ck_empty_eos": true
+        },
+        "sin_Sinh": {
+          "seg1": "වසන්තය තමයි මගේ ප්‍රියතම කන්නය මල් පිපෙන නිසා.",
+          "seg2_n0": "වසන්තය හැම විටම මෙහි උණුසුම් කාලගුණයක් ගෙන එයි.",
+          "seg2_exact_prefill": "වසන්තය හැමවිටම මෙහි උණුසුම් කාලගුණයක් ගෙන එයි.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "වසන්තය හැම විටම මෙහි උණුසුම් කාලගුණයක් ගෙන එයි.",
+          "ck_empty_eos": true
+        },
+        "vie_Latn": {
+          "seg1": "Mùa xuân là mùa yêu thích của tôi vì hoa nở.",
+          "seg2_n0": "Mùa xuân luôn mang đến thời tiết ấm áp ở đây.",
+          "seg2_exact_prefill": "Mùa xuân luôn mang đến thời tiết ấm áp ở đây.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Mùa xuân luôn mang đến thời tiết ấm áp ở đây.",
+          "ck_empty_eos": true
+        }
+      }
+    },
+    {
+      "name": "cross_spring_metal",
+      "seg1": "The metal spring inside the old watch broke.",
+      "seg2": "The spring must be replaced carefully.",
+      "results": {
+        "npi_Deva": {
+          "seg1": "पुरानो घडीभित्रको धातुको स्प्रिंग भाँचिएको थियो।",
+          "seg2_n0": "वसन्त सावधानीपूर्वक प्रतिस्थापन गर्नुपर्छ।",
+          "seg2_exact_prefill": "स्प्रिंगलाई सावधानीपूर्वक प्रतिस्थापन गर्नुपर्छ।",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "वसन्त सावधानीपूर्वक प्रतिस्थापन गर्नुपर्छ।",
+          "ck_empty_eos": true
+        },
+        "dzo_Tibt": {
+          "seg1": "ཆུ་ཚོད་རྙིངམ་ནང་གི་ ལྕགས་ཀྱི་ཐིག་ལེ་དེ་ བརླག་ཆག་ནུག",
+          "seg2_n0": "རླུང་ཆུ་འདི་ དབྱངས་ཅན་སྦེ་ བསྒྱུར་བཅོས་འབད་དགོཔ་ཨིན།",
+          "seg2_exact_prefill": "རླུང་ཆུ་འདི་ དབྱངས་ཅན་སྦེ་ བསྒྱུར་བཅོས་འབད་དགོཔ་ཨིན།",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "རླུང་ཆུ་འདི་ དབྱངས་ཅན་སྦེ་ བསྒྱུར་བཅོས་འབད་དགོཔ་ཨིན།",
+          "ck_empty_eos": true
+        },
+        "urd_Arab": {
+          "seg1": "پرانی گھڑی کے اندر دھات کے چشمے ٹوٹ گیا.",
+          "seg2_n0": "بہار کو احتیاط سے تبدیل کرنا ضروری ہے۔",
+          "seg2_exact_prefill": "چشمے کو احتیاط سے تبدیل کیا جانا چاہئے.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "بہار کو احتیاط سے تبدیل کرنا ضروری ہے۔",
+          "ck_empty_eos": true
+        },
+        "afr_Latn": {
+          "seg1": "Die metaalbron binne die ou horlosie het gebreek.",
+          "seg2_n0": "Die lente moet versigtig vervang word.",
+          "seg2_exact_prefill": "Die lente moet versigtig vervang word.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Die lente moet versigtig vervang word.",
+          "ck_empty_eos": true
+        },
+        "swh_Latn": {
+          "seg1": "Kifurushi cha chuma ndani ya saa ya zamani kilivunjika.",
+          "seg2_n0": "Mchoro huo unapaswa kubadilishwa kwa uangalifu.",
+          "seg2_exact_prefill": "Kifurushi hicho kinapaswa kubadilishwa kwa uangalifu.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Mchoro huo unapaswa kubadilishwa kwa uangalifu.",
+          "ck_empty_eos": true
+        },
+        "fra_Latn": {
+          "seg1": "Le ressort métallique à l'intérieur de la vieille montre s'est cassé.",
+          "seg2_n0": "Le ressort doit être remplacé avec soin.",
+          "seg2_exact_prefill": "Le ressort doit être remplacé avec soin.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Le ressort doit être remplacé avec soin.",
+          "ck_empty_eos": true
+        },
+        "zsm_Latn": {
+          "seg1": "Spring logam di dalam jam lama pecah.",
+          "seg2_n0": "Spring mesti diganti dengan berhati-hati.",
+          "seg2_exact_prefill": "Spring mesti diganti dengan berhati-hati.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "Spring mesti diganti dengan berhati-hati.",
+          "ck_empty_eos": true
+        },
+        "mya_Mymr": {
+          "seg1": "နာရီဟောင်းအတွင်းက သံမဏိတံတံဟာ ပြိုကွဲသွားခဲ့တယ်။",
+          "seg2_n0": "ရေတံခါးကို သေချာစွာ အစားထိုးဖို့လိုပါတယ်။",
+          "seg2_exact_prefill": "ရေတံခါးကို သေချာစွာ အစားထိုးဖို့လိုပါတယ်။",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "ရေတံခါးကို သေချာစွာ အစားထိုးဖို့လိုပါတယ်။",
+          "ck_empty_eos": true
+        },
+        "sin_Sinh": {
+          "seg1": "පැරණි ඔරලෝසුවේ ලෝහ වතුර උල්පත කැඩී ගියේය.",
+          "seg2_n0": "වසන්තය ප්‍රවේශමෙන් වෙනස් කරන්න ඕනේ.",
+          "seg2_exact_prefill": "වතුර උල්පත ප්‍රවේශමෙන් ප්‍රතිස්ථාපනය කළ යුතුයි.",
+          "ep_empty_eos": false,
+          "seg2_cached_kv": "වසන්තය ප්‍රවේශමෙන් වෙනස් කරන්න ඕනේ.",
+          "ck_empty_eos": true
+        },
+        "vie_Latn": {
+          "seg1": "Vùng kim loại bên trong chiếc đồng hồ cũ bị vỡ.",
+          "seg2_n0": "Mùi phải được thay thế cẩn thận.",
+          "seg2_exact_prefill": "Mùi phải được thay thế cẩn thận.",
+          "ep_empty_eos": true,
+          "seg2_cached_kv": "Mùi phải được thay thế cẩn thận.",
+          "ck_empty_eos": true
+        }
+      }
+    }
+  ],
+  "total_wall_s": 1750.6
+}

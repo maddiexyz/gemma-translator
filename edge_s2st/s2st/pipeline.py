@@ -53,6 +53,13 @@ class Config:
     mt_cpus: tuple = None                    # e.g. (1, 2)
     mt_spin: bool = True
     mt_partial_every: int = 0                # publish progressive partial text every k steps (0 = off)
+    mt_context_n: int = 0                    # previous segments fed as decoder prefix (0 = off, 1 = prev 1)
+    mt_context_mode: str = "all"             # "all" (mid+cross-sentence) or "midonly" (reset at . ? !)
+    mt_context_max_tokens: int = 32          # max cross-sentence prefix tokens (keeps prefill fast & avoids split batch)
+    mt_context_mid_max_tokens: int = 48      # max mid-sentence prefix tokens (clause continuations)
+    mt_context_reset_s: float = 3.5          # reset MT context after this much silence between segments (s)
+    mt_context_ban_eos: bool = True          # skip </s> & pure punctuation on step 0 using TopK(k=4)
+    mt_context_strip_mid_punct: bool = True  # strip hallucinated trailing period on mid-sentence clauses
     tts: dict = None                         # {lang: voice variant}, in-process voices (s2st.device only); None = no TTS (the hub)
     tts_threads: int = 1
     tts_cpus: tuple = None                   # e.g. (3,)
@@ -273,6 +280,7 @@ class Pipeline:
         _pin(c.mt_cpus, c.mt_nice)
         mt = self.mt_factory(c)
         self.ready["mt"].set()
+        ctx_hist = []                        # list of (src_text, {lang: [tok_ids]}, t_last_end)
         while True:
             item = self.mt_q.get()
             if item is None:
@@ -280,6 +288,34 @@ class Pipeline:
             s, t_commit = item
             t_src_end = self.wall_of(s.t_last_end)
             demand = self.forced_demand if self.forced_demand is not None else self.pub.audio_demand()
+
+            if c.mt_context_n > 0 and ctx_hist and c.mt_context_reset_s is not None:
+                gap_s = s.t_first - ctx_hist[-1][2]
+                if gap_s > c.mt_context_reset_s or gap_s < -1.0:
+                    ctx_hist.clear()
+
+            prev_src, prev_tgt = None, None
+            if c.mt_context_n > 0 and ctx_hist and getattr(mt, "has_context", False):
+                prev_src_cand = " ".join(x[0] for x in ctx_hist)
+                prev_is_sent = bool(prev_src_cand.rstrip().endswith((".", "!", "?", "…")))
+                if c.mt_context_mode == "midonly" and prev_is_sent:
+                    ctx_hist.clear()
+                else:
+                    tok_cap = c.mt_context_max_tokens if prev_is_sent else c.mt_context_mid_max_tokens
+                    cand = {}
+                    for l in self.langs:
+                        ids_l = []
+                        ok = True
+                        for x in ctx_hist:
+                            if l not in x[1]:
+                                ok = False
+                                break
+                            ids_l.extend(x[1][l])
+                        if ok and 0 < len(ids_l):
+                            cand[l] = ids_l
+                    # Keep the whole B=10 batch unified: only use context if ALL languages exist and max len <= cap
+                    if len(cand) == len(self.langs) and max(len(v) for v in cand.values()) <= tok_cap:
+                        prev_src, prev_tgt = prev_src_cand, cand
 
             def on_step(lang, ids, finished, s=s, t_src_end=t_src_end, demand=demand):
                 now = time.time()
@@ -293,10 +329,27 @@ class Pipeline:
                 elif c.mt_partial_every and len(ids) % c.mt_partial_every == 0:
                     self.pub.publish_text(lang, s.id, mt.detok(ids), False, t_src_end, now)
             t_mt0 = time.time()
-            _, st = mt.translate(s.text, self.langs, return_stats=True, on_step=on_step)
+            kw = {}
+            if prev_src is not None:
+                kw = {"prev_src": prev_src, "prev_tgt": prev_tgt,
+                      "ban_eos_step0": c.mt_context_ban_eos,
+                      "strip_mid_punct": c.mt_context_strip_mid_punct}
+            _, st = mt.translate(s.text, self.langs, return_stats=True, on_step=on_step, **kw)
+            if c.mt_context_n > 0 and "tgt_ids" in st:
+                max_store = max(c.mt_context_max_tokens, c.mt_context_mid_max_tokens)
+                clean = {l: ids for l, ids in st["tgt_ids"].items()
+                         if ids and str(st["stop"].get(l, "")).endswith("eos")
+                         and len(ids) <= max_store}
+                if len(clean) == len(self.langs):
+                    ctx_hist.append((s.text, clean, s.t_last_end))
+                    ctx_hist = ctx_hist[-c.mt_context_n:]
+                else:
+                    ctx_hist.clear()
             self.log(ev="mt_done", seg=s.id, t_start=t_mt0, wall_s=st["wall_s"], enc_s=st["enc_s"],
+                     prefill_s=st.get("prefill_s", 0.0), prefill_T=st.get("prefill_T", 0),
                      steps=st["steps"], src_tokens=st["src_tokens"], tgt_tokens=st["tgt_tokens"],
-                     stop=st["stop"], queue_wait_s=t_mt0 - t_commit)
+                     stop=st["stop"], eos_banned=st.get("eos_banned", 0),
+                     ctx_fallback=st.get("ctx_fallback", 0), queue_wait_s=t_mt0 - t_commit)
 
     # ---- TTS thread ---------------------------------------------------------------------
     def _tts_thread(self):

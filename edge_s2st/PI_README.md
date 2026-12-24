@@ -380,3 +380,29 @@ Caveats:
   So latencies taken from timestamps on two different machines are wrong by that much. Use only
   timestamps from one machine.
 - Unicast scales with listeners. Each node gets its own copy, which is fine for a demo; multicast is still the design for many nodes.
+
+## 9. Voltage check and context-aware MT benchmarks on the Pi 5 (2026-12-24, measured)
+
+Use `admin@pi.local` as the SSH host name going forward (rather than hard-coding `192.168.0.105`).
+
+### Idle voltage check (read-only)
+5 samples 1 s apart via `vcgencmd pmic_read_adc EXT5V_V`:
+- `EXT5V_V`: **5.167 V** steady (idle), `throttled=0x0`, `usb_max_current_enable=0`, 0 kernel under-voltage events, 44.4 °C, 1.60 GHz.
+
+### Deploying `nllb600m-v3k3x-ctx` (delta transfer)
+Only `step.int8.onnx` (1.1 MB), `step.int8.onnx.data` (236 MB), and `meta.json` differ from `nllb600m-v3k3x`. They were copied to `~/s2st/data/models/nllb600m-v3k3x-ctx`, verified with `sha256sum -c SHA256SUMS`, symlinked to the unchanged encoder/embedding/tokenizer files in `../nllb600m-v3k3x/`, and flushed with `sync`. Updated `s2st/mt_nllb_ort3.py` and `s2st/pipeline.py` were copied to `~/s2st/app/s2st/`.
+
+### Measured Pi 5 MT context benchmarks (cores 2–3, 2 threads, `B = 10`, 12 multi-seg FLEURS sentences = 33 segments)
+
+Raw JSONs and 1 s `pi_monitor.py` logs are in `results/pi5/ctx_bench/`. Full design and PC quality comparison are in [MT_CONTEXT.md](MT_CONTEXT.md).
+
+1. **First pass (`TopK=2`, cap 64, back-to-back without cooldown; `results.json`, `monitor.jsonl`):**
+   - `orig_v3_n0`: wall p50/p90 **0.897 / 2.017 s** (41.1 ms/step, HWM 832.7 MB).
+   - `ctx_v4_n0`: wall p50/p90 **0.821 / 1.779 s** (36.3 ms/step, HWM 832.7 MB) — 12% faster at `n=0`.
+   - `ctx_n1_midonly`: wall p50/p90 **1.297 / 2.344 s** (prefill 542 ms mean / 1015 ms p90, `fb=16`, HWM 1027.2 MB).
+   - `ctx_n1_all`: wall p50/p90 **1.792 / 3.061 s** (prefill 545 ms mean, `fb=26`, HWM 1037.9 MB) — **caveat:** 8/199 monitor samples hit thermal throttling at 83.4 °C at the end of this run (no cooler). Power held cleanly (`5.097 V` min).
+2. **Second pass (`TopK=4` EOS+punctuation skip + unified batch caps 32 cross / 48 mid, 10 s pauses between modes; `results_k4.json`, `monitor_k4.jsonl`):**
+   - **Valid run:** 146 samples, **`throttled_now=0`**, `5.097 V` min / `5.136 V` median, `48.3 → 78.5 °C`, PMIC `4.52 W` median / `5.55 W` max.
+   - `ctx_v4_n0`: wall p50/p90 **0.849 / 1.799 s** (37.3 ms/step).
+   - **`ctx_mid_k4_cap48`** (15/33 ctx): wall p50/p90 **1.103 / 2.148 s** (prefill 454 / 704 ms, `fb=1`, HWM 1001.8 MB).
+   - **`ctx_all_k4_cap32`** (25/33 ctx): wall p50/p90 **1.479 / 2.253 s** (mean 1.446 s, prefill 451 / 670 ms, `fb=5`, HWM 929.9 MB).

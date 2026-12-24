@@ -17,8 +17,8 @@ All the code is in [`edge_s2st/`](edge_s2st). This branch holds only this design
 
 ## Status
 
-There are no measured numbers from real hardware yet. Every figure in the reports is labelled with
-how it was obtained:
+The hub has been measured on a real Raspberry Pi 5 (8 GB); node boards have no real-hardware
+measurements yet. Every figure in the reports is labelled with how it was obtained:
 - **simulated:** containers on an x86 PC, at PC speeds;
 - **projected:** scaled from the PC to a board;
 - **measured:** taken on the real board.
@@ -26,8 +26,9 @@ how it was obtained:
 The full write-up is [`edge_s2st/SIM_REPORT.html`](edge_s2st/SIM_REPORT.html), also available as
 [Markdown](edge_s2st/SIM_REPORT.md). It covers the architecture, the metrics, a voice × board
 scorecard, the boards, the parts list, risks, licences and what to measure next, and it is built from
-the data files. Notes on the voices and on node memory are in
-[`VOICE_PLAN.md`](edge_s2st/VOICE_PLAN.md) and [`NODE_MEMORY.md`](edge_s2st/NODE_MEMORY.md).
+the data files. Notes on the voices, node memory, Pi 5 bring-up, and context-aware MT are in
+[`VOICE_PLAN.md`](edge_s2st/VOICE_PLAN.md), [`NODE_MEMORY.md`](edge_s2st/NODE_MEMORY.md),
+[`PI_README.md`](edge_s2st/PI_README.md), and [`MT_CONTEXT.md`](edge_s2st/MT_CONTEXT.md).
 How the design got here, including the earlier single-box attempt and the results that still describe
 the hub, is in [`HISTORY.md`](edge_s2st/HISTORY.md).
 
@@ -68,7 +69,7 @@ from `edge_s2st/`, with the Python scripts inside the dev image (project at `/wo
    1. `tools/export_nllb_onnx_v2.py HF_DIR V2_DIR`, then `tools/quantize_nllb_onnx.py V2_DIR int8 --graphs encode,step`.
    2. `tools/build_keep_ids.py HF_DIR V2_DIR keep_ids.json`.
    3. `tools/build_nllb_step_v3.py HF_DIR V2_DIR TOPK_DIR --topk 8`, then `tools/quantize_nllb_onnx.py TOPK_DIR int8 --graphs step`, then `tools/collect_topk_vocab.py TOPK_DIR keep_ids.json keep_topk8`.
-   4. `tools/build_nllb_step_v3.py HF_DIR V2_DIR nllb600m-v3k3x --keep keep_topk8_min3.json --extra_rows`, then `tools/quantize_nllb_onnx.py nllb600m-v3k3x int8 --graphs step`.
+   4. `tools/build_nllb_step_v3.py HF_DIR V2_DIR nllb600m-v3k3x --keep keep_topk8_min3.json --extra_rows`, then `tools/quantize_nllb_onnx.py nllb600m-v3k3x int8 --graphs step` (add `--context` to build `nllb600m-v3k3x-ctx` for context-aware decoding; see `MT_CONTEXT.md`).
 4. **The English test stream** used by the simulation and `INPUT=wav`: `eval/build_fleurs_stream.py`. It needs the Silero VAD from the `gemma-data` volume.
 
 These steps are carried over from the single-box study and were not re-run on 2026-12-19.

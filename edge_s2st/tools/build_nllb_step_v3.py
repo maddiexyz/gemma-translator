@@ -41,7 +41,12 @@ def main():
     ap.add_argument("--extra_rows", action="store_true",
                     help="add input xw[d,E]: per-segment extra output rows (e.g. the source's own "
                          "tokens, so names/numbers can be copied even if outside the static set)")
+    ap.add_argument("--context", action="store_true",
+                    help="dynamic T>=1 input with attn_bias[B,1,T,t1] for batched prefix prefill, "
+                         "Gather(-1) before lm_head, and TopK(k>=4) output for step-0 EOS/punct skipping")
     a = ap.parse_args()
+    if a.context and a.topk < 4:
+        a.topk = 4
     os.makedirs(a.out_dir, exist_ok=True)
     m = AutoModelForSeq2SeqLM.from_pretrained(a.hf_dir, dtype=torch.float32).eval()
     c = m.config
@@ -76,7 +81,10 @@ def main():
         return out
 
     x = "x"
-    inputs = [helper.make_tensor_value_info("x", TensorProto.FLOAT, ["B", 1, d])]
+    T_dim = "T" if a.context else 1
+    inputs = [helper.make_tensor_value_info("x", TensorProto.FLOAT, ["B", T_dim, d])]
+    if a.context:
+        inputs.append(helper.make_tensor_value_info("attn_bias", TensorProto.FLOAT, ["B", 1, "T", "t1"]))
     outputs = [helper.make_tensor_value_info("ids", TensorProto.INT64, ["B", 1]),
                helper.make_tensor_value_info("best", TensorProto.FLOAT, ["B", 1])]
     inits.append(numpy_helper.from_array(np.array([d, d, d], np.int64), "split3"))
@@ -94,8 +102,9 @@ def main():
         qkv = lin(h, f"{p}.qkv", wqkv, bqkv, f"{p}.qkv_out")
         nodes.append(helper.make_node("Split", [qkv, "split3"], [f"{p}.q", f"{p}.k", f"{p}.v"], axis=-1,
                                       name=f"{p}.split"))
+        mha_in = [f"{p}.q", f"{p}.k", f"{p}.v", "", "", "attn_bias" if a.context else "", f"pk{i}", f"pv{i}"]
         nodes.append(helper.make_node("MultiHeadAttention",
-                                      [f"{p}.q", f"{p}.k", f"{p}.v", "", "", "", f"pk{i}", f"pv{i}"],
+                                      mha_in,
                                       [f"{p}.sa", f"nk{i}", f"nv{i}"], domain="com.microsoft",
                                       num_heads=H, name=f"{p}.sa_mha"))
         o = lin(f"{p}.sa", f"{p}.sa_o", sa.out_proj.weight, sa.out_proj.bias, f"{p}.sa_o_out")
@@ -115,6 +124,10 @@ def main():
         f2 = lin(f"{p}.relu", f"{p}.fc2", layer.fc2.weight, layer.fc2.bias, f"{p}.fc2_out")
         nodes.append(helper.make_node("Add", [x, f2], [f"{p}.r3"], name=f"{p}.res3"))
         x = f"{p}.r3"
+    if a.context:
+        inits.append(numpy_helper.from_array(np.array([-1], np.int64), "last_idx"))
+        nodes.append(helper.make_node("Gather", [x, "last_idx"], ["x_last"], axis=1, name="take_last"))
+        x = "x_last"
     h = ln(x, "final_ln", dec.layer_norm, "hf")
     Wh = m.get_output_embeddings().weight.detach()[torch.tensor(keep)]
     lin(h, "head", Wh, None, "logits_s")
@@ -124,15 +137,19 @@ def main():
         nodes.append(helper.make_node("Concat", ["logits_s", "logits_x"], ["logits"], axis=-1, name="head_cat"))
     else:
         nodes.append(helper.make_node("Identity", ["logits_s"], ["logits"], name="head_id"))
-    nodes.append(helper.make_node("ArgMax", ["logits"], ["ids3"], axis=-1, keepdims=0, name="argmax"))
-    nodes.append(helper.make_node("ReduceMax", ["logits"], ["best3"], axes=[-1], keepdims=0, name="rmax"))
     if a.topk:
         inits.append(numpy_helper.from_array(np.array([a.topk], np.int64), "topk_k"))
         nodes.append(helper.make_node("TopK", ["logits", "topk_k"], ["topk_v", "topk_ids"], axis=-1,
                                       largest=1, sorted=1, name="topk"))
         outputs.append(helper.make_tensor_value_info("topk_ids", TensorProto.INT64, ["B", 1, a.topk]))
-    nodes.append(helper.make_node("Identity", ["ids3"], ["ids"], name="ids_id"))
-    nodes.append(helper.make_node("Identity", ["best3"], ["best"], name="best_id"))
+        inits.append(numpy_helper.from_array(np.array(0, np.int64), "idx0"))
+        nodes.append(helper.make_node("Gather", ["topk_ids", "idx0"], ["ids"], axis=-1, name="ids_top1"))
+        nodes.append(helper.make_node("Gather", ["topk_v", "idx0"], ["best"], axis=-1, name="best_top1"))
+    else:
+        nodes.append(helper.make_node("ArgMax", ["logits"], ["ids3"], axis=-1, keepdims=0, name="argmax"))
+        nodes.append(helper.make_node("ReduceMax", ["logits"], ["best3"], axes=[-1], keepdims=0, name="rmax"))
+        nodes.append(helper.make_node("Identity", ["ids3"], ["ids"], name="ids_id"))
+        nodes.append(helper.make_node("Identity", ["best3"], ["best"], name="best_id"))
     g = helper.make_graph(nodes, "nllb_step_v3", inputs, outputs, inits)
     model = helper.make_model(g, opset_imports=[helper.make_opsetid("", 17),
                                                 helper.make_opsetid("com.microsoft", 1)])
@@ -149,9 +166,9 @@ def main():
     json.dump(keep, open(os.path.join(a.out_dir, "keep_ids.json"), "w"))
     meta = json.load(open(os.path.join(a.v2_dir, "meta.json")))
     meta.update({"format": 3, "kept": len(keep), "pos_offset": c.pad_token_id + 1,
-                 "extra_rows": bool(a.extra_rows)})
+                 "extra_rows": bool(a.extra_rows), "context": bool(a.context), "topk": int(a.topk)})
     json.dump(meta, open(os.path.join(a.out_dir, "meta.json"), "w"), indent=1)
-    print("built v3 step graph:", out, "nodes", len(nodes), "kept", len(keep))
+    print("built v3 step graph:", out, "nodes", len(nodes), "kept", len(keep), "context", bool(a.context))
 
 
 if __name__ == "__main__":

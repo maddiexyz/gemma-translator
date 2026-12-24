@@ -1,0 +1,489 @@
+{
+  "equivalence": {
+    "n0_match": "30/30",
+    "b10_vs_b1_match": "9/10"
+  },
+  "bench1_mid_sentence": {
+    "orig_v3_n0": {
+      "scores": {
+        "npi_Deva": 43.53,
+        "dzo_Tibt": 30.39,
+        "urd_Arab": 40.25,
+        "afr_Latn": 56.24,
+        "swh_Latn": 50.04,
+        "fra_Latn": 59.03,
+        "zsm_Latn": 55.28,
+        "mya_Mymr": 27.88,
+        "sin_Sinh": 34.62,
+        "vie_Latn": 49.47,
+        "mean_all": 44.67,
+        "mean_sov": 35.33,
+        "mean_svo": 54.01
+      },
+      "wall_p50_s": 0.7375,
+      "wall_p90_s": 1.451,
+      "wall_mean_s": 0.7928,
+      "enc_mean_ms": 30.3,
+      "prefill_mean_ms": 0.0,
+      "prefill_p90_ms": 0.0,
+      "decode_step_mean_ms": 30.0,
+      "eos_banned": 0,
+      "ctx_fallback": 0,
+      "loops": 14,
+      "ctx_lang_segs": 0
+    },
+    "ctx_v4_n0": {
+      "scores": {
+        "npi_Deva": 43.53,
+        "dzo_Tibt": 30.39,
+        "urd_Arab": 40.25,
+        "afr_Latn": 56.24,
+        "swh_Latn": 50.04,
+        "fra_Latn": 59.03,
+        "zsm_Latn": 55.28,
+        "mya_Mymr": 27.88,
+        "sin_Sinh": 34.62,
+        "vie_Latn": 49.47,
+        "mean_all": 44.67,
+        "mean_sov": 35.33,
+        "mean_svo": 54.01
+      },
+      "wall_p50_s": 0.7233,
+      "wall_p90_s": 1.4522,
+      "wall_mean_s": 0.7674,
+      "enc_mean_ms": 28.1,
+      "prefill_mean_ms": 0.0,
+      "prefill_p90_ms": 0.0,
+      "decode_step_mean_ms": 29.2,
+      "eos_banned": 0,
+      "ctx_fallback": 0,
+      "loops": 14,
+      "ctx_lang_segs": 0
+    },
+    "ctx_n1_raw": {
+      "scores": {
+        "npi_Deva": 44.1,
+        "dzo_Tibt": 30.73,
+        "urd_Arab": 40.43,
+        "afr_Latn": 56.49,
+        "swh_Latn": 50.8,
+        "fra_Latn": 58.53,
+        "zsm_Latn": 55.74,
+        "mya_Mymr": 27.95,
+        "sin_Sinh": 35.24,
+        "vie_Latn": 49.66,
+        "mean_all": 44.97,
+        "mean_sov": 35.69,
+        "mean_svo": 54.24
+      },
+      "wall_p50_s": 1.0228,
+      "wall_p90_s": 1.8126,
+      "wall_mean_s": 1.1585,
+      "enc_mean_ms": 39.8,
+      "prefill_mean_ms": 285.9,
+      "prefill_p90_ms": 492.5,
+      "decode_step_mean_ms": 40.0,
+      "eos_banned": 0,
+      "ctx_fallback": 151,
+      "loops": 14,
+      "ctx_lang_segs": 830
+    },
+    "ctx_n1_eosban": {
+      "scores": {
+        "npi_Deva": 44.15,
+        "dzo_Tibt": 30.45,
+        "urd_Arab": 40.02,
+        "afr_Latn": 56.42,
+        "swh_Latn": 50.59,
+        "fra_Latn": 58.21,
+        "zsm_Latn": 55.76,
+        "mya_Mymr": 27.89,
+        "sin_Sinh": 35.36,
+        "vie_Latn": 49.61,
+        "mean_all": 44.85,
+        "mean_sov": 35.57,
+        "mean_svo": 54.12
+      },
+      "wall_p50_s": 0.9963,
+      "wall_p90_s": 1.7517,
+      "wall_mean_s": 1.1036,
+      "enc_mean_ms": 38.8,
+      "prefill_mean_ms": 288.3,
+      "prefill_p90_ms": 498.9,
+      "decode_step_mean_ms": 34.5,
+      "eos_banned": 147,
+      "ctx_fallback": 54,
+      "loops": 13,
+      "ctx_lang_segs": 830
+    },
+    "ctx_n1_full": {
+      "scores": {
+        "npi_Deva": 44.18,
+        "dzo_Tibt": 30.33,
+        "urd_Arab": 40.16,
+        "afr_Latn": 56.41,
+        "swh_Latn": 50.59,
+        "fra_Latn": 58.25,
+        "zsm_Latn": 55.45,
+        "mya_Mymr": 28.06,
+        "sin_Sinh": 35.23,
+        "vie_Latn": 49.48,
+        "mean_all": 44.81,
+        "mean_sov": 35.59,
+        "mean_svo": 54.04
+      },
+      "wall_p50_s": 0.9962,
+      "wall_p90_s": 1.7672,
+      "wall_mean_s": 1.1114,
+      "enc_mean_ms": 39.6,
+      "prefill_mean_ms": 283.8,
+      "prefill_p90_ms": 479.9,
+      "decode_step_mean_ms": 34.1,
+      "eos_banned": 96,
+      "ctx_fallback": 62,
+      "loops": 15,
+      "ctx_lang_segs": 830
+    }
+  },
+  "bench2_cross_sentence": {
+    "n0_baseline": {
+      "scores": {
+        "npi_Deva": 45.61,
+        "dzo_Tibt": 30.3,
+        "urd_Arab": 48.51,
+        "afr_Latn": 61.87,
+        "swh_Latn": 59.67,
+        "fra_Latn": 68.03,
+        "zsm_Latn": 64.75,
+        "mya_Mymr": 30.72,
+        "sin_Sinh": 44.04,
+        "vie_Latn": 58.56,
+        "mean_all": 51.21,
+        "mean_sov": 39.84,
+        "mean_svo": 62.58
+      },
+      "wall_p50_s": 1.8387,
+      "wall_p90_s": 3.2144,
+      "prefill_mean_ms": 0.0,
+      "eos_banned": 0,
+      "ctx_fallback": 0,
+      "loops": 13,
+      "dup_starts": 0
+    },
+    "ctx_n1_raw": {
+      "scores": {
+        "npi_Deva": 47.25,
+        "dzo_Tibt": 30.04,
+        "urd_Arab": 47.92,
+        "afr_Latn": 61.96,
+        "swh_Latn": 61.36,
+        "fra_Latn": 67.4,
+        "zsm_Latn": 64.28,
+        "mya_Mymr": 30.53,
+        "sin_Sinh": 43.47,
+        "vie_Latn": 56.61,
+        "mean_all": 51.08,
+        "mean_sov": 39.84,
+        "mean_svo": 62.32
+      },
+      "wall_p50_s": 3.3001,
+      "wall_p90_s": 5.3941,
+      "prefill_mean_ms": 471.8,
+      "eos_banned": 0,
+      "ctx_fallback": 147,
+      "loops": 5,
+      "dup_starts": 7
+    },
+    "ctx_n1_eosban": {
+      "scores": {
+        "npi_Deva": 46.78,
+        "dzo_Tibt": 30.55,
+        "urd_Arab": 48.19,
+        "afr_Latn": 62.73,
+        "swh_Latn": 60.46,
+        "fra_Latn": 67.0,
+        "zsm_Latn": 64.64,
+        "mya_Mymr": 30.32,
+        "sin_Sinh": 43.24,
+        "vie_Latn": 52.98,
+        "mean_all": 50.69,
+        "mean_sov": 39.82,
+        "mean_svo": 61.56
+      },
+      "wall_p50_s": 3.112,
+      "wall_p90_s": 5.354,
+      "prefill_mean_ms": 469.7,
+      "eos_banned": 145,
+      "ctx_fallback": 23,
+      "loops": 6,
+      "dup_starts": 7
+    },
+    "ctx_n1_full": {
+      "scores": {
+        "npi_Deva": 46.78,
+        "dzo_Tibt": 30.55,
+        "urd_Arab": 48.19,
+        "afr_Latn": 62.73,
+        "swh_Latn": 60.46,
+        "fra_Latn": 67.0,
+        "zsm_Latn": 64.64,
+        "mya_Mymr": 30.32,
+        "sin_Sinh": 43.24,
+        "vie_Latn": 52.98,
+        "mean_all": 50.69,
+        "mean_sov": 39.82,
+        "mean_svo": 61.56
+      },
+      "wall_p50_s": 3.1291,
+      "wall_p90_s": 5.4387,
+      "prefill_mean_ms": 467.9,
+      "eos_banned": 145,
+      "ctx_fallback": 23,
+      "loops": 6,
+      "dup_starts": 7
+    }
+  },
+  "bench3_diagnostics": [
+    {
+      "name": "mid_sov_committee",
+      "seg1": "The committee that reviewed the budget yesterday",
+      "seg2": "rejected the proposal.",
+      "eos_banned": 0,
+      "ctx_fallback": 0,
+      "prefill_ms": 200.2,
+      "results": {
+        "fra_Latn": {
+          "seg1": "Le comité qui a examiné le budget hier",
+          "seg2_n0": "Le Conseil a rejeté la proposition.",
+          "seg2_ctx_fix": "a rejeté la proposition.",
+          "stop": "eos"
+        },
+        "zsm_Latn": {
+          "seg1": "Jawatankuasa yang mengkaji bajet semalam",
+          "seg2_n0": "menolak cadangan itu.",
+          "seg2_ctx_fix": "menolak cadangan itu.",
+          "stop": "eos"
+        },
+        "npi_Deva": {
+          "seg1": "गत शुक्रबार बजेट समीक्षा गरेको समितिले",
+          "seg2_n0": "प्रस्ताव अस्वीकार गरियो।",
+          "seg2_ctx_fix": "प्रस्ताव अस्वीकार गरेको थियो ।",
+          "stop": "eos"
+        },
+        "urd_Arab": {
+          "seg1": "گزشتہ روز بجٹ کا جائزہ لینے والی کمیٹی",
+          "seg2_n0": "اس تجویز کو مسترد کر دیا.",
+          "seg2_ctx_fix": "نے اس تجویز کو مسترد کر دیا تھا۔",
+          "stop": "eos"
+        },
+        "sin_Sinh": {
+          "seg1": "ඊයේ අයවැය සමාලෝචනය කළ කමිටුව",
+          "seg2_n0": "යෝජනාව ප්‍රතික්ෂේප කළා.",
+          "seg2_ctx_fix": "යෝජනාව ප්‍රතික්ෂේප කළා.",
+          "stop": "eos"
+        }
+      }
+    },
+    {
+      "name": "mid_sov_doctor",
+      "seg1": "Although the doctor who examined the patient",
+      "seg2": "recommended surgery immediately.",
+      "eos_banned": 0,
+      "ctx_fallback": 0,
+      "prefill_ms": 157.2,
+      "results": {
+        "fra_Latn": {
+          "seg1": "Bien que le médecin qui a examiné le patient",
+          "seg2_n0": "une intervention chirurgicale immédiate.",
+          "seg2_ctx_fix": "ait recommandé une intervention chirurgicale immédiate.",
+          "stop": "eos"
+        },
+        "zsm_Latn": {
+          "seg1": "Walaupun doktor yang memeriksa pesakit",
+          "seg2_n0": "segera disyorkan untuk menjalani pembedahan.",
+          "seg2_ctx_fix": "mengesyorkan pembedahan segera.",
+          "stop": "eos"
+        },
+        "npi_Deva": {
+          "seg1": "यद्यपि बिरामीको जाँच गर्ने डाक्टरले",
+          "seg2_n0": "तुरुन्तै शल्यक्रियाको सिफारिस गरिएको छ।",
+          "seg2_ctx_fix": "तत्काल शल्यक्रिया सिफारिस गरे।",
+          "stop": "eos"
+        },
+        "urd_Arab": {
+          "seg1": "اگرچہ ڈاکٹر نے مریض کا معائنہ کیا",
+          "seg2_n0": "فوری طور پر آپریشن کی سفارش کی گئی.",
+          "seg2_ctx_fix": "اور فوری طور پر آپریشن کی سفارش کی.",
+          "stop": "eos"
+        },
+        "sin_Sinh": {
+          "seg1": "රෝගියා පරීක්ෂා කරපු වෛද්‍යවරයා",
+          "seg2_n0": "වහාම ශල්‍යකර්මයක් කරන්න නිර්දේශ කළා.",
+          "seg2_ctx_fix": "වහාම ශල්‍යකර්මයක් නිර්දේශ කළා.",
+          "stop": "eos"
+        }
+      }
+    },
+    {
+      "name": "cross_bank_river",
+      "seg1": "The bank near the river was flooded last night.",
+      "seg2": "The bank will take weeks to repair.",
+      "eos_banned": 6,
+      "ctx_fallback": 6,
+      "prefill_ms": 205.5,
+      "results": {
+        "fra_Latn": {
+          "seg1": "La rive près de la rivière a été inondée hier soir.",
+          "seg2_n0": "La banque prendra des semaines à réparer.",
+          "seg2_ctx_fix": "La banque prendra des semaines pour la réparer.",
+          "stop": "ctx_fb:eos"
+        },
+        "zsm_Latn": {
+          "seg1": "Pantai berhampiran sungai banjir semalam.",
+          "seg2_n0": "Bank akan mengambil masa berminggu-minggu untuk membaiki.",
+          "seg2_ctx_fix": "Bank akan mengambil masa berminggu-minggu untuk membaiki.",
+          "stop": "ctx_fb:eos"
+        },
+        "npi_Deva": {
+          "seg1": "नदी नजिकको बैंक हिजो राती बाढीले बगाएको थियो।",
+          "seg2_n0": "बैंकले मर्मत गर्न हप्ताहरू लिनेछ।",
+          "seg2_ctx_fix": "बैंकको मर्मत गर्न हप्ताहरू लाग्ने छ।",
+          "stop": "eos"
+        },
+        "urd_Arab": {
+          "seg1": "دریا کے قریب کے کنارے کل رات سیلاب آیا تھا.",
+          "seg2_n0": "بینک کی مرمت میں ہفتوں لگیں گے.",
+          "seg2_ctx_fix": "بینک کی مرمت کے لئے ہفتوں لگیں گے.",
+          "stop": "eos"
+        },
+        "sin_Sinh": {
+          "seg1": "ගඟ අසල තිබුණු වෙරළ ඊයේ රෑ වතුරට යට වුණා.",
+          "seg2_n0": "බැංකුව හදන්න සති ගානක්‍යයි.",
+          "seg2_ctx_fix": "බැංකුව හදන්න සති ගානක්‍යයි.",
+          "stop": "ctx_fb:eos"
+        }
+      }
+    },
+    {
+      "name": "cross_bank_finance",
+      "seg1": "The bank approved our business loan this morning.",
+      "seg2": "The bank will send the contract tomorrow.",
+      "eos_banned": 3,
+      "ctx_fallback": 0,
+      "prefill_ms": 246.0,
+      "results": {
+        "fra_Latn": {
+          "seg1": "La banque a approuvé notre prêt d'affaires ce matin.",
+          "seg2_n0": "La banque enverra le contrat, ce sera le lendemain.",
+          "seg2_ctx_fix": "La banque enverra le contrat dès matin.",
+          "stop": "eos"
+        },
+        "zsm_Latn": {
+          "seg1": "Bank meluluskan pinjaman perniagaan kami pagi ini.",
+          "seg2_n0": "Bank akan menghantar kontrak esok.",
+          "seg2_ctx_fix": "Bank akan menghantar kontrak esok.",
+          "stop": "eos"
+        },
+        "npi_Deva": {
+          "seg1": "बैंकले आज बिहान हाम्रो व्यापार ऋण अनुमोदन गरेको छ।",
+          "seg2_n0": "बैंकले भोलि सम्झौता पठाउनेछ।",
+          "seg2_ctx_fix": "बैंकले सम्झौता भोलि पठाउनेछ।",
+          "stop": "eos"
+        },
+        "urd_Arab": {
+          "seg1": "بینک نے آج صبح ہمارے کاروبار کے قرض کو منظور کرلیا۔",
+          "seg2_n0": "بینک کل معاہدہ بھیج دے گا۔",
+          "seg2_ctx_fix": "بینک کل معاہدہ بھیج دے گا۔",
+          "stop": "eos"
+        },
+        "sin_Sinh": {
+          "seg1": "බැංකුව අද උදෑසන අපේ ව්‍යාපාර ණය අනුමත කළා.",
+          "seg2_n0": "බැංකුව හෙට කොන්ත්‍රාත්තුව එවනවා.",
+          "seg2_ctx_fix": "බැංකුව හෙට කොන්ත්‍රාත්තුව එවනවා.",
+          "stop": "eos"
+        }
+      }
+    },
+    {
+      "name": "cross_spring_season",
+      "seg1": "Spring is my favorite season because the flowers bloom.",
+      "seg2": "Spring always brings warm weather here.",
+      "eos_banned": 1,
+      "ctx_fallback": 0,
+      "prefill_ms": 298.8,
+      "results": {
+        "fra_Latn": {
+          "seg1": "Le printemps est ma saison préférée parce que les fleurs fleurissent.",
+          "seg2_n0": "Le printemps apporte toujours un temps chaud ici.",
+          "seg2_ctx_fix": "Le printemps apporte toujours un temps chaud ici.",
+          "stop": "eos"
+        },
+        "zsm_Latn": {
+          "seg1": "Musim bunga adalah musim kegemaran saya kerana bunga mekar.",
+          "seg2_n0": "Musim semi sentiasa membawa cuaca yang hangat di sini.",
+          "seg2_ctx_fix": "Musim bunga sentiasa membawa cuaca yang hangat di sini.",
+          "stop": "eos"
+        },
+        "npi_Deva": {
+          "seg1": "वसन्त मेरो मनपर्ने मौसम हो किनभने फूलहरू फूल हुन्छन्।",
+          "seg2_n0": "वसन्तले यहाँ सधैं न्यानो मौसम ल्याउँछ।",
+          "seg2_ctx_fix": "वसन्तले यहाँ सधैं न्यानो मौसम ल्याउँछ।",
+          "stop": "eos"
+        },
+        "urd_Arab": {
+          "seg1": "موسم بہار میرا پسندیدہ موسم ہے کیونکہ پھول پھول ہوتے ہیں۔",
+          "seg2_n0": "بہار ہمیشہ یہاں گرم موسم لاتی ہے.",
+          "seg2_ctx_fix": "موسم بہار ہمیشہ یہاں گرم موسم لاتی ہے۔",
+          "stop": "eos"
+        },
+        "sin_Sinh": {
+          "seg1": "වසන්තය මගේ ප්‍රියතම කන්නය මක්නිසාද මල් පිපෙන නිසාය.",
+          "seg2_n0": "වසන්තය හැමවිටම මෙහෙට උණුසුම් කාලගුණයක් ගෙන එයි.",
+          "seg2_ctx_fix": "වසන්තය සෑම විටම මෙහි උණුසුම් කාලගුණයක් ගෙන එයි.",
+          "stop": "eos"
+        }
+      }
+    },
+    {
+      "name": "cross_spring_metal",
+      "seg1": "The metal spring inside the old watch broke.",
+      "seg2": "The spring must be replaced carefully.",
+      "eos_banned": 5,
+      "ctx_fallback": 5,
+      "prefill_ms": 256.5,
+      "results": {
+        "fra_Latn": {
+          "seg1": "Le ressort métallique à l'intérieur de la vieille montre s'est cassé.",
+          "seg2_n0": "Le ressort doit être remplacé avec soin.",
+          "seg2_ctx_fix": "Le ressort doit être remplacé avec soin.",
+          "stop": "ctx_fb:eos"
+        },
+        "zsm_Latn": {
+          "seg1": "Spring logam di dalam jam lama pecah.",
+          "seg2_n0": "Spring mesti diganti dengan berhati-hati.",
+          "seg2_ctx_fix": "Spring mesti diganti dengan berhati-hati.",
+          "stop": "eos"
+        },
+        "npi_Deva": {
+          "seg1": "पुरानो घडीभित्रको धातुको स्प्रिङ भाँचिएको थियो।",
+          "seg2_n0": "वसन्तलाई सावधानीपूर्वक प्रतिस्थापन गर्नु पर्छ।",
+          "seg2_ctx_fix": "स्प्रिङलाई सावधानीपूर्वक प्रतिस्थापन गर्नुपर्छ।",
+          "stop": "eos"
+        },
+        "urd_Arab": {
+          "seg1": "پرانی گھڑی کے اندر دھات spring ٹوٹ گیا.",
+          "seg2_n0": "بہار کو احتیاط سے تبدیل کرنا ضروری ہے۔",
+          "seg2_ctx_fix": "spring احتیاط سے تبدیل کیا جانا چاہئے.",
+          "stop": "eos"
+        },
+        "sin_Sinh": {
+          "seg1": "පරණ ඔරලෝසුවේ ලෝහ වතුර කපා හැරිලා.",
+          "seg2_n0": "වසන්තය පරිස්සමින් වෙනස් කරන්න ඕනේ.",
+          "seg2_ctx_fix": "වතුර කපා හොඳින් වෙනස් කරන්න වෙනවා.",
+          "stop": "eos"
+        }
+      }
+    }
+  ],
+  "total_wall_s": 1427.2
+}
