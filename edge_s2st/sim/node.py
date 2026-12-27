@@ -277,12 +277,22 @@ class Node:
             from server import BroadcastServer
             self.web = BroadcastServer(port=a.web, name=f"Node {self.node_id}").start()
         self.voice = None
-        self._load_voice(a.lang, a.voice)
+        self.aud_segs = {}
+        if getattr(a, "receive_mode", "auto") != "audio":
+            self._load_voice(a.lang, a.voice)
+        else:
+            # Audio-only node: no local Piper/MMS voice loaded (~55 MB RAM total). Warm up Opus decoder.
+            import io, numpy as np, soundfile as sf
+            buf = io.BytesIO()
+            sf.write(buf, np.zeros(4800, np.float32), 48000, format="OGG", subtype="OPUS")
+            sf.read(io.BytesIO(buf.getvalue()), dtype="int16")
+            self.log(ev="voice_loaded", lang=a.lang, voice="opus_decoder", load_s=0.0, cpu_s=0.0)
         if a.trace:
             self.net = TraceFeeder(a.trace, a.lang, self._on_segment, a.trace_speed).start()
         else:
             self.net = NodeNet(a.lang, self.node_id, self._on_segment, mode=a.net_mode,
-                               hub=(a.hub, 5399) if a.hub else None, nack=not a.no_nack, log=self.log).start()
+                               hub=(a.hub, 5399) if a.hub else None, nack=not a.no_nack, log=self.log,
+                               static_group=getattr(a, "static_group", False)).start()
 
     # --- voice ------------------------------------------------------------------------------------
     def _load_voice(self, lang, voice_id):
@@ -332,7 +342,62 @@ class Node:
                 if m.get("l", self.a.lang) == self.a.lang:
                     self._speak(m)
 
+    def _speak_audio_pkt(self, m, pkt):
+        import base64
+        from s2st.audio_cast import decode_opus_chunk
+
+        kind = pkt.get("k")
+        seg_id = pkt.get("seg")
+        if kind == "aud":
+            raw = base64.b64decode(pkt["b64"])
+            self.state = "decode"
+            pcm, sr, dec_w, dec_c = decode_opus_chunk(raw)
+            t_ready = time.time()
+            self.state = "idle"
+            dur_s = len(pcm) / float(sr) if sr else 0.0
+            st = self.aud_segs.get(seg_id)
+            if st is None:
+                self.player.begin_segment(seg_id)
+                st = {"t_arr0": m.get("t_recv", t_ready), "dec0_ms": dec_w * 1000.0,
+                      "dec_total_ms": 0.0, "dec_cpu_s": 0.0, "audio_s": 0.0, "chunks": 0, "bytes": 0}
+                self.aud_segs[seg_id] = st
+            st["dec_total_ms"] += dec_w * 1000.0
+            st["dec_cpu_s"] += dec_c
+            st["audio_s"] += dur_s
+            st["chunks"] += 1
+            st["bytes"] += len(raw)
+            self.audio_s_total += dur_s
+            self.player.add_chunk(pcm, sr, t_ready)
+            if self.web is not None:
+                self.web.publish_audio(self.a.lang, seg_id, pcm, sr, m.get("e"), False)
+            if pkt.get("eos"):
+                self._finish_audio_seg(seg_id, m, t_ready)
+        elif kind == "aud_eos":
+            self._finish_audio_seg(seg_id, m, time.time())
+
+    def _finish_audio_seg(self, seg_id, m, t_done):
+        st = self.aud_segs.pop(seg_id, None)
+        if st is None:
+            return
+        if self.web is not None:
+            self.web.publish_audio(self.a.lang, seg_id, b"", 0, m.get("e"), True)
+        seg = self.player.end_segment(t_done)
+        self.stats["spoken"] += 1
+        self.log(ev="seg_aud", q=m["q"], seg=seg_id, chunks=st["chunks"], audio_s=round(st["audio_s"], 3),
+                 opus_bytes=st["bytes"], dec0_ms=round(st["dec0_ms"], 3), dec_total_ms=round(st["dec_total_ms"], 3),
+                 cpu_s=round(st["dec_cpu_s"], 5),
+                 arrival_to_audio_s=round(((seg["start"] or t_done) - st["t_arr0"]), 4) if seg else 0.0,
+                 underruns=seg["underruns"] if seg else 0,
+                 underrun_s=round(seg["underrun_s"], 4) if seg else 0.0)
+
     def _speak(self, m):
+        from s2st.audio_cast import parse_audio_packet
+        pkt = parse_audio_packet(m.get("x", ""))
+        if pkt is not None:
+            self._speak_audio_pkt(m, pkt)
+            return
+        if self.voice is None:
+            return
         now = time.time()
         start_est = max(now, self.player.play_until)
         late = start_est - m["t_recv"]
@@ -515,6 +580,10 @@ def main():
     ap.add_argument("--fast-scale", type=float, default=0.8, help="length scale when late (0.8 = 1.25x speed)")
     ap.add_argument("--hub", default=os.environ.get("HUB_IP"))
     ap.add_argument("--net-mode", default=None, choices=[None, "mcast", "ucast"])
+    ap.add_argument("--receive-mode", default="auto", choices=["auto", "text", "audio"],
+                    help="audio = skip loading local TTS voice and decode hub OGG/Opus chunks only")
+    ap.add_argument("--static-group", action="store_true",
+                    help="join the language's permanent CANONICAL_GROUPS multicast address immediately on boot")
     ap.add_argument("--no-nack", action="store_true")
     ap.add_argument("--audio", default="sim", choices=["sim", "aplay"])
     ap.add_argument("--ui", default="status", choices=["none", "status", "curses"])
@@ -526,7 +595,7 @@ def main():
     ap.add_argument("--trace-speed", type=float, default=1.0)
     ap.add_argument("--web", type=int, default=0, help="demo: serve the listener web app on this port")
     a = ap.parse_args()
-    if a.voice is None and not a.mock:
+    if a.voice is None and not a.mock and a.receive_mode != "audio":
         from s2st.tts import PRIMARY
         a.voice = PRIMARY[a.lang]
     Node(a).run()

@@ -172,6 +172,65 @@ else
 fi
 nmcli connection up "$CON"
 
+# ---------------------------------------------------------------- readable metadata & helper for TUI
+mkdir -p /var/lib/s2st
+python3 - "$SSID" "$PASS" "$OPEN" "$BAND" "$CHANNEL" "$ADDR" "$IFNAME" "$CON" <<'PY'
+import json, os, sys
+ssid, pw, is_open, band, ch, addr, ifname, con = sys.argv[1:9]
+data = {
+    "connection": con,
+    "ifname": ifname,
+    "ssid": ssid,
+    "password": "" if is_open == "1" else pw,
+    "security": "Open" if is_open == "1" else "WPA2-PSK",
+    "band": f"{band} GHz",
+    "channel": str(ch),
+    "ip": addr,
+}
+p = "/var/lib/s2st/wifi_info.json"
+with open(p, "w", encoding="utf-8") as f:
+    json.dump(data, f, indent=2)
+os.chmod(p, 0o644)
+PY
+
+cat > /usr/local/bin/s2st-wifi-helper <<'HELPER'
+#!/usr/bin/env bash
+# Narrow read-only / AP-ensure helper invoked by the unprivileged hub TUI via sudoers.
+set -euo pipefail
+case "${1:-}" in
+  ensure-ap)
+    IFNAME="${2:-wlan0}"
+    CON="${3:-s2st-ap}"
+    ACTIVE="$(nmcli -t -f GENERAL.CONNECTION device show "$IFNAME" 2>/dev/null | head -n1 | cut -d: -f2- || true)"
+    if [ "$ACTIVE" != "$CON" ]; then
+      nmcli connection up "$CON"
+    fi
+    ;;
+  leases)
+    IFNAME="${2:-wlan0}"
+    for f in "/var/lib/NetworkManager/dnsmasq-${IFNAME}.leases" "/var/lib/misc/dnsmasq.leases"; do
+      if [ -r "$f" ]; then
+        cat "$f"
+      fi
+    done
+    ;;
+  *)
+    echo "usage: $0 {ensure-ap [ifname] [con]|leases [ifname]}" >&2
+    exit 2
+    ;;
+esac
+HELPER
+chmod 0755 /usr/local/bin/s2st-wifi-helper
+
+# Allow the invoking sudo user (or admin) passwordless access to only s2st-wifi-helper
+HELPER_USER="${SUDO_USER:-admin}"
+if id "$HELPER_USER" >/dev/null 2>&1; then
+  cat > /etc/sudoers.d/s2st-wifi <<SUDO
+$HELPER_USER ALL=(root) NOPASSWD: /usr/local/bin/s2st-wifi-helper
+SUDO
+  chmod 0440 /etc/sudoers.d/s2st-wifi
+fi
+
 # ---------------------------------------------------------------- summary
 URL="http://$IP/"
 echo

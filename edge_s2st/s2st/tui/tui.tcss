@@ -1,0 +1,190 @@
+/* Compact small-screen-first (50x15 / 64x18) stylesheet — zero scrollbars, paged views */
+
+Screen {
+    background: #0d121a;
+    color: #e6edf3;
+    layout: vertical;
+}
+
+#top-bar {
+    height: 2;
+    dock: top;
+    background: #151d2b;
+    border-bottom: solid #2a3952;
+    padding: 0;
+}
+
+.tab-btn {
+    width: 1fr;
+    height: 1;
+    content-align: center middle;
+    color: #8f9fb8;
+    background: #151d2b;
+    text-style: bold;
+}
+
+.tab-btn.-active {
+    background: #1e4b8f;
+    color: #ffffff;
+}
+
+.tab-btn:focus {
+    background: #2f74d6;
+    color: #ffffff;
+}
+
+#top-action {
+    width: auto;
+    min-width: 11;
+    height: 1;
+    content-align: center middle;
+    padding: 0 1;
+    text-style: bold;
+    margin-left: 1;
+}
+
+#top-action.-ready    { background: #1a6e3e; color: #eafff2; }
+#top-action.-live     { background: #9c2335; color: #ffecef; }
+#top-action.-load     { background: #805514; color: #fff4d6; }
+#top-action.-apply    { background: #1e5eb8; color: #ffffff; }
+#top-action.-reset    { background: #2d3b52; color: #d5e2f5; }
+#top-action.-wifi-on  { background: #196339; color: #eafff2; }
+#top-action.-wifi-off { background: #7d2222; color: #ffecec; }
+
+#top-action:focus {
+    background: #4895ef;
+    color: #0b1017;
+}
+
+#loading-bar {
+    display: none;
+    height: 1;
+    background: #2e2410;
+    color: #ffdf8c;
+    content-align: left middle;
+    padding: 0 1;
+}
+
+#loading-bar.-visible {
+    display: block;
+}
+
+#body {
+    height: 1fr;
+    padding: 0 1;
+}
+
+.pane {
+    height: 1fr;
+    display: none;
+}
+
+.pane.-visible {
+    display: block;
+}
+
+.strip-box {
+    height: 2;
+    background: #151d2b;
+    border-bottom: solid #2a3952;
+    content-align: left middle;
+    padding: 0 1;
+}
+
+.strip-box.-tall {
+    height: 3;
+}
+
+.sub-hdr {
+    height: 1;
+    color: #8ab4f8;
+    text-style: bold;
+    padding: 0 1;
+}
+
+.content-box {
+    height: 1fr;
+    background: #111824;
+    padding: 0 1;
+}
+
+/* CONFIG: compact 1-row stream toggle + 2x3 paged language tiles */
+.mode-toggle {
+    height: 2;
+    background: #151d2b;
+    border-bottom: solid #2a3952;
+    content-align: left middle;
+    padding: 0 1;
+}
+
+.mode-toggle:focus {
+    background: #1f3454;
+    border-bottom: solid #79c0ff;
+}
+
+#lang-grid {
+    grid-size: 2;
+    grid-gutter: 0 1;
+    height: 6;
+}
+
+.lang-tile {
+    height: 2;
+    content-align: left middle;
+    padding: 0 1;
+    background: #151d2b;
+    color: #9ba8bd;
+    border-left: thick #2b3a54;
+}
+
+.lang-tile.-checked {
+    background: #173828;
+    color: #ffffff;
+    border-left: thick #3fb950;
+}
+
+.lang-tile:focus {
+    background: #275896;
+    color: #ffffff;
+    border-left: thick #79c0ff;
+}
+
+/* Compact Full-Screen Startup Loading Overlay */
+StartupLoadingScreen {
+    align: center middle;
+    background: #0d121a;
+}
+
+#boot-box {
+    width: 44;
+    height: auto;
+    background: #151d2b;
+    border: solid #3b6ea5;
+    padding: 1 2;
+    align: center middle;
+}
+
+#boot-title {
+    width: 100%;
+    content-align: center middle;
+    color: #79c0ff;
+    margin-bottom: 1;
+}
+
+#boot-step {
+    width: 100%;
+    content-align: center middle;
+    color: #ffffff;
+}
+
+#boot-bar {
+    width: 100%;
+    content-align: center middle;
+    color: #ffdf8c;
+    margin: 1 0;
+}
+
+#boot-note {
+    width: 100%;
+    content-align: center middle;
+}

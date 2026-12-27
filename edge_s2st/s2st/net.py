@@ -47,9 +47,21 @@ MAP_EVERY, HB_EVERY, SUB_EVERY = 2.0, 1.0, 2.0
 TARGETS = ["npi_Deva", "dzo_Tibt", "urd_Arab", "afr_Latn", "swh_Latn",
            "fra_Latn", "zsm_Latn", "mya_Mymr", "sin_Sinh", "vie_Latn"]
 
+# Permanent per-language multicast addresses so listener nodes can hardcode their target
+# channel regardless of which subset of languages the hub is currently broadcasting.
+CANONICAL_GROUPS = {l: (f"239.192.10.{11 + i}", 5411 + i) for i, l in enumerate(TARGETS)}
+
 
 def default_groups(langs=TARGETS):
-    return {l: (f"239.192.10.{11 + i}", 5411 + i) for i, l in enumerate(langs)}
+    out = {}
+    nxt = 11 + len(TARGETS)
+    for l in langs:
+        if l in CANONICAL_GROUPS:
+            out[l] = CANONICAL_GROUPS[l]
+        else:
+            out[l] = (f"239.192.10.{nxt}", 5400 + nxt)
+            nxt += 1
+    return out
 
 
 def enc(d):
@@ -87,10 +99,15 @@ def mcast_rx_socket(group, port, iface="0.0.0.0"):
     return s
 
 
-def tx_socket(ttl=1):
+def tx_socket(ttl=1, iface=None):
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
     s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_TTL, ttl)
     s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_LOOP, 0)
+    if iface and iface not in ("0.0.0.0", "127.0.0.1"):
+        try:
+            s.setsockopt(socket.IPPROTO_IP, socket.IP_MULTICAST_IF, socket.inet_aton(iface))
+        except OSError:
+            pass
     return s
 
 
@@ -100,15 +117,20 @@ class HubNet:
     be passed as Pipeline(publisher=HubNet(...)). Only final text goes on the air."""
 
     def __init__(self, langs=TARGETS, mode="mcast", repeats=3, repeat_gap=0.03, history_s=120.0,
-                 advertise_ip=None, log=None, groups=None):
-        self.langs, self.mode = list(langs), mode
+                 advertise_ip=None, log=None, groups=None, bcast="text"):
+        self.langs, self.mode, self.bcast = list(langs), mode, bcast
         self.groups = groups or default_groups(self.langs)
         self.repeats, self.repeat_gap, self.history_s = max(1, int(repeats)), float(repeat_gap), float(history_s)
         self.epoch = round(time.time(), 3)
         self.advertise_ip = advertise_ip or os.environ.get("HUB_IP") or socket.gethostbyname(socket.gethostname())
         self.log = log or (lambda **k: None)
-        self.tx = tx_socket()
+        self.tx = tx_socket(iface=self.advertise_ip)
         self.rx = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)
+        self.rx.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        try:
+            self.rx.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEPORT, 1)
+        except (AttributeError, OSError):
+            pass
         self.rx.bind(("", REPAIR_PORT))
         self.seq = {l: 0 for l in self.langs}
         self.hist = {l: collections.OrderedDict() for l in self.langs}   # seq -> (t, [datagram dicts])
@@ -126,7 +148,7 @@ class HubNet:
     def start(self):
         for t in self.threads:
             t.start()
-        self.log(ev="net_start", mode=self.mode, epoch=self.epoch, repeats=self.repeats,
+        self.log(ev="net_start", mode=self.mode, bcast=self.bcast, epoch=self.epoch, repeats=self.repeats,
                  repeat_gap=self.repeat_gap, groups=self.groups, ip=self.advertise_ip)
         return self
 
@@ -134,6 +156,14 @@ class HubNet:
         self.stop_ev.set()
         with self.cv:
             self.cv.notify_all()
+        for t in self.threads:
+            if t.is_alive():
+                t.join(timeout=1.5)
+        for sock in (self.tx, self.rx):
+            try:
+                sock.close()
+            except OSError:
+                pass
 
     # --- pipeline publisher interface -----------------------------------------------------------
     def publish_text(self, lang, seg_id, text, final, t_src_end, now):
@@ -214,7 +244,7 @@ class HubNet:
             c0 = time.thread_time()
             if now >= nxt_map:
                 m = {"v": VERSION, "k": "map", "ep": self.epoch, "t": now, "mode": self.mode,
-                     "repair": [self.advertise_ip, REPAIR_PORT],
+                     "bcast": self.bcast, "repair": [self.advertise_ip, REPAIR_PORT],
                      "langs": {l: list(g) for l, g in self.groups.items()}}
                 try:
                     self.tx.sendto(enc(m), CONTROL)
@@ -234,10 +264,16 @@ class HubNet:
 
     def _repair_loop(self):
         while not self.stop_ev.is_set():
-            r, _, _ = select.select([self.rx], [], [], 0.5)
+            try:
+                r, _, _ = select.select([self.rx], [], [], 0.25)
+            except (OSError, ValueError):
+                break
             if not r:
                 continue
-            b, addr = self.rx.recvfrom(65536)
+            try:
+                b, addr = self.rx.recvfrom(65536)
+            except OSError:
+                break
             c0 = time.thread_time()
             try:
                 m = dec(b)
@@ -273,9 +309,10 @@ class NodeNet:
     subscribes by unicast), reorders, deduplicates, repairs, and calls on_segment(msg) in seq order."""
 
     def __init__(self, lang, node_id, on_segment, mode=None, hub=None, nack=True, nack_delay=0.12,
-                 nack_retry=0.25, give_up=2.0, log=None):
+                 nack_retry=0.25, give_up=2.0, log=None, static_group=False):
         self.lang, self.node, self.on_segment = lang, node_id, on_segment
         self.mode, self.hub = mode, hub          # hub = (ip, port) if known; else taken from the map
+        self.bcast = None                        # learned from control beacon ("text" | "audio")
         self.nack_on, self.nack_delay, self.nack_retry, self.give_up = nack, nack_delay, nack_retry, give_up
         self.log = log or (lambda **k: None)
         self.ep = None
@@ -291,6 +328,10 @@ class NodeNet:
         self.lock = threading.Lock()
         self.ctrl = mcast_rx_socket(*CONTROL)
         self.data = None
+        if static_group and (self.mode in (None, "mcast")) and lang in CANONICAL_GROUPS:
+            g = CANONICAL_GROUPS[lang]
+            self.data = mcast_rx_socket(g[0], g[1])
+            self.log(ev="net_join", group=list(g), mode="mcast", hub=self.hub, static=True)
         self.uc = socket.socket(socket.AF_INET, socket.SOCK_DGRAM, socket.IPPROTO_UDP)   # nack/sub/rep
         self.uc.bind(("", 0))
         self.uc.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 1 << 20)
@@ -315,13 +356,15 @@ class NodeNet:
 
     def _join(self, m):
         g = m["langs"].get(self.lang)
+        if m.get("bcast"):
+            self.bcast = m["bcast"]
         if self.mode is None:
             self.mode = m.get("mode", "mcast")
         if self.hub is None:
             self.hub = tuple(m["repair"])
         if self.mode == "mcast" and g and self.data is None:
             self.data = mcast_rx_socket(g[0], g[1])
-            self.log(ev="net_join", group=g, mode=self.mode, hub=self.hub)
+            self.log(ev="net_join", group=g, mode=self.mode, bcast=self.bcast, hub=self.hub)
 
     def _send_hub(self, d):
         if self.hub:
